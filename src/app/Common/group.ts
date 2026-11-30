@@ -24,14 +24,6 @@ export const GROUP_SITES: GroupSite[] = [
     legalName: "Panam Valves Ltd",
   },
   {
-    name: "Mars Valve",
-    logo: "https://pblol2.blob.core.windows.net/valvenok-images/brands/mars.png",
-    url: "https://www.marsvalvenok.com/",
-    desc: "Authorised UK distributor of MARS ball valves: 2-piece, 3-piece, flanged, sanitary and fire-safe ranges.",
-    operatedByValvenok: true,
-    legalName: "Valvenok Ltd",
-  },
-  {
     name: "Hiflux UK",
     logo: "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png",
     url: "https://www.hiflux.uk.com/",

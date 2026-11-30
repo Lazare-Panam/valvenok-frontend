@@ -470,7 +470,7 @@ export default function ValvenokMarsPartnershipPage() {
         title="Related"
         links={[
           { label: "Industrial ball valves", href: "/valves/industrial-valves/ball-valves" },
-          { label: "MARS ball valves at Mars Valve", href: "https://www.marsvalvenok.com/", external: true },
+          { label: "MARS ball valves", href: "/valves/mars-valves" },
         ]}
       />
     </Box>

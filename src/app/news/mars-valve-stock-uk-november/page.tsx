@@ -2,16 +2,16 @@
 
 import { ArticleLayout, Lead, H2, P, A, KeyTakeaways, Cards, FAQ, CTA, Checklist, Finder } from "../components/Article";
 
-// Same article as marsvalvenok.com/news/mars-valve-stock-uk-november, styled like
-// the other Valvenok news posts. Every product/RFQ link goes to the MARS site.
-const MARS = "https://www.marsvalvenok.com";
+// MARS stock news, styled like the other Valvenok news posts. Links stay on
+// valvenok.com (30 Nov 2026: links to the old MARS website removed).
+const MARS = "/valves/mars-valves";
 const MARS_LINKS = {
-  home: `${MARS}/`,
-  rfq: `${MARS}/contact`,
-  products: `${MARS}/products`,
-  v77: `${MARS}/series/8`,
-  v88: `${MARS}/series/13`,
-  v22: `${MARS}/series/3`,
+  home: MARS,
+  rfq: "/contact",
+  products: MARS,
+  v77: `${MARS}/series-77`,
+  v88: `${MARS}/series-88`,
+  v22: `${MARS}/series-22`,
 };
 const BANNER_IMAGE = "https://pblol2.blob.core.windows.net/mars-valves/mars-stock-coming.jpeg";
 
@@ -100,19 +100,19 @@ const FAQS = [
 
 const MORE_ARTICLES = [
   {
+    category: "Partnership",
+    title: "Valvenok and MARS Valves Partnership",
+    href: "/news/mars-valve-partnership",
+  },
+  {
     category: "Selection Guide",
-    title: "1-Piece vs 2-Piece vs 3-Piece Ball Valves: How to Choose",
-    href: `${MARS}/news/one-piece-vs-two-piece-vs-three-piece-ball-valves`,
+    title: "Ball Valve vs Gate Valve: Key Differences",
+    href: "/news/ball-valve-vs-gate-valve",
   },
   {
-    category: "Material Guide",
-    title: "Tri-Clamp Sanitary Ball Valves: CF3M vs CF8M and When You Need Each",
-    href: `${MARS}/news/tri-clamp-sanitary-ball-valves-cf3m-vs-cf8m`,
-  },
-  {
-    category: "Distribution",
-    title: "Mars Valves Is Looking for New Distribution Partners",
-    href: `${MARS}/news/mars-valves-new-distribution-partners`,
+    category: "Buying Guide",
+    title: "Why Buy Valves From a UK Stockist",
+    href: "/news/uk-valve-stockist",
   },
 ];
 
@@ -186,13 +186,13 @@ export default function MarsStockNovemberPage() {
 
       <FAQ items={FAQS} />
 
-      <H2>More from MARS Valvenok</H2>
+      <H2>More to read</H2>
       <Cards
         columns={3}
         items={MORE_ARTICLES.map((article) => ({
           kicker: article.category,
           title: (
-            <a href={article.href} target="_blank" rel="noopener">
+            <a href={article.href}>
               {article.title}
             </a>
           ),
@@ -207,8 +207,7 @@ export default function MarsStockNovemberPage() {
             shipment.
             <br />
             <br />
-            Browse the full MARS range, see online prices for standard items and send your RFQ on our dedicated MARS site,
-            marsvalvenok.com.
+            Browse the full MARS range on Valvenok and send your RFQ to our sales team.
             <br />
             <br />
             <a href="mailto:sales@marsvalvenok.com" data-plain style={plainWhite}>
@@ -221,7 +220,7 @@ export default function MarsStockNovemberPage() {
           </>
         }
         primary={{ label: "Send your RFQ →", href: MARS_LINKS.rfq }}
-        secondary={{ label: "Visit the MARS Valvenok Website", href: MARS_LINKS.home }}
+        secondary={{ label: "View MARS ball valves", href: MARS_LINKS.home }}
       />
     </ArticleLayout>
   );

@@ -9,7 +9,6 @@ import { GROUP_SITES, type GroupSite } from "./group";
 
 const PATTERNS: Record<string, RegExp> = {
   "Panam Valves": /\bpanam\b/i,
-  "Mars Valve": /\bmars\b/i,
   "Hiflux UK": /\bhiflux\b/i,
   "SPAC Pneumatic": /\bspac\b(?!e)/i,
   "KOSAPLUS UK": /\bkosa ?plus\b/i,

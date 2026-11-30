@@ -284,7 +284,7 @@ export default function MarsValvesIndexPage() {
         title="More on ball valves"
         links={[
           { label: "Ball Valve vs Gate Valve guide", href: "/news/ball-valve-vs-gate-valve" },
-          { label: "MARS ball valves at Mars Valve", href: "https://www.marsvalvenok.com/", external: true },
+          { label: "MARS ball valves", href: "/valves/mars-valves" },
         ]}
       />
     </>
