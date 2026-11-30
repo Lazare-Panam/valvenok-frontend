@@ -68,13 +68,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${barlow.variable}`}
     >
       <head>
-        {/* Hike SEO Onsite Optimiser (updated 30 Nov 2026, website ID 29083) */}
-        <script
+        {/* <script
           data-cfasync="false"
           type="text/javascript"
-          src="https://cdn.seoplatform.io/injector.js?websiteId=29083"
-        />
-
+          src="https://cdn.seoplatform.io/injector.js?websiteId=28073"
+        /> */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
