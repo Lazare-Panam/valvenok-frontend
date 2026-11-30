@@ -21,7 +21,7 @@ import {
 
 const SLUG = "/news/safety-valve-vs-relief-valve";
 const URL = `https://www.valvenok.com${SLUG}`;
-const COVER = "https://pblol2.blob.core.windows.net/panam-images/products/reflief-valves/relief-no-bg.png";
+const COVER = "https://pblol2.blob.core.windows.net/valvenok-images/blogs/safety-valve-vs-relief-valve.jpg";
 const HEADLINE = "Safety Valve vs Relief Valve: How They Work and How to Choose";
 const DESCRIPTION =
   "Safety valve vs relief valve explained: how each works, key terms like set pressure and blowdown, sizing basics, UK rules under PSSR, and how to choose.";
@@ -148,8 +148,7 @@ export default function SafetyValveVsReliefValvePage() {
         date: "November 2026",
         readMinutes: 9,
         cover: COVER,
-        coverFit: "contain",
-        coverAlt: "Spring-loaded instrumentation relief valve",
+        coverAlt: "Safety valve vs relief valve: how they work, with relief valves and a rupture disc",
       }}
     >
       <Lead>

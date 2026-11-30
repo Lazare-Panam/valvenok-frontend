@@ -3,7 +3,7 @@ import { Metadata } from "next";
 const TITLE = "Safety Valve vs Relief Valve: How They Work & How to Choose";
 const DESCRIPTION =
   "Safety valve vs relief valve explained: how each works, key terms like set pressure and blowdown, sizing basics, UK rules under PSSR, and how to choose.";
-const COVER = "https://pblol2.blob.core.windows.net/panam-images/products/reflief-valves/relief-no-bg.png";
+const COVER = "https://pblol2.blob.core.windows.net/valvenok-images/blogs/safety-valve-vs-relief-valve.jpg";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/news/safety-valve-vs-relief-valve" },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "article",
     authors: ["Valvenok Team"],
     publishedTime: "2026-11-27T00:00:00.000Z",
-    images: [{ url: COVER, alt: "Instrumentation relief valve" }],
+    images: [{ url: COVER, width: 1200, height: 630, alt: "Safety valve vs relief valve: how they work" }],
   },
   twitter: { card: "summary_large_image" },
 };

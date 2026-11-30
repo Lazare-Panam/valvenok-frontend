@@ -88,6 +88,7 @@ const DEFAULT_LABELS: Record<string, string> = {
   'l-port-vs-t-port-3-way-ball-valve': 'L-Port vs T-Port 3-Way Ball Valves',
   'safety-relief-valves': 'Safety & Relief Valves',
   'safety-valve-vs-relief-valve': 'Safety Valve vs Relief Valve',
+  'gas-pressure-regulator-droop-lock-up-freezing': 'Gas Regulators: Droop, Lock-Up & Freezing',
   about: 'About Us',
   contact: 'Contact Us',
   'tri-clamp-clamps': 'Tri-Clamp Clamps',

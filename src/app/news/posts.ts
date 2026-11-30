@@ -2,9 +2,18 @@
 // cards at the end of each article.
 export const POSTS = [
   {
+    title: "Why Gas Pressure Regulators Drift: Droop, Lock-Up and Freezing Explained",
+    desc: "Why outlet pressure sags, creeps or freezes, how to read the EN 334 accuracy and lock-up classes, and which safety devices to specify, with Pietro Fiorentini examples.",
+    thumbnail: "https://pblol2.blob.core.windows.net/valvenok-images/blogs/gas-pressure-regulator-droop-lock-up-freezing.jpg",
+    author: "Valvenok Team",
+    date: "November 2026",
+    category: "Technical Guide",
+    link: "/news/gas-pressure-regulator-droop-lock-up-freezing",
+  },
+  {
     title: "Safety Valve vs Relief Valve: How They Work and How to Choose",
     desc: "How safety and relief valves work, set pressure, blowdown and the other datasheet terms, sizing and installation basics, and UK rules under PSSR.",
-    thumbnail: "https://pblol2.blob.core.windows.net/panam-images/products/reflief-valves/relief-no-bg.png",
+    thumbnail: "https://pblol2.blob.core.windows.net/valvenok-images/blogs/safety-valve-vs-relief-valve.jpg",
     author: "Valvenok Team",
     date: "November 2026",
     category: "Technical Guide",
