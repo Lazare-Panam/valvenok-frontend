@@ -24,6 +24,10 @@ import SensorsOutlinedIcon from "@mui/icons-material/SensorsOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
+import RotateRightRoundedIcon from "@mui/icons-material/RotateRightRounded";
+import SwapVertRoundedIcon from "@mui/icons-material/SwapVertRounded";
+import SyncAltRoundedIcon from "@mui/icons-material/SyncAltRounded";
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, useInView, L } from "@/src/app/Common/LightMotion";
 import { groupSite } from "@/src/app/Common/group";
@@ -36,7 +40,7 @@ const P = "https://pblol2.blob.core.windows.net/valvenok-images/products/actuato
 type Cat = { key: string; label: string; title: string; text: string; tag: string; series: number; img: string; href: string; tint: string };
 
 const CATS: Cat[] = [
-  { key: "pneumatic", label: "Pneumatic", title: "Pneumatic actuators", text: "Scotch yoke actuators for quarter-turn valves, plus linear actuators. Double acting or spring return for a fail-safe position, ISO 5211 mounting.", tag: "Up to 120,867 Nm", series: 5, img: `${P}/pneumatic/hd.webp`, href: "/pneumatic/actuators", tint: L.mint },
+  { key: "pneumatic", label: "Pneumatic", title: "Pneumatic actuators", text: "Scotch yoke actuators for quarter-turn valves, plus linear actuators. Double acting or spring return for a fail-safe position, ISO 5211 mounting.", tag: "Up to 120,867 Nm", series: 5, img: `${P}/pneumatic/hd.webp`, href: "/actuators/pneumatic", tint: L.mint },
   { key: "electric", label: "Electric", title: "Electric actuators", text: "Quarter-turn, linear and multi-turn electric actuators for on/off and modulating duty. Need only power and a control signal, no air supply.", tag: "On/off & modulating", series: 7, img: `${P}/electric/itq.webp`, href: "/actuators/electric", tint: "#EAF4FF" },
   { key: "hydraulic", label: "Hydraulic", title: "Hydraulic actuators", text: "Compact electro-hydraulic units that need only power, hydraulic rack & pinion and scotch yoke actuators for the largest valves, and linear piston actuators.", tag: "35 – 112,595 Nm", series: 5, img: `${P}/hydraulic/adf.webp`, href: "/actuators/hydraulic", tint: "#FFF7DD" },
   { key: "mechanical", label: "Mechanical", title: "Mechanical actuators", text: "Worm, bevel and industrial gear operators so one person can turn a large valve by hand, or a powered actuator has a manual override.", tag: "Up to 32,000 Nm", series: 3, img: `${P}/mechanical/itg.webp`, href: "/actuators/mechanical", tint: "#F3EEFF" },
@@ -102,7 +106,7 @@ const STANDARDS = [
   ["IP rating", "Protection against dust and water, e.g. IP67 (temporary immersion), IP68 (continuous).", "Varies by model"],
 ];
 
-const FAQ_ICONS = [CompareArrowsOutlinedIcon, SettingsInputComponentOutlinedIcon, ShieldOutlinedIcon, BoltOutlinedIcon, SensorsOutlinedIcon, BuildOutlinedIcon];
+const FAQ_ICONS = [CompareArrowsOutlinedIcon, SettingsInputComponentOutlinedIcon, ShieldOutlinedIcon, BoltOutlinedIcon, SensorsOutlinedIcon, BuildOutlinedIcon, RotateRightRoundedIcon, SwapVertRoundedIcon, SyncAltRoundedIcon];
 
 const HUB_FAQ = [
   { q: "Pneumatic or electric actuator?", a: "Pneumatic actuators are fast, simple and economical where plant air is available, and spring return gives a fail-safe position. Electric actuators need only power and a signal, and suit sites without air." },
@@ -111,23 +115,57 @@ const HUB_FAQ = [
   { q: "When is a hydraulic actuator the right choice?", a: "When the torque is beyond a reasonably sized pneumatic or electric actuator, space is tight, or only electricity is available at a remote valve. Electro-hydraulic units carry their own pump and reservoir." },
   { q: "Can I add limit switches and a positioner?", a: "Yes. Our actuators accept limit switch boxes, solenoid valves and positioners. Tell us the control signal and we’ll quote the full package." },
   { q: "Do I need a gearbox instead of an actuator?", a: "If the valve is operated only a few times a year, a manual gearbox is usually enough: nothing to power, nothing to fail, and far cheaper." },
+  { q: "What is a rotary actuator?", a: "A rotary actuator turns a valve stem rather than pushing it. Quarter-turn rotary actuators rotate 90° to open or close ball, butterfly and plug valves; multi-turn versions drive gate and globe valves." },
+  { q: "What is the difference between a rotary and a linear actuator?", a: "A rotary actuator produces turning force (torque) to rotate a valve stem; a linear actuator produces straight-line force (thrust) to push or pull. The valve type decides which you need." },
+  { q: "What is the difference between scotch yoke and rack and pinion actuators?", a: "Scotch yoke actuators give peak torque at the ends of the stroke, where valves need it most, and reach much higher torques. Rack and pinion actuators give near-constant torque in a compact body and are usually more economical on small valves." },
+];
+
+// Rotary vs linear comparison (Section D of the 30 Nov 2026 content gaps doc)
+const ROTARY = {
+  head: ["", "Rotary (quarter-turn)", "Linear"],
+  rows: [
+    ["Motion", "90° rotation (multi-turn on electric)", "Straight push / pull stroke"],
+    ["Rated by", "Torque (Nm)", "Thrust and stroke"],
+    ["Valves", "Ball, butterfly, plug", "Dampers, knife gates, rising-stem valves"],
+    ["Our ranges", "Susin MHD, PDS and HD scotch yoke; electric; hydraulic; gear operators", "Susin PLDS and MPLDS pneumatic cylinders"],
+  ],
+};
+
+const GUIDES = [
+  { title: "How to choose a valve actuator", text: "Electric, pneumatic, hydraulic or manual, fail-safe and hazardous areas.", href: "/news/how-to-choose-a-valve-actuator" },
+  { title: "Valve actuator sizing explained", text: "Break-out torque, safety factors, spring return and MAST, with a calculator.", href: "/news/valve-actuator-sizing-torque-guide" },
+  { title: "Scotch yoke vs rack and pinion actuators", text: "Torque curves and when each wins.", href: "/news/scotch-yoke-vs-rack-and-pinion-actuator" },
+  { title: "L-port vs T-port 3-way ball valves", text: "Flow paths, including actuating 180° valves.", href: "/news/l-port-vs-t-port-3-way-ball-valve" },
 ];
 
 const SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: HUB_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.valvenok.com/actuators#faq",
+      mainEntity: HUB_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.valvenok.com/actuators#categories",
+      name: "Valve actuator categories",
+      itemListElement: CATS.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, url: `https://www.valvenok.com${c.href}` })),
+    },
+  ],
 };
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "families", label: "Families" },
   { id: "categories", label: "All categories" },
+  { id: "rotary-linear", label: "Rotary or linear" },
   { id: "why", label: "Why Valvenok" },
   { id: "selector", label: "Find your actuator" },
   { id: "specifying", label: "Specifying" },
   { id: "standards", label: "Standards" },
   { id: "brands", label: "Brands" },
+  { id: "guides", label: "Guides" },
   { id: "faq", label: "FAQ" },
 ];
 
@@ -208,7 +246,7 @@ function Hero() {
             <Words text="Actuators" start={250} sx={gradientText} />
           </Box>
           <Lead>
-            Pneumatic, electric, hydraulic and manual actuators to open, close and position your valves, plus limit switch boxes to report where they are. One UK supplier for the whole automation package.
+            Pneumatic, electric, hydraulic and manual actuators to open, close and position your valves, plus limit switch boxes to report where they are. Most of our range is rotary (quarter-turn) actuators for ball, butterfly and plug valves, with linear cylinders for push-pull duty, so you can automate the valve, add the switch box and size the whole package from one UK supplier.
           </Lead>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: { xs: 0.75, md: 1 }, mt: { xs: 2.5, md: 3 } }}>
             {["#quarter-turn", "#spring-return", "#ISO5211", "#multi-turn", "#fail-safe", "#limit-switches"].map((t) => (
@@ -684,7 +722,7 @@ function Brands() {
   const kosa = groupSite("KOSAPLUS UK");
   const spac = groupSite("SPAC Pneumatic");
   const list = [
-    { name: "Susin", logo: "https://pblol2.blob.core.windows.net/valvenok-images/logo/susin-logo.webp", text: "Scotch yoke and linear pneumatic actuators, quarter-turn, linear and multi-turn electric actuators, gearboxes and limit switch boxes.", links: [{ label: "About Susin I-Tork", href: "/brands/susin" }, { label: "Pneumatic", href: "/pneumatic/actuators" }, { label: "Electric", href: "/actuators/electric" }] },
+    { name: "Susin", logo: "https://pblol2.blob.core.windows.net/valvenok-images/logo/susin-logo.webp", text: "Scotch yoke and linear pneumatic actuators, quarter-turn, linear and multi-turn electric actuators, gearboxes and limit switch boxes.", links: [{ label: "About Susin I-Tork", href: "/brands/susin" }, { label: "Pneumatic", href: "/actuators/pneumatic" }, { label: "Electric", href: "/actuators/electric" }] },
     { name: "KOSAPLUS", logo: "https://pblol2.blob.core.windows.net/kosaplus/logo/kosaplus-official-logo.svg", text: "Scotch yoke pneumatic actuators, compact electric actuators and limit switch boxes.", links: [], site: kosa },
     { name: "SPAC", logo: "https://pblol2.blob.core.windows.net/spac-images/spac-logo.webp", text: "Spring-return rack & pinion pneumatic actuators, priced and ready to order online.", links: [], site: spac },
   ];
@@ -712,6 +750,72 @@ function Brands() {
                       Visit {b.site.name} website <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
                     </Box>
                   )}
+                </Box>
+              </Box>
+            </Reveal>
+          ))}
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+function RotaryLinear() {
+  return (
+    <Box component="section" id="rotary-linear" aria-labelledby="h2-rotary" sx={{ scrollMarginTop: 190, py: { xs: 8, md: 11 } }}>
+      <Box sx={{ ...wrap, display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.9fr 1.1fr" }, gap: { xs: 4, md: 7 }, alignItems: "start" }}>
+        <Reveal from="left">
+          <Kicker>Rotary or linear</Kicker>
+          <H2 id="h2-rotary">Rotary and Linear Actuators: Which Do You Need?</H2>
+          <Lead>
+            A <strong>rotary actuator</strong> turns the valve stem. Quarter-turn rotary actuators move it through 90° to open or close ball, butterfly and plug valves; multi-turn electric actuators drive gate and globe valves through several turns. A <strong>linear actuator</strong> pushes and pulls in a straight line, for dampers, gates and rising-stem valves.
+          </Lead>
+          <Box component="p" sx={{ m: 0, mt: 2.5, color: T.body, lineHeight: 1.75 }}>
+            Pneumatic rotary actuators come in two mechanisms: <strong>scotch yoke</strong>, which gives the most torque at the start and end of the stroke and suits large or high-torque valves, and <strong>rack and pinion</strong>, which gives roughly constant torque and suits smaller valves.
+          </Box>
+          <Box sx={{ mt: 3 }}>
+            <Box component={Link} href="/news/scotch-yoke-vs-rack-and-pinion-actuator" sx={{ ...pillBtn(false), py: 1.1 }}>
+              Read: scotch yoke vs rack and pinion <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
+            </Box>
+          </Box>
+        </Reveal>
+        <Reveal from="right">
+          <Box sx={{ overflowX: "auto", borderRadius: "20px", border: `1px solid ${T.border}`, bgcolor: "#fff", boxShadow: T.shadow }}>
+            <Box component="table" sx={{ width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: "0.92rem", "& th, & td": { textAlign: "left", px: 2.25, py: 1.6, borderBottom: `1px solid ${T.border}`, verticalAlign: "top" }, "& thead th": { bgcolor: T.greenSoft, color: T.greenDeep, fontWeight: 800 }, "& tbody th": { fontWeight: 700, color: T.ink, whiteSpace: "nowrap" }, "& td": { color: T.body, lineHeight: 1.55 }, "& tr:last-of-type th, & tr:last-of-type td": { borderBottom: 0 } }}>
+              <thead>
+                <tr>{ROTARY.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {ROTARY.rows.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}
+              </tbody>
+            </Box>
+          </Box>
+        </Reveal>
+      </Box>
+    </Box>
+  );
+}
+
+function Guides() {
+  return (
+    <Box component="section" id="guides" aria-labelledby="h2-guides" sx={{ scrollMarginTop: 190, py: { xs: 7, md: 10 } }}>
+      <Box sx={wrap}>
+        <Box sx={{ mb: 4 }}>
+          <Kicker>Guides</Kicker>
+          <H2 id="h2-guides">Actuator Guides</H2>
+          <Lead>Choosing, sizing and specifying, written by our team.</Lead>
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }, gap: 2 }}>
+          {GUIDES.map((g, i) => (
+            <Reveal key={g.href} delay={i * 80}>
+              <Box component={Link} href={g.href} sx={{ height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 1.25, p: 2.75, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-4px)" } }}>
+                <Box sx={{ width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
+                  <MenuBookOutlinedIcon sx={{ fontSize: 21 }} />
+                </Box>
+                <Box component="h3" sx={{ m: 0, fontSize: "1.05rem", fontWeight: 800, color: T.ink, lineHeight: 1.3 }}>{titleCase(g.title)}</Box>
+                <Box component="p" sx={{ m: 0, fontSize: "0.9rem", color: T.body, lineHeight: 1.55, flex: 1 }}>{g.text}</Box>
+                <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.85rem", fontWeight: 700, color: T.greenDark }}>
+                  Read guide <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
                 </Box>
               </Box>
             </Reveal>
@@ -790,11 +894,13 @@ export default function ActuatorsHub() {
       <Intro />
       <Showcase />
       <Categories />
+      <RotaryLinear />
       <Why />
       <Selector />
       <Specifying />
       <Standards />
       <Brands />
+      <Guides />
       <Faq />
       <Cta />
     </MotionRoot>

@@ -1,6 +1,6 @@
 // MAB models, shared by the model list and the per-model product pages.
 // Every figure is from the Susin I-Tork MAB catalogue; see ../mabData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { MAB_MODELS, MAB_COMMON, MAB_IMAGE, MAB_REDUCTION, STAGE_LABEL } from '../mabData'
 
 const nm = (n: number) => n.toLocaleString('en-GB')

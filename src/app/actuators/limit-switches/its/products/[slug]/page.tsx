@@ -1,5 +1,5 @@
 // ITS model product page, one per housing (linked from the ITS model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { ITS_CATALOG } from "../../itsData";
 import { ITEMS, ITS_PRODUCTS } from "../items";
 

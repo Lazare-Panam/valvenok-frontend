@@ -9,8 +9,8 @@ import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import PowerOffOutlinedIcon from "@mui/icons-material/PowerOffOutlined";
 import PanToolOutlinedIcon from "@mui/icons-material/PanToolOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import ElectricLinear from "@/src/app/pneumatic/actuators/_series/ElectricLinear";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import ElectricLinear from "@/src/app/actuators/pneumatic/_series/ElectricLinear";
 import IqlOptions from "./IqlOptions";
 import { IQL_MODELS, IQL_IMAGE, IQL_CATALOG } from "./iqlData";
 

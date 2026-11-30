@@ -1,5 +1,5 @@
 // MAB model product page, one per model (linked from the MAB model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { MAB_CATALOG } from "../../mabData";
 import { ITEMS, MAB_PRODUCTS } from "../items";
 

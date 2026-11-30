@@ -6,6 +6,7 @@ import {
   H2,
   H3,
   P,
+  A,
   UL,
   KeyTakeaways,
   Quote,
@@ -318,7 +319,7 @@ const schema = {
         },
       },
       datePublished: "2026-09-11",
-      dateModified: "2026-09-11",
+      dateModified: "2026-11-30",
       mainEntityOfPage: { "@type": "WebPage", "@id": ARTICLE_URL },
     },
     {
@@ -335,10 +336,13 @@ const schema = {
 // Contextual internal links — descriptive anchors to real actuator/valve pages
 const RELATED = [
   { label: "All valve actuators", href: "/actuators" },
-  { label: "Pneumatic actuators", href: "/pneumatic/actuators" },
+  { label: "Pneumatic actuators", href: "/actuators/pneumatic" },
   { label: "Electric actuators", href: "/actuators/electric" },
   { label: "Hydraulic actuators", href: "/actuators/hydraulic" },
   { label: "Manual gear operators", href: "/actuators/mechanical" },
+  { label: "Actuator accessories", href: "/actuators/accessories" },
+  { label: "Valve actuator sizing explained", href: "/news/valve-actuator-sizing-torque-guide" },
+  { label: "Scotch yoke vs rack and pinion actuators", href: "/news/scotch-yoke-vs-rack-and-pinion-actuator" },
   { label: "Industrial valves", href: "/valves" },
 ];
 
@@ -352,7 +356,7 @@ export default function ActuatorGuidePage() {
         title: "How to Choose a Valve Actuator",
         dek: "Electric, pneumatic, hydraulic or manual — sizing against torque properly, what happens on power failure, and a decision framework you can work down in order.",
         author: "Valvenok Team",
-        date: "September 2026",
+        date: "Updated November 2026",
         readMinutes: 12,
         cover:
           "https://pblol2.blob.core.windows.net/valvenok-images/blogs/how-to-choose-a-valve-actuator.jpg",
@@ -373,7 +377,8 @@ export default function ActuatorGuidePage() {
         or fails in the wrong position when the supply drops.
       </Lead>
       <P>
-        This guide covers the four options, how to size against torque properly,
+        This guide covers the four options for rotary (quarter-turn) and multi-turn
+        valves, how to size against torque properly,
         what happens on power failure, and what hazardous area classification
         does to the shortlist. It ends with a decision framework you can work
         down in order.
@@ -406,7 +411,7 @@ export default function ActuatorGuidePage() {
                 safe in hazardous areas without electrical certification.
               </>
             ),
-            href: "/pneumatic/actuators",
+            href: "/actuators/pneumatic",
             linkLabel: "See pneumatic actuators",
           },
           {
@@ -455,13 +460,20 @@ export default function ActuatorGuidePage() {
       {/* ── PNEUMATIC ── */}
       <H2>Pneumatic Actuators</H2>
       <P>
-        A pneumatic actuator converts air pressure into movement, either by rack
-        and pinion or by scotch yoke. Rack and pinion gives constant torque
+        A pneumatic rotary actuator converts air pressure into a quarter turn,
+        either by rack and pinion or by scotch yoke. Rack and pinion gives constant torque
         through the stroke and suits smaller quarter-turn valves. Scotch yoke
         gives its highest torque at the start and end of travel — exactly where
         a valve needs it, because break-out and seating are the hardest parts of
         the cycle — which is why heavy-duty valves are almost always scotch
         yoke.
+      </P>
+      <P>
+        Read more:{" "}
+        <A href="/news/scotch-yoke-vs-rack-and-pinion-actuator">
+          scotch yoke vs rack and pinion actuators
+        </A>
+        .
       </P>
       <P>
         The Kosaplus range covers both. The R series is rack and pinion, from
@@ -479,7 +491,7 @@ export default function ActuatorGuidePage() {
         with ATEX and SIL 3, working from −20°C to +85°C. The PDS rotary scotch
         yoke range runs on 3.5–8 bar in double acting (PD) and single acting
         spring return (PS) versions, mounting to ISO 5211, NAMUR and VDI-VDE
-        3845. Panam&apos;s Kosaplus scotch yoke actuators cover high-torque
+        3845. KOSAPLUS scotch yoke actuators cover high-torque
         quarter-turn duty in both double acting and spring return. For linear
         duty, the PLDS double-acting cylinders run on 3–7 bar to ISO 3322, 4393
         and 5597 with multiple corrosion grades, and the compact MPLDS range
@@ -491,7 +503,7 @@ export default function ActuatorGuidePage() {
         alt="Susin I-Tork HD heavy-duty scotch yoke pneumatic actuator with filter regulator and solenoid valve"
         name="Susin I-Tork HD heavy-duty pneumatic actuators"
         line="Scotch yoke, 132 to 120,867 Nm on 3.5–10 bar air, ATEX and SIL 3."
-        href="/pneumatic/actuators/hd"
+        href="/actuators/pneumatic/hd"
       />
 
       <H3>Getting the air supply right</H3>
@@ -683,7 +695,12 @@ export default function ActuatorGuidePage() {
       <H2>Sizing an Actuator: Torque and Safety Factor</H2>
       <P>
         This is where most specifications go wrong, and it is worth getting
-        right before comparing technologies at all.
+        right before comparing technologies at all. For the full method, with a
+        calculator, see{" "}
+        <A href="/news/valve-actuator-sizing-torque-guide">
+          valve actuator sizing explained
+        </A>
+        .
       </P>
       <H3>Break-out torque, not running torque</H3>
       <P>
@@ -826,6 +843,11 @@ export default function ActuatorGuidePage() {
         with several sizes offering more than one flange as standard or option,
         and stem squares from 9×9 mm up to 55×55 mm. The flange and the stem
         square both have to match.
+      </P>
+      <P>
+        To complete the package, see our{" "}
+        <A href="/actuators/accessories">actuator accessories</A>, including
+        limit switch boxes for position feedback.
       </P>
 
       {/* ── DECISION FRAMEWORK ── */}

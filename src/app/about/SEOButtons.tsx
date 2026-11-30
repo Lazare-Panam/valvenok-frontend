@@ -182,9 +182,9 @@ const GROUPS: { group: string; links: { label: string; href: string }[] }[] = [
   {
     group: "Pneumatic",
     links: [
-      { label: "MPLDS Actuators", href: "/pneumatic/actuators/mplds" },
-      { label: "PDS Actuators", href: "/pneumatic/actuators/pds/products" },
-      { label: "PLDS Actuators", href: "/pneumatic/actuators/plds/products" },
+      { label: "MPLDS Actuators", href: "/actuators/pneumatic/mplds" },
+      { label: "PDS Actuators", href: "/actuators/pneumatic/pds/products" },
+      { label: "PLDS Actuators", href: "/actuators/pneumatic/plds/products" },
       { label: "Air Gun", href: "/pneumatic/air-gun" },
       { label: "SDNC Cylinders", href: "/pneumatic/cylinders/sdnc" },
       { label: "ESNC Cylinders", href: "/pneumatic/cylinders/esnc" },

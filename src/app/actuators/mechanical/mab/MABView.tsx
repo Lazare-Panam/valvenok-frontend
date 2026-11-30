@@ -9,9 +9,9 @@ import ElectricalServicesOutlinedIcon from "@mui/icons-material/ElectricalServic
 import VerticalAlignTopOutlinedIcon from "@mui/icons-material/VerticalAlignTopOutlined";
 import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
 import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import BevelGear from "@/src/app/pneumatic/actuators/_series/BevelGear";
-import GearSizer from "@/src/app/pneumatic/actuators/_series/GearSizer";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import BevelGear from "@/src/app/actuators/pneumatic/_series/BevelGear";
+import GearSizer from "@/src/app/actuators/pneumatic/_series/GearSizer";
 import { MAB_MODELS, MAB_IMAGE, MAB_CUTAWAY, MAB_CATALOG } from "./mabData";
 
 const nm = (n: number) => n.toLocaleString("en-GB");

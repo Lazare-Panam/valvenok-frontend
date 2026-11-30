@@ -1,7 +1,7 @@
 'use client'
 
 // ITQ Micro model list ("View all models"). Rows come from ./items.
-import ModelList, { type ListDef } from '@/src/app/pneumatic/actuators/_series/ModelList'
+import ModelList, { type ListDef } from '@/src/app/actuators/pneumatic/_series/ModelList'
 import { ITQM_CATALOG } from '../itqMicroData'
 import { ITEMS } from './items'
 

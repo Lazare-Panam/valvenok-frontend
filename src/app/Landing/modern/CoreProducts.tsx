@@ -34,7 +34,7 @@ const CATEGORIES = [
     tag: "Precision",
     count: "50+",
     subs: [
-      { name: "Pneumatic Actuators", href: "/pneumatic/actuators" },
+      { name: "Pneumatic Actuators", href: "/actuators/pneumatic" },
       { name: "Electric Actuators", href: "/actuators/electric" },
       { name: "Hydraulic Actuators", href: "/actuators/hydraulic" },
       { name: "Mechanical Actuators", href: "/actuators/mechanical" },

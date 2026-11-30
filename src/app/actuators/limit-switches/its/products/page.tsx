@@ -1,7 +1,7 @@
 'use client'
 
 // ITS model list ("View all models"). Rows come from ./items.
-import ModelList, { type ListDef } from '@/src/app/pneumatic/actuators/_series/ModelList'
+import ModelList, { type ListDef } from '@/src/app/actuators/pneumatic/_series/ModelList'
 import { ITS_CATALOG } from '../itsData'
 import { ITEMS } from './items'
 

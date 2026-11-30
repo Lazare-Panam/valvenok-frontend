@@ -12,8 +12,8 @@ import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import WavesOutlinedIcon from "@mui/icons-material/WavesOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
 import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import LimitSwitchBox from "@/src/app/pneumatic/actuators/_series/LimitSwitchBox";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import LimitSwitchBox from "@/src/app/actuators/pneumatic/_series/LimitSwitchBox";
 import { ITS_MODELS, ITS_IMAGE, ITS_CATALOG, SWITCH_OPTIONS, CABLE_ENTRIES, SWITCHES, BRACKETS } from "./itsData";
 
 const BADGE: Record<string, string> = { "ITS 200": "IP67", "ITS 400": "Ex d IIC T6", "ITS 500": "Ex d IIC T6" };

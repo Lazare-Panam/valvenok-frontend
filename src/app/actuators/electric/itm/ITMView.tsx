@@ -9,8 +9,8 @@ import ElectricBoltOutlinedIcon from "@mui/icons-material/ElectricBoltOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import PanToolOutlinedIcon from "@mui/icons-material/PanToolOutlined";
 import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import MultiTurnDrive from "@/src/app/pneumatic/actuators/_series/MultiTurnDrive";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import MultiTurnDrive from "@/src/app/actuators/pneumatic/_series/MultiTurnDrive";
 import ItmControls from "./ItmControls";
 import { ITM_MODELS, ITM_IMAGE, ITM_ON_VALVE, ITM_CATALOG } from "./itmData";
 

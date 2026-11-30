@@ -9,8 +9,8 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
 import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepartmentOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import ElectroHydraulic from "@/src/app/pneumatic/actuators/_series/ElectroHydraulic";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import ElectroHydraulic from "@/src/app/actuators/pneumatic/_series/ElectroHydraulic";
 import { PA_MODELS, PA_IMAGE, PA_CATALOG } from "./paData";
 
 const nm = (n: number) => n.toLocaleString("en-GB");

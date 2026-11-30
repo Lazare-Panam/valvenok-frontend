@@ -1,5 +1,5 @@
 // ITG model product page, one per model (linked from the ITG model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { ITG_CATALOG } from "../../itgData";
 import { ITEMS, ITG_PRODUCTS } from "../items";
 

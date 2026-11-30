@@ -1,5 +1,5 @@
 // Hiflux safety valve / rupture disc product page, one per model (linked from the model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { ITEMS, HIFLUX_CATALOG, SAFETY_OVERVIEW, SAFETY_PRODUCTS } from "../../items";
 
 const p = detailPage(ITEMS, {

@@ -1,8 +1,8 @@
 'use client'
 
 // ITG model list ("View all models"). Rows come from ./items.
-import ModelList, { type ListDef } from '@/src/app/pneumatic/actuators/_series/ModelList'
-import { STAGE_LABEL, type GearStage } from '@/src/app/pneumatic/actuators/_series/gearTypes'
+import ModelList, { type ListDef } from '@/src/app/actuators/pneumatic/_series/ModelList'
+import { STAGE_LABEL, type GearStage } from '@/src/app/actuators/pneumatic/_series/gearTypes'
 import { ITG_CATALOG, ITG_SIZES } from '../itgData'
 import { ITEMS } from './items'
 

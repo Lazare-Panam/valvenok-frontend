@@ -1,5 +1,5 @@
 // ITQ model product page, one per model (linked from the ITQ model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { ITQ_CATALOG } from "../../itqData";
 import { ITEMS, ITQ_PRODUCTS } from "../items";
 

@@ -9,9 +9,9 @@ import ElectricalServicesOutlinedIcon from "@mui/icons-material/ElectricalServic
 import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import WormGear from "@/src/app/pneumatic/actuators/_series/WormGear";
-import GearSizer from "@/src/app/pneumatic/actuators/_series/GearSizer";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import WormGear from "@/src/app/actuators/pneumatic/_series/WormGear";
+import GearSizer from "@/src/app/actuators/pneumatic/_series/GearSizer";
 import { MAW_MODELS, MAW_IMAGE, MAW_EXPLODED, MAW_CATALOG } from "./mawData";
 
 const nm = (n: number) => n.toLocaleString("en-GB");

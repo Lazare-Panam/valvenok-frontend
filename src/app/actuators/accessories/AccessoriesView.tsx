@@ -308,7 +308,7 @@ function Compare() {
 }
 
 const MORE = [
-  { title: "Pneumatic actuators", text: "Rack & pinion, scotch yoke and linear, double acting or spring return.", tag: "Up to 120,867 Nm", img: `${V}/products/actuators/pneumatic/pdf.webp`, href: "/pneumatic/actuators" },
+  { title: "Pneumatic actuators", text: "Rack & pinion, scotch yoke and linear, double acting or spring return.", tag: "Up to 120,867 Nm", img: `${V}/products/actuators/pneumatic/pdf.webp`, href: "/actuators/pneumatic" },
   { title: "Electric actuators", text: "Quarter-turn, multi-turn and linear, including a spring-return fail-safe series.", tag: "25 – 9,000 Nm", img: `${V}/products/actuators/electric/itq.webp`, href: "/actuators/electric" },
   { title: "Hydraulic actuators", text: "Electro-hydraulic, rack & pinion, scotch yoke and linear piston.", tag: "Up to 112,595 Nm", img: `${V}/brands/susin/ktc-hrsda.jpg`, href: "/actuators/hydraulic" },
   { title: "Mechanical actuators", text: "Worm and bevel gear operators and declutchable overrides.", tag: "Up to 32,000 Nm", img: `${V}/products/actuators/mechanical/itg.webp`, href: "/actuators/mechanical" },

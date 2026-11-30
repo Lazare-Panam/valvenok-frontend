@@ -91,10 +91,10 @@ const CATEGORIES = [
   {
     name: "Actuators",
     img: "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/hydraulic/adf.webp",
-    href: "/pneumatic/actuators",
+    href: "/actuators/pneumatic",
     tag: "Precision",
     count: "50+",
-    subs: [{ name: "Pneumatic Actuators", href: "/pneumatic/actuators" }],
+    subs: [{ name: "Pneumatic Actuators", href: "/actuators/pneumatic" }],
   },
   {
     name: "Pumps & Mechanical Seal",

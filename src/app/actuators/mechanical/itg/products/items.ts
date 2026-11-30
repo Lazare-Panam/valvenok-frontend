@@ -1,7 +1,7 @@
 // ITG models, shared by the model list and the per-model product pages.
 // Every figure is from the Susin I-Tork ITG catalogue; see ../itgData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
-import { STAGE_LABEL } from '@/src/app/pneumatic/actuators/_series/gearTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
+import { STAGE_LABEL } from '@/src/app/actuators/pneumatic/_series/gearTypes'
 import { ITG_MODELS, ITG_COMMON, ITG_IMAGE } from '../itgData'
 
 const nm = (n: number) => n.toLocaleString('en-GB')

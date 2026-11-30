@@ -1,6 +1,6 @@
 // ITS models, shared by the model list and the per-model product pages.
 // Every figure is from Susin I-Tork's ITS catalogue; see ../itsData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { ITS_MODELS, ITS_COMMON, ITS_MATERIALS, ITS_IMAGE, SWITCH_OPTIONS, CABLE_ENTRIES } from '../itsData'
 
 const BADGE: Record<string, string> = { 'ITS 200': 'IP67', 'ITS 400': 'Ex d IIC T6', 'ITS 500': 'Ex d IIC T6, stainless' }

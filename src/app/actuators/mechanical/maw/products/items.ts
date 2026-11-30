@@ -1,7 +1,7 @@
 // MAW models, shared by the model list and the per-model product pages.
 // Every figure is from the Susin I-Tork MAW catalogue; see ../mawData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
-import { STAGE_LABEL } from '@/src/app/pneumatic/actuators/_series/gearTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
+import { STAGE_LABEL } from '@/src/app/actuators/pneumatic/_series/gearTypes'
 import { MAW_MODELS, MAW_COMMON, MAW_IMAGE, MAW_REDUCTION } from '../mawData'
 
 const nm = (n: number) => n.toLocaleString('en-GB')

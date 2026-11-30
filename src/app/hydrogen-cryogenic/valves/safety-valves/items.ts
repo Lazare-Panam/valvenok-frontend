@@ -3,7 +3,7 @@
 // and the per-model product pages (./products/<slug>). Figures are from the Hiflux
 // model list on /hydrogen-cryogenic/valves/products. Materials and hydrogen
 // suitability are not confirmed per model, so they are not stated.
-import type { Item } from "@/src/app/pneumatic/actuators/_series/modelTypes";
+import type { Item } from "@/src/app/actuators/pneumatic/_series/modelTypes";
 
 export const HIFLUX_CATALOG = "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf";
 export const SAFETY_OVERVIEW = "/hydrogen-cryogenic/valves/safety-valves";

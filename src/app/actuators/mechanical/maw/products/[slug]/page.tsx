@@ -1,5 +1,5 @@
 // MAW model product page, one per model (linked from the MAW model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { MAW_CATALOG } from "../../mawData";
 import { ITEMS, MAW_PRODUCTS } from "../items";
 

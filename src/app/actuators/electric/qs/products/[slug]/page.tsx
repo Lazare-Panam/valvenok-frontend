@@ -1,5 +1,5 @@
 // QS model product page, one per model (linked from the QS model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { QS_CATALOG } from "../../qsData";
 import { ITEMS, QS_PRODUCTS } from "../items";
 

@@ -1,6 +1,6 @@
 // LP-HD / LP-HS models, shared by the model list and the per-model product pages.
 // Every figure is from the Hydraulic Low Pressure Catalogue; see ../lpData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { LP_MODELS, LP_COMMON, LP_IMAGE, LP_IMAGE_NC, LP_IMAGE_NO, FLANGE, STROKE, maxTorque } from '../lpData'
 
 const nm = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 })

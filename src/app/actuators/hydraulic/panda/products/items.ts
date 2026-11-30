@@ -1,6 +1,6 @@
 // PANDA models, shared by the model list and the per-model product pages.
 // Every figure is from Susin I-Tork's PANDA / PA brochure; see ../pandaData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { PANDA_MODELS, PANDA_COMMON, PANDA_IMAGE } from '../pandaData'
 
 const nm = (n: number) => n.toLocaleString('en-GB')

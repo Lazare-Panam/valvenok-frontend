@@ -67,7 +67,7 @@ const PNEUMATIC_FAMILIES: Category[] = [
       "Fail-Safe Options",
     ],
     applications: "Oil & Gas, Process Control, Water Treatment, Chemical, Offshore",
-    href: "/pneumatic/actuators",
+    href: "/actuators/pneumatic",
     image: "https://pblol2.blob.core.windows.net/panam-images/products/actuators/AD-Series.jpeg",
   },
   {

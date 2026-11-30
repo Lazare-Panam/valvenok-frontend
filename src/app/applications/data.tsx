@@ -334,7 +334,7 @@ export const APPS: App[] = [
       { value: "Feedback", label: "Limit switch boxes" },
     ],
     products: [
-      { name: "Pneumatic actuators", why: "Rack & pinion and scotch yoke, double acting or spring return.", href: "/pneumatic/actuators", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/pneumatic/pdf.webp" },
+      { name: "Pneumatic actuators", why: "Rack & pinion and scotch yoke, double acting or spring return.", href: "/actuators/pneumatic", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/pneumatic/pdf.webp" },
       { name: "Electric actuators", why: "Rotary, linear and multi-turn electric actuators.", href: "/actuators/electric", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/electric/itq.webp" },
       { name: "Limit switch boxes", why: "Position feedback for automated valves.", href: "/actuators/accessories", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/limit-switches/susin-limit-switch.webp" },
       { name: "Pneumatic cylinders", why: "Cylinders for machine and process automation.", href: "/pneumatic/cylinders", img: "https://pblol2.blob.core.windows.net/spac-images/products/cylinder/SDNC/SDNC_no_bg.png" },

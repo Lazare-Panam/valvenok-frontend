@@ -194,41 +194,41 @@ export const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         header: "Pneumatic Actuators",
-        href: "/pneumatic/actuators",
+        href: "/actuators/pneumatic",
         items: [
           {
             label: "PDS Series — Double & Single Acting",
-            href: "/pneumatic/actuators/pds",
+            href: "/actuators/pneumatic/pds",
             children: [
-              { label: "View All Models", href: "/pneumatic/actuators/pds/products" },
+              { label: "View All Models", href: "/actuators/pneumatic/pds/products" },
             ],
           },
           {
             label: "HD Series — Heavy-Duty IS & IC",
-            href: "/pneumatic/actuators/hd",
+            href: "/actuators/pneumatic/hd",
             children: [
-              { label: "View All Models", href: "/pneumatic/actuators/hd/products" },
+              { label: "View All Models", href: "/actuators/pneumatic/hd/products" },
             ],
           },
           {
             label: "MHD Series — Micro Scotch Yoke IS & IC",
-            href: "/pneumatic/actuators/mhd",
+            href: "/actuators/pneumatic/mhd",
             children: [
-              { label: "View All Models", href: "/pneumatic/actuators/mhd/products" },
+              { label: "View All Models", href: "/actuators/pneumatic/mhd/products" },
             ],
           },
           {
             label: "PLDS Series — Linear Double Acting",
-            href: "/pneumatic/actuators/plds",
+            href: "/actuators/pneumatic/plds",
             children: [
-              { label: "View All Models", href: "/pneumatic/actuators/plds/products" },
+              { label: "View All Models", href: "/actuators/pneumatic/plds/products" },
             ],
           },
           {
             label: "MPLDS Series — Micro Linear Double Acting",
-            href: "/pneumatic/actuators/mplds",
+            href: "/actuators/pneumatic/mplds",
             children: [
-              { label: "View All Models", href: "/pneumatic/actuators/mplds/products" },
+              { label: "View All Models", href: "/actuators/pneumatic/mplds/products" },
             ],
           },
         ],

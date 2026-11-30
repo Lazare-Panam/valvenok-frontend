@@ -9,8 +9,8 @@ import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
 import PanToolOutlinedIcon from "@mui/icons-material/PanToolOutlined";
 import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepartmentOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import HydraulicRackPinion from "@/src/app/pneumatic/actuators/_series/HydraulicRackPinion";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import HydraulicRackPinion from "@/src/app/actuators/pneumatic/_series/HydraulicRackPinion";
 import { PAHX_MODELS, PAHX_IMAGE, PAHX_CATALOG, type PaHxKind } from "./paHxData";
 
 const nm = (n: number) => n.toLocaleString("en-GB");

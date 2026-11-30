@@ -22,7 +22,7 @@ import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
 import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
 import { SUSIN_CATALOG } from "@/src/app/Common/susinCatalogs";
-import { SERIES as PNEUMATIC } from "@/src/app/pneumatic/actuators/PneumaticActuatorsView";
+import { SERIES as PNEUMATIC } from "@/src/app/actuators/pneumatic/PneumaticActuatorsView";
 import { SERIES as ELECTRIC } from "@/src/app/actuators/electric/ElectricActuatorsView";
 import { SERIES as HYDRAULIC } from "@/src/app/actuators/hydraulic/HydraulicActuatorsView";
 import { SERIES as MECHANICAL } from "@/src/app/actuators/mechanical/MechanicalActuatorsView";
@@ -34,7 +34,7 @@ type Card = { key: string; code: string; name: string; kind: string; brand: stri
 const susin = (list: Card[]) => list.filter((s) => s.brand === "Susin");
 
 const CATEGORIES = [
-  { id: "pneumatic", title: "Pneumatic actuators", lead: "Scotch yoke actuators for quarter-turn valves and linear actuators, double acting or spring return.", href: "/pneumatic/actuators", icon: AirOutlinedIcon, tint: L.mint, series: susin(PNEUMATIC as Card[]) },
+  { id: "pneumatic", title: "Pneumatic actuators", lead: "Scotch yoke actuators for quarter-turn valves and linear actuators, double acting or spring return.", href: "/actuators/pneumatic", icon: AirOutlinedIcon, tint: L.mint, series: susin(PNEUMATIC as Card[]) },
   { id: "electric", title: "Electric actuators", lead: "Quarter-turn, multi-turn and linear actuators, including a fail-safe spring return series.", href: "/actuators/electric", icon: ElectricBoltOutlinedIcon, tint: "#FFF7DD", series: susin(ELECTRIC as Card[]) },
   { id: "hydraulic", title: "Hydraulic actuators", lead: "Compact electro-hydraulic units, rack & pinion, scotch yoke and linear piston actuators.", href: "/actuators/hydraulic", icon: OilBarrelOutlinedIcon, tint: "#FFEFEC", series: susin(HYDRAULIC as Card[]) },
   { id: "mechanical", title: "Mechanical actuators", lead: "Worm and bevel gear operators and a declutchable override for actuated valves.", href: "/actuators/mechanical", icon: SettingsOutlinedIcon, tint: "#F3EEFF", series: susin(MECHANICAL as Card[]) },

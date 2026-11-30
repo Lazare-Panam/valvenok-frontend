@@ -1,6 +1,6 @@
 // ITM models, shared by the model list and the per-model product pages.
 // Every figure is from the Susin I-Tork ITM catalogue; see ../itmData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { ITM_MODELS, ITM_COMMON, ITM_IMAGE, ITM_SPEEDS, ITM_STANDARD_SPEEDS } from '../itmData'
 
 const nm = (n: number) => n.toLocaleString('en-GB')

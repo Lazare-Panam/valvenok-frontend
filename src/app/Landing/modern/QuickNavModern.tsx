@@ -14,7 +14,7 @@ import { PASTEL, pastelPair, PILL } from "@/src/theme/brand";
 // Each card opens its category page (not a deep sub-page).
 const QUICK_LINKS = [
   { name: "Valves", sub: "Ball, butterfly, check & more", href: "/valves", icon: TuneOutlinedIcon },
-  { name: "Actuators", sub: "Pneumatic, electric & hydraulic", href: "/pneumatic/actuators", icon: SettingsOutlinedIcon },
+  { name: "Actuators", sub: "Pneumatic, electric & hydraulic", href: "/actuators/pneumatic", icon: SettingsOutlinedIcon },
   { name: "Hydrogen & High Pressure", sub: "Cone & thread, H₂-ready", href: "/hydrogen-cryogenic", icon: AcUnitOutlinedIcon },
   { name: "Fittings & Instrumentation", sub: "Tube fittings, manifolds & tubing", href: "/fittings-tubing", icon: BuildOutlinedIcon },
   { name: "Filters", sub: "Filters & sight glasses", href: "/filters-sight-glass", icon: FilterAltOutlinedIcon },

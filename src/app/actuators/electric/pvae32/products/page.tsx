@@ -1,7 +1,7 @@
 'use client'
 
 // Danfoss PVE model list ("View all models"). Rows come from ./items.
-import ModelList, { type ListDef } from '@/src/app/pneumatic/actuators/_series/ModelList'
+import ModelList, { type ListDef } from '@/src/app/actuators/pneumatic/_series/ModelList'
 import { PVE_TI } from '../pveData'
 import { ITEMS } from './items'
 

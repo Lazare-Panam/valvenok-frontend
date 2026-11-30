@@ -9,8 +9,8 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import SettingsInputComponentOutlinedIcon from "@mui/icons-material/SettingsInputComponentOutlined";
 import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
 import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import SpoolControl from "@/src/app/pneumatic/actuators/_series/SpoolControl";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import SpoolControl from "@/src/app/actuators/pneumatic/_series/SpoolControl";
 import PveMore from "./PveMore";
 import { PVE_MODELS, PVE_IMAGE, PVE_TI } from "./pveData";
 

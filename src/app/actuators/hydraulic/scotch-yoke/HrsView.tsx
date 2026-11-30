@@ -12,8 +12,8 @@ import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
 import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import HydraulicScotchYoke from "@/src/app/pneumatic/actuators/_series/HydraulicScotchYoke";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import HydraulicScotchYoke from "@/src/app/actuators/pneumatic/_series/HydraulicScotchYoke";
 import { HRS_DA, HRS_SR, SR_SIZES, HRS_IMAGE, HRS_CATALOG } from "./hrsData";
 
 const nm = (n: number) => n.toLocaleString("en-GB");

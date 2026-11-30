@@ -13,8 +13,8 @@ import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import WaterOutlinedIcon from "@mui/icons-material/WaterOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
 import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import LinearCutaway from "@/src/app/pneumatic/actuators/_series/LinearCutaway";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import LinearCutaway from "@/src/app/actuators/pneumatic/_series/LinearCutaway";
 import { HLDA_MODELS, HLDA_IMAGE, HLDA_CATALOG, PRESSURES, PSI } from "./hldaData";
 
 const n = (v: number) => v.toLocaleString("en-GB");

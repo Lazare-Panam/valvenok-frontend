@@ -1,5 +1,5 @@
 // PA-HX model product page, one per model (linked from the PA-HX model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { PAHX_CATALOG } from "../../paHxData";
 import { ITEMS, PAHX_PRODUCTS } from "../items";
 

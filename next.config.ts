@@ -8,6 +8,17 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@mui/material", "@emotion/react", "@emotion/styled"],
   async redirects() {
     return [
+      // 30 Nov 2026: pneumatic actuators moved under /actuators like electric, hydraulic and mechanical
+      {
+        source: "/pneumatic/actuators",
+        destination: "/actuators/pneumatic",
+        permanent: true,
+      },
+      {
+        source: "/pneumatic/actuators/:path*",
+        destination: "/actuators/pneumatic/:path*",
+        permanent: true,
+      },
       {
         source: "/pages/catalogs",
         destination: "/categories",

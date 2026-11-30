@@ -1,5 +1,5 @@
 // HLDA model product page, one per model (linked from the HLDA model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { HLDA_CATALOG } from "../../hldaData";
 import { ITEMS, HLDA_PRODUCTS } from "../items";
 

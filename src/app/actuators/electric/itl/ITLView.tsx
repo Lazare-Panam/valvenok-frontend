@@ -9,8 +9,8 @@ import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import CompressOutlinedIcon from "@mui/icons-material/CompressOutlined";
 import PanToolOutlinedIcon from "@mui/icons-material/PanToolOutlined";
 import ExtensionOutlinedIcon from "@mui/icons-material/ExtensionOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import ElectricLinear from "@/src/app/pneumatic/actuators/_series/ElectricLinear";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import ElectricLinear from "@/src/app/actuators/pneumatic/_series/ElectricLinear";
 import ItlVsIql from "./ItlVsIql";
 import { ITL_MODELS, ITL_IMAGE, ITL_CATALOG } from "./itlData";
 

@@ -1,6 +1,6 @@
 // PA-HX models, shared by the model list and the per-model product pages.
 // Every figure is from the hydraulic data sheet; see ../paHxData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { PAHX_MODELS, PAHX_COMMON, PAHX_IMAGE, TORQUE_LABEL } from '../paHxData'
 
 const nm = (n: number) => n.toLocaleString('en-GB')

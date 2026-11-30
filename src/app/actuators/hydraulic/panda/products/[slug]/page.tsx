@@ -1,5 +1,5 @@
 // PANDA model product page, one per model (linked from the PANDA model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { PANDA_CATALOG } from "../../pandaData";
 import { ITEMS, PANDA_PRODUCTS } from "../items";
 

@@ -1,5 +1,5 @@
 // HRS model product page, one per HRSDA / HRSSA size (linked from the HRS model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { HRS_CATALOG } from "../../hrsData";
 import { ITEMS, HRS_PRODUCTS } from "../items";
 

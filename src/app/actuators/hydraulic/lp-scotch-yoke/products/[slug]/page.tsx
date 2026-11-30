@@ -1,5 +1,5 @@
 // LP-HD / LP-HS model product page, one per model (rendered on first visit, then cached).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { LP_CATALOG } from "../../lpData";
 import { ITEMS, LP_PRODUCTS } from "../items";
 

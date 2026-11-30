@@ -57,7 +57,7 @@ const KOSAPLUS_SERIES: Category[] = [
       "90° Rotation",
     ],
     applications: "Oil & Gas, Pipeline, Offshore, Heavy Industry",
-    href: "/pneumatic/actuators/scotch-yoke",
+    href: "/actuators/pneumatic/scotch-yoke",
     image:
       "https://pblol2.blob.core.windows.net/panam-images/products/actuators/AD-Series.jpeg",
     logoUrl: KOSAPLUS_LOGO,

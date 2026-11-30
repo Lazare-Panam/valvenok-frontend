@@ -4,7 +4,7 @@
 // p.5 (single stage reduction, 1S) and p.6 (double stage reduction, 2S),
 // material construction, handwheels and rim effort chart p.7.
 import { SUSIN_CATALOG } from "@/src/app/Common/susinCatalogs";
-import { STAGE_LABEL, RIM_LIMIT_N, rimEffort, type GearStage } from "@/src/app/pneumatic/actuators/_series/gearTypes";
+import { STAGE_LABEL, RIM_LIMIT_N, rimEffort, type GearStage } from "@/src/app/actuators/pneumatic/_series/gearTypes";
 
 const BLOB = "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/mechanical";
 export const MAB_IMAGE = `${BLOB}/mab.webp`;

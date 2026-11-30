@@ -1,6 +1,6 @@
 // HLDA models, shared by the model list and the per-model product pages.
 // Every figure is from the hydraulic data sheet; see ../hldaData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { HLDA_MODELS, HLDA_COMMON, HLDA_MATERIALS, HLDA_IMAGE, PRESSURES, PSI } from '../hldaData'
 
 const n = (v: number) => v.toLocaleString('en-GB')

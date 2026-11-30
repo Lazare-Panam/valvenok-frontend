@@ -9,9 +9,9 @@ import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
 import AirOutlinedIcon from "@mui/icons-material/AirOutlined";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import WormGear from "@/src/app/pneumatic/actuators/_series/WormGear";
-import GearSizer from "@/src/app/pneumatic/actuators/_series/GearSizer";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import WormGear from "@/src/app/actuators/pneumatic/_series/WormGear";
+import GearSizer from "@/src/app/actuators/pneumatic/_series/GearSizer";
 import { ITG_MODELS, ITG_IMAGE, ITG_ON_VALVE, ITG_CATALOG } from "./itgData";
 
 const nm = (n: number) => n.toLocaleString("en-GB");

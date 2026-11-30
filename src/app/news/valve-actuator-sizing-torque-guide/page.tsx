@@ -5,6 +5,7 @@ import {
   Lead,
   H2,
   P,
+  A,
   UL,
   KeyTakeaways,
   DataTable,
@@ -363,6 +364,10 @@ const RELATED = [
   {
     label: "How to choose a valve actuator: electric, pneumatic, hydraulic",
     href: "/news/how-to-choose-a-valve-actuator",
+  },
+  {
+    label: "Scotch yoke vs rack and pinion actuators",
+    href: "/news/scotch-yoke-vs-rack-and-pinion-actuator",
   },
   {
     label: "Butterfly valve instrumentation and connection packages",
@@ -1208,6 +1213,13 @@ export default function ActuatorSizingPage() {
         b={{ label: "Scotch yoke", content: <PatternView col={2} /> }}
       />
       <StrokeExplorer />
+      <P>
+        For how each mechanism works and when each one wins, read{" "}
+        <A href="/news/scotch-yoke-vs-rack-and-pinion-actuator">
+          scotch yoke vs rack and pinion actuators
+        </A>
+        .
+      </P>
 
       <H2>How do you size a pneumatic actuator?</H2>
       <P>

@@ -1,6 +1,6 @@
 // QS models, shared by the model list and the per-model product pages.
 // Every figure is from the Susin I-Tork QS fail-safe catalogue; see ../qsData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { QS_MODELS, QS_COMMON, QS_IMAGE } from '../qsData'
 
 const flanges = (m: (typeof QS_MODELS)[number]) => m.mounting.replace('ISO 5211 ', '')

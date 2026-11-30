@@ -4,7 +4,7 @@
 // p.3, dimensions p.4 (general), p.5 (single stage helical reduction, 1S),
 // p.6 (double stage, 2S), materials, handwheels and rim effort chart p.7.
 import { SUSIN_CATALOG } from "@/src/app/Common/susinCatalogs";
-import type { GearStage } from "@/src/app/pneumatic/actuators/_series/gearTypes";
+import type { GearStage } from "@/src/app/actuators/pneumatic/_series/gearTypes";
 
 const BLOB = "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/mechanical";
 export const ITG_IMAGE = `${BLOB}/itg.webp`;

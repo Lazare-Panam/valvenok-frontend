@@ -1,7 +1,7 @@
 'use client'
 
 // Hiflux safety valve, rupture disc and safety head models ("View all models"). Rows come from ../items.
-import ModelList, { type ListDef } from '@/src/app/pneumatic/actuators/_series/ModelList'
+import ModelList, { type ListDef } from '@/src/app/actuators/pneumatic/_series/ModelList'
 import { ITEMS, HIFLUX_CATALOG, SAFETY_OVERVIEW } from '../items'
 
 const DEF: ListDef = {

@@ -7,11 +7,11 @@ module.exports = {
   sitemapSize: 5000,
   exclude: [
     // Hidden 10 Nov 2026: SRA moved to the SPAC Pneumatic website (page kept until clean-up)
-    "/pneumatic/actuators/sra",
-    "/pneumatic/actuators/sra/*",
+    "/actuators/pneumatic/sra",
+    "/actuators/pneumatic/sra/*",
     // Hidden 10 Nov 2026: KOSAPLUS has its own website (pages kept until clean-up)
-    "/pneumatic/actuators/scotch-yoke",
-    "/pneumatic/actuators/scotch-yoke/*",
+    "/actuators/pneumatic/scotch-yoke",
+    "/actuators/pneumatic/scotch-yoke/*",
     "/actuators/electric/ke-series",
     "/actuators/electric/ke-series/*",
     "/actuators/limit-switches/kls",
@@ -31,6 +31,10 @@ module.exports = {
     '/products',
     '/categories/valves',
     '/high-pressure/valves/gas-valves',
+    // Section C (Option C): Hiflux model lists canonicalise to hiflux.uk.com
+    '/hydrogen-cryogenic/valves/products',
+    '/hydrogen-cryogenic/fittings/products',
+    '/hydrogen-cryogenic/tube/products',
     // Unused old copies, kept live until the clean-up task (vk-z1) redirects them;
     // the new pages under /high-pressure/valves/... are the ones in the sitemap
     '/high-pressure/needle-valves',

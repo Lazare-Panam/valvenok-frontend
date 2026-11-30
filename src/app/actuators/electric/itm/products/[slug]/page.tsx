@@ -1,5 +1,5 @@
 // ITM model product page, one per model (linked from the ITM model list).
-import { detailPage } from "@/src/app/pneumatic/actuators/_series/detailPage";
+import { detailPage } from "@/src/app/actuators/pneumatic/_series/detailPage";
 import { ITM_CATALOG } from "../../itmData";
 import { ITEMS, ITM_PRODUCTS } from "../items";
 

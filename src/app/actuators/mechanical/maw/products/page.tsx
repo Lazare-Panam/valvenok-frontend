@@ -1,8 +1,8 @@
 'use client'
 
 // MAW model list ("View all models"). Rows come from ./items.
-import ModelList, { type ListDef } from '@/src/app/pneumatic/actuators/_series/ModelList'
-import { STAGE_LABEL, type GearStage } from '@/src/app/pneumatic/actuators/_series/gearTypes'
+import ModelList, { type ListDef } from '@/src/app/actuators/pneumatic/_series/ModelList'
+import { STAGE_LABEL, type GearStage } from '@/src/app/actuators/pneumatic/_series/gearTypes'
 import { MAW_CATALOG, MAW_SIZES } from '../mawData'
 import { ITEMS } from './items'
 

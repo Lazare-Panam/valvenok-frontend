@@ -46,7 +46,7 @@ const CATEGORIES: Category[] = [
     series: ["SRA", "AD", "PDS", "HD", "MHD", "PLDS", "MPLDS"],
     tag: "up to 120,867 Nm",
     img: `${P}/pneumatic/hd.webp`,
-    href: "/pneumatic/actuators",
+    href: "/actuators/pneumatic",
   },
   {
     key: "electric",

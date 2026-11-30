@@ -2,6 +2,15 @@
 // cards at the end of each article.
 export const POSTS = [
   {
+    title: "Scotch Yoke vs Rack and Pinion Actuators: How They Differ and Which to Choose",
+    desc: "How each pneumatic actuator mechanism turns air into 90° of rotation, how their torque curves differ, and which one suits your valve.",
+    thumbnail: "https://pblol2.blob.core.windows.net/valvenok-images/blogs/scotch-yoke-vs-rack-and-pinion-actuator.jpg",
+    author: "Valvenok Team",
+    date: "November 2026",
+    category: "Technical Guide",
+    link: "/news/scotch-yoke-vs-rack-and-pinion-actuator",
+  },
+  {
     title: "Why Gas Pressure Regulators Drift: Droop, Lock-Up and Freezing Explained",
     desc: "Why outlet pressure sags, creeps or freezes, how to read the EN 334 accuracy and lock-up classes, and which safety devices to specify, with Pietro Fiorentini examples.",
     thumbnail: "https://pblol2.blob.core.windows.net/valvenok-images/blogs/gas-pressure-regulator-droop-lock-up-freezing.jpg",

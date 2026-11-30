@@ -1,7 +1,7 @@
 // HRS models, shared by the model list and the per-model product pages: one row
 // per HRSDA size and one per HRSSA size (its spring options are on its page).
 // Every figure is from the hydraulic data sheet; see ../hrsData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { HRS_DA, HRS_SR, HRS_COMMON, HRS_MATERIALS, HRS_IMAGE, PRESSURES, PSI, type SRE } from '../hrsData'
 
 const nm = (n: number) => n.toLocaleString('en-GB')

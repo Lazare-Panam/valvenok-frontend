@@ -19,7 +19,7 @@ export const ACTUATOR_COPY: RangeCopyMap = {
 
   // PDS and PLDS model lists: the range text now sits in the page header (about), not here.
 
-  "/pneumatic/actuators/scotch-yoke/products": {
+  "/actuators/pneumatic/scotch-yoke/products": {
     heading: "Scotch Yoke or Rack and Pinion: Which to Choose",
     paragraphs: [
       "Both actuator types on this page turn a valve through 90 degrees using compressed air, but they produce torque in different ways. A scotch yoke uses a sliding yoke on the piston rod, giving the most torque at the start and end of travel and less mid-stroke. That suits valves with high break-out torque, such as larger ball and plug valves. A rack and pinion actuator uses a toothed rack on each piston driving a pinion gear, so torque stays constant across the stroke. Rack and pinion units are usually a compact choice for smaller valves.",
@@ -29,7 +29,7 @@ export const ACTUATOR_COPY: RangeCopyMap = {
     ],
   },
 
-  "/pneumatic/actuators/sra": {
+  "/actuators/pneumatic/sra": {
     heading: "About the SRA Actuators and 3/2 Actuator Valves",
     paragraphs: [
       "This page lists two related groups of pneumatic components. The first is the SRA double-acting actuator range, in five sizes: SRA-052, SRA-063, SRA-075, SRA-083 and SRA-092. In a double-acting actuator, compressed air is supplied to one port to drive the actuator in one direction and to the other port to drive it back, so there is no return spring and the actuator does not move to a set fail position on air loss.",

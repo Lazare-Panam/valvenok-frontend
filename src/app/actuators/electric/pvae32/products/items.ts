@@ -1,6 +1,6 @@
 // Danfoss PVE models, shared by the model list and the per-model product pages.
 // Every figure is from the Danfoss documents listed in ../pveData.
-import type { Item } from '@/src/app/pneumatic/actuators/_series/modelTypes'
+import type { Item } from '@/src/app/actuators/pneumatic/_series/modelTypes'
 import { PVE_MODELS, PVE_COMMON, PVE_IMAGE } from '../pveData'
 
 const reaction = (m: (typeof PVE_MODELS)[number]) => (m.t1 ? `${m.t1} ms / ${m.t2} ms` : 'Not listed')

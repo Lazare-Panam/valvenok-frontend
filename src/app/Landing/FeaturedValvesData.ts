@@ -134,7 +134,7 @@ export const FEATURED_PRODUCTS: FeaturedValve[] = [
     logoHeight: 66,
     thumbnail:
       "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/pneumatic/hd.webp",
-    href: "/pneumatic/actuators/hd",
+    href: "/actuators/pneumatic/hd",
     specs: [
       { label: "Torque", value: "132 – 120,867 Nm" },
       { label: "Pressure", value: "3.5 – 10 bar" },

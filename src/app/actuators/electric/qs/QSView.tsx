@@ -10,8 +10,8 @@ import ElectricBoltOutlinedIcon from "@mui/icons-material/ElectricBoltOutlined";
 import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
-import SeriesView, { type SeriesDef, type Rung } from "@/src/app/pneumatic/actuators/_series/SeriesView";
-import SpringFailSafe from "@/src/app/pneumatic/actuators/_series/SpringFailSafe";
+import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
+import SpringFailSafe from "@/src/app/actuators/pneumatic/_series/SpringFailSafe";
 import QsDifference from "./QsDifference";
 import { QS_MODELS, QS_IMAGE, QS_CATALOG } from "./qsData";
 
