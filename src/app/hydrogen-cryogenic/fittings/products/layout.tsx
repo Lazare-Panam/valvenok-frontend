@@ -7,8 +7,10 @@ const DESCRIPTION =
 const IMAGE =
   "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png";
 
+// Section C (Option C, 30 Nov 2026): hiflux.uk.com owns Hiflux product searches, so this
+// model list stays live for ordering but points Google at the matching hiflux.uk.com page.
 export const metadata: Metadata = {
-  alternates: { canonical: "/hydrogen-cryogenic/fittings/products" },
+  alternates: { canonical: "https://www.hiflux.uk.com/products/high-pressure-fittings" },
   title: { absolute: TITLE },
   description: DESCRIPTION,
   openGraph: {

@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     publishedTime: "2026-11-04T00:00:00.000Z",
     images: [{ url: COVER, width: 1200, height: 630, alt: "L-port vs T-port 3-way ball valve selection guide" }],
   },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [COVER] },
 };
 
 export default function LPortTPortLayout({ children }: { children: React.ReactNode }) {

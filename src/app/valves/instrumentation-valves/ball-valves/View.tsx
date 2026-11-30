@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Box, Typography, CircularProgress } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
+import Link from 'next/link'
 import { useBallValveFilterOptions, useBallValves } from './components/useBallValve'
 import { BallValveActiveFilters } from './components/BallValvesActiveFilters'
 import BallValveTable from './components/BallValveTable'
@@ -28,6 +29,13 @@ export default function BallValvePage() {
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 700 }}>
           316 Stainless Steel. NPT, ISO Tapered, ISO Parallel, Metric and Tube Fitting connections.
           Filter by series, thread type, size and pressure rating.
+        </Typography>
+        <Typography variant="body2" color="text.secondary" mb={2} sx={{ maxWidth: 700 }}>
+          PBV-3 3-way valves are available with L-port and T-port bores. See our guide to{' '}
+          <Box component={Link} href="/news/l-port-vs-t-port-3-way-ball-valve" sx={{ color: 'primary.main', fontWeight: 700 }}>
+            L-port vs T-port 3-way ball valves
+          </Box>{' '}
+          to choose the right flow pattern.
         </Typography>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
           {['SS316', '2-Way / 3-Way / High Bore', 'NPT / BSPT / BSPP', 'Metric / Tube', '1/4" – 2"'].map(s => (
