@@ -134,7 +134,11 @@ function SectionNav({ c }: { c: HubConfig }) {
 function Hero({ c }: { c: HubConfig }) {
   const brands = brandsFor(c.brandType);
   // The "Not sure?" tile only when it fills a gap, so the 3-wide grid never ends on a lone tile
-  const tiles = [...c.cats.map((x) => ({ key: x.key, img: x.img, label: x.title, sub: x.sub, href: x.href })), ...(c.cats.length % 3 === 0 ? [] : [{ key: "help", img: "", label: "Not sure?", sub: "Find your product", href: "#selector" }])];
+  const n = c.cats.length;
+  // "Not sure?" tile fills the last row: on phones (2 columns) when the count is odd,
+  // on desktop (3 columns) when it isn't a multiple of 3
+  const helpShow = { xs: n % 2 ? "flex" : "none", md: n % 3 ? "block" : "none" };
+  const tiles = [...c.cats.map((x) => ({ key: x.key, img: x.img, label: x.title, sub: x.sub, href: x.href })), ...(n % 2 || n % 3 ? [{ key: "help", img: "", label: "Not sure?", sub: "Find your product", href: "#selector" }] : [])];
   return (
     <Box component="section" sx={{ position: "relative", overflow: "hidden", bgcolor: L.cream, pt: { xs: 4, md: 9 }, pb: { xs: 6, md: 10 } }}>
       <LightBackdrop />
@@ -188,7 +192,7 @@ function Hero({ c }: { c: HubConfig }) {
                 textDecoration: "none", transition: "border-color .2s, box-shadow .2s, transform .2s",
                 "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-4px)" }, "&:hover .tile-go": { color: T.greenDark },
                 bgcolor: t.key === "help" ? T.greenSoft : "#fff", borderRadius: { xs: "16px", md: "22px" }, border: `1px solid ${t.key === "help" ? "#CFEBC6" : T.border}`, boxShadow: T.shadow,
-                p: { xs: 0.75, md: 1.5 }, display: { xs: "flex", md: "block" }, alignItems: "center", gap: 1, minWidth: 0,
+                p: { xs: 0.75, md: 1.5 }, display: t.key === "help" ? helpShow : { xs: "flex", md: "block" }, alignItems: "center", gap: 1, minWidth: 0,
               }}>
               <Box sx={{ flexShrink: 0, width: { xs: 52, md: "auto" }, height: { xs: 52, md: 104 }, borderRadius: { xs: "12px", md: "16px" }, bgcolor: t.key === "help" ? "#fff" : T.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                 {t.img ? (
@@ -535,18 +539,18 @@ function Brands({ c }: { c: HubConfig }) {
           <Kicker>Shop by brand</Kicker>
           <H2 id="h2-brands">{c.brands.title}</H2>
         </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }, gap: 2.5 }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", lg: "repeat(4, 1fr)" }, gap: { xs: 1.25, sm: 2.5 } }}>
           {list.map(({ brand, text, href, external }, i) => (
             <Reveal key={brand.slug} delay={(i % 4) * 80}>
-              <Box sx={{ height: "100%", boxSizing: "border-box", p: 3, borderRadius: "22px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column" }}>
-                <Box sx={{ height: 52, display: "flex", alignItems: "center", mb: 2 }}>
+              <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2, sm: 3 }, borderRadius: { xs: "18px", sm: "22px" }, bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column" }}>
+                <Box sx={{ height: { xs: 40, sm: 52 }, display: "flex", alignItems: "center", mb: { xs: 1.25, sm: 2 } }}>
                   {brand.logo ? (
-                    <Box component="img" src={brand.logo} alt={`${brand.name} logo`} sx={{ height: 44, maxWidth: 150, objectFit: "contain", display: "block", transform: brand.logoScale ? `scale(${Math.min(brand.logoScale, 1.6)})` : undefined, transformOrigin: "left center" }} />
+                    <Box component="img" src={brand.logo} alt={`${brand.name} logo`} sx={{ height: { xs: 32, sm: 44 }, maxWidth: { xs: "100%", sm: 150 }, objectFit: "contain", display: "block", transform: brand.logoScale ? `scale(${Math.min(brand.logoScale, 1.6)})` : undefined, transformOrigin: "left center" }} />
                   ) : (
                     <Box sx={{ fontSize: "1.2rem", fontWeight: 800, color: T.ink }}>{brand.name}</Box>
                   )}
                 </Box>
-                <Box component="p" sx={{ m: 0, mb: 2, fontSize: "0.93rem", lineHeight: 1.6, color: T.body, flex: 1 }}>{text}</Box>
+                <Box component="p" sx={{ m: 0, mb: 2, fontSize: { xs: "0.85rem", sm: "0.93rem" }, lineHeight: 1.55, color: T.body, flex: 1 }}>{text}</Box>
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
                   {external ? (
                     <Box component="a" href={href} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, color: T.ink, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none", "&:hover": { borderColor: T.greenDark, color: T.greenDark } }}>

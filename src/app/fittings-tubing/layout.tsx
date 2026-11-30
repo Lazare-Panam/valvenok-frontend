@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/src/app/Common/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Instrumentation Fittings & Stainless Steel Tubing",
+  title: "Tubing & Fittings: Instrumentation & High Pressure",
   description:
-    "PANAM twin-ferrule instrumentation fittings and seamless stainless steel tubing for leak-tight fluid, gas and instrument lines. Supplied by Valvenok, UK.",
+    "Instrumentation tubing, SS316 tube, pipe, flare and weld fittings, high pressure fittings to 150,000 psi, tri-clamp and pneumatic fittings. UK supply.",
   path: "/fittings-tubing",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/products/tubing/hero-tubing.jpg",
 });
 
 export default function FittingsTubingLayout({
