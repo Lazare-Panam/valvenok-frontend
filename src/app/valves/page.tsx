@@ -1,179 +1,34 @@
 import type { Metadata } from "next";
-import ProductHero from "../Common/Products_Page/ProductHero";
-import TrustStrip from "../Common/Products_Page/TrustStrip";
-import { Category } from "../Common/Products_Page/ProductCard";
-import ProcessValvesGrid from "./ProcessValvesGrid";
+import ValvesHub from "./ValvesHub";
 import RelatedLinks from "@/src/app/Common/Products_Page/RelatedLinks";
 
+const HERO_IMG = "https://pblol2.blob.core.windows.net/valvenok-images/products/industrial-valves/industiral-hero.jpg";
+
 export const metadata: Metadata = {
-  alternates: { canonical: '/valves' },
-  title: { absolute: "Industrial Valves Supplier UK | Ball, Gate, Globe & Check | Valvenok" },
+  alternates: { canonical: "/valves" },
+  title: { absolute: "Industrial Valves & Manifolds: UK Supplier | Valvenok" },
   description:
-    "Industrial, marine and instrumentation valves for process plants, offshore and shipbuilding: ball, gate, globe, check and butterfly valves. Get a quote.",
+    "Ball, butterfly, globe, check and control valves, instrumentation valves, DBB valves and manifolds, bellows sealed and safety relief valves. Get a quote.",
   openGraph: {
     type: "website",
     url: "/valves",
-    title: "Industrial Valves Supplier UK | Valvenok",
+    title: "Industrial Valves & Manifolds | Valvenok",
     description:
-      "Ball, gate, globe, check, butterfly, control, instrumentation and bellows sealed valves from leading manufacturers, supplied from the UK.",
-    images: [
-      {
-        url: "https://pblol2.blob.core.windows.net/valvenok-images/products/industrial-valves/industiral-hero.jpg",
-        alt: "Industrial and marine valves supplied by Valvenok",
-      },
-    ],
+      "Ball, butterfly, globe, check, control, instrumentation, double block & bleed, bellows sealed and safety relief valves, supplied from the UK.",
+    images: [{ url: HERO_IMG, alt: "Industrial and marine valves supplied by Valvenok" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Industrial Valves Supplier UK | Valvenok",
-    images: ["https://pblol2.blob.core.windows.net/valvenok-images/products/industrial-valves/industiral-hero.jpg"],
+    title: "Industrial Valves & Manifolds | Valvenok",
+    images: [HERO_IMG],
   },
 };
 
-const VALVE_FAMILIES: Category[] = [
-  {
-    code: "IBV",
-    title: "Ball Valves",
-    subtitle:
-      "Industrial Ball Valve Range — 1-Piece, 2-Piece, 3-Piece & Fire-Safe",
-    description:
-      "11 stainless steel ball valve series from 1/8\" to 12\": 1-piece, 2-piece, 3-piece and API 607 fire-safe designs, with ANSI, PN and JIS flanged ends.",
-    specs: [
-      "11 Ball Valve Series",
-      "Stainless Steel 316 (CF8M)",
-      '1/8" – 12" Size Range',
-      "Up to 2000 PSI",
-      "API 607 Fire Safe",
-      "ANSI · PN · JIS Flanged",
-    ],
-    applications:
-      "Oil & Gas, Petrochemical, Process Plants, Refining, OEM Manufacturing, Utility Service",
-    href: "/valves/industrial-valves/ball-valves",
-    image:
-      "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/series90D.jpg",
-  },
-  {
-    code: "IGV",
-    title: "Globe Valves",
-    subtitle: "Industrial Globe Valve Range — Multi-Brand",
-    description:
-      "Lined and welded bonnet globe valves from Fisher and Bonney Forge, rated up to Class 4500 for flow regulation and throttling.",
-    specs: [
-      "Lined & Welded Bonnet",
-      "CL 150 – Class 4500",
-      "Fisher · Bonney Forge",
-      "Carbon, Bronze & Alloy Steel",
-      "Screwed & Flanged End",
-      "Flow Regulation & Throttling",
-    ],
-    applications:
-      "Oil & Gas, Petrochemical, Power Generation, Process Plants, Marine, Shipbuilding, Refining",
-    href: "/valves/industrial-valves/globe-valve",
-    image:
-      "https://pblol2.blob.core.windows.net/valvenok-images/products/valves/globe-bonnet-valve.png",
-     },
-  {
-    code: "CKV",
-    title: "Check Valves",
-    subtitle: "Non-Return Valves — Swing & Bolted Bonnet",
-    description:
-      "API 594 swing and bolted bonnet non-return valves in cast and alloy steel, NPS 2–48 (DN 50–1200), ASME Class 150–2500.",
-    specs: [
-      "NPS 2–48 | DN 50–1200",
-      "ASME Class 150–2500",
-      "API 594",
-      "Cast & Alloy Steel",
-      "Full Bore Flow Path",
-      "High-Temperature Service",
-    ],
-    applications:
-      "Oil & Gas, Petrochemical, Power Generation, Process Plants, Refining",
-    href: "/valves/industrial-valves/check-valves",
-    image:
-      "https://pblol2.blob.core.windows.net/valvenok-images/products/featured/API-594-cast-steel-swing-check.png",
-  },
-  {
-    code: "BFV",
-    title: "Butterfly Valves",
-    subtitle: "Industrial Butterfly Valve Range",
-    description:
-      "Wafer, lug and flanged butterfly valves, NPS 2–48 (DN 50–1200) and ASME 150–1500, for on/off and throttling duty.",
-    specs: [
-      "NPS 2–48 | DN 50–1200",
-      "ASME 150–1500",
-      "Wafer · Lug · Flanged",
-      "High-Pressure Rated",
-      "On/Off & Throttling",
-    ],
-    applications:
-      "Oil & Gas, Water Treatment, Marine, Process Plants, Power Generation",
-    href: "/valves/industrial-valves/butterfly-valves",
-    image:
-      "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/butterfly-valve.webp",
-  },
-
-  {
-    code: "INV",
-    title: "Instrumentation Valves",
-    subtitle: "Precision SS316 Instrumentation",
-    description:
-      "SS316 ball, needle, check and relief valves with NPT, BSPT and BSPP ends for leak-tight isolation on instrument and sampling lines.",
-    specs: [
-      "Ball · Needle · Check · Relief",
-      "SS316",
-      "NPT · BSPT · BSPP",
-      "High Pressure Rated",
-      "Leak-Tight Isolation",
-    ],
-    applications:
-      "Oil & Gas, Petrochemical, Power Generation, Process Measurement, Sampling Lines",
-    href: "/valves/instrumentation-valves",
-    image:
-      "https://pblol2.blob.core.windows.net/panam-images/products/ball-valves/PBV-2-S-04-FF-1.png",
-  },
-  {
-    code: "SLV",
-    title: "Sealed Valves",
-    subtitle: "Bellows Sealed Globe Valves — DIN · ANSI · JIS",
-    description:
-      "Bellows sealed globe valves to DIN, ANSI and JIS, with a double bellows-and-packing seal for zero stem leakage. 11 variants.",
-    specs: [
-      "DIN · ANSI · JIS",
-      "Zero Stem Leakage",
-      "Double Seal — Bellows + Packing",
-      "11 Variants",
-      "Certification Varies by Model",
-    ],
-    applications:
-      "Process Plants, Chemical, Pharmaceutical, Power Generation, Industrial",
-    href: "/valves/sealed-valves",
-    image:
-      "https://pblol2.blob.core.windows.net/valvenok-images/products/sealed-valves/din-standard-bellows-sealed-globe-valve-plus.jpg",
-  },
-];
-
-const TRUST_POINTS = [
-  { value: "API 6D / 600", label: "Industry Standards" },
-  { value: "Marine Class Approvals", label: "Selected Models" },
-  { value: "SS316 · Duplex", label: "Material Options" },
-  { value: "DN15 – DN600", label: "Size Range" },
-  { value: "UK Based", label: "Technical Support" },
-];
-
-export default function ProcessValvesIndexPage() {
+export default function ValvesPage() {
   return (
     <>
-      <ProductHero
-        title="Industrial, Marine and Instrumentation Valves Supplier"
-        subtitle="Flow Control for Every Industrial Environment"
-        description="A complete range of industrial, marine and instrumentation valves from leading manufacturers for demanding service conditions. From high-pressure process isolation to precision instrumentation lines and class society approved marine valves — supplied and supported by Valvenok in the UK."
-        imageSrc="https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/industiral-hero.webp"
-        imageAlt="Valvenok Industrial & Marine Valves"
-        breadcrumb="Products / Valves"
-      />
-      <ProcessValvesGrid families={VALVE_FAMILIES} />
+      <ValvesHub />
       <RelatedLinks links={[{ label: "Marine Valves", href: "/valves/marine-valves" }, { label: "Safety & Relief Valves", href: "/valves/safety-relief-valves" }, { label: "All Product Categories", href: "/categories" }, { label: "Why Buy Valves From a UK Stockist", href: "/news/uk-valve-stockist" }]} />
-      <TrustStrip points={TRUST_POINTS} />
     </>
   );
 }
