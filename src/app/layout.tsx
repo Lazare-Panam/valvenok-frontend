@@ -68,10 +68,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${barlow.variable}`}
     >
       <head>
-        {/* <script
+        {/* Hike SEO snippet: live via Azure Static Web Apps > Settings > Snippets
+            ("Hike-Snippet", website ID 29083). Kept here for reference only;
+            don't enable it in code too, or it loads twice.
+        <script
           data-cfasync="false"
           type="text/javascript"
-          src="https://cdn.seoplatform.io/injector.js?websiteId=28073"
+          src="https://cdn.seoplatform.io/injector.js?websiteId=29083"
+          data-oso-manual
         /> */}
         <script
           type="application/ld+json"
