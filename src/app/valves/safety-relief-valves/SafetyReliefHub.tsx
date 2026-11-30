@@ -26,7 +26,7 @@ import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, L } from "@/src
 import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
 
 const PAGE = "https://www.valvenok.com/valves/safety-relief-valves";
-const HIFLUX_SAFETY = "/hydrogen-cryogenic/valves/products?type=Safety%20Valve";
+const HIFLUX_SAFETY = "/hydrogen-cryogenic/valves/safety-valves";
 
 /* ───────────────────────── data ───────────────────────── */
 
@@ -301,13 +301,13 @@ function Difference() {
       <Box sx={{ ...wrap, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "center" }}>
         <Reveal from="left">
           <Kicker>The basics</Kicker>
-          <H2 id="h2-diff">Safety Valve or Relief Valve?</H2>
+          <H2 id="h2-diff">Which Type Do You Need?</H2>
           <Lead>
-            A <strong>safety valve</strong> opens fully and almost instantly (it “pops”) when pressure reaches its set point. It is used on gases, steam and air, where pressure must be released fast. A <strong>relief valve</strong> opens gradually, in proportion to the overpressure, and suits liquids. A <strong>safety relief valve</strong> can do either, depending on the service.
+            A <strong>safety valve</strong> pops fully open at set pressure, for gas, steam and air. A <strong>relief valve</strong> opens gradually, for liquids. A <strong>safety relief valve</strong> can do either. For how they work, sizing and UK testing rules, read the full guide.
           </Lead>
           <Box sx={{ mt: 3 }}>
             <Box component={Link} href="/news/safety-valve-vs-relief-valve" sx={{ ...pillBtn(false), py: 1.1 }}>
-              Read the full guide: safety valve vs relief valve <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
+              Read our full guide: safety valve vs relief valve <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
             </Box>
           </Box>
         </Reveal>

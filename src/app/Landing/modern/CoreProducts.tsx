@@ -24,6 +24,7 @@ const CATEGORIES = [
       { name: "Process Valves", href: "/valves" },
       { name: "Instrumentation Valves", href: "/valves/instrumentation-valves" },
       { name: "Sealed Valves", href: "/valves/sealed-valves" },
+      { name: "Safety & Relief Valves", href: "/valves/safety-relief-valves" },
     ],
   },
   {

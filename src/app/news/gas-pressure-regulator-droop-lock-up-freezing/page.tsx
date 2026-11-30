@@ -276,8 +276,8 @@ export default function GasRegulatorGuidePage() {
       </P>
       <P>
         <strong>What to specify.</strong> Check the lock-up class against the highest pressure the downstream equipment
-        can accept. Filter the gas upstream. Fit a safety device or a relief valve sized for the case where the regulator
-        doesn’t seal.
+        can accept. Filter the gas upstream. Fit a safety device or a <A href="/valves/safety-relief-valves">relief valve</A> sized for the case where
+        the regulator doesn’t seal.
       </P>
       <Callout type="tip" title="Pietro Fiorentini example">
         All four Pietro Fiorentini regulators we list, the Dival 160 AP, Staflux 185, Staflux 187 and ATF 15, are rated
@@ -370,6 +370,7 @@ export default function GasRegulatorGuidePage() {
           { label: "Valvenok announces partnership with Pietro Fiorentini", href: "/news/pietro-fiorentini-partnership" },
           { label: "Gas pressure regulators", href: "/instrumentation/gas-pressure-regulator" },
           { label: "Safety valve vs relief valve", href: "/news/safety-valve-vs-relief-valve" },
+          { label: "Safety and relief valves", href: "/valves/safety-relief-valves" },
           { label: "Valve actuator sizing explained", href: "/news/valve-actuator-sizing-torque-guide" },
         ]}
       />

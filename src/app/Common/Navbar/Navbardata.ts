@@ -422,7 +422,7 @@ export const NAV_GROUPS: NavGroup[] = [
               { label: "View All Products", href: "/high-pressure/valves/dbb-valves/products" },
             ],
           },
-          { label: "Safety & Relief Valves", href: "/hydrogen-cryogenic/valves/products?type=Safety%20Valve" },
+          { label: "Safety Valves & Rupture Discs", href: "/hydrogen-cryogenic/valves/safety-valves" },
           { label: "Special Valves", href: "/hydrogen-cryogenic/valves/products?type=Special%20Valve" },
           { label: "2-Valve Manifolds", href: "/high-pressure/manifolds" },
         ],

@@ -28,12 +28,15 @@ export type SeriesMeta = {
   catalog: { href: string; label: string };
   facts: number; // how many specs to show as key-fact tiles
   picker?: boolean; // false: no "Choose another model" box, the page is about this model only
+  noun?: string; // word used in the WhatsApp message, default "actuator"
+  help?: string; // "Need help?" text, for non-actuator ranges
+  plainTitle?: boolean; // model names are words, not order codes: no code font in the H1
 };
 
 import { brandOf } from "./brands";
 const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
-const WA = (model: string, url: string, brand = "Susin") =>
-  `https://wa.me/447368137917?text=${encodeURIComponent(`Hello Valvenok, I have a question about the ${brand} ${model} actuator (https://www.valvenok.com${url}).`)}`;
+const WA = (model: string, url: string, brand = "Susin", noun = "actuator") =>
+  `https://wa.me/447368137917?text=${encodeURIComponent(`Hello Valvenok, I have a question about the ${[model.startsWith(brand) ? "" : brand, model, noun].filter(Boolean).join(" ")} (https://www.valvenok.com${url}).`)}`;
 const btn = (primary: boolean) =>
   ({
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 3, py: 1.4, borderRadius: 999, fontWeight: 700, fontSize: "0.95rem",
@@ -100,7 +103,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
                 <Box component="span" sx={{ px: 1.25, py: 0.4, borderRadius: 999, bgcolor: T.surface, border: `1px solid ${T.border}`, fontSize: "0.78rem", fontWeight: 700, color: T.ink }}>{typeText}</Box>
                 <Box component="span" sx={{ fontSize: "0.82rem", fontWeight: 600, color: T.muted }}>{series.name} series · {B.name}</Box>
               </Box>
-              <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, color: T.ink, fontFamily: `${mono} !important` }}>{m.model}</Box>
+              <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, color: T.ink, ...(series.plainTitle ? {} : { fontFamily: `${mono} !important` }) }}>{m.model}</Box>
               <Box component="p" sx={{ m: 0, mt: 1.25, fontSize: "1.05rem", lineHeight: 1.6, color: T.body }}>{m.rfq.description}</Box>
 
               <Box sx={{ mt: 3, display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(3, 1fr)" }, gap: 1 }}>
@@ -146,7 +149,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
                 <Box component="button" type="button" onClick={() => { setRfq(m.rfq); setOpen(true); }} sx={btn(true)}>
                   Request a quote <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
                 </Box>
-                <Box component="a" href={WA(m.model, url, B.name)} target="_blank" rel="noopener" sx={btn(false)}>Ask on WhatsApp</Box>
+                <Box component="a" href={WA(m.model, url, B.name, series.noun)} target="_blank" rel="noopener" sx={btn(false)}>Ask on WhatsApp</Box>
               </Box>
               <Box sx={{ mt: 1.5, display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 1, fontSize: "0.85rem", color: T.body }}>
                 <span>Price and lead time confirmed on your quote.</span>
@@ -199,7 +202,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
             {[
               { k: "Which size?", t: `Compare the ${series.name} range`, d: `How the ${series.name} series works, every size side by side and the common questions.`, cta: `${series.name} series guide`, href: series.overview, ext: false, bg: "linear-gradient(135deg, #EEF9EA 0%, #EAF4FF 100%)" },
               { k: "The full data", t: `${B.name} catalogue`, d: "Dimensions, materials and the complete performance tables, straight from the manufacturer.", cta: series.catalog.label, href: series.catalog.href, ext: true, bg: "linear-gradient(135deg, #FFF7E6 0%, #FFFDF5 100%)" },
-              { k: "Need help?", t: "Talk to our team", d: `Send the valve, torque or thrust and ${m.rfq.category === "Electric Actuators" ? "power supply" : "air supply"} and we’ll confirm the right model, or call +44 7368 137917.`, cta: "Ask on WhatsApp", href: WA(m.model, url, B.name), ext: true, bg: "linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)" },
+              { k: "Need help?", t: "Talk to our team", d: series.help ?? `Send the valve, torque or thrust and ${m.rfq.category === "Electric Actuators" ? "power supply" : "air supply"} and we’ll confirm the right model, or call +44 7368 137917.`, cta: "Ask on WhatsApp", href: WA(m.model, url, B.name, series.noun), ext: true, bg: "linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)" },
             ].map((x) => (
               <Box key={x.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: "22px", background: x.bg, border: `1px solid ${T.border}` }}>
                 <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.greenDark, mb: 1 }}>{x.k}</Box>

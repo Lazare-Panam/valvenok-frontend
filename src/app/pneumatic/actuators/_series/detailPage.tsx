@@ -33,7 +33,7 @@ export function detailPage(items: Item[], series: SeriesMeta) {
       const { slug } = await params;
       const i = items.find((x) => x.slug === slug);
       if (!i) return {};
-      const title = `${i.model} ${series.kind}, ${badgeOf(i)} | Valvenok`;
+      const title = series.kind ? `${i.model} ${series.kind}, ${badgeOf(i)} | Valvenok` : `${i.rfq.name} | Valvenok`;
       const description = `${i.rfq.description} Full specifications, ${i.rfq.brand} catalogue data and a quote from Valvenok.`;
       return {
         alternates: { canonical: i.href },

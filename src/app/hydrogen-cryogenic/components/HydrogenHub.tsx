@@ -72,7 +72,7 @@ export const GROUPS: Group[] = [
       { title: "Check valves", brands: "Hiflux", text: "Ball-seal and O-ring-seal types with cone-and-thread connections.", pressure: "10,000–100,000 psi", href: "/high-pressure/valves/check-valves", img: IMG.hifluxCheck },
       { title: "Air operated valves", brands: "Hiflux", text: "Normally open or normally closed, for automated remote shut-off.", pressure: "10,000–60,000 psi", href: "/high-pressure/valves/aov", img: IMG.hifluxAov },
       { title: "Double block & bleed", brands: "Panam", text: "Ball-needle-ball and needle-needle with integral bleed.", pressure: "15,000–20,000 psi", href: "/high-pressure/valves/dbb-valves", img: IMG.panamDbb },
-      { title: "Safety & relief valves", brands: "Hiflux", text: "Proportional, field-adjustable and factory-set relief valves, safety heads and rupture discs.", pressure: "1,000–60,000 psi", href: "/hydrogen-cryogenic/valves/products?type=Safety%20Valve", img: IMG.hifluxRelief },
+      { title: "Safety & relief valves", brands: "Hiflux", text: "Proportional, field-adjustable and factory-set relief valves, safety heads and rupture discs.", pressure: "1,000–60,000 psi", href: "/hydrogen-cryogenic/valves/safety-valves", img: IMG.hifluxRelief },
       { title: "Special valves", brands: "Hiflux", text: "Wellhead gauge, bleed, control, high-temperature and DBB valves for upstream service.", pressure: "3,000–30,000 psi", href: "/hydrogen-cryogenic/valves/products?type=Special%20Valve", img: IMG.hifluxSpecial },
       { title: "2-valve manifolds", brands: "Panam", text: "For gauge and absolute pressure transmitter hook-ups.", pressure: "15,000–20,000 psi", href: "/high-pressure/manifolds", img: IMG.panamManifold },
     ],

@@ -1,6 +1,7 @@
 'use client'
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 import {
   Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
   TablePagination, TableSortLabel, Collapse, Chip, Typography, Stack, IconButton, Button
@@ -49,7 +50,10 @@ function ReliefValveRow({ row }: { row: ReliefValveDto }) {
           </IconButton>
         </TableCell>
         <TableCell sx={{ fontFamily: "monospace", fontWeight: 700, color: theme.palette.primary.main, fontSize: "0.8rem", py: 1, textDecoration: "underline", textUnderlineOffset: "3px" }}>
-          {row.partNumber}
+          {/* Real link so crawlers can reach every model page */}
+          <Box component={Link} href={`/valves/instrumentation-valves/relief-valves/${encodeURIComponent(row.partNumber)}`} onClick={(e: React.MouseEvent) => e.stopPropagation()} sx={{ color: "inherit" }}>
+            {row.partNumber}
+          </Box>
         </TableCell>
         <TableCell sx={{ py: 1 }}>
           <Chip label={row.series} size="small"
@@ -117,11 +121,15 @@ function ReliefValveRow({ row }: { row: ReliefValveDto }) {
 
 type SortKey = "partNumber" | "series" | "connectionSize" | "spring"
 
+// Series run low to high pressure, so RVL shows first rather than on page 12
+const SERIES_ORDER = ["RVL", "RVH", "PRVH-10K", "PRVH-15K"]
+const seriesRank = (s: string) => { const i = SERIES_ORDER.indexOf(s); return i < 0 ? SERIES_ORDER.length : i }
+
 export default function ReliefValveTable({ models, isFetching }: { models: ReliefValveDto[]; isFetching?: boolean }) {
   const theme = useTheme()
   const [page, setPage] = useState(0)
   const [rowsPerPage, setRowsPerPage] = useState(25)
-  const [sortKey, setSortKey] = useState<SortKey>("partNumber")
+  const [sortKey, setSortKey] = useState<SortKey>("series")
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
 
   const handleSort = (key: SortKey) => {
@@ -130,6 +138,10 @@ export default function ReliefValveTable({ models, isFetching }: { models: Relie
   }
 
   const sorted = [...models].sort((a, b) => {
+    if (sortKey === "series") {
+      const d = seriesRank(a.series) - seriesRank(b.series) || a.spring.localeCompare(b.spring) || a.partNumber.localeCompare(b.partNumber)
+      return sortDir === "asc" ? d : -d
+    }
     const av = a[sortKey] ?? "", bv = b[sortKey] ?? ""
     if (av < bv) return sortDir === "asc" ? -1 : 1
     if (av > bv) return sortDir === "asc" ? 1 : -1

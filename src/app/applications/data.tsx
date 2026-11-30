@@ -59,7 +59,7 @@ export const APPS: App[] = [
       { name: "Cone & thread fittings", why: "Metal-to-metal seals, up to 150,000 psi.", href: "/high-pressure/fittings", img: "https://pblol2.blob.core.windows.net/panam-images/products/high-pressure-fittings/hp-adaptor.jpg" },
       { name: "High-pressure tubing", why: "Seamless SS 316 tube for cone & thread systems.", href: "/high-pressure/tubing", img: "https://pblol2.blob.core.windows.net/panam-images/products/tubing/tubing-1.jpg" },
       { name: "Hydrogen cylinder valves", why: "Youngdo 35 and 70 MPa valves with thermal relief options.", href: "/hydrogen-cryogenic/hydrogen", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/cryogenic/HE-700.png" },
-      { name: "Safety & relief valves", why: "Overpressure protection from 1,000 to 60,000 psi.", href: "/hydrogen-cryogenic/valves/products?type=Safety%20Valve", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/relief-valve.png" },
+      { name: "Safety & relief valves", why: "Overpressure protection from 1,000 to 60,000 psi.", href: "/hydrogen-cryogenic/valves/safety-valves", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/relief-valve.png" },
     ],
     checks: [
       { title: "Pressure class", text: "Most storage and refuelling runs at 35 or 70 MPa. Choose parts rated above your maximum working pressure." },
