@@ -23,7 +23,7 @@ export default function Page() {
       }}
       title="Hiflux high pressure valve models"
       intro="Hiflux high pressure check, needle, ball, air operated, safety and special valves, rated up to 150,000 psi. Filter by type and pressure, then request a quote from our UK team."
-      overview={{ href: '/hydrogen-cryogenic/valves', label: 'Hydrogen valves overview' }}
+      overview={{ href: '/high-pressure/valves', label: 'Hydrogen valves overview' }}
       seriesParam="type"
       bySeries={{
         'Special Valve': {

@@ -19,7 +19,7 @@ export default function Page() {
       }}
       title="2-valve manifold models"
       intro={'Panam 2-valve high pressure manifolds in SS316, 15,000 and 20,000 psi. NPT or MP cone & thread, 1/4" to 1/2", for gauges and transmitters. Request a quote from our UK team.'}
-      overview={{ href: '/hydrogen-cryogenic/valves', label: 'Hydrogen valves overview' }}
+      overview={{ href: '/high-pressure/valves', label: 'Hydrogen valves overview' }}
     />
   )
 }
