@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 // Section C (Option C, 30 Nov 2026): hiflux.uk.com owns Hiflux product searches, so this
 // model list stays live for ordering but points Google at the matching hiflux.uk.com page.
@@ -21,5 +20,7 @@ export default function HifluxProductsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}<RangeCopy path="/hydrogen-cryogenic/valves/products" /></>;
+  // "About Hiflux high pressure valve models" text hidden for now (1 Dec 2026);
+  // the copy stays in Common/RangeCopy/copy-highpressure.ts for the special valves page later.
+  return <>{children}</>;
 }
