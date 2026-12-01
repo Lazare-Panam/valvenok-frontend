@@ -1,5 +1,7 @@
 'use client'
 import { Suspense, useState, useMemo } from 'react'
+import PartNumberIndex from "@/src/app/Common/PartNumberIndex"
+import { HP_FITTINGS_DATA as ALL_MODELS } from '../hooks/hpAllFittingsData'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Box, Typography, Button } from '@mui/material'
@@ -75,6 +77,7 @@ function HPFittingsProductsInner() {
           availableCounts={availableCounts}
           activeCount={activeCount}
         />
+        <PartNumberIndex links={ALL_MODELS.map(m => ({ href: `/high-pressure/fittings/products/${m.id}`, label: m.partNumber }))} />
       </Box>
     </Box>
   )

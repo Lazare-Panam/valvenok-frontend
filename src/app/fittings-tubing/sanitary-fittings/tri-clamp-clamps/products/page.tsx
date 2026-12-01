@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import PartNumberIndex from "@/src/app/Common/PartNumberIndex"
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Box } from "@mui/material";
@@ -48,6 +49,7 @@ function ClampProducts({ sp }: { sp: URLSearchParams }) {
   return (
     <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
       <ClampTable filters={filters} setFilters={setFilters} />
+        <PartNumberIndex links={CLAMPS.map(c => ({ href: `${CLAMP_BASE}/products/${c.id}`, label: c.partNumber }))} />
     </Box>
   );
 }

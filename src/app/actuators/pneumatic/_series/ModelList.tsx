@@ -41,6 +41,7 @@ export type Filters = Record<string, string[]>;
 
 import { brandOf } from "./brands";
 import { KeepUnits } from "@/src/app/Common/KeepUnits";
+import PartNumberIndex from "@/src/app/Common/PartNumberIndex";
 const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
 const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230E1B12' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`;
 const selectSx = { appearance: "none", WebkitAppearance: "none", backgroundImage: CHEVRON, backgroundRepeat: "no-repeat", backgroundPosition: "right 2px center", backgroundSize: "12px", cursor: "pointer", fontFamily: "inherit", fontWeight: 700, color: T.ink, outline: 0 } as const;
@@ -407,6 +408,10 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
             {rows.length === 0 && <Box sx={{ p: 4, textAlign: "center", color: T.body }}>No models match. Try removing a filter.</Box>}
           </Box>
           <Box sx={{ display: { xs: "block", md: "none" } }}>{pager}</Box>
+          {/* More than one page: link every model in the HTML, so page 2 onwards is crawlable */}
+          {d.items.length > PAGE && (
+            <PartNumberIndex links={d.items.filter((m) => m.href).map((m) => ({ href: m.href!, label: m.model }))} />
+          )}
         </Box>
 
         {quote && <RFQModal open={!!quote} onClose={() => setQuote(null)} product={quote} />}

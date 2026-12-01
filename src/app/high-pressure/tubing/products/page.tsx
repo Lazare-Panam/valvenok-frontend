@@ -1,5 +1,6 @@
 'use client'
 import { Suspense, useState, useMemo } from 'react'
+import PartNumberIndex from "@/src/app/Common/PartNumberIndex"
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Box, Typography, Button } from '@mui/material'
@@ -81,6 +82,7 @@ function HighPressureTubingProducts() {
             activeCount={activeCount}
             detailBase="/high-pressure/tubing/products"
           />
+        <PartNumberIndex links={TUBING_DATA.map(m => ({ href: `/high-pressure/tubing/products/${m.id}`, label: m.partNumber ?? m.id }))} />
         </Box>
       </Box>
     </Box>

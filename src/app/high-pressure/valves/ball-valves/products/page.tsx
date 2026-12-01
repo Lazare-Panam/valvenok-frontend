@@ -1,5 +1,7 @@
 'use client'
 import { Suspense, useState, useMemo } from 'react'
+import PartNumberIndex from "@/src/app/Common/PartNumberIndex"
+import { HP_NEEDLE_VALVE_DATA as ALL_MODELS } from '../hooks/hpNeedleValveData'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Box, Typography, Button } from '@mui/material'
@@ -76,6 +78,7 @@ function HPNeedleValveProducts() {
           availableCounts={availableCounts}
           activeCount={activeCount}
         />
+        <PartNumberIndex links={ALL_MODELS.map(m => ({ href: `/high-pressure/valves/ball-valves/products/${m.id}`, label: m.partNumber }))} />
       </Box>
     </Box>
   )

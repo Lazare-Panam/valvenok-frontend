@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import PartNumberIndex from "@/src/app/Common/PartNumberIndex"
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Box } from "@mui/material";
@@ -49,6 +50,7 @@ function EndProducts({ sp }: { sp: URLSearchParams }) {
   return (
     <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
       <EndTable filters={filters} setFilters={setFilters} />
+        <PartNumberIndex links={ENDS.map(e => ({ href: `${ENDS_BASE}/products/${e.id}`, label: e.partNumber }))} />
     </Box>
   );
 }
