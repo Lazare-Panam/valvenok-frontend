@@ -78,7 +78,6 @@ function HPNeedleValveProducts() {
           availableCounts={availableCounts}
           activeCount={activeCount}
         />
-        <PartNumberIndex links={ALL_MODELS.map(m => ({ href: `/high-pressure/valves/ball-valves/products/${m.id}`, label: m.partNumber }))} />
       </Box>
     </Box>
   )
@@ -86,8 +85,14 @@ function HPNeedleValveProducts() {
 
 export default function HPNeedleValveProductsPage() {
   return (
-    <Suspense fallback={<PageHeader />}>
-      <HPNeedleValveProducts />
-    </Suspense>
+    <>
+      <Suspense fallback={<PageHeader />}>
+        <HPNeedleValveProducts />
+      </Suspense>
+      {/* Outside Suspense: the list reads the URL, so it is browser-only on a pre-built page; this keeps every model link in the HTML */}
+      <Box sx={{ bgcolor: '#f8f9fa', px: { xs: 2, md: 3 }, pb: 3 }}>
+        <PartNumberIndex links={ALL_MODELS.map(m => ({ href: `/high-pressure/valves/ball-valves/products/${m.id}`, label: m.partNumber }))} />
+      </Box>
+    </>
   )
 }

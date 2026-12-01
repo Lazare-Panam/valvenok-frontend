@@ -408,10 +408,6 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
             {rows.length === 0 && <Box sx={{ p: 4, textAlign: "center", color: T.body }}>No models match. Try removing a filter.</Box>}
           </Box>
           <Box sx={{ display: { xs: "block", md: "none" } }}>{pager}</Box>
-          {/* More than one page: link every model in the HTML, so page 2 onwards is crawlable */}
-          {d.items.length > PAGE && (
-            <PartNumberIndex links={d.items.filter((m) => m.href).map((m) => ({ href: m.href!, label: m.model }))} />
-          )}
         </Box>
 
         {quote && <RFQModal open={!!quote} onClose={() => setQuote(null)} product={quote} />}
@@ -434,6 +430,13 @@ export default function ModelList({ def }: { def: ListDef }) {
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams d={def} />
       </Suspense>
+      {/* More than one page: link every model. Outside Suspense, because the list
+          above reads the URL and so is browser-only on a pre-built page. */}
+      {def.items.length > 20 && (
+        <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 } }}>
+          <PartNumberIndex links={def.items.filter((m) => m.href).map((m) => ({ href: m.href!, label: m.model }))} />
+        </Box>
+      )}
     </Box>
   );
 }

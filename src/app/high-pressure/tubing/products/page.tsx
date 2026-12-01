@@ -82,7 +82,6 @@ function HighPressureTubingProducts() {
             activeCount={activeCount}
             detailBase="/high-pressure/tubing/products"
           />
-        <PartNumberIndex links={TUBING_DATA.map(m => ({ href: `/high-pressure/tubing/products/${m.id}`, label: m.partNumber ?? m.id }))} />
         </Box>
       </Box>
     </Box>
@@ -91,8 +90,14 @@ function HighPressureTubingProducts() {
 
 export default function HighPressureTubingProductsPage() {
   return (
-    <Suspense fallback={<PageHeader />}>
-      <HighPressureTubingProducts />
-    </Suspense>
+    <>
+      <Suspense fallback={<PageHeader />}>
+        <HighPressureTubingProducts />
+      </Suspense>
+      {/* Outside Suspense: the list reads the URL, so it is browser-only on a pre-built page; this keeps every model link in the HTML */}
+      <Box sx={{ bgcolor: '#f8f9fa', px: { xs: 2, md: 3 }, pb: 3 }}>
+        <PartNumberIndex links={TUBING_DATA.map(m => ({ href: `/high-pressure/tubing/products/${m.id}`, label: m.partNumber ?? m.id }))} />
+      </Box>
+    </>
   )
 }

@@ -50,7 +50,6 @@ function EndProducts({ sp }: { sp: URLSearchParams }) {
   return (
     <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
       <EndTable filters={filters} setFilters={setFilters} />
-        <PartNumberIndex links={ENDS.map(e => ({ href: `${ENDS_BASE}/products/${e.id}`, label: e.partNumber }))} />
     </Box>
   );
 }
@@ -68,6 +67,10 @@ export default function EndProductsPage() {
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams />
       </Suspense>
+      {/* Outside Suspense: the list reads the URL, so it is browser-only on a pre-built page; this keeps every model link in the HTML */}
+      <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <PartNumberIndex links={ENDS.map(e => ({ href: `${ENDS_BASE}/products/${e.id}`, label: e.partNumber }))} />
+      </Box>
     </Box>
   );
 }

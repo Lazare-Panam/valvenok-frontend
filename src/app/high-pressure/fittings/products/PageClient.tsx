@@ -77,7 +77,6 @@ function HPFittingsProductsInner() {
           availableCounts={availableCounts}
           activeCount={activeCount}
         />
-        <PartNumberIndex links={ALL_MODELS.map(m => ({ href: `/high-pressure/fittings/products/${m.id}`, label: m.partNumber }))} />
       </Box>
     </Box>
   )
@@ -85,8 +84,14 @@ function HPFittingsProductsInner() {
 
 export default function HPFittingsProductsPage() {
   return (
-    <Suspense fallback={<PageHeader />}>
-      <HPFittingsProductsInner />
-    </Suspense>
+    <>
+      <Suspense fallback={<PageHeader />}>
+        <HPFittingsProductsInner />
+      </Suspense>
+      {/* Outside Suspense: the list reads the URL, so it is browser-only on a pre-built page; this keeps every model link in the HTML */}
+      <Box sx={{ bgcolor: '#f8f9fa', px: { xs: 2, md: 3 }, pb: 3 }}>
+        <PartNumberIndex links={ALL_MODELS.map(m => ({ href: `/high-pressure/fittings/products/${m.id}`, label: m.partNumber }))} />
+      </Box>
+    </>
   )
 }
