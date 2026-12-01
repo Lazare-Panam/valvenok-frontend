@@ -23,7 +23,7 @@ export const FEATURED_PRODUCTS: FeaturedValve[] = [
     logoHeight: 36,
     thumbnail:
       "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/needle-valve.webp",
-    href: "/hydrogen-cryogenic/valves",
+    href: "/high-pressure/valves",
     specs: [
       { label: "Max Pressure", value: "~150,000 psi" },
       { label: "Certifications", value: "KC · KGS on selected models" },

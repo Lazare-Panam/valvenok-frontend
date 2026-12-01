@@ -37,7 +37,7 @@ const HIFLUX_SERIES: Category[] = [
     ],
     applications:
       "Industrial High Pressure, Hydrogen Refuelling, Wellhead, Research & Test",
-    href: "/hydrogen-cryogenic/valves",
+    href: "/high-pressure/valves",
     image:
       "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/needle-valve.webp",
     logoUrl: HIFLUX_LOGO,

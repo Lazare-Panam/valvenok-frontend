@@ -1109,7 +1109,7 @@ function Brands() {
   const hiflux = groupSite("Hiflux UK");
   const list = [
     { name: "Panam", logo: panam.logo, text: "SS 316 high-pressure needle, ball and DBB valves, manifolds, cone & thread and pipe fittings, 10,000–60,000 psi.", links: [{ label: "Panam needle valves", href: "/high-pressure/valves/needle-valves/products?brand=Panam" }, { label: "Panam fittings", href: "/high-pressure/fittings/products?brand=Panam" }], site: panam },
-    { name: "Hiflux", logo: hiflux.logo, text: "STS 316 valves, fittings and tubing for the highest pressures, up to 150,000 psi, plus tooling and tube supports.", links: [{ label: "About Hiflux", href: "/brands/hiflux" }, { label: "Hiflux valves", href: "/hydrogen-cryogenic/valves" }, { label: "Hiflux fittings", href: "/hydrogen-cryogenic/fittings" }, { label: "Hiflux tubing", href: "/hydrogen-cryogenic/tube" }], site: hiflux },
+    { name: "Hiflux", logo: hiflux.logo, text: "STS 316 valves, fittings and tubing for the highest pressures, up to 150,000 psi, plus tooling and tube supports.", links: [{ label: "About Hiflux", href: "/brands/hiflux" }, { label: "Hiflux valves", href: "/high-pressure/valves" }, { label: "Hiflux fittings", href: "/hydrogen-cryogenic/fittings" }, { label: "Hiflux tubing", href: "/hydrogen-cryogenic/tube" }], site: hiflux },
     { name: "Youngdo", logo: IMG.youngdoLogo, text: "Hydrogen, LPG and industrial gas cylinder valves to 70 MPa, with KGS, EC79, R134 and CGA approved models.", links: [{ label: "About Youngdo", href: "/brands/youngdo" }, { label: "All gas & cylinder valves", href: "/high-pressure/valves/gas-valves" }, { label: "Hydrogen cylinder valves", href: "/hydrogen-cryogenic/hydrogen" }] },
   ];
   return (
