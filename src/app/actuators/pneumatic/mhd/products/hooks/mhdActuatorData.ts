@@ -51,7 +51,7 @@ export function countByMHD<T>(items: T[], keyFn: (item: T) => string): Record<st
 }
 
 // Photos from the Susin I-Tork Micro series catalogue, on blob storage
-export const MHD_IMAGE = 'https://pblol2.blob.core.windows.net/valvenok-images/brands/susin/mhd.jpg'
+export const MHD_IMAGE = 'https://pblol2.blob.core.windows.net/valvenok-images/products/actuators/pneumatic/MHD%20Series.png'
 export const MHD_EXPLODED = 'https://pblol2.blob.core.windows.net/valvenok-images/brands/susin/mhd-exploded.jpg'
 
 const make = (
