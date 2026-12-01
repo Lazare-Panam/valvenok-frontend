@@ -69,16 +69,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${barlow.variable}`}
     >
       <head>
-        {/* Hike SEO Onsite Optimiser (website ID 29083), Next.js App Router install:
-            manual mode (data-oso-manual) here, triggered after hydration by
-            <OsoTrigger /> in <body>. Keep only this one copy (not also in Azure). */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts -- Hike needs it in the initial HTML <head> */}
-        <script
-          data-cfasync="false"
-          type="text/javascript"
-          src="https://cdn.seoplatform.io/injector.js?websiteId=29083"
-          data-oso-manual=""
-        />
+        {/* Hike SEO Onsite Optimiser: the <script> (website ID 29083, with data-oso-manual)
+            is injected by Azure Static Web Apps > Settings > Snippets, not here.
+            <OsoTrigger /> in <body> calls window._osoRun() after hydration.
+            Keep only one copy of the script: in Azure, never also in code. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
