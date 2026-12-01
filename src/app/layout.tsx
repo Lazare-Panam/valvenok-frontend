@@ -1,3 +1,4 @@
+import OsoTrigger from "./Common/OsoTrigger";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Barlow_Condensed, Barlow } from "next/font/google";
 import Script from "next/script";
@@ -68,13 +69,15 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} ${barlow.variable}`}
     >
       <head>
-        {/* Hike SEO Onsite Optimiser (website ID 29083). Installed here in the code
-            from 30 Nov 2026; the Azure Static Web Apps snippet was removed.
-            Keep only one copy, in code or in Azure, never both. */}
+        {/* Hike SEO Onsite Optimiser (website ID 29083), Next.js App Router install:
+            manual mode (data-oso-manual) here, triggered after hydration by
+            <OsoTrigger /> in <body>. Keep only this one copy (not also in Azure). */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- Hike needs it in the initial HTML <head> */}
         <script
           data-cfasync="false"
           type="text/javascript"
           src="https://cdn.seoplatform.io/injector.js?websiteId=29083"
+          data-oso-manual=""
         />
         <script
           type="application/ld+json"
@@ -131,6 +134,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <OsoTrigger />
         <ThemeRegistry>
           <ScrollProgress />
           <Providers>
