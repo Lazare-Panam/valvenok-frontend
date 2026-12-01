@@ -5,7 +5,13 @@ module.exports = {
   changefreq: 'weekly',
   priority: 0.7,
   sitemapSize: 5000,
+  // Product pages built on first visit (actuator models, HP products) are not
+  // seen by next-sitemap; src/app/sitemap-products.xml/route.ts lists them.
+  robotsTxtOptions: {
+    additionalSitemaps: ['https://www.valvenok.com/sitemap-products.xml'],
+  },
   exclude: [
+    '/sitemap-products.xml',
     // Hidden 10 Nov 2026: SRA moved to the SPAC Pneumatic website (page kept until clean-up)
     "/actuators/pneumatic/sra",
     "/actuators/pneumatic/sra/*",
