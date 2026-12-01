@@ -35,6 +35,10 @@ export type HPValveTableConfig = {
   labels: { series: string; configurations: string }
   /** false when the models have no product pages yet: no links, quote only */
   detail?: boolean
+  /** Columns with nothing useful on this page (one value, or no data) */
+  hide?: ('series' | 'size' | 'configurations')[]
+  /** Model names are descriptions, not part numbers: normal font, not monospace */
+  plainNames?: boolean
 }
 export const NEEDLE_TABLE: HPValveTableConfig = {
   base: '/high-pressure/valves/needle-valves/products', noun: 'Needle Valve', category: 'High Pressure Needle Valves', categoryId: 'hp-needle-valves',
@@ -88,7 +92,7 @@ function Details({ row, onQuote, c }: { row: HPNeedleValveDTO; onQuote: () => vo
       <Box>
         <Box sx={{ fontSize: '0.92rem', color: T.body, lineHeight: 1.6, mb: 2 }}>{row.description}</Box>
         <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 1.5, mb: 2, '& dt': { fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: T.muted }, '& dd': { m: 0, mt: 0.25, fontSize: '0.88rem', fontWeight: 700, color: T.ink } }}>
-          {specs.map(([k, v]) => (
+          {specs.filter(([, v]) => v).map(([k, v]) => (
             <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </Box>
@@ -119,11 +123,14 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
   const [q, setQ] = useState('')
   const [page, setPage] = useState(0)
   const [perPage, setPerPage] = useState(25)
-  const [sortKey, setSortKey] = useState<SortKey>('series')
+  const [sortKey, setSortKey] = useState<SortKey>(c.hide?.includes('series') ? 'pressurePsi' : 'series')
   const [open, setOpen] = useState<string | null>(null)
   const [quote, setQuote] = useState<ProductForRFQ | null>(null)
   const detailHref = (r: HPNeedleValveDTO) => `${c.base}/${r.id}`
-  const SORTS = sortsFor(c.labels.series)
+  const show = (col: 'series' | 'size' | 'configurations') => !c.hide?.includes(col)
+  const SORTS = sortsFor(c.labels.series).filter(x => (x.key !== 'series' || show('series')) && (x.key !== 'connectionSize' || show('size')))
+  const nameFont = c.plainNames ? 'inherit' : 'ui-monospace, SFMono-Regular, Menlo, monospace'
+  const cols = 4 + ['series', 'size', 'configurations'].filter(k => show(k as 'series')).length
   const alt = (r: HPNeedleValveDTO) => `${r.id} ${c.noun.toLowerCase()}`
 
   const rows = useMemo(() => {
@@ -190,17 +197,17 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
             <thead>
               <tr>
                 <th>Model</th>
-                <th>{c.labels.series}</th>
+                {show('series') && <th>{c.labels.series}</th>}
                 <th>Pressure</th>
-                <th>Size</th>
+                {show('size') && <th>Size</th>}
                 <th>Connection</th>
-                <th>{c.labels.configurations}</th>
+                {show('configurations') && <th>{c.labels.configurations}</th>}
                 <th style={{ textAlign: 'right' }}>&nbsp;</th>
               </tr>
             </thead>
             <tbody>
               {shown.length === 0 && (
-                <tr><td colSpan={7} style={{ textAlign: 'center', padding: '48px 16px' }}>No models match. Try removing a filter.</td></tr>
+                <tr><td colSpan={cols} style={{ textAlign: 'center', padding: '48px 16px' }}>No models match. Try removing a filter.</td></tr>
               )}
               {shown.map(r => {
                 const isOpen = open === r.id
@@ -216,25 +223,25 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                             <Box component="img" src={r.imageUrl} alt={alt(r)} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                           </Box>
                           <Box>
-                            <Box {...(c.detail !== false ? { component: Link, href: detailHref(r), onClick: (e: React.MouseEvent) => e.stopPropagation() } : { component: 'span' })} sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700, fontSize: '0.84rem', color: T.ink, textDecoration: 'none', '&:hover': { color: T.greenDark, textDecoration: 'underline' } }}>
+                            <Box {...(c.detail !== false ? { component: Link, href: detailHref(r), onClick: (e: React.MouseEvent) => e.stopPropagation() } : { component: 'span' })} sx={{ fontFamily: nameFont, fontWeight: 700, fontSize: '0.84rem', color: T.ink, textDecoration: 'none', '&:hover': { color: T.greenDark, textDecoration: 'underline' } }}>
                               {r.partNumber}
                             </Box>
                             <Box component="img" src={LOGO[r.brand]} alt={r.brand} sx={{ display: 'block', mt: 0.4, height: r.brand === 'Panam' ? 20 : 13, maxWidth: 64, objectFit: 'contain' }} />
                           </Box>
                         </Box>
                       </td>
-                      <td><Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}>{r.series}</Box></td>
+                      {show('series') && <td><Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}>{r.series}</Box></td>}
                       <td><Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.greenDark }}>{r.pressureRating}</Box></td>
-                      <td style={{ fontWeight: 700, color: T.ink }}>{r.connectionSize}</td>
+                      {show('size') && <td style={{ fontWeight: 700, color: T.ink }}>{r.connectionSize}</td>}
                       <td>{r.connectionType}</td>
-                      <td>{r.configuration}</td>
+                      {show('configurations') && <td>{r.configuration}</td>}
                       <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                         <Box component="button" type="button" onClick={(e: React.MouseEvent) => { e.stopPropagation(); setQuote(toRFQ(r, c)) }} sx={quoteBtn}>Quote</Box>
                       </td>
                     </Box>
                     {isOpen && (
                       <tr>
-                        <td colSpan={7} style={{ padding: 12, background: '#fff' }}>
+                        <td colSpan={cols} style={{ padding: 12, background: '#fff' }}>
                           <Details row={r} c={c} onQuote={() => setQuote(toRFQ(r, c))} />
                         </td>
                       </tr>
@@ -255,14 +262,16 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                   <Box component="img" src={r.imageUrl} alt={alt(r)} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </Box>
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Box {...(c.detail !== false ? { component: Link, href: detailHref(r) } : { component: 'span' })} sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700, fontSize: '0.86rem', color: T.ink, textDecoration: 'none' }}>{r.partNumber}</Box>
+                  <Box {...(c.detail !== false ? { component: Link, href: detailHref(r) } : { component: 'span' })} sx={{ fontFamily: nameFont, fontWeight: 700, fontSize: '0.86rem', color: T.ink, textDecoration: 'none' }}>{r.partNumber}</Box>
                   <Box component="img" src={LOGO[r.brand]} alt={r.brand} sx={{ display: 'block', mt: 0.4, height: r.brand === 'Panam' ? 20 : 13, maxWidth: 64, objectFit: 'contain' }} />
                 </Box>
                 <Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.greenDark }}>{r.pressureRating}</Box>
               </Box>
               <Box sx={{ mt: 1.25, display: 'flex', flexWrap: 'wrap', gap: 0.75, fontSize: '0.82rem', color: T.body }}>
-                <Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}>{r.series}</Box>
-                <span>{r.connectionSize}</span>·<span>{r.connectionType}</span>·<span>{r.configuration}</span>
+                {show('series') && <Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}>{r.series}</Box>}
+                {[show('size') && r.connectionSize, r.connectionType, show('configurations') && r.configuration].filter(Boolean).map((t, i) => (
+                  <Fragment key={i}>{i > 0 && '·'}<span>{t}</span></Fragment>
+                ))}
               </Box>
               <Box sx={{ mt: 1.5, display: 'grid', gridTemplateColumns: c.detail !== false ? '1fr 1fr' : '1fr', gap: 1 }}>
                 {c.detail !== false && <Box component={Link} href={detailHref(r)} sx={{ ...quoteBtn, justifyContent: 'center', bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}` }}>Details</Box>}

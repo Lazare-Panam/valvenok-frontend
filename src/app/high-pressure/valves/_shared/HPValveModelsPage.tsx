@@ -28,9 +28,33 @@ export type HPValveModelsProps = {
   title: string                         // H1, e.g. "Ball valve models"
   intro: string                         // SEO description under the H1
   overview: { href: string; label: string }
+  /** URL parameter that pre-selects a series/type filter (default 'series') */
+  seriesParam?: string
+  /** Title and intro for a page opened filtered to one series/type, e.g. ?type=Special Valve */
+  bySeries?: Record<string, { title: string; intro: string }>
 }
 
-function Header({ data, title, intro, overview }: HPValveModelsProps) {
+// Title and intro for ?<seriesParam>=X when bySeries has X; the defaults are
+// server-rendered (Suspense fallback) and swapped in the browser.
+function TitleIntro({ title, intro, seriesParam = 'series', bySeries }: Pick<HPValveModelsProps, 'title' | 'intro' | 'seriesParam' | 'bySeries'>) {
+  const sp = useSearchParams()
+  const pick = bySeries?.[sp.get(seriesParam) ?? '']
+  return <TitleIntroView title={pick?.title ?? title} intro={pick?.intro ?? intro} />
+}
+function TitleIntroView({ title, intro }: { title: string; intro: string }) {
+  return (
+    <>
+      <Box component="h1" sx={{ m: 0, fontSize: { xs: '2rem', md: '2.7rem' }, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: T.ink }}>
+        {title}
+      </Box>
+      <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 680, fontSize: '1rem', lineHeight: 1.6, color: T.body }}>
+        {intro}
+      </Box>
+    </>
+  )
+}
+
+function Header({ data, title, intro, overview, seriesParam, bySeries }: HPValveModelsProps) {
   const brands = Array.from(new Set(data.map(v => v.brand))).filter(b => SITES[b])
   return (
     <Box sx={{ background: `linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
@@ -39,12 +63,11 @@ function Header({ data, title, intro, overview }: HPValveModelsProps) {
           <Box component={Link} href={overview.href} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
             <ArrowBackIcon sx={{ fontSize: 17 }} /> {overview.label}
           </Box>
-          <Box component="h1" sx={{ m: 0, fontSize: { xs: '2rem', md: '2.7rem' }, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: T.ink }}>
-            {title}
-          </Box>
-          <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 680, fontSize: '1rem', lineHeight: 1.6, color: T.body }}>
-            {intro}
-          </Box>
+          {bySeries ? (
+            <Suspense fallback={<TitleIntroView title={title} intro={intro} />}>
+              <TitleIntro title={title} intro={intro} seriesParam={seriesParam} bySeries={bySeries} />
+            </Suspense>
+          ) : <TitleIntroView title={title} intro={intro} />}
         </Box>
         <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
           {brands.map(n => (
@@ -83,19 +106,19 @@ function Models({ data, table, initialBrand, initialSeries }: { data: HPNeedleVa
   )
 }
 
-function WithParams({ data, table }: { data: HPNeedleValveDTO[]; table: HPValveTableConfig }) {
+function WithParams({ data, table, seriesParam = 'series' }: { data: HPNeedleValveDTO[]; table: HPValveTableConfig; seriesParam?: string }) {
   const sp = useSearchParams()
-  const brand = sp.get('brand'), series = sp.get('series')
+  const brand = sp.get('brand'), series = sp.get(seriesParam)
   return <Models key={`${brand}-${series}`} data={data} table={table} initialBrand={brand} initialSeries={series} />
 }
 
 export default function HPValveModelsPage(props: HPValveModelsProps) {
-  const { data, table } = props
+  const { data, table, seriesParam } = props
   return (
     <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
       <Header {...props} />
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
-        <WithParams data={data} table={table} />
+        <WithParams data={data} table={table} seriesParam={seriesParam} />
       </Suspense>
       {table.detail !== false && <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 } }}>
         <PartNumberIndex links={data.map(v => ({ href: `${table.base}/${v.id}`, label: v.partNumber }))} />
