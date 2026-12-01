@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CLAMPS, CLAMP_BASE } from "../../clamps";
 import ClampDetail from "./ClampDetail";
+import ProductJsonLd from "@/src/app/Common/ProductJsonLd";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -26,6 +27,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ClampModelPage({ params }: Props) {
   const { id } = await params;
-  if (!CLAMPS.some((x) => x.id === id)) notFound();
-  return <ClampDetail id={id} />;
+  const c = CLAMPS.find((x) => x.id === id);
+  if (!c) notFound();
+  return (
+    <>
+      <ProductJsonLd
+        path={`${CLAMP_BASE}/products/${c.id}`}
+        name={`${c.partNumber} ${c.type} Tri-Clamp, ${c.short}`}
+        partNumber={c.partNumber}
+        brand="Adaptix"
+        image={c.img}
+        description={`Adaptix ${c.type.toLowerCase()} tri-clamp ${c.partNumber} (${c.typeCode}), ${c.size}. ${c.pressure} working pressure, stainless steel, EN 10204 3.1 certificate.`}
+        category="Sanitary Tri-Clamp Clamps"
+        specs={[["Type", `${c.type} (${c.typeCode})`], ["Size", c.size], ["Clamp diameter", `${c.a} mm`], [c.dimLabel === "T" ? "Thickness T" : "Width W", `${c.dim} mm`], ["Working pressure", c.pressure], ["Closes with", c.closes], ["Options", c.options]]}
+      />
+      <ClampDetail id={id} />
+    </>
+  );
 }
