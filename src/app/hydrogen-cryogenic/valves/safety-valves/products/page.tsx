@@ -6,7 +6,7 @@ import { ITEMS, HIFLUX_CATALOG, SAFETY_OVERVIEW } from '../items'
 
 const DEF: ListDef = {
   title: 'High pressure safety valve and rupture disc models',
-  intro: `${ITEMS.length} Hiflux relief valves, rupture discs and safety heads, from 1,000 to 60,000 psi, all with UNF high pressure connections. Open any model for its figures, then request a quote.`,
+  intro: "Hiflux high pressure relief valves, rupture discs and safety heads, 1,000 to 60,000 psi, UNF connections. Protect high pressure systems from overpressure. Request a quote from our UK team.",
   back: { href: SAFETY_OVERVIEW, label: 'Safety valves overview' },
   catalog: { href: HIFLUX_CATALOG, label: 'Hiflux catalogue (PDF)' },
   columns: ['Type', 'Pressure (psi)', 'Pressure (bar)', 'Service', 'Connection'],

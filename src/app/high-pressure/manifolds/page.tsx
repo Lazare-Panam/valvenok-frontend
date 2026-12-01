@@ -1,70 +1,25 @@
-'use client'
-import { useState, useMemo } from 'react'
-import { Box, Typography } from '@mui/material'
-import { alpha } from '@mui/material/styles'
-import {
-  HP_MANIFOLD_DATA, HP_MANIFOLD_DESCRIPTION,
-  type HPManifoldFilters, EMPTY_MANIFOLD_FILTERS,
-  applyFilters, countBy, type AvailableCountsManifold,
-} from './hooks/hpManifoldData'
-import { HPManifoldActiveFilters } from './components/HPManifoldActiveFilters'
-import HPManifoldTable from './components/HPManifoldTable'
-import { GroupSiteLinks, groupSitesIn } from "@/src/app/Common/GroupVisitLinks"
+// 2-valve manifolds: shared high pressure valve model list (same design as needle valves).
+// No product pages yet, so the table has no links (quote only).
+import HPValveModelsPage from '@/src/app/high-pressure/valves/_shared/HPValveModelsPage'
+import { type HPNeedleValveDTO } from '@/src/app/high-pressure/valves/needle-valves/hooks/hpNeedleValveData'
+import { HP_MANIFOLD_DATA } from './hooks/hpManifoldData'
 
-const BRAND_GREEN = '#61D649'
-const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
+// Same columns as the valve tables: Panam, one series, 2-valve pattern
+const DATA: HPNeedleValveDTO[] = HP_MANIFOLD_DATA.map(m => ({
+  ...m, brand: 'Panam', series: '2VM', configuration: '2-valve manifold',
+}))
 
-export default function HPManifoldPage() {
-  const [filters, setFilters] = useState<HPManifoldFilters>(EMPTY_MANIFOLD_FILTERS)
-
-  const models = useMemo(() => applyFilters(HP_MANIFOLD_DATA, filters, ''), [filters])
-
-  const availableCounts = useMemo<AvailableCountsManifold>(() => ({
-    pressureRatings: countBy(applyFilters(HP_MANIFOLD_DATA, filters, 'pressureRatings'), c => c.pressureRating),
-    connectionSizes: countBy(applyFilters(HP_MANIFOLD_DATA, filters, 'connectionSizes'), c => c.connectionSize),
-    connectionTypes: countBy(applyFilters(HP_MANIFOLD_DATA, filters, 'connectionTypes'), c => c.connectionType),
-  }), [filters])
-
-  const activeCount = Object.values(filters).reduce((acc, v) => acc + v.length, 0)
-
+export default function Page() {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
-      <Box sx={{ p: 4, borderBottom: '1px solid rgba(0,0,0,0.08)', bgcolor: 'background.paper' }}>
-        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
-          {HP_MANIFOLD_DESCRIPTION.title}
-        </Typography>
-        <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>
-          {HP_MANIFOLD_DESCRIPTION.description}
-        </Typography>
-        <GroupSiteLinks variant="inline" sites={groupSitesIn(HP_MANIFOLD_DESCRIPTION.description)} />
-        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-          {HP_MANIFOLD_DESCRIPTION.specs.map(s => (
-            <Box key={s} sx={{
-              px: 1.5, py: 0.5, borderRadius: '20px', fontSize: '0.75rem', fontWeight: 600,
-              bgcolor: alpha(BRAND_GREEN, 0.08), color: '#2d8a1e',
-              border: `1px solid ${alpha(BRAND_GREEN, 0.3)}`,
-              fontFamily: PRIMARY_FONT,
-            }}>
-              {s}
-            </Box>
-          ))}
-        </Box>
-      </Box>
-
-      <Box sx={{ p: { xs: 2, md: 3 }, flex: 1 }}>
-        <HPManifoldActiveFilters filters={filters} setFilters={setFilters} />
-        <Typography variant="caption" fontWeight={700} color="text.disabled"
-          sx={{ display: 'block', mb: 1, fontFamily: PRIMARY_FONT }}>
-          {`${models.length} CONFIGURATIONS`}
-        </Typography>
-        <HPManifoldTable
-          models={models}
-          filters={filters}
-          setFilters={setFilters}
-          availableCounts={availableCounts}
-          activeCount={activeCount}
-        />
-      </Box>
-    </Box>
+    <HPValveModelsPage
+      data={DATA}
+      table={{
+        base: '/high-pressure/manifolds', noun: '2-Valve Manifold', category: 'High Pressure 2-Valve Manifolds', categoryId: 'hp-manifolds',
+        labels: { series: 'Series', configurations: 'Type' }, detail: false,
+      }}
+      title="2-valve manifold models"
+      intro={'Panam 2-valve high pressure manifolds in SS316, 15,000 and 20,000 psi. NPT or MP cone & thread, 1/4" to 1/2", for gauges and transmitters. Request a quote from our UK team.'}
+      overview={{ href: '/hydrogen-cryogenic/valves', label: 'Hydrogen valves overview' }}
+    />
   )
 }

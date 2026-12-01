@@ -17,34 +17,48 @@ const LOGO: Record<string, string> = {
   Panam: 'https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png',
   Hiflux: 'https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png',
 }
-const detailHref = (r: HPNeedleValveDTO) => `/high-pressure/valves/needle-valves/products/${r.id}`
 
 type SortKey = 'series' | 'pressurePsi' | 'partNumber' | 'connectionSize'
-const SORTS: { key: SortKey; label: string }[] = [
-  { key: 'series', label: 'Series' },
+const sortsFor = (seriesLabel: string): { key: SortKey; label: string }[] => [
+  { key: 'series', label: seriesLabel },
   { key: 'pressurePsi', label: 'Pressure' },
   { key: 'connectionSize', label: 'Size' },
   { key: 'partNumber', label: 'Part number' },
 ]
 
-function toRFQ(row: HPNeedleValveDTO): ProductForRFQ {
+/** What changes per valve type; the defaults are the needle valve page */
+export type HPValveTableConfig = {
+  base: string        // products path, e.g. /high-pressure/valves/ball-valves/products
+  noun: string        // e.g. 'Needle Valve'
+  category: string    // e.g. 'High Pressure Needle Valves'
+  categoryId: string
+  labels: { series: string; configurations: string }
+  /** false when the models have no product pages yet: no links, quote only */
+  detail?: boolean
+}
+export const NEEDLE_TABLE: HPValveTableConfig = {
+  base: '/high-pressure/valves/needle-valves/products', noun: 'Needle Valve', category: 'High Pressure Needle Valves', categoryId: 'hp-needle-valves',
+  labels: { series: 'Series', configurations: 'Pattern' },
+}
+
+function toRFQ(row: HPNeedleValveDTO, c: HPValveTableConfig): ProductForRFQ {
   return {
     id: row.partNumber,
-    name: `${row.brand} Needle Valve — ${row.partNumber}`,
+    name: `${row.brand} ${c.noun} — ${row.partNumber}`,
     brand: row.brand,
-    category: 'High Pressure Needle Valves',
-    categoryId: 'hp-needle-valves',
-    subCategory: `${row.series} Series`,
+    category: c.category,
+    categoryId: c.categoryId,
+    subCategory: c.labels.series === 'Series' ? `${row.series} Series` : row.series,
     thumbnail: row.imageUrl ?? '',
     description: row.description,
     keySpecs: [
       { label: 'Part Number', value: row.partNumber },
-      { label: 'Series', value: row.series },
+      { label: c.labels.series, value: row.series },
       { label: 'Pressure Rating', value: row.pressureRating },
       { label: 'Material', value: row.material },
       { label: 'Connection Size', value: row.connectionSize },
       { label: 'Connection Type', value: row.connectionType },
-      { label: 'Configuration', value: row.configuration },
+      { label: c.labels.configurations, value: row.configuration },
     ],
     variantInfo: { count: 1, sizeRange: row.connectionSize },
   }
@@ -61,10 +75,10 @@ const quoteBtn = {
   '&:hover': { bgcolor: '#55C93E' },
 } as const
 
-function Details({ row, onQuote }: { row: HPNeedleValveDTO; onQuote: () => void }) {
+function Details({ row, onQuote, c }: { row: HPNeedleValveDTO; onQuote: () => void; c: HPValveTableConfig }) {
   const specs: [string, string][] = [
-    ['Part number', row.partNumber], ['Series', row.series], ['Pressure', row.pressureRating], ['Material', row.material],
-    ['Size', row.connectionSize], ['Connection', row.connectionType], ['Pattern', row.configuration],
+    ['Part number', row.partNumber], [c.labels.series, row.series], ['Pressure', row.pressureRating], ['Material', row.material],
+    ['Size', row.connectionSize], ['Connection', row.connectionType], [c.labels.configurations, row.configuration],
   ]
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '140px 1fr' }, gap: 2.5, p: { xs: 2, md: 2.5 }, bgcolor: '#FAFCFA', borderRadius: '14px', border: `1px solid ${T.border}` }}>
@@ -80,17 +94,22 @@ function Details({ row, onQuote }: { row: HPNeedleValveDTO; onQuote: () => void 
         </Box>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
           <Box component="button" type="button" onClick={onQuote} sx={quoteBtn}>Request quote</Box>
-          <Box component={Link} href={detailHref(row)} sx={{ ...quoteBtn, bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}`, '&:hover': { borderColor: T.greenDark, color: T.greenDark } }}>
-            Full product page <ArrowForwardRoundedIcon sx={{ fontSize: 15 }} />
-          </Box>
+          {c.detail !== false && (
+            <Box component={Link} href={`${c.base}/${row.id}`} sx={{ ...quoteBtn, bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}`, '&:hover': { borderColor: T.greenDark, color: T.greenDark } }}>
+              Full product page <ArrowForwardRoundedIcon sx={{ fontSize: 15 }} />
+            </Box>
+          )}
         </Box>
       </Box>
     </Box>
   )
 }
 
-export default function HPNVTable({ models, filters, setFilters, availableCounts, activeCount }: {
+export default function HPNVTable({ models, filters, setFilters, availableCounts, activeCount, data, config: c = NEEDLE_TABLE }: {
   models: HPNeedleValveDTO[]
+  /** All rows, for the filter options (default: needle valves) */
+  data?: HPNeedleValveDTO[]
+  config?: HPValveTableConfig
   filters: HPNeedleValveFilters
   setFilters: React.Dispatch<React.SetStateAction<HPNeedleValveFilters>>
   availableCounts: AvailableCountsHP
@@ -103,6 +122,9 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
   const [sortKey, setSortKey] = useState<SortKey>('series')
   const [open, setOpen] = useState<string | null>(null)
   const [quote, setQuote] = useState<ProductForRFQ | null>(null)
+  const detailHref = (r: HPNeedleValveDTO) => `${c.base}/${r.id}`
+  const SORTS = sortsFor(c.labels.series)
+  const alt = (r: HPNeedleValveDTO) => `${r.id} ${c.noun.toLowerCase()}`
 
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase()
@@ -118,7 +140,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
   const cur = Math.min(page, pages - 1)
   const shown = rows.slice(cur * perPage, cur * perPage + perPage)
 
-  const sidebar = <HPNVSidebar filters={filters} setFilters={f => { setFilters(f); setPage(0) }} availableCounts={availableCounts} activeCount={activeCount} />
+  const sidebar = <HPNVSidebar filters={filters} setFilters={f => { setFilters(f); setPage(0) }} availableCounts={availableCounts} activeCount={activeCount} data={data} labels={c.labels} />
 
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0,1fr)', lg: '280px minmax(0,1fr)' }, gap: 2.5, alignItems: 'start', fontFamily: T.font }}>
@@ -168,11 +190,11 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
             <thead>
               <tr>
                 <th>Model</th>
-                <th>Series</th>
+                <th>{c.labels.series}</th>
                 <th>Pressure</th>
                 <th>Size</th>
                 <th>Connection</th>
-                <th>Pattern</th>
+                <th>{c.labels.configurations}</th>
                 <th style={{ textAlign: 'right' }}>&nbsp;</th>
               </tr>
             </thead>
@@ -191,10 +213,10 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                             <KeyboardArrowDownRoundedIcon sx={{ fontSize: 18 }} />
                           </Box>
                           <Box sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: '10px', bgcolor: T.surface, display: 'grid', placeItems: 'center', overflow: 'hidden' }}>
-                            <Box component="img" src={r.imageUrl} alt={`${r.id} needle valve`} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                            <Box component="img" src={r.imageUrl} alt={alt(r)} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                           </Box>
                           <Box>
-                            <Box component={Link} href={detailHref(r)} onClick={(e: React.MouseEvent) => e.stopPropagation()} sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700, fontSize: '0.84rem', color: T.ink, textDecoration: 'none', '&:hover': { color: T.greenDark, textDecoration: 'underline' } }}>
+                            <Box {...(c.detail !== false ? { component: Link, href: detailHref(r), onClick: (e: React.MouseEvent) => e.stopPropagation() } : { component: 'span' })} sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700, fontSize: '0.84rem', color: T.ink, textDecoration: 'none', '&:hover': { color: T.greenDark, textDecoration: 'underline' } }}>
                               {r.partNumber}
                             </Box>
                             <Box component="img" src={LOGO[r.brand]} alt={r.brand} sx={{ display: 'block', mt: 0.4, height: r.brand === 'Panam' ? 20 : 13, maxWidth: 64, objectFit: 'contain' }} />
@@ -207,13 +229,13 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                       <td>{r.connectionType}</td>
                       <td>{r.configuration}</td>
                       <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                        <Box component="button" type="button" onClick={(e: React.MouseEvent) => { e.stopPropagation(); setQuote(toRFQ(r)) }} sx={quoteBtn}>Quote</Box>
+                        <Box component="button" type="button" onClick={(e: React.MouseEvent) => { e.stopPropagation(); setQuote(toRFQ(r, c)) }} sx={quoteBtn}>Quote</Box>
                       </td>
                     </Box>
                     {isOpen && (
                       <tr>
                         <td colSpan={7} style={{ padding: 12, background: '#fff' }}>
-                          <Details row={r} onQuote={() => setQuote(toRFQ(r))} />
+                          <Details row={r} c={c} onQuote={() => setQuote(toRFQ(r, c))} />
                         </td>
                       </tr>
                     )}
@@ -230,10 +252,10 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
             <Box key={r.id} sx={{ p: 1.75, borderRadius: '18px', bgcolor: '#fff', border: `1px solid ${T.border}` }}>
               <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
                 <Box sx={{ flexShrink: 0, width: 56, height: 56, borderRadius: '12px', bgcolor: T.surface, display: 'grid', placeItems: 'center', overflow: 'hidden' }}>
-                  <Box component="img" src={r.imageUrl} alt={`${r.id} needle valve`} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                  <Box component="img" src={r.imageUrl} alt={alt(r)} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </Box>
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Box component={Link} href={detailHref(r)} sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700, fontSize: '0.86rem', color: T.ink, textDecoration: 'none' }}>{r.partNumber}</Box>
+                  <Box {...(c.detail !== false ? { component: Link, href: detailHref(r) } : { component: 'span' })} sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700, fontSize: '0.86rem', color: T.ink, textDecoration: 'none' }}>{r.partNumber}</Box>
                   <Box component="img" src={LOGO[r.brand]} alt={r.brand} sx={{ display: 'block', mt: 0.4, height: r.brand === 'Panam' ? 20 : 13, maxWidth: 64, objectFit: 'contain' }} />
                 </Box>
                 <Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.greenDark }}>{r.pressureRating}</Box>
@@ -242,9 +264,9 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                 <Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}>{r.series}</Box>
                 <span>{r.connectionSize}</span>·<span>{r.connectionType}</span>·<span>{r.configuration}</span>
               </Box>
-              <Box sx={{ mt: 1.5, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1 }}>
-                <Box component={Link} href={detailHref(r)} sx={{ ...quoteBtn, justifyContent: 'center', bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}` }}>Details</Box>
-                <Box component="button" type="button" onClick={() => setQuote(toRFQ(r))} sx={{ ...quoteBtn, justifyContent: 'center' }}>Request quote</Box>
+              <Box sx={{ mt: 1.5, display: 'grid', gridTemplateColumns: c.detail !== false ? '1fr 1fr' : '1fr', gap: 1 }}>
+                {c.detail !== false && <Box component={Link} href={detailHref(r)} sx={{ ...quoteBtn, justifyContent: 'center', bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}` }}>Details</Box>}
+                <Box component="button" type="button" onClick={() => setQuote(toRFQ(r, c))} sx={{ ...quoteBtn, justifyContent: 'center' }}>Request quote</Box>
               </Box>
             </Box>
           ))}

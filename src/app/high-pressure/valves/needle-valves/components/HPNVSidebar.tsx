@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Box } from '@mui/material'
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded'
-import { type HPNeedleValveFilters, type AvailableCountsHP, EMPTY_HP_FILTERS, HP_NEEDLE_VALVE_DATA } from '../hooks/hpNeedleValveData'
+import { type HPNeedleValveDTO, type HPNeedleValveFilters, type AvailableCountsHP, EMPTY_HP_FILTERS, HP_NEEDLE_VALVE_DATA } from '../hooks/hpNeedleValveData'
 import { T } from '@/src/app/Landing/modern/tokens'
 
 interface Props {
@@ -9,23 +9,32 @@ interface Props {
   setFilters: React.Dispatch<React.SetStateAction<HPNeedleValveFilters>>
   availableCounts: AvailableCountsHP
   activeCount: number
+  /** Rows the filter options come from (default: needle valves) */
+  data?: HPNeedleValveDTO[]
+  /** Rename a filter group, e.g. { configurations: 'Seal' } */
+  labels?: Partial<Record<keyof HPNeedleValveFilters, string>>
 }
 
-const uniq = (k: keyof (typeof HP_NEEDLE_VALVE_DATA)[number]) => Array.from(new Set(HP_NEEDLE_VALVE_DATA.map(c => String(c[k]))))
-const GROUPS: { key: keyof HPNeedleValveFilters; title: string; options: string[] }[] = [
-  { key: 'brands', title: 'Brand', options: uniq('brand') },
-  { key: 'series', title: 'Series', options: uniq('series') },
-  { key: 'pressureRatings', title: 'Pressure', options: uniq('pressureRating') },
-  { key: 'connectionSizes', title: 'Size', options: uniq('connectionSize') },
-  { key: 'connectionTypes', title: 'Connection', options: uniq('connectionType') },
-  { key: 'configurations', title: 'Pattern', options: uniq('configuration') },
-]
+// Groups with fewer than two options are hidden (nothing to choose)
+const groupsFor = (data: HPNeedleValveDTO[], labels: Props['labels'] = {}) => {
+  const uniq = (k: keyof HPNeedleValveDTO) => Array.from(new Set(data.map(c => String(c[k]))))
+  const all: { key: keyof HPNeedleValveFilters; title: string; options: string[] }[] = [
+    { key: 'brands', title: 'Brand', options: uniq('brand') },
+    { key: 'series', title: 'Series', options: uniq('series') },
+    { key: 'pressureRatings', title: 'Pressure', options: uniq('pressureRating') },
+    { key: 'connectionSizes', title: 'Size', options: uniq('connectionSize') },
+    { key: 'connectionTypes', title: 'Connection', options: uniq('connectionType') },
+    { key: 'configurations', title: 'Pattern', options: uniq('configuration') },
+  ]
+  return all.map(g => ({ ...g, title: labels[g.key] ?? g.title })).filter(g => g.options.length > 1)
+}
 const countKey: Record<keyof HPNeedleValveFilters, keyof AvailableCountsHP> = {
   brands: 'brands', series: 'series', pressureRatings: 'pressureRatings', connectionSizes: 'connectionSizes', connectionTypes: 'connectionTypes', configurations: 'configurations',
 }
 
 /** Filters as tappable chips with live counts */
-export function HPNVSidebar({ filters, setFilters, availableCounts, activeCount }: Props) {
+export function HPNVSidebar({ filters, setFilters, availableCounts, activeCount, data = HP_NEEDLE_VALVE_DATA, labels }: Props) {
+  const GROUPS = useMemo(() => groupsFor(data, labels), [data, labels])
   // Brand and Series start open; the rest open on tap (and stay open while they have a selection)
   const [openG, setOpenG] = useState<Record<string, boolean>>({ brands: true, series: true })
   const toggle = (key: keyof HPNeedleValveFilters, val: string) =>
