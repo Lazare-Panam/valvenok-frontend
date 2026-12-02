@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/high-pressure/valves/ball-valves",
 });
 
-export default function HighPressureNeedleValvesLayout({
+export default function HighPressureBallValvesLayout({
   children,
 }: {
   children: React.ReactNode;
