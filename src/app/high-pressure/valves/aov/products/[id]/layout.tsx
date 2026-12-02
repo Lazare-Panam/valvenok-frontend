@@ -8,13 +8,8 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-// Only the part numbers in the data exist: any other id is a real 404, not a 200 "not found" page.
-export const dynamicParams = false;
-
-// Build every model page ahead of time, so they're served static instead of rendered per request
-export function generateStaticParams() {
-  return DATA.map((v) => ({ id: v.id }));
-}
+// Rendered on request, not pre-built: pre-building every part made the server bundle too big for Azure.
+// Unknown part numbers still get a real 404 from notFound() below.
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
