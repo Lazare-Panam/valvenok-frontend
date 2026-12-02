@@ -35,7 +35,7 @@ export default function HPNipplePage() {
           {HP_NIPPLE_DESCRIPTION.title}
         </Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>
-          {HP_NIPPLE_DESCRIPTION.description}
+          {'Panam SS316 cone and threaded nipples, MP 20,000 psi and HP 60,000 psi. Tube OD 1/4" to 1", lengths 2.75" to 12", for hydrogen and test lines. UK stock.'}
         </Typography>
         <GroupSiteLinks variant="inline" sites={groupSitesIn(HP_NIPPLE_DESCRIPTION.description)} />
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>

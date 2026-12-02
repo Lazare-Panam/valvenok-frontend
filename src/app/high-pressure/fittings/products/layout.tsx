@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/high-pressure/fittings/products" },
   title: { absolute: "High Pressure Fittings Catalogue — Panam & Hiflux | Valvenok" },
   description:
-    "Filter Panam and Hiflux high pressure cone and thread fittings by brand, type, pressure rating, size and material, then request a quote from Valvenok.",
+    "High pressure and hydrogen fittings in 316 stainless, up to 150,000 psi. Panam and Hiflux elbows, tees, unions and adapters, 1/8\" to 1\". UK stock.",
   openGraph: {
     title: "High Pressure Fittings Catalogue — Panam & Hiflux | Valvenok",
-    description: "Filter Panam and Hiflux high pressure cone and thread fittings by brand, type, pressure rating, size and material, then request a quote from Valvenok.",
+    description: "High pressure and hydrogen fittings in 316 stainless, up to 150,000 psi. Panam and Hiflux elbows, tees, unions and adapters, 1/8\" to 1\". UK stock.",
     url: "/high-pressure/fittings/products",
     siteName: "Valvenok",
     type: "website",

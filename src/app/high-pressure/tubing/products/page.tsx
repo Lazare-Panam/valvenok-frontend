@@ -33,7 +33,7 @@ function PageHeader() {
         {TUBING_DESCRIPTION.title} — Products
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 760 }}>
-        {`${TUBING_DATA.length} configurations across Panam & Hiflux — filter by brand, type, material, size & wall.`}
+        Panam and Hiflux high pressure stainless steel tubing and tube supports, up to 150,000 psi. Choose by OD, wall and rating for hydrogen lines. UK stock.
       </Typography>
       <GroupSiteLinks variant="inline" sites={groupSitesIn("Panam & Hiflux")} />
     </Box>

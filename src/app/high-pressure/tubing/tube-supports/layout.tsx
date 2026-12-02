@@ -4,10 +4,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/high-pressure/tubing/tube-supports" },
   title: "High Pressure Tube Supports | Hiflux STS 316",
   description:
-    "Hiflux high-pressure tube supports in STS 316 — 1, 2 and 3-line configurations for 1/4\" to 9/16\" tube, securing tube runs in high-pressure installations.",
+    "Hiflux STS 316 high pressure tube supports in 1, 2 and 3-line versions for 1/4\" to 9/16\" OD tube. Secure hydrogen and test rig tube runs. UK stock.",
   openGraph: {
     title: "High Pressure Tube Supports | Hiflux STS 316 | Valvenok",
-    description: "Hiflux high-pressure tube supports in STS 316 — 1, 2 and 3-line configurations for 1/4\\\" to 9/16\\\" tube, securing tube runs in high-pressure installations.",
+    description: "Hiflux STS 316 high pressure tube supports in 1, 2 and 3-line versions for 1/4\" to 9/16\" OD tube. Secure hydrogen and test rig tube runs. UK stock.",
     url: "/high-pressure/tubing/tube-supports",
     siteName: "Valvenok",
     type: "website",

@@ -284,7 +284,7 @@ export default function HifluxTubingPage() {
           High Pressure Tubing & Tooling
         </Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>
-          Hiflux high pressure tubes, nipples, tooling sets and tube supports — rated up to 100,000 psi for cone and thread high-pressure systems. Certification varies by product.
+          Hiflux high pressure tubes, nipples, tube supports and coning and threading tools, 20,000 to 100,000 psi, for cone and thread hydrogen systems. UK stock.
         </Typography>
         <GroupSiteLinks variant="inline" sites={groupSitesIn("Hiflux")} />
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>

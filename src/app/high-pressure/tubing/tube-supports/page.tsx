@@ -41,7 +41,7 @@ export default function TubeSupportsPage() {
           Tube Supports
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 760 }}>
-          {`${TUBE_SUPPORTS_DATA.length} Hiflux high-pressure tube supports in STS 316 — 1, 2 and 3-line configurations for 1/4" to 9/16" tube.`}
+          {'Hiflux STS 316 high pressure tube supports in 1, 2 and 3-line versions for 1/4" to 9/16" OD tube. Secure hydrogen and test rig tube runs. UK stock.'}
         </Typography>
         <GroupSiteLinks variant="inline" sites={groupSitesIn("Hiflux")} />
       </Box>

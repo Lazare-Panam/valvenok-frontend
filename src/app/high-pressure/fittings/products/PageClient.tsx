@@ -32,7 +32,7 @@ function PageHeader() {
         {HP_FITTINGS_DESCRIPTION.title} — Products
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ fontFamily: PRIMARY_FONT }}>
-        {HP_FITTINGS_DATA.length} fittings across Panam &amp; Hiflux — filter by brand, type, pressure, size &amp; material.
+        {'High pressure and hydrogen fittings in 316 stainless, up to 150,000 psi. Panam and Hiflux elbows, tees, unions and adapters, 1/8" to 1". UK stock.'}
       </Typography>
       <GroupSiteLinks variant="inline" sites={groupSitesIn("Panam & Hiflux")} />
     </Box>

@@ -35,7 +35,7 @@ export default function HPSealPage() {
           {HP_SEAL_DESCRIPTION.title}
         </Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>
-          {HP_SEAL_DESCRIPTION.description}
+          {'Panam SS316 high pressure glands, collars and anti-vibration glands, MP 20,000 psi and HP 60,000 psi, 1/4" to 1", for hydrogen and test lines. UK stock.'}
         </Typography>
         <GroupSiteLinks variant="inline" sites={groupSitesIn(HP_SEAL_DESCRIPTION.description)} />
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
