@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const TITLE = "Instrumentation Tubing & Tube Supports — SS316 | Valvenok";
+const TITLE = "Seamless Tubing: SS 316, Duplex, Inconel & More | Valvenok";
 const DESCRIPTION =
-  "Instrumentation tubing in a range of materials, outside diameters and wall thicknesses, plus tube supports. Browse the range and request a quote.";
+  "Seamless instrumentation tubing from Panam and Hiflux in 13 materials, imperial and metric sizes, standard and high pressure. Compare and request a quote.";
 const IMAGE =
   "https://pblol2.blob.core.windows.net/valvenok-images/valvenok-new-logo.jpeg";
 

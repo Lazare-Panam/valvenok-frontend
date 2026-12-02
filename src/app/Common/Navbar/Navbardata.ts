@@ -460,22 +460,19 @@ export const NAV_GROUPS: NavGroup[] = [
       },
       {
         header: "Hydrogen Tubing",
-        href: "/high-pressure/tubing",
+        href: "/fittings-tubing/tubing/products?type=high-pressure",
         items: [
           {
-            label: "Tubing",
-            href: "/high-pressure/tubing",
+            label: "High Pressure Tubing",
+            href: "/fittings-tubing/tubing/products?type=high-pressure",
             children: [
-              { brand: "Panam", label: "High Pressure Tubing", href: "/high-pressure/tubing/products?brand=Panam" },
-              { brand: "Hiflux", label: "High Pressure Tubing", href: "/high-pressure/tubing/products?brand=Hiflux" },
-              { label: "View All Tubing", href: "/high-pressure/tubing/products" },
+              { brand: "Panam", label: "High Pressure Tubing", href: "/fittings-tubing/tubing/products?type=high-pressure&brand=Panam" },
+              { brand: "Hiflux", label: "High Pressure Tubing", href: "/fittings-tubing/tubing/products?type=high-pressure&brand=Hiflux" },
+              { label: "View All Tubing", href: "/fittings-tubing/tubing" },
             ],
           },
           { label: "Tubing & Tooling", href: "/hydrogen-cryogenic/tube" },
-          {
-            label: "Tube Supports",
-            href: "/high-pressure/tubing/tube-supports",
-          },
+          { label: "Tube Supports", href: "/high-pressure/tubing/tube-supports" },
         ],
       },
       {
@@ -502,8 +499,9 @@ export const NAV_GROUPS: NavGroup[] = [
         header: "Tubings",
         href: "/fittings-tubing/tubing",
         items: [
-          { label: "Instrumentation Tubing & Tube Supports", href: "/fittings-tubing/tubing" },
-          { label: "High Pressure & Hydrogen Fittings (10,000 psi +)", href: "/high-pressure/fittings" },
+          { label: "Seamless Tubing", href: "/fittings-tubing/tubing" },
+          { label: "Tubing & Tooling", href: "/hydrogen-cryogenic/tube" },
+          { label: "Tube Supports", href: "/high-pressure/tubing/tube-supports" },
         ],
       },
       {

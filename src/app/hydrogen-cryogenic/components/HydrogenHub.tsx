@@ -100,7 +100,7 @@ export const GROUPS: Group[] = [
     intro: "High-pressure tube, the tools to cone and thread it, and supports to hold the line.",
     tint: "#FFF7DD",
     ranges: [
-      { title: "High-pressure tubing", brands: "Panam · Hiflux", text: "Seamless SS 316 tube for cone-and-thread systems.", pressure: "Up to 100,000 psi", href: "/high-pressure/tubing", img: IMG.panamTubing },
+      { title: "High-pressure tubing", brands: "Panam · Hiflux", text: "Seamless SS 316 tube for cone-and-thread systems.", pressure: "Up to 100,000 psi", href: "/fittings-tubing/tubing/products?type=high-pressure", img: IMG.panamTubing },
       { title: "Tubing & tooling", brands: "Hiflux", text: "Tubes, nipples and coning, threading and reseating tool sets.", pressure: "Up to 100,000 psi", href: "/hydrogen-cryogenic/tube", img: IMG.hifluxTube },
       { title: "Tube supports", brands: "Hiflux", text: "1, 2 and 3-line supports in STS 316 for ¼ to 9/16 inch tube.", pressure: "STS 316", href: "/high-pressure/tubing/tube-supports" },
     ],
@@ -143,7 +143,7 @@ const PRESSURE = [
 const SHOWCASE = [
   { key: "valves", label: "Hydrogen valves", img: IMG.panamNeedle, title: "Hydrogen valves", text: "Needle, ball, check, air-operated and double block & bleed valves in SS 316, from 10,000 psi up to 100,000 psi, including H70 refuelling needle valves for hydrogen stations.", href: "/high-pressure/valves" },
   { key: "fittings", label: "Hydrogen fittings", img: IMG.hifluxFitting, title: "Hydrogen fittings", text: "Cone & thread and pipe fittings, nipples, glands and collars. Metal-to-metal seals with no soft gasket, rated up to 150,000 psi.", href: "/high-pressure/fittings" },
-  { key: "tubing", label: "Hydrogen tubing", img: IMG.panamTubing, title: "Hydrogen tubing", text: "Seamless SS 316 high-pressure tube up to 100,000 psi, the coning and threading tools to prepare it, and supports to hold the line.", href: "/high-pressure/tubing" },
+  { key: "tubing", label: "Hydrogen tubing", img: IMG.panamTubing, title: "Hydrogen tubing", text: "Seamless SS 316 high-pressure tube up to 100,000 psi, the coning and threading tools to prepare it, and supports to hold the line.", href: "/fittings-tubing/tubing/products?type=high-pressure" },
   { key: "gas", label: "Gas & cryogenic", img: IMG.youngdoH2, title: "Gas & cryogenic", text: "Youngdo cylinder valves for hydrogen up to 70 MPa, LPG and industrial gases, plus cryogenic valves for liquefied gas service.", href: "/high-pressure/valves/gas-valves" },
 ];
 

@@ -20,9 +20,13 @@ type Step = { label: string; href: string };
 const clean = (href?: string) => (href ? href.split('?')[0].split('#')[0].replace(/\/$/, '') : '');
 const MENU_TRAILS: Map<string, Step[]> = (() => {
   const map = new Map<string, Step[]>();
+  // Two passes: plain links first, then filtered links (?type=…), so a filtered
+  // shortcut in another menu never decides a page's breadcrumb
+  let pass = 0;
   const add = (href: string | undefined, trail: Step[]) => {
     const h = clean(href);
     if (!h || h.startsWith('http') || map.has(h)) return;
+    if ((href ?? '').includes('?') !== (pass === 1)) return;
     // drop repeats where a level shares its parent's page (e.g. tab and column both /valves)
     map.set(h, trail.filter((st, i) => i === 0 || clean(st.href) !== clean(trail[i - 1].href)));
   };
@@ -34,15 +38,16 @@ const MENU_TRAILS: Map<string, Step[]> = (() => {
       add(it.href, [...parent, step]);
       if (it.children) walk(it.children, [...parent, step]);
     });
-  NAV_GROUPS.forEach((g) => {
-    const top = { label: g.label, href: clean(g.href) };
-    add(g.href, [top]);
-    g.columns.forEach((c) => {
-      const col = { label: c.header, href: clean(c.href) };
-      add(c.href, [top, col]);
-      walk(c.items, [top, col]);
+  for (pass = 0; pass < 2; pass++)
+    NAV_GROUPS.forEach((g) => {
+      const top = { label: g.label, href: clean(g.href) };
+      add(g.href, [top]);
+      g.columns.forEach((c) => {
+        const col = { label: c.header, href: clean(c.href) };
+        add(c.href, [top, col]);
+        walk(c.items, [top, col]);
+      });
     });
-  });
   return map;
 })();
 
@@ -142,6 +147,22 @@ export default function Breadcrumbs({
     (() => {
       const segments = pathname.split('/').filter(Boolean);
       const generated: Crumb[] = [{ label: 'Home', href: '/' }];
+
+      // Tubing part pages live under /high-pressure/tubing/products but belong to
+      // Tubings & Fittings › Tubings (most are standard tubing, not high pressure)
+      // (the tubing table is also linked, filtered, from the Hydrogen Tubing menu; it still belongs here)
+      const tube = pathname.match(/^\/high-pressure\/tubing\/products\/([^/]+)$/);
+      if (tube || pathname === '/fittings-tubing/tubing/products') {
+        const t = MENU_TRAILS.get('/fittings-tubing/tubing') ?? [{ label: 'Tubings & Fittings', href: '/fittings-tubing' }, { label: 'Tubings', href: '/fittings-tubing/tubing' }];
+        t.forEach((st) => generated.push({ label: st.label, href: st.href }));
+        if (!tube) {
+          generated.push({ label: 'Products' });
+          return generated;
+        }
+        generated.push({ label: 'Products', href: '/fittings-tubing/tubing/products' });
+        generated.push({ label: decodeURIComponent(tube[1]).replace(/-(imperial|metric)$/, '') });
+        return generated;
+      }
 
       // Longest part of the path that is in the menu
       for (let n = segments.length; n > 0; n--) {
