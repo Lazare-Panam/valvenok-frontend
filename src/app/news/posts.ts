@@ -2,6 +2,15 @@
 // cards at the end of each article.
 export const POSTS = [
   {
+    title: "Introducing Kronox Valves: A New Brand, A New Website and a New Standard in Industrial Ball Valves",
+    desc: "Meet Kronox Valves, our new industrial ball valve brand: two-piece, three-piece, flanged, fire-safe, sanitary, multi-port and metal-seated valves, and a new website at kronoxvalve.com.",
+    thumbnail: "/images/blogs/kronox/kronox-valves-new-brand-banner.jpg",
+    author: "Valvenok Team",
+    date: "December 2026",
+    category: "Brand News",
+    link: "/news/introducing-kronox-valves-new-brand",
+  },
+  {
     title: "Scotch Yoke vs Rack and Pinion Actuators: How They Differ and Which to Choose",
     desc: "How each pneumatic actuator mechanism turns air into 90° of rotation, how their torque curves differ, and which one suits your valve.",
     thumbnail: "https://pblol2.blob.core.windows.net/valvenok-images/blogs/scotch-yoke-vs-rack-and-pinion-actuator.jpg",
