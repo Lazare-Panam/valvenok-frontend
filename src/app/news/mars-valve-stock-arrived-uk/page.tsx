@@ -4,7 +4,7 @@ import { ArticleLayout, Lead, H2, P, A, UL, Cards, CTA } from "../components/Art
 
 // MARS stock arrival (from "MARS Valve Stock Has Arrived at Valvenok.docx", 9 Dec 2026).
 // Links stay on valvenok.com, as in the November MARS stock post.
-const MARS = "/valves/mars-valves";
+const MARS = "/brands/mars-valves";
 const BANNER = "/images/blogs/mars/mars-valve-stock-arrived-uk.jpg";
 const TITLE = "MARS Valve Stock Has Arrived at Valvenok – Expanded UK Stock Now Available";
 
