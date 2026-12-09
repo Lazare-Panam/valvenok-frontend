@@ -2,6 +2,15 @@
 // cards at the end of each article.
 export const POSTS = [
   {
+    title: "MARS Valve Stock Has Arrived at Valvenok – Expanded UK Stock Now Available",
+    desc: "Our latest MARS Valve stock delivery has arrived in the UK. Enquire now about MARS ball valves, availability, pricing and quotations.",
+    thumbnail: "/images/blogs/mars/mars-valve-stock-arrived-uk.jpg",
+    author: "Valvenok Team",
+    date: "December 2026",
+    category: "Stock Update",
+    link: "/news/mars-valve-stock-arrived-uk",
+  },
+  {
     title: "Introducing Kronox Valves: A New Brand, A New Website and a New Standard in Industrial Ball Valves",
     desc: "Meet Kronox Valves, our new industrial ball valve brand: two-piece, three-piece, flanged, fire-safe, sanitary, multi-port and metal-seated valves, and a new website at kronoxvalve.com.",
     thumbnail: "/images/blogs/kronox/kronox-valves-new-brand-banner.jpg",
