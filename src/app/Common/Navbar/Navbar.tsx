@@ -25,6 +25,7 @@ import MobileMenu from "./MobileMenu";
 import DesktopUserActions from "./user-actions/DesktopUserActions";
 import { NAV_GROUPS, NavGroup } from "./Navbardata";
 import NavTopStrip from "./NavTopStrip";
+import AnnouncementBar from "./AnnouncementBar";
 import { BRAND, withAlpha } from "@/src/theme/brand";
 import { NAV, navVars } from "./navTheme";
 import { useCartStore } from "@/src/app/cart/hooks/useCartStore";
@@ -115,6 +116,8 @@ export default function Navbar() {
   return (
     <>
     <GlobalStyles styles={{ ":root": navVars(teal) }} />
+    {/* Site-wide announcement line; scrolls away above the sticky header */}
+    <AnnouncementBar />
     <Box
       sx={{
         position: "sticky",
