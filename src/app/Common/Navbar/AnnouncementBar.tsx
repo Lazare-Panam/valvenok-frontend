@@ -29,6 +29,24 @@ const GREEN = "#61D649";
 const GREEN_DARK = "#2E8B1E";
 const GREEN_DEEP = "#123D17";
 const KEY = "vk-announcement-closed";
+
+/** Small stack of cardboard boxes (2 + 1), drawn inline so it stays crisp at any size. */
+function StockBoxes() {
+  const box = (x: number, y: number) => (
+    <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width={14} height={11} rx={1.5} fill="#C9935A" stroke="#8A5A2B" strokeWidth={1} />
+      <rect x={x + 5.5} y={y} width={3} height={11} fill="#E9C995" />
+      <line x1={x + 1.5} y1={y + 3} x2={x + 12.5} y2={y + 3} stroke="#8A5A2B" strokeWidth={0.6} opacity={0.6} />
+    </g>
+  );
+  return (
+    <Box component="svg" viewBox="0 0 31 24" aria-hidden sx={{ width: 38, height: 30, flexShrink: 0, display: "block", filter: "drop-shadow(0 1px 1px rgba(0,0,0,.35))" }}>
+      {box(1, 12.5)}
+      {box(16, 12.5)}
+      {box(8.5, 1)}
+    </Box>
+  );
+}
 const scroll = keyframes`from { transform: translateX(0); } to { transform: translateX(-50%); }`;
 
 export default function AnnouncementBar() {
@@ -97,6 +115,8 @@ export default function AnnouncementBar() {
         ...a.messages.flatMap((m, i) => [
           // Logo between messages only (not straight after the tag)
           ...(i > 0 ? [<Box key={`l-${r}-${i}`} sx={{ pr: 2 }}>{logo(`lg-${r}-${i}`, r === 0)}</Box>] : []),
+          // Stock boxes in front of the first message
+          ...(i === 0 ? [<Box key={`b-${r}`} sx={{ pr: 1.5 }}><StockBoxes /></Box>] : []),
           <Box key={`m-${r}-${i}`} component="span" sx={{ pr: 3 }}>{m}</Box>,
         ]),
         <Box
