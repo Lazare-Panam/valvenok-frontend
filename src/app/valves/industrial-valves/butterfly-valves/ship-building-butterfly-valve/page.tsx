@@ -29,7 +29,7 @@ const PRODUCT: ProductForRFQ = {
     { label: "Model", value: "VF-265A" },
     { label: "Size Range", value: 'DN50–DN600 (2"–24")' },
     { label: "Pressure", value: "10 bar & 16 bar" },
-    { label: "Temperature", value: "-20°C to +120°C" },
+    { label: "Temperature", value: "-20°C to +204°C (by seat)" },
   ],
   variantInfo: { count: 2, sizeRange: "DN50–DN600" },
 };
@@ -44,9 +44,13 @@ const TECH_SPECS = [
   },
   { label: "Pressure Rating", value: "10 bar (0 series) & 16 bar (6 series)" },
   { label: "Seat", value: "Soft Seat — NBR, EPDM, Neoprene, Silicon, FKM" },
-  { label: "Temperature Range", value: "-20°C to +120°C (-4°F to +248°F)" },
+  {
+    label: "Temperature Range",
+    value: "-20°C to +204°C depending on seat — EPDM -20°C to +120°C, FKM up to +204°C",
+  },
   { label: "Face to Face", value: "JIS F 7480, ISO 5752" },
-  { label: "Design Standard", value: "ISO 5208, ASME B16.34, API 594" },
+  { label: "Design Standard", value: "API 609, ASME B16.34" },
+  { label: "Test Standard", value: "ISO 5208" },
   { label: "Mounting Flange", value: "ISO 5211" },
   {
     label: "Closure Test",
@@ -64,7 +68,7 @@ const FEATURES = [
   {
     letter: "B",
     title: "Six Class Society Approvals",
-    body: "Certified by ABS, Lloyd's Register (LR), China CR, Bureau Veritas (BV), Det Norske Veritas (DNV) and China Classification Society (CCS).",
+    body: "Certified by ABS, Lloyd's Register (LR), CR Classification Society (CR), Bureau Veritas (BV), Det Norske Veritas (DNV) and China Classification Society (CCS).",
   },
   {
     letter: "C",
@@ -202,7 +206,7 @@ export default function ShipBuildingButterflyValvePage() {
                 variant="h1"
                 sx={{ fontWeight: 800, mt: 1, mb: 1, lineHeight: 1.2 }}
               >
-                VF-265A Series
+                VF-265A Marine Butterfly Valves
               </Typography>
               <Typography
                 variant="h6"
@@ -214,11 +218,11 @@ export default function ShipBuildingButterflyValvePage() {
                 variant="body1"
                 sx={{ color: "text.secondary", mb: 3, lineHeight: 1.8 }}
               >
-                Value Valves VF-265A Series Ship-Building Butterfly Valves — In
-                Service On Over 1,000 Ships Worldwide Since 1980. Flanged JIS
-                10K, 10 Bar And 16 Bar, DN50–DN600, Certified By ABS, LR, BV,
-                DNV, CR And CCS For The Most Demanding Marine And Naval
-                Applications.
+                Value Valves VF-265A ship-building butterfly valves, in
+                service on over 1,000 ships worldwide since 1980. Flanged JIS
+                10K, 10 bar and 16 bar, DN50–DN600, certified by ABS, LR, BV,
+                DNV, CR and CCS for demanding marine and naval
+                applications.
               </Typography>
 
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 4 }}>
@@ -249,7 +253,7 @@ export default function ShipBuildingButterflyValvePage() {
                   { label: "Size Range", value: "DN50–DN600" },
                   { label: "Pressure", value: "10 bar & 16 bar" },
                   { label: "Flange", value: "JIS 10K" },
-                  { label: "Temperature", value: "-20°C to +120°C" },
+                  { label: "Temperature", value: "-20°C to +204°C (by seat)" },
                 ].map(({ label, value }) => (
                   <Box key={label}>
                     <Typography
