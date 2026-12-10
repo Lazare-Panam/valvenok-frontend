@@ -7,61 +7,22 @@ import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import ProductInfoTabs from "./ProductInfoTabs";
 import { alpha } from "@mui/material/styles";
-import { useRouter } from "next/navigation";
 import { ProductQuickOrder } from "../product";
 import { ProductContent } from "../product-content";
 import RelatedProducts from "@/src/components/RelatedProducts";
 import AddToCartSection from "./AddToCartSection";
 import PromoBar from "./PromoBar";
+import Link from "next/link";
 import ProductImageZoom from "./ProductImageZoom";
 interface Props {
   product: ProductQuickOrder;
   content: ProductContent;
 }
 
-// Long reducing-fitting names ("3/8" M ISO Tapered x 1/4" M ISO Tapered")
-// make an over-long H1; the BSPT/BSPP shorthand says the same thing.
-function headingName(name: string): string {
-  if (name.length <= 62) return name;
-  return name.replace(/ISO Tapered/g, "BSPT").replace(/ISO Parallel/g, "BSPP");
-}
-
 export default function ProductPageClient({ product, content }: Props) {
-  const router = useRouter();
-
-  // ── JSON-LD STRUCTURED DATA ──
-  const jsonLd = {
-    "@context": "https://schema.org/",
-    "@type": "Product",
-    "name": `PANAM ${product.name}`,
-    "image": product.cloudinaryId,
-    "description": content.metaDescription,
-    "sku": product.sku,
-    "mpn": product.sku,
-    "brand": {
-      "@type": "Brand",
-      "name": "Panam"
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": `https://www.valvenok.com/quick-order/${product.sku}`,
-      "priceCurrency": "GBP",
-      "price": product.price,
-      "availability": product.stockQuantity > 0
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      "itemCondition": "https://schema.org/NewCondition"
-    }
-  };
 
   return (
     <Box sx={{ bgcolor: "background.default", minHeight: "100vh" }}>
-      {/* Hidden SEO Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
       {/* Promo bar */}
       <PromoBar />
 
@@ -95,7 +56,7 @@ export default function ProductPageClient({ product, content }: Props) {
                   mb: 0.5,
                 }}
               >
-                PANAM {headingName(product.name)}
+                {product.brand ?? "PANAM"} {product.name}
               </Typography>
               <Typography
                 sx={{
@@ -110,12 +71,17 @@ export default function ProductPageClient({ product, content }: Props) {
               >
                 Part Number : {product.sku}
               </Typography>
+              {product.catalogueName && (
+                <Typography sx={{ fontSize: "14px", color: "text.secondary", mb: 0.5 }}>
+                  PANAM catalogue name: {product.catalogueName}
+                </Typography>
+              )}
             </Box>
 
             <Divider sx={{ mb: 3 }} />
 
             {/* Specs Table */}
-            {product.specs && Object.keys(product.specs).length > 0 && (
+            {content.specRows.length > 0 && (
               <Box sx={{ mb: 3 }}>
                 <Typography
                   sx={{
@@ -137,9 +103,9 @@ export default function ProductPageClient({ product, content }: Props) {
                     overflow: "hidden",
                   }}
                 >
-                  {Object.entries(product.specs).map(([key, value], i, arr) => (
+                  {content.specRows.map(({ label, value }, i, arr) => (
                     <Box
-                      key={key}
+                      key={label}
                       sx={{
                         display: "grid",
                         gridTemplateColumns: "160px 1fr",
@@ -169,7 +135,7 @@ export default function ProductPageClient({ product, content }: Props) {
                             color: "text.secondary",
                           }}
                         >
-                          {key.replace(/([A-Z])/g, " $1").trim()}
+                          {label}
                         </Typography>
                       </Box>
                       <Box sx={{ px: 2, py: 1.25 }}>
@@ -224,6 +190,32 @@ export default function ProductPageClient({ product, content }: Props) {
         {/* ─── NEW: PRODUCT DESCRIPTION ────────────────────────────── */}
               <ProductInfoTabs content={content} />
         {/* ─── END NEW SECTIONS ────────────────────────────────────── */}
+
+        {content.variants.length > 0 && (
+          <Box sx={{ mt: 8 }}>
+            <Typography sx={{ fontFamily: '"Barlow Condensed", sans-serif', fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "text.secondary", mb: 0.25 }}>
+              Same PANAM range
+            </Typography>
+            <Typography component="h2" sx={{ fontFamily: '"Barlow Condensed", sans-serif', fontSize: "18px", fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.04em", color: "text.primary", mb: 2 }}>
+              Other sizes and end connections
+            </Typography>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
+              {content.variants.map((v) => (
+                <Box
+                  key={v.sku}
+                  component={Link}
+                  href={v.href}
+                  sx={{ display: "block", p: 2, border: "1px solid", borderColor: "divider", borderRadius: "6px", textDecoration: "none", color: "text.primary", "&:hover": { borderColor: "primary.main" } }}
+                >
+                  <Box className="nocap" sx={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "13px", fontWeight: 800, color: "primary.main", textTransform: "none !important" }}>
+                    {v.sku}
+                  </Box>
+                  <Box sx={{ fontSize: "14px", mt: 0.5 }}>{v.label}</Box>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        )}
 
         <RelatedProducts
           currentSku={product.sku}

@@ -18,7 +18,14 @@ export default function RelatedProducts({ currentSku, category, count = 6 }: Pro
     const sameCategory = PRODUCTS.filter(
       (p) => p.category === category && p.sku !== currentSku
     );
-    return [...sameCategory].sort(() => Math.random() - 0.5).slice(0, count);
+    // Stable "shuffle" keyed on the page's SKU: Math.random() gave the server
+    // and the browser different lists (hydration error).
+    const key = (sku: string) => {
+      let h = 0;
+      for (const c of currentSku + sku) h = (h * 31 + c.charCodeAt(0)) | 0;
+      return h;
+    };
+    return [...sameCategory].sort((a, b) => key(a.sku) - key(b.sku)).slice(0, count);
   }, [currentSku, category, count]);
 
   if (related.length === 0) return null;

@@ -18,7 +18,7 @@ const inStock = PRODUCTS.filter((p) => p.stockQuantity > 0).length;
 export default function QuickOrderPage() {
   const facts = [
     { icon: <Inventory2OutlinedIcon sx={{ fontSize: 20 }} />, k: `${PRODUCTS.length} parts`, v: `${inStock} in stock now` },
-    { icon: <VerifiedOutlinedIcon sx={{ fontSize: 20 }} />, k: 'SS316', v: 'Panam fittings' },
+    { icon: <VerifiedOutlinedIcon sx={{ fontSize: 20 }} />, k: 'PANAM & MARS', v: 'Fittings & ball valves' },
     { icon: <LocalShippingOutlinedIcon sx={{ fontSize: 20 }} />, k: 'Free UK delivery', v: 'On orders over £150' },
   ];
 
@@ -30,7 +30,7 @@ export default function QuickOrderPage() {
           <Box sx={{ maxWidth: 680 }}>
             <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: '0.78rem', fontWeight: 700 }}>
               <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: T.green }} />
-              Panam Fittings · SS316
+              PANAM Fittings · MARS Ball Valves
             </Box>
             <Box component="h1" sx={{ m: 0, mt: 1.5, fontSize: { xs: '2rem', md: '2.7rem' }, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: T.ink }}>
               Quick Order

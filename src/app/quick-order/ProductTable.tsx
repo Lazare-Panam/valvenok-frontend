@@ -24,7 +24,7 @@ const COUNTS: Record<string, number> = PRODUCTS.reduce((a, p) => ({ ...a, [p.cat
 
 // The 29 part types grouped into a few families, so the filter is one row instead of five.
 const FAMILY_DEFS: { name: string; cats: string[] }[] = [
-  { name: 'Connectors', cats: ['Male Connector', 'Female Connector', 'Adapter', 'Swivel Connector'] },
+  { name: 'Connectors', cats: ['Male Connector', 'Female Connector', 'Adapter', 'JIC Hydraulic Adapter', 'Swivel Connector'] },
   { name: 'Elbows & Tees', cats: ['Male Elbow', 'Union Elbow', 'Street Elbow', 'Union Tee', 'Female Tee', 'Male Branch Tee'] },
   { name: 'Unions', cats: ['Union', 'Bulkhead Union'] },
   { name: 'Nipples & Couplings', cats: ['Hex Nipple', 'Close Nipple', 'Hex Reducing Nipple', 'Hex Coupling', 'Reducing Bushing'] },
@@ -40,6 +40,10 @@ const FAMILIES = [...FAMILY_DEFS, ...(unlisted.length ? [{ name: 'Other', cats: 
   .filter((f) => f.cats.length)
   .map((f) => ({ ...f, count: f.cats.reduce((n, c) => n + COUNTS[c], 0) }));
 const FAMILY_OF: Record<string, string> = Object.fromEntries(FAMILIES.flatMap((f) => f.cats.map((c) => [c, f.name])));
+
+// Companies (makers) for the sidebar; a part with no brand is PANAM.
+const brandOf = (p: P) => p.brand ?? 'PANAM';
+const BRANDS = Array.from(new Set(PRODUCTS.map(brandOf))).sort();
 
 // Price bands for the sidebar (ex VAT).
 const PRICE_BANDS = [
@@ -82,6 +86,7 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
   const [fam, setFam] = useState('All');
   const [cat, setCat] = useState('All');
   const [bands, setBands] = useState<BandKey[]>([]);
+  const [brands, setBrands] = useState<string[]>([]);
   const [sheet, setSheet] = useState(false); // phone/tablet filter sheet
   const [openFam, setOpenFam] = useState<string | null>(null); // which family's types are shown in the sidebar
   const [sort, setSort] = useState<(typeof SORTS)[number]['key']>('part');
@@ -92,20 +97,22 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
   // Search narrows everything; the sidebar counts show what each choice would give.
   const searched = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return PRODUCTS.filter((p) => !q || p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q));
+    return PRODUCTS.filter((p) => !q || p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || (p.brand ?? 'PANAM').toLowerCase().includes(q));
   }, [search]);
   const byBand = (p: P) => !bands.length || bands.some((k) => inBand(p, k));
+  const byBrand = (p: P) => !brands.length || brands.includes(brandOf(p));
   const byCat = (p: P) => (fam === 'All' || FAMILY_OF[p.category] === fam) && (cat === 'All' || p.category === cat);
-  const catCount = (test: (p: P) => boolean) => searched.filter((p) => byBand(p) && test(p)).length;
-  const bandCount = (k: BandKey) => searched.filter((p) => byCat(p) && inBand(p, k)).length;
+  const catCount = (test: (p: P) => boolean) => searched.filter((p) => byBrand(p) && byBand(p) && test(p)).length;
+  const bandCount = (k: BandKey) => searched.filter((p) => byBrand(p) && byCat(p) && inBand(p, k)).length;
+  const brandCount = (b: string) => searched.filter((p) => byCat(p) && byBand(p) && brandOf(p) === b).length;
 
   const filtered = useMemo(() => {
-    const list = searched.filter((p) => byCat(p) && byBand(p));
+    const list = searched.filter((p) => byBrand(p) && byCat(p) && byBand(p));
     if (sort === 'low') return [...list].sort((a, b) => a.price - b.price);
     if (sort === 'high') return [...list].sort((a, b) => b.price - a.price);
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searched, fam, cat, bands, sort]);
+  }, [searched, fam, cat, bands, brands, sort]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pageCount);
@@ -120,8 +127,10 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
   const clickFam = (f: string) => (fam === f && openFam === f ? setOpenFam(null) : fam === f ? setOpenFam(f) : changeFam(f));
   const changeSort = (s: typeof sort) => { setSort(s); setPage(1); };
   const toggleBand = (k: BandKey) => { setBands((b) => (b.includes(k) ? b.filter((x) => x !== k) : [...b, k])); setPage(1); };
-  const clearAll = () => { setFam('All'); setCat('All'); setOpenFam(null); setBands([]); setSearch(''); setPage(1); };
+  const toggleBrand = (b: string) => { setBrands((x) => (x.includes(b) ? x.filter((y) => y !== b) : [...x, b])); setPage(1); };
+  const clearAll = () => { setFam('All'); setCat('All'); setOpenFam(null); setBands([]); setBrands([]); setSearch(''); setPage(1); };
   const active = [
+    ...brands.map((b) => ({ label: b, clear: () => toggleBrand(b) })),
     ...(fam !== 'All' ? [{ label: cat !== 'All' ? cat : fam, clear: () => (cat !== 'All' ? changeCat('All') : changeFam('All')) }] : []),
     ...bands.map((k) => ({ label: PRICE_BANDS.find((b) => b.key === k)!.label, clear: () => toggleBand(k) })),
   ];
@@ -138,6 +147,12 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
   // Same filter list in the desktop sidebar and the phone/tablet filter sheet.
   const filterSections = (
     <>
+    <Box sx={{ px: 1.25, pt: 1.75, pb: 1.25, borderBottom: `1px solid ${T.border}` }}>
+      <Box sx={sideHead}>Company</Box>
+      {BRANDS.map((b) => (
+        <SideOption key={b} box on={brands.includes(b)} label={b} count={brandCount(b)} onClick={() => toggleBrand(b)} />
+      ))}
+    </Box>
     <Box sx={{ px: 1.25, pt: 1.75, pb: 1 }}>
       <Box sx={sideHead}>Category</Box>
       <SideOption on={fam === 'All'} label="All parts" count={catCount(() => true)} onClick={() => changeFam('All')} />
@@ -279,7 +294,7 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
                     <Box component="span" className="nocap" sx={{ fontFamily: mono, fontSize: '0.92rem', fontWeight: 800, color: T.greenDark, textTransform: 'none !important', '&:hover': { textDecoration: 'underline' } }}>{p.sku}</Box>
                   </Link>
                   <Box sx={{ mt: 0.25, fontSize: '0.95rem', fontWeight: 600, color: T.ink, lineHeight: 1.4 }}>{p.name}</Box>
-                  <Box component="span" sx={{ display: 'inline-block', mt: 0.5, px: 1, py: 0.15, borderRadius: 999, bgcolor: T.surface, border: `1px solid ${T.border}`, fontSize: '0.74rem', fontWeight: 600, color: T.body }}>{p.category}</Box>
+                  <Box component="span" sx={{ display: 'inline-block', mt: 0.5, px: 1, py: 0.15, borderRadius: 999, bgcolor: T.surface, border: `1px solid ${T.border}`, fontSize: '0.74rem', fontWeight: 600, color: T.body }}>{p.brand === 'MARS' ? `MARS ${p.category}` : p.category}</Box>
                 </Box>
 
                 {/* Price + stock: one line in narrow lists, stacked in their own column in wide ones */}
