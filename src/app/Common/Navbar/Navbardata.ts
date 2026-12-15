@@ -609,10 +609,7 @@ export const NAV_GROUPS: NavGroup[] = [
         header: "Gas Pressure Regulators",
         href: "/instrumentation/gas-pressure-regulator",
         items: [
-          {
-            label: "Gas Pressure Regulators",
-            href: "/instrumentation/gas-pressure-regulator/products",
-          },
+          { brand: "Pietro Fiorentini", label: "Gas Pressure Regulators", href: "/instrumentation/gas-pressure-regulator/products" },
         ],
       },
       {

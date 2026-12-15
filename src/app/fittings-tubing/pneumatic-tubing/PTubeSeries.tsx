@@ -1,6 +1,6 @@
 "use client";
 
-// SPAC pneumatic tubing: the sections under the model list. Types, sizes,
+// SPAC pneumatic tubing: the sections under the series hero (level-3 type page; models at ./products). Types, sizes,
 // colours and lengths from the SPAC data behind the list.
 
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
@@ -27,9 +27,9 @@ export default function PTubeSeries() {
       which={{
         title: "Which tube for which job",
         rows: [
-          { job: "Fixed air lines on a machine", pick: "Polyurethane tube", href: T, why: "On rolls; cut to length and use push-in fittings." },
-          { job: "Air tool or blow gun on a bench", pick: "Recoil hose", href: T, why: "Stretches to reach and coils back; some have connectors fitted." },
-          { job: "Where sparks are a risk, such as near welding", pick: "Anti-spark tube or recoil hose", href: T, why: "Anti-spark outer coating." },
+          { job: "Fixed air lines on a machine", pick: "Polyurethane tube", href: `${T}/products`, why: "On rolls; cut to length and use push-in fittings." },
+          { job: "Air tool or blow gun on a bench", pick: "Recoil hose", href: `${T}/products`, why: "Stretches to reach and coils back; some have connectors fitted." },
+          { job: "Where sparks are a risk, such as near welding", pick: "Anti-spark tube or recoil hose", href: `${T}/products`, why: "Anti-spark outer coating." },
           { job: "Fittings to match", pick: "Push-in fittings", href: "/fittings-tubing/pneumatic-fittings", why: "Choose fittings by the tube OD." },
         ],
       }}

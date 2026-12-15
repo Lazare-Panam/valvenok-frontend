@@ -8,7 +8,7 @@
 // link are in the HTML.
 
 import * as React from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Box } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -52,6 +52,12 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
   const sizeKey = conf.facets.find((f) => f !== "Type" && f !== "Series") ?? "";
   const list = [...models].sort((a, b) => (a.kind === b.kind ? byValue(a.facets[sizeKey] ?? "", b.facets[sizeKey] ?? "") || a.pn.localeCompare(b.pn) : a.kind.localeCompare(b.kind)));
   const [filters, setFilters] = useState<Filters>({});
+  // ?type=Male%20Connector from a type card on the series page pre-selects that type
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("type");
+    if (t && list.some((m) => m.facets.Type === t)) setFilters({ Type: t });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(PAGE);
   const [rfq, setRfq] = useState<FitModel | null>(null);

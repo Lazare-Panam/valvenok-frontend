@@ -1,6 +1,6 @@
 "use client";
 
-// Swivel gauge adaptors: the sections under the model list. Facts from the
+// Swivel gauge adaptors: the sections under the series hero (level-3 type page; models at ./products). Facts from the
 // Panam PSGA data in ./components (types, threads, dimensions, material).
 
 import ThreeSixtyOutlinedIcon from "@mui/icons-material/ThreeSixtyOutlined";
@@ -27,10 +27,10 @@ export default function SgaSeries() {
       which={{
         title: "Which adaptor for which job",
         rows: [
-          { job: "General service, no elastomer wanted", pick: "Type M", href: BASE, why: "Metal-to-metal seal, no O-ring." },
-          { job: "Seal that is easier to make tight", pick: "Type S", href: BASE, why: "Soft seal with PTFE/Grafoil." },
-          { job: "Gauge has a male thread", pick: "Male × female (no -MM)", href: BASE, why: "Female outlet takes the gauge directly." },
-          { job: "Outlet must go into a female port or fitting", pick: "Male × male (-MM)", href: BASE, why: "Male on both ends." },
+          { job: "General service, no elastomer wanted", pick: "Type M", href: `${BASE}/products`, why: "Metal-to-metal seal, no O-ring." },
+          { job: "Seal that is easier to make tight", pick: "Type S", href: `${BASE}/products`, why: "Soft seal with PTFE/Grafoil." },
+          { job: "Gauge has a male thread", pick: "Male × female (no -MM)", href: `${BASE}/products`, why: "Female outlet takes the gauge directly." },
+          { job: "Outlet must go into a female port or fitting", pick: "Male × male (-MM)", href: `${BASE}/products`, why: "Male on both ends." },
         ],
       }}
       faq={[

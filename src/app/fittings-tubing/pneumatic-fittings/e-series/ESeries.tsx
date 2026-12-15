@@ -1,6 +1,6 @@
 "use client";
 
-// SPAC E-series push-in fittings: the sections under the model list.
+// SPAC E-series push-in fittings: the sections under the series hero (level-3 type page; models at ./products).
 // Types, tube sizes and threads from ./hooks/eFittingsData.
 
 import TouchAppOutlinedIcon from "@mui/icons-material/TouchAppOutlined";
@@ -27,12 +27,12 @@ export default function ESeries() {
       which={{
         title: "Which E-series fitting for which job",
         rows: [
-          { job: "Tube into a threaded port", pick: "Male connector or elbow", href: E, why: "Push-in one end, BSP or M5 male thread the other." },
-          { job: "Set cylinder speed", pick: "Flow control valve", href: E, why: "Adjusts flow in the line." },
-          { job: "Isolate a branch by hand", pick: "Hand valve", href: E, why: "Opens and closes the line manually." },
-          { job: "Tube to a port in a tight space", pick: "Banjo elbow", href: E, why: "The banjo turns on its bolt; 2X and 3X versions feed several tubes." },
-          { job: "Split or join lines", pick: "Tee, Y-piece or cross", href: E, why: "Equal and unequal sizes." },
-          { job: "Pass tube through a panel", pick: "Bulkhead connector", href: E, why: "Locks to the panel with a nut." },
+          { job: "Tube into a threaded port", pick: "Male connector or elbow", href: `${E}/products`, why: "Push-in one end, BSP or M5 male thread the other." },
+          { job: "Set cylinder speed", pick: "Flow control valve", href: `${E}/products`, why: "Adjusts flow in the line." },
+          { job: "Isolate a branch by hand", pick: "Hand valve", href: `${E}/products`, why: "Opens and closes the line manually." },
+          { job: "Tube to a port in a tight space", pick: "Banjo elbow", href: `${E}/products`, why: "The banjo turns on its bolt; 2X and 3X versions feed several tubes." },
+          { job: "Split or join lines", pick: "Tee, Y-piece or cross", href: `${E}/products`, why: "Equal and unequal sizes." },
+          { job: "Pass tube through a panel", pick: "Bulkhead connector", href: `${E}/products`, why: "Locks to the panel with a nut." },
         ],
       }}
       faq={[

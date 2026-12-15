@@ -13,6 +13,7 @@ import ModelsPage from "./ModelsPage";
 import ModelDetail from "./ModelDetail";
 import { listCopy } from "./lists";
 import { bySize } from "./format";
+import { FitHero, Cards, type Card } from "./Blocks";
 
 const cut = (s: string, n: number) => {
   if (s.length <= n) return s;
@@ -113,4 +114,50 @@ export async function familyCounts(key: FamilyKey) {
   const groups: Record<string, number> = {};
   for (const m of models) groups[m.group] = (groups[m.group] ?? 0) + 1;
   return { total: models.length, groups };
+}
+
+/**
+ * Level-3 series page for a family with one series (swivel gauge adaptors, A-/E-series push-in
+ * fittings, pneumatic tubing), the same path as HP needle valves: type page here → model list at
+ * ./products → a page per part at ./products/[id]. Hero with key facts, one card per fitting type
+ * (count + photo, opening the model list filtered to that type), then the series sections (children).
+ */
+export async function SeriesTypeRoute({ fam, kicker, h1, lead, children }: { fam: FamilyKey; kicker: string; h1: [string, string]; lead: string; children?: React.ReactNode }) {
+  const conf = FAMILIES[fam];
+  const all = await loadFamily(fam);
+  const sizeKey = conf.facets.find((f) => f !== "Type" && f !== "Series") ?? "";
+  const kinds = new Map<string, FitModel[]>();
+  for (const m of all) { const k = m.facets.Type || m.kind; kinds.set(k, [...(kinds.get(k) ?? []), m]); }
+  const cards: Card[] = [...kinds.entries()]
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([kind, ms]) => {
+      const sizes = [...new Set(ms.map((m) => m.facets[sizeKey]).filter((v) => v && v !== "–"))].sort(bySize);
+      return {
+        title: kind,
+        text: sizes.length ? `${sizeKey}: ${sizes.slice(0, 5).join(", ")}${sizes.length > 5 ? " and more" : ""}.` : `${ms.length} part numbers.`,
+        tag: conf.brand,
+        count: ms.length,
+        img: ms.find((m) => m.img)?.img ?? conf.brandLogo,
+        href: `${conf.listHref}?type=${encodeURIComponent(kind)}`,
+        brands: [conf.brand],
+      };
+    });
+  const img = all.find((m) => m.img)?.img ?? conf.brandLogo;
+  return (
+    <>
+      <FitHero
+        kicker={kicker}
+        h1={h1}
+        lead={lead}
+        brands={[conf.brand]}
+        img={img}
+        imgAlt={`${conf.brand} ${conf.name.toLowerCase()}`}
+        facts={[["Models", all.length.toLocaleString("en-GB")], ...conf.common.filter(([k]) => k !== "Brand").slice(0, 5)]}
+        primary={{ label: `View All ${all.length.toLocaleString("en-GB")} Models`, href: conf.listHref }}
+        secondary={{ label: "Request A Quote", href: "/contact" }}
+      />
+      <Cards kicker="Types" title={`Browse ${conf.name.toLowerCase()} by type`} lead="Each type opens the model list filtered to it; every part number has its own page." cards={cards} />
+      {children}
+    </>
+  );
 }

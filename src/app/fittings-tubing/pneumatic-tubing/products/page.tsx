@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { ListRoute, listMetadata } from "@/src/app/fittings-tubing/_kit/routes";
 
-// The breadcrumb on each product page links here: the full model list, with
-// its canonical on the family's main list page so the two don't compete.
+// Level 4: the full model list (self-canonical; the series type page is one level up).
 export const revalidate = 3600;
 
 export const metadata: Metadata = listMetadata("ptube");

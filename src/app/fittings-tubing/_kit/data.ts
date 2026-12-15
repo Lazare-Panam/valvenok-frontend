@@ -84,7 +84,7 @@ export const FAMILIES = {
   },
   sga: {
     key: "sga", name: "Swivel gauge adaptors", noun: "swivel gauge adaptor", brand: "Panam", brandLogo: PANAM_LOGO,
-    typeHref: `${IF}/swivel-gauge-adaptors`, typeLabel: "Swivel gauge adaptors", listHref: `${IF}/swivel-gauge-adaptors`,
+    typeHref: `${IF}/swivel-gauge-adaptors`, typeLabel: "Swivel gauge adaptors", listHref: `${IF}/swivel-gauge-adaptors/products`,
     productBase: `${IF}/swivel-gauge-adaptors/products`, category: "Swivel Gauge Adaptors",
     facets: ["Type", "Inlet", "Outlet"],
     groups: [],
@@ -92,7 +92,7 @@ export const FAMILIES = {
   },
   ap: {
     key: "ap", name: "A-series push-in fittings", noun: "A-series fitting", brand: "SPAC", brandLogo: SPAC_LOGO,
-    typeHref: "/fittings-tubing/pneumatic-fittings", typeLabel: "Pneumatic fittings", listHref: "/fittings-tubing/pneumatic-fittings/a-series",
+    typeHref: "/fittings-tubing/pneumatic-fittings/a-series", typeLabel: "A-series push-in fittings", listHref: "/fittings-tubing/pneumatic-fittings/a-series/products",
     productBase: "/fittings-tubing/pneumatic-fittings/a-series/products", category: "Pneumatic Push-In Fittings",
     facets: ["Type", "Tube", "Thread"],
     groups: [],
@@ -100,7 +100,7 @@ export const FAMILIES = {
   },
   ep: {
     key: "ep", name: "E-series push-in fittings", noun: "E-series fitting", brand: "SPAC", brandLogo: SPAC_LOGO,
-    typeHref: "/fittings-tubing/pneumatic-fittings", typeLabel: "Pneumatic fittings", listHref: "/fittings-tubing/pneumatic-fittings/e-series",
+    typeHref: "/fittings-tubing/pneumatic-fittings/e-series", typeLabel: "E-series push-in fittings", listHref: "/fittings-tubing/pneumatic-fittings/e-series/products",
     productBase: "/fittings-tubing/pneumatic-fittings/e-series/products", category: "Pneumatic Push-In Fittings",
     facets: ["Type", "Tube", "Thread"],
     groups: [],
@@ -108,7 +108,7 @@ export const FAMILIES = {
   },
   ptube: {
     key: "ptube", name: "Pneumatic tubing", noun: "pneumatic tube", brand: "SPAC", brandLogo: SPAC_LOGO,
-    typeHref: "/fittings-tubing/pneumatic-tubing", typeLabel: "Pneumatic tubing", listHref: "/fittings-tubing/pneumatic-tubing",
+    typeHref: "/fittings-tubing/pneumatic-tubing", typeLabel: "Pneumatic tubing", listHref: "/fittings-tubing/pneumatic-tubing/products",
     productBase: "/fittings-tubing/pneumatic-tubing/products", category: "Pneumatic Tubing",
     facets: ["Type", "OD × ID", "Colour", "Length"],
     groups: [],

@@ -1,6 +1,6 @@
 "use client";
 
-// SPAC A-series push-in fittings: the sections under the model list.
+// SPAC A-series push-in fittings: the sections under the series hero (level-3 type page; models at ./products).
 // Types, tube sizes and threads from the SPAC data behind the list.
 
 import TouchAppOutlinedIcon from "@mui/icons-material/TouchAppOutlined";
@@ -28,10 +28,10 @@ export default function ASeries() {
       which={{
         title: "Which A-series fitting for which job",
         rows: [
-          { job: "Tube into a threaded port", pick: "Male connector", href: A, why: "Push-in one end, BSP or M5 male thread the other." },
-          { job: "Tube into a port where space is tight", pick: "Male elbow", href: A, why: "Turns the tube 90° at the port." },
-          { job: "Split one line into two", pick: "Equal or unequal tee", href: A, why: "Unequal tees join two tube sizes." },
-          { job: "Feed several outlets from one port", pick: "Equal multi tee", href: A, why: "Several push-in outlets on one body." },
+          { job: "Tube into a threaded port", pick: "Male connector", href: `${A}/products`, why: "Push-in one end, BSP or M5 male thread the other." },
+          { job: "Tube into a port where space is tight", pick: "Male elbow", href: `${A}/products`, why: "Turns the tube 90° at the port." },
+          { job: "Split one line into two", pick: "Equal or unequal tee", href: `${A}/products`, why: "Unequal tees join two tube sizes." },
+          { job: "Feed several outlets from one port", pick: "Equal multi tee", href: `${A}/products`, why: "Several push-in outlets on one body." },
           { job: "Flow control, banjos, Y-pieces, hand valves", pick: "E-series", href: E, why: "The wider push-in range." },
         ],
       }}
