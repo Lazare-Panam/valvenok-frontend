@@ -356,7 +356,7 @@ export default function GateValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Gate Valves for Industrial &amp; Process Applications
@@ -390,7 +390,7 @@ export default function GateValvesPage() {
                       fontWeight: 800,
                       fontSize: "1rem",
                       textTransform: "uppercase",
-                      color: "primary.dark",
+                      color: "text.primary",
                       mb: 1,
                     }}
                   >
@@ -432,7 +432,7 @@ export default function GateValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             What to Expect When You Send a Gate Valve Enquiry
@@ -450,7 +450,7 @@ export default function GateValvesPage() {
                   fontFamily: DISPLAY_FONT,
                   fontWeight: 900,
                   fontSize: "2rem",
-                  color: "primary.main",
+                  color: "text.primary",
                   minWidth: 48,
                   lineHeight: 1,
                 }}
@@ -492,7 +492,7 @@ export default function GateValvesPage() {
               fontSize: "1.15rem",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
-              color: "primary.dark",
+              color: "text.primary",
               mt: 5,
               mb: 1.5,
             }}
@@ -561,7 +561,7 @@ export default function GateValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Integration With Instrumentation &amp; Piping Systems
@@ -628,7 +628,7 @@ export default function GateValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Gate Valves in Bicester, United Kingdom
@@ -659,7 +659,7 @@ export default function GateValvesPage() {
               fontWeight: 800,
               mb: 4,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             FAQs About Gate Valves &amp; Brass Gate Valves

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: { absolute: "Instrumentation Fittings, Valves & Manifolds | Valvenok" },
-  description: "High pressure fittings, tube and pipe fittings, DBB and manifold valves, quick couplings and SS tubing for oil & gas, petrochemical and process plants.",
+  description: "Tube and pipe fittings, instrumentation valves, DBB valves and manifolds, high pressure cone and thread parts, couplings and gas regulators.",
 }
 
 export default function InstrumentationIndexLayout({ children }: { children: React.ReactNode }) {

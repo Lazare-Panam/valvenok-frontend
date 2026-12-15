@@ -20,6 +20,7 @@ import ShowChartOutlinedIcon from "@mui/icons-material/ShowChartOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, useInView, L } from "@/src/app/Common/LightMotion";
 import { groupSite } from "@/src/app/Common/group";
@@ -67,14 +68,14 @@ export const GROUPS: Group[] = [
     intro: "Needle, ball, check, air-operated, safety and double block & bleed valves in SS 316 for hydrogen, test and wellhead service.",
     tint: L.mint,
     ranges: [
-      { title: "Needle valves", brands: "Panam · Hiflux", text: "HP to HP6 series, plus H70 hydrogen refuelling valves. Straight, angle and 3-way.", pressure: "10,000–60,000 psi", href: "/high-pressure/valves/needle-valves", img: IMG.panamNeedle },
-      { title: "Ball valves", brands: "Panam · Hiflux", text: "2-way and 3-way, including trunnion-style with PEEK seats.", pressure: "10,000–60,000 psi", href: "/high-pressure/valves/ball-valves", img: IMG.panamBall },
-      { title: "Check valves", brands: "Hiflux", text: "Ball-seal and O-ring-seal types with cone-and-thread connections.", pressure: "10,000–100,000 psi", href: "/high-pressure/valves/check-valves", img: IMG.hifluxCheck },
-      { title: "Air operated valves", brands: "Hiflux", text: "Normally open or normally closed, for automated remote shut-off.", pressure: "10,000–60,000 psi", href: "/high-pressure/valves/aov", img: IMG.hifluxAov },
-      { title: "Double block & bleed", brands: "Panam", text: "Ball-needle-ball and needle-needle with integral bleed.", pressure: "15,000–20,000 psi", href: "/high-pressure/valves/dbb-valves", img: IMG.panamDbb },
-      { title: "Safety & relief valves", brands: "Hiflux", text: "Proportional, field-adjustable and factory-set relief valves, safety heads and rupture discs.", pressure: "1,000–60,000 psi", href: "/hydrogen-cryogenic/valves/safety-valves", img: IMG.hifluxRelief },
-      { title: "Special valves", brands: "Hiflux", text: "Wellhead gauge, bleed, control, high-temperature and DBB valves for upstream service.", pressure: "3,000–30,000 psi", href: "/hydrogen-cryogenic/valves/products?type=Special%20Valve", img: IMG.hifluxSpecial },
-      { title: "2-valve manifolds", brands: "Panam", text: "For gauge and absolute pressure transmitter hook-ups.", pressure: "15,000–20,000 psi", href: "/high-pressure/manifolds", img: IMG.panamManifold },
+      { title: "Needle valves", brands: "Panam · Hiflux", text: "HP to HP6 series, plus H70 hydrogen refuelling valves. Straight, angle and 3-way.", pressure: "690–4,137 bar (10,000–60,000 psi)", href: "/high-pressure/valves/needle-valves", img: IMG.panamNeedle },
+      { title: "Ball valves", brands: "Panam · Hiflux", text: "2-way and 3-way, including trunnion-style with PEEK seats.", pressure: "690–4,137 bar (10,000–60,000 psi)", href: "/high-pressure/valves/ball-valves", img: IMG.panamBall },
+      { title: "Check valves", brands: "Hiflux", text: "Ball-seal and O-ring-seal types with cone-and-thread connections.", pressure: "690–6,895 bar (10,000–100,000 psi)", href: "/high-pressure/valves/check-valves", img: IMG.hifluxCheck },
+      { title: "Air operated valves", brands: "Hiflux", text: "Normally open or normally closed, for automated remote shut-off.", pressure: "690–4,137 bar (10,000–60,000 psi)", href: "/high-pressure/valves/aov", img: IMG.hifluxAov },
+      { title: "Double block & bleed", brands: "Panam", text: "Ball-needle-ball and needle-needle with integral bleed.", pressure: "1,034–1,379 bar (15,000–20,000 psi)", href: "/high-pressure/valves/dbb-valves", img: IMG.panamDbb },
+      { title: "Safety & relief valves", brands: "Hiflux", text: "Proportional, field-adjustable and factory-set relief valves, safety heads and rupture discs.", pressure: "69–4,137 bar (1,000–60,000 psi)", href: "/hydrogen-cryogenic/valves/safety-valves", img: IMG.hifluxRelief },
+      { title: "Special valves", brands: "Hiflux", text: "Wellhead gauge, bleed, control, high-temperature and DBB valves for upstream service.", pressure: "207–2,068 bar (3,000–30,000 psi)", href: "/hydrogen-cryogenic/valves/products?type=Special%20Valve", img: IMG.hifluxSpecial },
+      { title: "2-valve manifolds", brands: "Panam", text: "For gauge and absolute pressure transmitter hook-ups.", pressure: "1,034–1,379 bar (15,000–20,000 psi)", href: "/high-pressure/manifolds", img: IMG.panamManifold },
     ],
   },
   {
@@ -85,11 +86,11 @@ export const GROUPS: Group[] = [
     intro: "Cone-and-thread and pipe fittings with metal-to-metal seals that don’t rely on a soft gasket.",
     tint: "#EAF4FF",
     ranges: [
-      { title: "Cone & thread fittings", brands: "Panam · Hiflux", text: "Adapters, connectors, unions, elbows, tees, crosses, caps and plugs.", pressure: "Up to 150,000 psi", href: "/high-pressure/fittings", img: IMG.panamFitting },
-      { title: "Pipe fittings", brands: "Panam", text: "Hex couplings, nipples, adapters, elbows and tees in NPT, ISO parallel and JIC.", pressure: "10,000–15,000 psi", href: "/high-pressure/pipe-fittings", img: IMG.panamPipe },
-      { title: "Cone & threaded nipples", brands: "Panam", text: "MP and HP cone & thread nipples, ¼ to 1 inch OD.", pressure: "20,000–60,000 psi", href: "/high-pressure/cone-threaded-nipples", img: IMG.panamNipple },
-      { title: "Manifold blocks", brands: "Hiflux", text: "Multi-port blocks for distributing high-pressure lines in test rigs and panels.", pressure: "15,000–60,000 psi", href: "/hydrogen-cryogenic/fittings/products?type=Manifold%20Block", img: IMG.hifluxManifold },
-      { title: "Seals & glands", brands: "Panam", text: "Glands, collars and anti-vibration glands for medium and high pressure.", pressure: "20,000–60,000 psi", href: "/high-pressure/seals-glands", img: IMG.panamGland },
+      { title: "Cone & thread fittings", brands: "Panam · Hiflux", text: "Adapters, connectors, unions, elbows, tees, crosses, caps and plugs.", pressure: "Up to 10,342 bar (150,000 psi)", href: "/high-pressure/fittings", img: IMG.panamFitting },
+      { title: "Pipe fittings", brands: "Panam", text: "Hex couplings, nipples, adapters, elbows and tees in NPT, ISO parallel and JIC.", pressure: "690–1,034 bar (10,000–15,000 psi)", href: "/high-pressure/pipe-fittings", img: IMG.panamPipe },
+      { title: "Cone & threaded nipples", brands: "Panam", text: "MP and HP cone & thread nipples, ¼ to 1 inch OD.", pressure: "1,379–4,137 bar (20,000–60,000 psi)", href: "/high-pressure/cone-threaded-nipples", img: IMG.panamNipple },
+      { title: "Manifold blocks", brands: "Hiflux", text: "Multi-port blocks for distributing high-pressure lines in test rigs and panels.", pressure: "1,034–4,137 bar (15,000–60,000 psi)", href: "/hydrogen-cryogenic/fittings/products?type=Manifold%20Block", img: IMG.hifluxManifold },
+      { title: "Seals & glands", brands: "Panam", text: "Glands, collars and anti-vibration glands for medium and high pressure.", pressure: "1,379–4,137 bar (20,000–60,000 psi)", href: "/high-pressure/seals-glands", img: IMG.panamGland },
     ],
   },
   {
@@ -100,8 +101,8 @@ export const GROUPS: Group[] = [
     intro: "High-pressure tube, the tools to cone and thread it, and supports to hold the line.",
     tint: "#FFF7DD",
     ranges: [
-      { title: "High-pressure tubing", brands: "Panam · Hiflux", text: "Seamless SS 316 tube for cone-and-thread systems.", pressure: "Up to 100,000 psi", href: "/fittings-tubing/tubing/products?type=high-pressure", img: IMG.panamTubing },
-      { title: "Tubing & tooling", brands: "Hiflux", text: "Tubes, nipples and coning, threading and reseating tool sets.", pressure: "Up to 100,000 psi", href: "/hydrogen-cryogenic/tube", img: IMG.hifluxTube },
+      { title: "High-pressure tubing", brands: "Panam · Hiflux", text: "Seamless SS 316 tube for cone-and-thread systems.", pressure: "Up to 6,895 bar (100,000 psi)", href: "/fittings-tubing/tubing/products?type=high-pressure", img: IMG.panamTubing },
+      { title: "Tubing & tooling", brands: "Hiflux", text: "Tubes, nipples and coning, threading and reseating tool sets.", pressure: "Up to 6,895 bar (100,000 psi)", href: "/hydrogen-cryogenic/tube", img: IMG.hifluxTube },
       { title: "Tube supports", brands: "Hiflux", text: "1, 2 and 3-line supports in STS 316 for ¼ to 9/16 inch tube.", pressure: "STS 316", href: "/high-pressure/tubing/tube-supports" },
     ],
   },
@@ -113,50 +114,50 @@ export const GROUPS: Group[] = [
     intro: "Cylinder valves for hydrogen, LPG and industrial gases, plus valves for liquefied gas service.",
     tint: "#F3EEFF",
     ranges: [
-      { title: "Hydrogen cylinder valves", brands: "Youngdo", text: "35 and 70 MPa valves for storage, vehicles and tube trailers, with thermal relief options.", pressure: "Up to 70 MPa", href: "/hydrogen-cryogenic/hydrogen", img: IMG.youngdoH2 },
+      { title: "Hydrogen cylinder valves", brands: "Youngdo", text: "350 and 700 bar (35 and 70 MPa) valves for storage, vehicles and tube trailers, with thermal relief options.", pressure: "Up to 700 bar (70 MPa)", href: "/hydrogen-cryogenic/hydrogen", img: IMG.youngdoH2 },
       { title: "LPG cylinder valves", brands: "Youngdo", text: "Cylinder, overfilling prevention (OPD) and piping valves.", pressure: "LPG service", href: "/hydrogen-cryogenic/lpg", img: IMG.youngdoLpg },
-      { title: "Industrial gas valves", brands: "Youngdo", text: "Tapered, unified, non-return, acetylene, chlorine and tube-trailer types.", pressure: "CGA V-1 by model", href: "/hydrogen-cryogenic/industrial-gas", img: IMG.youngdoGas },
+      { title: "Industrial gas valves", brands: "Youngdo", text: "Tapered, unified, non-return, acetylene, chlorine and tube-trailer types.", pressure: "CGA connections by model", href: "/hydrogen-cryogenic/industrial-gas", img: IMG.youngdoGas },
       { title: "All gas & cylinder valves", brands: "Youngdo", text: "Every Youngdo model in one grid. Filter by gas, category, series and approval.", pressure: "108 models", href: "/high-pressure/valves/gas-valves", img: IMG.youngdoH2 },
       { title: "Gas pressure regulators", brands: "Pietro Fiorentini", text: "Pressure regulators for natural gas networks, with hydrogen-ready versions on selected models.", pressure: "Hydrogen-ready options", href: "/instrumentation/gas-pressure-regulator", img: IMG.pfRegulator },
       { title: "Cryogenic butterfly valves", brands: "Value Valves", text: "Butt-welded double eccentric and triple offset designs, 2 to 36 inch, for LNG, LPG and petrochemical service.", pressure: "Cryogenic service", href: "/valves/industrial-valves/butterfly-valves/butt-welded-butterfly-valve", img: IMG.vvCryo },
-      { title: "Triple offset butterfly valves", brands: "Value Valves", text: "Cryogenic version to BS 6364 for LNG, liquid nitrogen and other low-temperature service.", pressure: "Down to −100 °C", href: "/valves/industrial-valves/butterfly-valves/triple-offset-butterfly-valve", img: IMG.vvTriple },
+      { title: "Triple offset butterfly valves", brands: "Value Valves", text: "Cryogenic version to BS 6364 for low-temperature service down to −100 °C. For LNG or liquid nitrogen, see the butt-welded cryogenic range (to −196 °C).", pressure: "Down to −100 °C", href: "/valves/industrial-valves/butterfly-valves/triple-offset-butterfly-valve", img: IMG.vvTriple },
       { title: "Anti-condensation butterfly valves", brands: "Value Valves", text: "VF-930 series with cryogenic options; stops condensation and icing on cold lines.", pressure: "Down to −100 °C", href: "/valves/industrial-valves/butterfly-valves/anti-condensation-butterfly-valve", img: IMG.vvAnti },
     ],
   },
 ];
 
 const STATS = [
-  { value: "150,000", unit: "psi", label: "Highest rated fittings (Hiflux)" },
-  { value: "70", unit: "MPa", label: "Hydrogen cylinder valves (Youngdo)" },
+  { value: "10,342", unit: "bar", label: "Highest rated fittings (150,000 psi, Hiflux)" },
+  { value: "700", unit: "bar", label: "Hydrogen cylinder valves (70 MPa, Youngdo)" },
   { value: "SS 316", unit: "", label: "Main body material" },
   { value: "3", unit: "brands", label: "Panam · Hiflux · Youngdo" },
 ];
 
 const MAX_PSI = 150000;
 const PRESSURE = [
-  { name: "Youngdo cylinder valves", note: "3–70 MPa (≈ 435–10,150 psi)", from: 435, to: 10150, color: "#B7A6F0" },
-  { name: "Panam valves & fittings", note: "10,000–60,000 psi", from: 10000, to: 60000, color: "#8FD47C" },
-  { name: "Hiflux tubing", note: "Up to 100,000 psi", from: 10000, to: 100000, color: "#F4C95D" },
-  { name: "Hiflux valves & fittings", note: "Up to 150,000 psi", from: 10000, to: 150000, color: "#7CB9F0" },
+  { name: "Youngdo cylinder valves", note: "30–700 bar (3–70 MPa)", from: 435, to: 10150, color: "#B7A6F0" },
+  { name: "Panam valves & fittings", note: "690–4,137 bar (10,000–60,000 psi)", from: 10000, to: 60000, color: "#8FD47C" },
+  { name: "Hiflux tubing", note: "Up to 6,895 bar (100,000 psi)", from: 10000, to: 100000, color: "#F4C95D" },
+  { name: "Hiflux valves & fittings", note: "Up to 10,342 bar (150,000 psi)", from: 10000, to: 150000, color: "#7CB9F0" },
 ];
 
 const SHOWCASE = [
-  { key: "valves", label: "Hydrogen valves", img: IMG.panamNeedle, title: "Hydrogen valves", text: "Needle, ball, check, air-operated and double block & bleed valves in SS 316, from 10,000 psi up to 100,000 psi, including H70 refuelling needle valves for hydrogen stations.", href: "/high-pressure/valves" },
-  { key: "fittings", label: "Hydrogen fittings", img: IMG.hifluxFitting, title: "Hydrogen fittings", text: "Cone & thread and pipe fittings, nipples, glands and collars. Metal-to-metal seals with no soft gasket, rated up to 150,000 psi.", href: "/high-pressure/fittings" },
-  { key: "tubing", label: "Hydrogen tubing", img: IMG.panamTubing, title: "Hydrogen tubing", text: "Seamless SS 316 high-pressure tube up to 100,000 psi, the coning and threading tools to prepare it, and supports to hold the line.", href: "/fittings-tubing/tubing/products?type=high-pressure" },
-  { key: "gas", label: "Gas & cryogenic", img: IMG.youngdoH2, title: "Gas & cryogenic", text: "Youngdo cylinder valves for hydrogen up to 70 MPa, LPG and industrial gases, plus cryogenic valves for liquefied gas service.", href: "/high-pressure/valves/gas-valves" },
+  { key: "valves", label: "Hydrogen valves", img: IMG.panamNeedle, title: "Hydrogen valves", text: "Needle, ball, check, air-operated and double block & bleed valves in SS 316, from 690 bar (10,000 psi) up to 6,895 bar (100,000 psi), including H70 refuelling needle valves for hydrogen stations.", href: "/high-pressure/valves" },
+  { key: "fittings", label: "Hydrogen fittings", img: IMG.hifluxFitting, title: "Hydrogen fittings", text: "Cone & thread and pipe fittings, nipples, glands and collars. Metal-to-metal seals with no soft gasket, rated up to 10,342 bar (150,000 psi).", href: "/high-pressure/fittings" },
+  { key: "tubing", label: "Hydrogen tubing", img: IMG.panamTubing, title: "Hydrogen tubing", text: "Seamless SS 316 high-pressure tube up to 6,895 bar (100,000 psi), the coning and threading tools to prepare it, and supports to hold the line.", href: "/fittings-tubing/tubing/products?type=high-pressure" },
+  { key: "gas", label: "Gas & cryogenic", img: IMG.youngdoH2, title: "Gas & cryogenic", text: "Youngdo cylinder valves for hydrogen up to 700 bar (70 MPa), LPG and industrial gases, plus cryogenic valves for liquefied gas service.", href: "/high-pressure/valves/gas-valves" },
 ];
 
 const CIRCLES = [
   ["SS 316", "Stainless body"],
   ["Cone & thread", "Metal-to-metal seal"],
-  ["Approved", "KGS · EC79 · R134 by model"],
+  ["Approved", "KGS · UN R134 (EC79 legacy) by model"],
   ["UK", "Support & delivery"],
 ];
 
 const BENEFITS = [
-  { icon: <HubOutlinedIcon />, title: "Rated up to 150,000 psi", text: "Hiflux fittings to 150,000 psi, Panam valves and fittings to 60,000 psi." },
-  { icon: <VerifiedOutlinedIcon />, title: "Made for hydrogen service", text: "316 stainless, cone & thread connections and H70 refuelling valves. Certificates on request." },
+  { icon: <HubOutlinedIcon />, title: "Rated up to 10,342 bar", text: "Hiflux fittings to 10,342 bar (150,000 psi), Panam valves and fittings to 4,137 bar (60,000 psi)." },
+  { icon: <VerifiedOutlinedIcon />, title: "Specified for hydrogen service – confirm per datasheet", text: "316 stainless, cone & thread connections and H70 refuelling valves. Suitability for hydrogen is confirmed model by model on the datasheet; certificates on request." },
   { icon: <Inventory2OutlinedIcon />, title: "The whole line on one order", text: "Valves, fittings, tubing, tooling and cylinder valves that work together." },
   { icon: <EngineeringOutlinedIcon />, title: "Help choosing the part", text: "Send pressure, media, connection and approvals, and we’ll match it." },
 ];
@@ -164,12 +165,12 @@ const BENEFITS = [
 const BLOG = { label: "Read: leak-tight threads for hydrogen fittings", href: "/news/instrumentation-fittings-hydrogen-leak-tight-threads" };
 
 const WHICH = [
-  { app: "Hydrogen cylinders, vehicles or tube trailers", pick: "Youngdo hydrogen cylinder valves, 35 or 70 MPa", href: "/hydrogen-cryogenic/hydrogen", img: IMG.youngdoH2 },
+  { app: "Hydrogen cylinders, vehicles or tube trailers", pick: "Youngdo hydrogen cylinder valves, 350 or 700 bar (35 or 70 MPa)", href: "/hydrogen-cryogenic/hydrogen", img: IMG.youngdoH2 },
   { app: "Hydrogen refuelling station pipework", pick: "High-pressure needle valves, including the H70 refuelling valve", href: "/high-pressure/valves/needle-valves", img: IMG.hifluxNeedle },
   { app: "Test rigs, labs and manifolds", pick: "Cone & thread fittings, tubing and needle valves", href: "/high-pressure/fittings", img: IMG.hifluxFitting },
-  { app: "Oil & gas, subsea and wellhead", pick: "Panam SS 316 high-pressure valves and fittings to 60,000 psi", href: "/high-pressure/valves", img: IMG.panamBall },
+  { app: "Oil & gas, subsea and wellhead", pick: "Panam SS 316 high-pressure valves and fittings to 4,137 bar (60,000 psi)", href: "/high-pressure/valves", img: IMG.panamBall },
   { app: "LPG or industrial gas cylinders", pick: "Youngdo gas and cylinder valves", href: "/high-pressure/valves/gas-valves", img: IMG.youngdoGas },
-  { app: "Hazardous-area hydrogen service", pick: "IECEx-certified Youngdo YEX-1100", href: "/hydrogen-cryogenic/hydrogen", img: IMG.youngdoH2 },
+  { app: "Hazardous-area hydrogen service", pick: "Youngdo YEX-1100 (IECEx; UKEX / ATEX marking and gas group to confirm on request)", href: "/hydrogen-cryogenic/hydrogen", img: IMG.youngdoH2 },
   { app: "LNG, liquid nitrogen or other liquefied gases", pick: "Value Valves cryogenic butterfly valves", href: "/valves/industrial-valves/butterfly-valves/butt-welded-butterfly-valve", img: IMG.vvCryo },
 ];
 
@@ -184,21 +185,22 @@ const CHECKS = [
 const CERTS = [
   ["KGS", "Korea Gas Safety Corporation approval. DRV and YHT hydrogen cylinder valves are built to KS B 6214 / KGS AA311.", "Youngdo; selected Hiflux"],
   ["KC", "Korean product certification mark.", "Selected Hiflux"],
-  ["EC79", "EU type-approval for hydrogen vehicle components, Regulation (EC) No 79/2009.", "Selected Youngdo"],
-  ["R134", "UN ECE regulation on hydrogen and fuel cell vehicles and their storage parts.", "Selected Youngdo"],
-  ["CGA V-1", "Compressed Gas Association standard for cylinder valve connections.", "Youngdo gas valves"],
+  ["UN R134", "UN Regulation No. 134 on hydrogen and fuel cell vehicles and their storage parts. In the EU it applies under Regulation (EU) 2019/2144, which replaced EC79 from July 2022.", "Selected Youngdo"],
+  ["EC79", "Regulation (EC) No 79/2009, the earlier EU type-approval for hydrogen vehicle components, repealed from July 2022. Shown for legacy approvals only.", "Selected Youngdo"],
+  ["CGA V-1", "Compressed Gas Association standard for cylinder valve connections. It is a connection standard, not an approval.", "Youngdo gas valves"],
   ["KHK", "Japanese High Pressure Gas Safety Institute approval.", "Selected Youngdo"],
-  ["IECEx", "Certification for equipment in explosive atmospheres (IEC 60079).", "Youngdo YEX-1100"],
+  ["IECEx", "International certification scheme for equipment in explosive atmospheres (IEC 60079). It is not a legal mark in the UK or EU, where UKEX or ATEX marking applies; UKEX / ATEX marking and gas group (e.g. IIC) to confirm on request.", "Youngdo YEX-1100"],
 ];
 
-const FAQ_ICONS = [SpeedOutlinedIcon, ShowChartOutlinedIcon, VerifiedOutlinedIcon, MenuBookOutlinedIcon, BuildOutlinedIcon, DescriptionOutlinedIcon];
+const FAQ_ICONS = [SpeedOutlinedIcon, ShowChartOutlinedIcon, VerifiedOutlinedIcon, MenuBookOutlinedIcon, BuildOutlinedIcon, GavelOutlinedIcon, DescriptionOutlinedIcon];
 
 export const HUB_FAQ = [
-  { q: "What pressure are hydrogen cylinder valves rated to?", a: "Our Youngdo hydrogen cylinder valves cover 3 MPa to 70 MPa. The 70 MPa (700 bar) and 35 MPa (350 bar) classes are the most common for vehicle and storage use." },
-  { q: "What is the highest pressure you supply?", a: "Hiflux high-pressure fittings are rated up to 150,000 psi and Hiflux tubes up to 100,000 psi. Panam SS 316 high-pressure valves and fittings run from 10,000 to 60,000 psi. Ratings vary by part, so check each product table." },
-  { q: "Which approval do I need for a hydrogen vehicle cylinder valve?", a: "It depends on where the vehicle is approved. UN ECE R134 and EC79 cover hydrogen vehicle components, and KGS covers Korean gas safety. Tell us the market and we’ll confirm which models qualify." },
+  { q: "What pressure are hydrogen cylinder valves rated to?", a: "Our Youngdo hydrogen cylinder valves cover 30 to 700 bar (3 to 70 MPa). The 70 MPa (700 bar) and 35 MPa (350 bar) classes are the most common for vehicle and storage use." },
+  { q: "What is the highest pressure you supply?", a: "Hiflux high-pressure fittings are rated up to 10,342 bar (150,000 psi) and Hiflux tubes up to 6,895 bar (100,000 psi). Panam SS 316 high-pressure valves and fittings run from 690 to 4,137 bar (10,000 to 60,000 psi). Ratings vary by part, so check each product table." },
+  { q: "Which approval do I need for a hydrogen vehicle cylinder valve?", a: "It depends on where the vehicle is approved. UN R134 (EC79 for legacy approvals) covers hydrogen vehicle components, and KGS covers Korean gas safety. Tell us the market and we’ll confirm which models qualify." },
   { q: "What is KGS AA311?", a: "It is the Korean gas safety standard, together with KS B 6214, that our DRV and YHT hydrogen cylinder valves are built to." },
   { q: "Can I use standard stainless fittings for hydrogen?", a: "Not automatically. Check the pressure rating, material grade and connection type for hydrogen service. Cone-and-thread fittings are the usual choice at very high pressure." },
+  { q: "Can these parts be used on a UK or EU system?", a: "That depends on the product and its use, and the conformity route is confirmed per model, not assumed. As a guide: valves and fittings on pressure systems fall under PE(S)R 2016 in Great Britain (UKCA) or the PED in the EU (CE); small high-pressure parts are often sound engineering practice under PED Article 4(3); and valves on transportable gas cylinders need TPED (π) conformity or the GB equivalent. Korean marks such as KGS or KC are not UK or EU conformity. Tell us the application and we’ll confirm what each model carries." },
   { q: "Do you supply certificates with the order?", a: "Yes. Ask for the relevant approval certificate or material certificate when you request a quote." },
 ];
 
@@ -237,6 +239,7 @@ export function BrandBadge({ brands }: { brands: string }) {
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
+  { id: "cone-thread-valves", label: "Cone & thread valves" },
   { id: "families", label: "Families" },
   { id: "ranges", label: "All products" },
   { id: "why", label: "Why Valvenok" },
@@ -383,13 +386,16 @@ function Hero() {
           <Box component="h1" sx={{ m: 0, mb: 2.5, fontSize: { xs: "2.4rem", sm: "3rem", md: "3.9rem" }, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.04, color: T.ink }}>
             <Words text="Hydrogen &" />
             <Words text="High Pressure" start={250} sx={gradientText} />
+            <Box component="span" sx={{ display: "block", mt: 1, fontSize: "0.5em", letterSpacing: "-0.02em", color: T.ink }}>
+              <Words text="Valves, Fittings & Tubing" start={500} />
+            </Box>
           </Box>
           <Lead>
-            Valves, fittings, tubing and cylinder valves for hydrogen and other high-pressure gas service, from 3 MPa cylinder connections up to 150,000 psi test systems. Three specialist ranges, Panam, Hiflux and Youngdo, under one roof.
+            Valves, fittings, tubing and cylinder valves for hydrogen and other high-pressure gas service, from 30 bar (3 MPa) cylinder connections up to 10,342 bar (150,000 psi) test systems. Three specialist ranges, Panam, Hiflux and Youngdo, under one roof.
           </Lead>
           {/* one swipeable row on phones */}
           <Box sx={{ display: "flex", flexWrap: { xs: "nowrap", md: "wrap" }, gap: 1, mt: { xs: 2.5, md: 3 }, overflowX: { xs: "auto", md: "visible" }, mx: { xs: -2, md: 0 }, px: { xs: 2, md: 0 }, scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
-            {["#hydrogen", "#cone-and-thread", "#SS316", "#70MPa", "#cylinder-valves", "#cryogenic"].map((t) => (
+            {["#hydrogen", "#cone-and-thread", "#SS316", "#700bar", "#cylinder-valves", "#cryogenic"].map((t) => (
               <Box key={t} component="span" sx={{ flexShrink: 0, px: 1.5, py: 0.5, borderRadius: 999, fontSize: "0.8rem", fontWeight: 600, color: T.greenDark, bgcolor: "rgba(255,255,255,0.75)", border: "1px solid #D6EDCE" }}>
                 {t}
               </Box>
@@ -665,7 +671,7 @@ function Intro() {
             <Box component="span" sx={gradientText}>Small molecules,</Box> big pressures
           </H2>
           <Lead>
-            Hydrogen is the smallest molecule there is, so it leaks where other gases don’t, and at high pressure it can weaken some metals. High-pressure systems answer this with SS 316 parts and the cone & thread connection: the gland nut pushes the coned tube end into a conical seat, so the seal is metal on metal, with no soft gasket to wear or leak. Valvenok supplies <Box component="strong" sx={{ color: T.ink }}>valves, fittings, tubing and cylinder valves</Box> built this way.
+            Hydrogen is the lightest gas and a very small molecule, so it leaks where other gases don’t, and at high pressure it can weaken some metals. High-pressure systems answer this with SS 316 parts and the cone & thread connection: the gland nut pushes the coned tube end into a conical seat, so the seal is metal on metal, with no soft gasket to wear or leak. Valvenok supplies <Box component="strong" sx={{ color: T.ink }}>valves, fittings, tubing and cylinder valves</Box> built this way.
           </Lead>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, mt: 3.5 }}>
             <Box component={Link} href={BLOG.href} sx={{ ...pillBtn(false), py: 1.1 }}>
@@ -673,6 +679,40 @@ function Intro() {
             </Box>
           </Box>
         </Reveal>
+      </Box>
+    </Box>
+  );
+}
+
+/** Hydrogen cone & thread valves: what the connection is and which ranges use it (facts from the product tables) */
+const CT_VALVES = [
+  { title: "Needle valves", brands: "Panam · Hiflux", text: "Panam HP2 needle valves with MP cone & thread female ends, 1,379 bar (20,000 psi). Hiflux H70 refuelling needle valves (HRS series) with 9/16\" and 3/4\" MP cone & thread ends, rated 700 bar (70 MPa).", href: "/high-pressure/valves/needle-valves" },
+  { title: "Ball valves", brands: "Panam", text: "Panam HP2 2-way and 3-way ball valves with MP cone & thread female ends, 1/4\" to 3/4\", 1,034–1,379 bar (15,000–20,000 psi).", href: "/high-pressure/valves/ball-valves" },
+  { title: "Check valves", brands: "Hiflux", text: "Ball-seal and O-ring-seal check valves with cone & thread connections, 690–6,895 bar (10,000–100,000 psi).", href: "/high-pressure/valves/check-valves" },
+  { title: "Air operated valves", brands: "Hiflux", text: "Normally open or normally closed valves with cone & thread connections for remote shut-off, 690–4,137 bar (10,000–60,000 psi).", href: "/high-pressure/valves/aov" },
+  { title: "Double block & bleed", brands: "Panam", text: "Ball-needle-ball and needle-needle valves with MP cone & thread female or NPT female ends, 1,034–1,379 bar (15,000–20,000 psi).", href: "/high-pressure/valves/dbb-valves" },
+];
+
+function ConeThreadValves() {
+  return (
+    <Box component="section" id="cone-thread-valves" aria-labelledby="h2-ctv" sx={{ scrollMarginTop: 190, py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
+      <Box sx={wrap}>
+        <Box sx={{ mb: 4 }}>
+          <Kicker>Hydrogen cone & thread valves</Kicker>
+          <H2 id="h2-ctv">Cone & thread valves for hydrogen and high pressure</H2>
+          <Lead>
+            On a cone & thread valve the tube end is coned and threaded, and a gland nut pushes it into a conical seat in the valve body. Pick the valve by pressure class first (MP or HP), then match the tube size and the cone & thread standard across the valve, fittings and tube. Suitability for hydrogen is confirmed per model on the datasheet.
+          </Lead>
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(3, 1fr)" }, gap: 2 }}>
+          {CT_VALVES.map((v) => (
+            <Box key={v.title} component={Link} href={v.href} sx={{ display: "block", textDecoration: "none", p: 2.5, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}`, transition: "all .2s", "&:hover": { borderColor: T.greenDark, transform: "translateY(-2px)" } }}>
+              <Box component="p" sx={{ m: 0, mb: 0.5, fontSize: "0.75rem", fontWeight: 700, color: T.muted }}>{v.brands}</Box>
+              <Box component="h3" sx={{ m: 0, mb: 1, fontSize: "1.1rem", fontWeight: 800, color: T.ink }}>{v.title}</Box>
+              <Box component="p" sx={{ m: 0, fontSize: "0.9rem", lineHeight: 1.6, color: T.body }}>{v.text}</Box>
+            </Box>
+          ))}
+        </Box>
       </Box>
     </Box>
   );
@@ -745,7 +785,7 @@ function PressureChart() {
   return (
     <Box ref={ref} sx={{ p: { xs: 2.5, md: 4 }, borderRadius: "24px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
       <Box component="h3" sx={{ m: 0, mb: 0.5, fontSize: "1.05rem", fontWeight: 800, color: T.ink }}>Pressure range at a glance</Box>
-      <Box component="p" sx={{ m: 0, mb: 3, fontSize: "0.85rem", color: T.muted }}>Maximum ratings by range, 0 to 150,000 psi. Ratings vary by part.</Box>
+      <Box component="p" sx={{ m: 0, mb: 3, fontSize: "0.85rem", color: T.muted }}>Maximum ratings by range, 0 to 10,342 bar (150,000 psi). Ratings vary by part.</Box>
       <Box sx={{ display: "grid", gap: 2.25 }}>
         {PRESSURE.map((p, i) => (
           <Box key={p.name}>
@@ -761,9 +801,9 @@ function PressureChart() {
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", mt: 1.5, fontSize: "0.72rem", color: T.muted }}>
         <span>0</span>
-        <span>50,000</span>
-        <span>100,000</span>
-        <span>150,000 psi</span>
+        <span>3,447</span>
+        <span>6,895</span>
+        <span>10,342 bar</span>
       </Box>
     </Box>
   );
@@ -1088,6 +1128,12 @@ function Certs() {
           <H2 id="h2-certs">Certifications explained</H2>
           <Lead>Certification varies by model, so check the product table for each part.</Lead>
         </Box>
+        <Box sx={{ mb: 3, p: { xs: 2.25, md: 3 }, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
+          <Box component="h3" sx={{ m: 0, mb: 1, fontSize: "1.05rem", fontWeight: 800, color: T.ink }}>Using these parts in the UK or EU</Box>
+          <Box component="p" sx={{ m: 0, fontSize: "0.93rem", lineHeight: 1.65, color: T.body }}>
+            The marks below are Korean, Japanese, vehicle and US approvals. For a UK or EU installation, the usual routes are: PE(S)R 2016 (UKCA) or the PED (CE) for valves and fittings on pressure systems; sound engineering practice under PED Article 4(3) for many small high-pressure parts; and TPED (π) or the GB equivalent for valves on transportable gas cylinders. This is a guide, not a statement of conformity: tell us the application and we’ll confirm what each model carries.
+          </Box>
+        </Box>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }, gap: 2 }}>
           {CERTS.map(([code, what, where], i) => (
             <Reveal key={code} delay={(i % 4) * 70}>
@@ -1108,9 +1154,9 @@ function Brands() {
   const panam = groupSite("Panam Valves");
   const hiflux = groupSite("Hiflux UK");
   const list = [
-    { name: "Panam", logo: panam.logo, text: "SS 316 high-pressure needle, ball and DBB valves, manifolds, cone & thread and pipe fittings, 10,000–60,000 psi.", links: [{ label: "Panam needle valves", href: "/high-pressure/valves/needle-valves/products?brand=Panam" }, { label: "Panam fittings", href: "/high-pressure/fittings/products?brand=Panam" }], site: panam },
-    { name: "Hiflux", logo: hiflux.logo, text: "STS 316 valves, fittings and tubing for the highest pressures, up to 150,000 psi, plus tooling and tube supports.", links: [{ label: "About Hiflux", href: "/brands/hiflux" }, { label: "Hiflux valves", href: "/high-pressure/valves" }, { label: "Hiflux fittings", href: "/hydrogen-cryogenic/fittings" }, { label: "Hiflux tubing", href: "/hydrogen-cryogenic/tube" }], site: hiflux },
-    { name: "Youngdo", logo: IMG.youngdoLogo, text: "Hydrogen, LPG and industrial gas cylinder valves to 70 MPa, with KGS, EC79, R134 and CGA approved models.", links: [{ label: "About Youngdo", href: "/brands/youngdo" }, { label: "All gas & cylinder valves", href: "/high-pressure/valves/gas-valves" }, { label: "Hydrogen cylinder valves", href: "/hydrogen-cryogenic/hydrogen" }] },
+    { name: "Panam", logo: panam.logo, text: "SS 316 high-pressure needle, ball and DBB valves, manifolds, cone & thread and pipe fittings, 690–4,137 bar (10,000–60,000 psi).", links: [{ label: "Panam needle valves", href: "/high-pressure/valves/needle-valves/products?brand=Panam" }, { label: "Panam fittings", href: "/high-pressure/fittings/products?brand=Panam" }], site: panam },
+    { name: "Hiflux", logo: hiflux.logo, text: "STS 316 valves, fittings and tubing for the highest pressures, up to 10,342 bar (150,000 psi), plus tooling and tube supports.", links: [{ label: "About Hiflux", href: "/brands/hiflux" }, { label: "Hiflux valves", href: "/high-pressure/valves" }, { label: "Hiflux fittings", href: "/hydrogen-cryogenic/fittings" }, { label: "Hiflux tubing", href: "/hydrogen-cryogenic/tube" }], site: hiflux },
+    { name: "Youngdo", logo: IMG.youngdoLogo, text: "Hydrogen, LPG and industrial gas cylinder valves to 700 bar (70 MPa), with KGS and UN R134 (EC79 for legacy approvals) models and CGA connections.", links: [{ label: "About Youngdo", href: "/brands/youngdo" }, { label: "All gas & cylinder valves", href: "/high-pressure/valves/gas-valves" }, { label: "Hydrogen cylinder valves", href: "/hydrogen-cryogenic/hydrogen" }] },
   ];
   return (
     <Box component="section" id="brands" aria-labelledby="h2-brands" sx={{ scrollMarginTop: 190, py: { xs: 8, md: 11 } }}>
@@ -1224,6 +1270,7 @@ export default function HydrogenHub() {
       <Stats />
       <SectionNav />
       <Intro />
+      <ConeThreadValves />
       <Showcase />
       <Ranges />
       <Why />

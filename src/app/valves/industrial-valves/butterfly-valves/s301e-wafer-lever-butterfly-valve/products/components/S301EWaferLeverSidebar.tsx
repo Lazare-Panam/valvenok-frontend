@@ -83,7 +83,7 @@ export function S301EWaferLeverSidebar({ filters, setFilters, availableCounts, a
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="caption" fontWeight={900} letterSpacing={1} color="text.secondary">FILTER</Typography>
         {activeCount > 0 && (
-          <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: BRAND_GREEN }}
+          <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: "primary.dark" }}
             onClick={() => setFilters(EMPTY_S301E_WAFER_LEVER_FILTERS)}>Clear all</Typography>
         )}
       </Stack>

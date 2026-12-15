@@ -285,7 +285,7 @@ export default function VSIPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Why We Partnered with VSI
@@ -355,7 +355,7 @@ export default function VSIPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             The Problem the Atlas Was Built to Solve
@@ -386,7 +386,7 @@ export default function VSIPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             How the Atlas Is Different
@@ -411,7 +411,7 @@ export default function VSIPartnershipPage() {
             <Typography
               variant="overline"
               sx={{
-                color: "primary.main",
+                color: "primary.dark",
                 fontFamily: DISPLAY_FONT,
                 fontWeight: 800,
                 letterSpacing: "0.3em",
@@ -457,7 +457,7 @@ export default function VSIPartnershipPage() {
                         fontFamily: DISPLAY_FONT,
                         fontWeight: 900,
                         fontSize: "2.2rem",
-                        color: "primary.main",
+                        color: "text.primary",
                         lineHeight: 1,
                       }}
                     >
@@ -490,7 +490,7 @@ export default function VSIPartnershipPage() {
               mb: 1,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             From Constant Failure to Predictable Performance
@@ -558,7 +558,7 @@ export default function VSIPartnershipPage() {
                   <Box sx={{ p: 2 }}>
                     <Typography
                       sx={{
-                        color: "primary.main",
+                        color: "text.primary",
                         fontWeight: 700,
                         fontSize: "0.9rem",
                       }}
@@ -581,7 +581,7 @@ export default function VSIPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             A Model for the Full Range of Severe Service
@@ -600,7 +600,7 @@ export default function VSIPartnershipPage() {
                       fontFamily: DISPLAY_FONT,
                       fontWeight: 900,
                       fontSize: "1.4rem",
-                      color: "primary.main",
+                      color: "text.primary",
                     }}
                   >
                     {m.name}
@@ -624,7 +624,7 @@ export default function VSIPartnershipPage() {
                       </Typography>
                       <Typography
                         variant="body2"
-                        sx={{ fontWeight: 700, color: "primary.main" }}
+                        sx={{ fontWeight: 700, color: "text.primary" }}
                       >
                         Cv {m.cv}
                       </Typography>
@@ -637,7 +637,7 @@ export default function VSIPartnershipPage() {
                       </Typography>
                       <Typography
                         variant="body2"
-                        sx={{ fontWeight: 700, color: "primary.main" }}
+                        sx={{ fontWeight: 700, color: "text.primary" }}
                       >
                         {m.rangeability}
                       </Typography>
@@ -658,7 +658,7 @@ export default function VSIPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Where It Makes the Biggest Difference
@@ -739,7 +739,7 @@ export default function VSIPartnershipPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             What This Means for You

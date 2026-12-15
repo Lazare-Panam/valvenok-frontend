@@ -9,6 +9,12 @@ import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
 import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
 import ContactSupportIcon from "@mui/icons-material/ContactSupport";
 import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import { ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
@@ -17,6 +23,8 @@ import { GroupSiteLinks, groupSitesIn } from "@/src/app/Common/GroupVisitLinks";
 const HIFLUX_LOGO =
   "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png";
 const ACCENT = "#61D649";
+const TUBE_IMAGE =
+  "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/tube.png";
 
 const HIFLUX_PRODUCT: ProductForRFQ = {
   id: "hiflux-high-pressure-tubing",
@@ -25,111 +33,104 @@ const HIFLUX_PRODUCT: ProductForRFQ = {
   category: "High Pressure Tubing & Tooling",
   categoryId: "high-pressure-tubing",
   subCategory: "Tubes, Nipples, Tooling Sets, Tube Supports",
-  thumbnail:
-    "https://pblol2.blob.core.windows.net/hiflux/updated%20images/lok/hiflux_tube.png",
+  thumbnail: TUBE_IMAGE,
   description:
-    "Hiflux high pressure tubes and nipples rated up to 100,000 psi, with tooling sets and tube supports for cone and thread high-pressure systems. Certification varies by product.",
+    "Hiflux 316 stainless steel high pressure tube, 1/8\" to 1\" OD, rated 793 to 6,895 bar (11,500 to 100,000 psi), with coned and threaded nipples, tooling sets and tube supports. Certification varies by product.",
   keySpecs: [
-    { label: "Max Pressure", value: "~100,000 psi" },
-    { label: "Certifications", value: "Varies by product" },
+    { label: "Max Pressure", value: "6,895 bar (100,000 psi)" },
+    { label: "Tube Sizes", value: "1/8\" to 1\" OD" },
     { label: "Types", value: "Tube, Nipple, Tooling Set, Tube Support" },
     { label: "System", value: "Cone & thread high pressure" },
   ],
-  variantInfo: { count: 18, sizeRange: "20,000–100,000 psi" },
+  variantInfo: { count: 99, sizeRange: "1/8\" to 1\" OD" },
 };
 
+// Figures from Hiflux UK (hiflux.uk.com/products/high-pressure-tubing, read 15 Dec 2026),
+// which takes them from the HIFLUX catalogue. One data source for both sites.
 const TECH_SPECS = [
-  {
-    label: "Max Working Pressure",
-    value: "~100,000 psi (Ultra High Pressure Tube)",
-  },
-  { label: "Tube Range", value: "~20,000 – 100,000 psi" },
-  { label: "Nipple Range", value: "~20,000 – 100,000 psi" },
-  {
-    label: "Tube Sizes",
-    value: "Medium, High (30,000 / 60,000), Ultra High (100,000 psi)",
-  },
+  { label: "Tube Rating", value: "793 – 6,895 bar (11,500 – 100,000 psi)" },
+  { label: "Nipple Rating", value: "1,379 – 4,137 bar (20,000 – 60,000 psi)" },
+  { label: "Tube Sizes (OD)", value: "1/8\" to 1\" tube; nipples 1/4\" to 9/16\"" },
+  { label: "Material", value: "Cold-worked 316 stainless steel" },
+  { label: "Tube Lengths", value: "3, 4 or 6 m plain tube; nipples 2.75\" to 12\"" },
   {
     label: "Tooling Sets",
-    value: "Coning, Threading, Reseating, Spare Cutter, Spare Collet",
+    value: "Coning, threading and reseating tools, HSS dies, spare cutters and collets, guide bushings",
   },
-  { label: "Threading Dies", value: "HSS Ground Threading Tool Dies" },
-  { label: "Guide Busing", value: "Threading Tool Guide Busing" },
-  { label: "Tube Supports", value: "1 Line, 2 Line, 3 Line" },
+  { label: "Tube Supports", value: "1, 2 and 3 line; 316 stainless steel with polymer insert" },
+  { label: "Range", value: "99 models: 17 tube, 66 nipples, 6 tooling, 10 supports" },
   {
     label: "Certifications",
-    value: "Certification varies by product; certificates on request",
+    value: "Manufacturer ISO 9001; product certificates on request",
   },
-  { label: "Total Products", value: "18 Products across 4 categories" },
+];
+
+// Pressure classes for tube, in bar first.
+const PRESSURE_CLASSES = [
+  { name: "Medium pressure", bar: "1,379 bar", psi: "20,000 psi" },
+  { name: "High pressure", bar: "2,068 bar", psi: "30,000 psi" },
+  { name: "High pressure", bar: "4,137 bar", psi: "60,000 psi" },
+  { name: "Ultra high pressure", bar: "6,895 bar", psi: "100,000 psi" },
+];
+
+// OD × ID and minimum bend radius, HIFLUX catalogue (as shown on Hiflux UK).
+const TUBE_TABLE = [
+  { tube: '1/4"', odId: "6.35 × 2.77 mm", rating: "1,379 bar (20,000 psi)", radius: '1.25" (31.8 mm)' },
+  { tube: '3/8"', odId: "9.53 × 5.16 mm", rating: "1,379 bar (20,000 psi)", radius: '1.75" (44.5 mm)' },
+  { tube: '9/16"', odId: "14.29 × 7.92 mm", rating: "1,379 bar (20,000 psi)", radius: '2.63" (66.8 mm)' },
+  { tube: '3/4"', odId: "19.05 × 11.13 mm", rating: "1,379 bar (20,000 psi)", radius: '3.50" (88.9 mm)' },
+  { tube: '1"', odId: "25.4 × 14.27 mm", rating: "1,379 bar (20,000 psi)", radius: '4.63" (117.6 mm)' },
+  { tube: '1"', odId: "25.4 × 11.13 mm", rating: "2,068 bar (30,000 psi)", radius: '4.63" (117.6 mm)' },
+  { tube: '1/4"', odId: "6.35 × 2.11 mm", rating: "4,137 bar (60,000 psi)", radius: '1.25" (31.8 mm)' },
+  { tube: '3/8"', odId: "9.53 × 3.18 mm", rating: "4,137 bar (60,000 psi)", radius: '1.75" (44.5 mm)' },
+  { tube: '9/16"', odId: "14.29 × 4.78 mm", rating: "4,137 bar (60,000 psi)", radius: '2.63" (66.8 mm)' },
+];
+
+// Ports that share a thread but belong to different pressure classes (HIFLUX port table).
+const SHARED_THREADS = [
+  { thread: '9/16"-18 UNF', ports: 'H2006 (3/8" tube, 1,379 bar) · H6004 (1/4" tube, 4,137 bar) · H10004 (1/4" tube, 6,895 bar)' },
+  { thread: '1-1/8"-12 UNF', ports: 'H6009 (9/16" tube, 4,137 bar) · H10009 (9/16" tube, 6,895 bar)' },
+  { thread: '13/16"-16 UN', ports: 'H1008 (1/2" tube, 690 bar) · H2009 (9/16" tube, 1,379 bar)' },
+  { thread: '1-3/8"-12 UNF', ports: 'H2016 (1" tube, 1,379 bar) · H3016 (1" tube, 2,068 bar)' },
 ];
 
 const FEATURES = [
   {
     letter: "A",
-    title: "Ultra High Pressure Tubes",
-    body: "Tubes rated to 100,000 psi for the most demanding research, test and industrial high pressure systems.",
+    title: "Tube or Nipple?",
+    body: "Plain tube comes in 3, 4 or 6 m lengths and is coned and threaded on site with a tooling set. Nipples arrive coned and threaded at both ends in the length you order. New to cone and thread? Start with nipples.",
   },
   {
     letter: "B",
-    title: "Nipple Range",
-    body: "High pressure nipples from 20,000 to 100,000 psi for reliable inline connections in high pressure lines.",
+    title: "Match by Port Code, Not Thread",
+    body: "Some ports share a thread across pressure classes (e.g. 9/16\"-18 UNF on H2006, H6004 and H10004). A part that screws in is not proof it is rated for the line: order by port code, which is in every part number.",
   },
   {
     letter: "C",
-    title: "Coning Tool",
-    body: "Precision coning tool for forming tube cone ends that ensure leak-free high pressure connections every time.",
+    title: "Respect the Bend Radius",
+    body: "Bend tube to at least the minimum radius in the table above, measured to the tube centre line. Tighter bends work-harden the tube; where the route will not allow it, use a fitting.",
   },
   {
     letter: "D",
-    title: "Threading Tool",
-    body: "High pressure threading tool for accurate thread preparation on tube ends prior to fitting assembly.",
+    title: "Coning & Threading Tools",
+    body: "Coning and threading tool sets for 1/4\" to 9/16\" tube at 1,379 and 4,137 bar (20,000 and 60,000 psi), with HSS dies, guide bushings, spare cutters and collets.",
   },
   {
     letter: "E",
     title: "Reseating Tool",
-    body: "Reseating tool for restoring damaged tube and fitting seats in the field without replacing components.",
+    body: "Restores a damaged cone seat in a fitting or valve body on site, so the part can be reused instead of replaced.",
   },
   {
     letter: "F",
-    title: "HSS Threading Dies",
-    body: "HSS ground threading tool dies for precision high pressure tube threading with long service life.",
-  },
-  {
-    letter: "G",
-    title: "Spare Cutters & Collets",
-    body: "Replacement cutters and collets available to keep high pressure tooling sets in service on site.",
-  },
-  {
-    letter: "H",
-    title: "Guide Busing",
-    body: "Threading tool guide busing ensures accurate alignment during tube end threading for consistent results.",
-  },
-  {
-    letter: "I",
     title: "1, 2 & 3 Line Tube Supports",
-    body: "Tube support clamps for 1, 2 and 3 line configurations — securing high pressure tube runs to structures and equipment.",
-  },
-  {
-    letter: "J",
-    title: "Tube or Nipple",
-    body: "Plain tube is coned and threaded on site with a tooling set; nipples are supplied pre-coned and threaded to the length you specify.",
-  },
-  {
-    letter: "K",
-    title: "Certificates on Request",
-    body: "Certification varies by product. Ask us for the documentation available for the specific tube, nipple or support you need.",
-  },
-  {
-    letter: "L",
-    title: "18 Product Range",
-    body: "Comprehensive catalogue of tubes, nipples, tooling and supports covering all high pressure tubing installation needs.",
+    body: "316 stainless steel clamps with a polymer insert hold one, two or three runs of 1/4\" to 9/16\" tube to the frame and cut vibration at the joints.",
   },
 ];
 
 const CERTIFICATIONS = [
-  "100,000 psi Max",
+  "Up to 6,895 bar (100,000 psi)",
   "Cone & Thread",
-  "18 Products",
+  "1/8\" to 1\" OD",
 ];
 
 export default function HifluxTubingPage() {
@@ -160,7 +161,7 @@ export default function HifluxTubingPage() {
               >
                 <Box
                   component="img"
-                  src="https://pblol2.blob.core.windows.net/hiflux/updated%20images/lok/hiflux_tube.png"
+                  src={TUBE_IMAGE}
                   alt="Hiflux High Pressure Tubing"
                   sx={{
                     width: "100%",
@@ -195,7 +196,7 @@ export default function HifluxTubingPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: ACCENT,
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                   display: "block",
@@ -221,12 +222,12 @@ export default function HifluxTubingPage() {
                 variant="body1"
                 sx={{ color: "text.secondary", mb: 3, lineHeight: 1.8 }}
               >
-                Hiflux manufactures a comprehensive range of high pressure tubes
-                and nipples rated up to 100,000 psi, paired with a full tooling
-                set range — coning, threading, reseating tools, HSS dies, spare
-                cutters and collets — and 1, 2 and 3 line tube supports.
-                Certification varies by product; certificates are available on
-                request.
+                Hiflux cold-worked 316 stainless steel tube from 1/8&quot; to 1&quot; OD,
+                rated 793 to 6,895 bar (11,500 to 100,000 psi), and coned and
+                threaded nipples from 1,379 to 4,137 bar (20,000 to 60,000 psi).
+                Add coning, threading and reseating tools to prepare tube ends on
+                site, and 1, 2 and 3 line supports to hold the runs. 99 models
+                across 4 types; certificates on request.
               </Typography>
               <GroupSiteLinks variant="inline" sites={groupSitesIn("Hiflux")} />
 
@@ -255,9 +256,9 @@ export default function HifluxTubingPage() {
                 }}
               >
                 {[
-                  { label: "Max Pressure", value: "100,000 psi" },
-                  { label: "Products", value: "18 Items" },
-                  { label: "Certifications", value: "Varies by product" },
+                  { label: "Max Pressure", value: "6,895 bar (100,000 psi)" },
+                  { label: "Range", value: "99 models, 4 types" },
+                  { label: "Tube Sizes", value: '1/8" to 1" OD' },
                   { label: "System", value: "Cone & thread" },
                 ].map(({ label, value }) => (
                   <Box key={label}>
@@ -329,7 +330,7 @@ export default function HifluxTubingPage() {
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
         <Container maxWidth="lg">
-          <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 6 }}>
             Technical Specifications
           </Typography>
           <Grid container spacing={2}>
@@ -363,8 +364,90 @@ export default function HifluxTubingPage() {
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
         <Container maxWidth="lg">
-          <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
-            Key Features
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
+            Pressure Classes
+          </Typography>
+          <Typography variant="body1" sx={{ color: "text.secondary", mb: 4, maxWidth: 760 }}>
+            Tube and nipples are made for one pressure class. Use tube, fittings
+            and valves of the same class.
+          </Typography>
+          <Grid container spacing={2} sx={{ mb: 8 }}>
+            {PRESSURE_CLASSES.map((c) => (
+              <Grid size={{ xs: 6, md: 3 }} key={c.bar}>
+                <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: "100%" }}>
+                  <Typography variant="caption" sx={{ color: "text.secondary", letterSpacing: 1 }}>
+                    {c.name}
+                  </Typography>
+                  <Typography variant="h6" sx={{ fontWeight: 800 }}>{c.bar}</Typography>
+                  <Typography variant="body2" sx={{ color: "text.secondary" }}>({c.psi})</Typography>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
+
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
+            Tube Sizes: OD × ID and Minimum Bend Radius
+          </Typography>
+          <Typography variant="body1" sx={{ color: "text.secondary", mb: 3, maxWidth: 760 }}>
+            Bend radius is measured to the centre line of the tube. Dimensions from
+            the HIFLUX catalogue, for reference.
+          </Typography>
+          <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2, mb: 8 }}>
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  {["Tube", "OD × ID", "Rating", "Min. Bend Radius"].map((h) => (
+                    <TableCell key={h} sx={{ fontWeight: 700 }}>{h}</TableCell>
+                  ))}
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {TUBE_TABLE.map((r) => (
+                  <TableRow key={r.tube + r.odId}>
+                    <TableCell sx={{ fontWeight: 700 }}>{r.tube}</TableCell>
+                    <TableCell>{r.odId}</TableCell>
+                    <TableCell>{r.rating}</TableCell>
+                    <TableCell>{r.radius}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
+            Same Thread, Different Pressure Class
+          </Typography>
+          <Typography variant="body1" sx={{ color: "text.secondary", mb: 3, maxWidth: 760 }}>
+            These ports share a thread but are rated differently. Order by port
+            code, not by thread.
+          </Typography>
+          <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  <TableCell sx={{ fontWeight: 700 }}>Thread</TableCell>
+                  <TableCell sx={{ fontWeight: 700 }}>Port codes using it</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {SHARED_THREADS.map((r) => (
+                  <TableRow key={r.thread}>
+                    <TableCell sx={{ fontWeight: 700, whiteSpace: "nowrap" }}>{r.thread}</TableCell>
+                    <TableCell>{r.ports}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Container>
+      </Box>
+
+      <Divider />
+
+      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
+        <Container maxWidth="lg">
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 6 }}>
+            Buying Notes
           </Typography>
           <Grid container spacing={3}>
             {FEATURES.map(({ letter, title, body }) => (

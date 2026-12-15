@@ -96,14 +96,14 @@ export default function MechanicalSealDetailPage({ seal, onBack }: Props) {
 
           {/* RIGHT — Details */}
           <Box sx={{ flex: 1 }}>
-            <Typography variant="caption" fontWeight={900} color="primary"
+            <Typography variant="caption" fontWeight={900} color="primary.dark"
               sx={{ letterSpacing: 1, display: "block", mb: 1 }}>
               MECHANICAL SEAL
             </Typography>
             <Typography variant="h4" fontWeight={800} fontFamily="monospace" mb={1}>
               {seal.partNumber}
             </Typography>
-            <Typography variant="h5" fontWeight={700} color="primary.main" mb={3}>
+            <Typography variant="h5" fontWeight={700} color="text.primary" mb={3}>
               £{seal.price.toFixed(2)}
             </Typography>
 

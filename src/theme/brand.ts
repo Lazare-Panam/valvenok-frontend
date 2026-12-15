@@ -73,13 +73,15 @@ export const GREEN_SCALE = {
 /** Greys, washes and logo stops that go with each scale. */
 const SCHEME_EXTRAS = {
   teal: {
-    borderStrong: "#A9D4D4", wash: "#F2FFFF", body: "#2F4A4A", muted: "#4A6B6B", subtle: "#6E8C8C",
+    ink: TEAL_SCALE[950], borderStrong: "#A9D4D4", wash: "#F2FFFF", body: "#2F4A4A", muted: "#4A6B6B", subtle: "#6E8C8C",
     faint: "#93ABAB", faintest: "#B4C8C8", border: "#D3E8E8", divider: "#E6F2F2", surface: "#F5FAFA",
     logo: { top: "#4FAAAF", mid: "#316A7D", bottom: "#1D425C" },
   },
   green: {
-    borderStrong: "#BFE3B4", wash: "#F6FAF5", body: "#3E4D43", muted: "#4B5A50", subtle: "#7A877F",
-    faint: "#9AA69E", faintest: "#B5C0B8", border: "#E5EBE6", divider: "#EEF2EF", surface: "#F5F8F5",
+    // Text greys are neutral charcoal/slate, not green (15 Dec 2026: green-tinted body text was hard to read).
+    // Was: ink #0E1B12, body #3E4D43, muted #4B5A50, subtle #7A877F, faint #9AA69E, faintest #B5C0B8.
+    ink: "#18212B", borderStrong: "#BFE3B4", wash: "#F6FAF5", body: "#2E3945", muted: "#4A5562", subtle: "#66717E",
+    faint: "#97A0AA", faintest: "#B8BFC7", border: "#E5EBE6", divider: "#EEF2EF", surface: "#F5F8F5",
     logo: { top: "#61D649", mid: "#2E8B1E", bottom: "#123D17" },
   },
 } as const;
@@ -110,7 +112,7 @@ export const BRAND = {
 
   // ── Neutrals (greys tinted to the brand hue) ──
   white: "#FFFFFF",
-  ink: SCALE[950], // headings, body text, shadows, photo overlays
+  ink: X.ink, // headings, body text, shadows, photo overlays (neutral charcoal in the green scheme)
   body: X.body,
   muted: X.muted,
   subtle: X.subtle,
@@ -267,12 +269,13 @@ export const NAV_GREEN = {
   border: "#E5EBE6",
   divider: "#EEF2EF",
   hoverBorder: "#BFE3B4",
-  ink: "#0E1B12",
-  body: "#4B5A50",
-  muted: "#5B6B60",
-  subtle: "#7A877F",
-  faint: "#9AA69E",
-  faintest: "#B5C0B8",
+  // Neutral text greys (15 Dec 2026), were green-tinted #0E1B12 / #4B5A50 / #5B6B60 / #7A877F / #9AA69E / #B5C0B8.
+  ink: "#18212B",
+  body: "#3A4552",
+  muted: "#4A5562",
+  subtle: "#66717E",
+  faint: "#97A0AA",
+  faintest: "#B8BFC7",
   ctaHover: "#55C93E",
 } as const;
 

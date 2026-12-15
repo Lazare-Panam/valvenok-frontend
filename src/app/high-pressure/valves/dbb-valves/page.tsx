@@ -31,7 +31,7 @@ export default function DbbValvesLanding() {
               </Box>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="overline" sx={{ color: ACCENT, fontWeight: 700, letterSpacing: 2, display: 'block' }}>High Pressure · Panam</Typography>
+              <Typography variant="overline" sx={{ color: "primary.dark", fontWeight: 700, letterSpacing: 2, display: 'block' }}>High Pressure · Panam</Typography>
               <Typography variant="h1" sx={{ fontWeight: 800, mt: 1, mb: 2, lineHeight: 1.15, fontSize: { xs: '2rem', md: '2.6rem' } }}>{HP_NV_DESCRIPTION.title}</Typography>
               <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3, lineHeight: 1.8 }}>{HP_NV_DESCRIPTION.description}</Typography>
               <GroupSiteLinks variant="inline" sites={groupSitesIn('High Pressure · Panam', HP_NV_DESCRIPTION.description)} />

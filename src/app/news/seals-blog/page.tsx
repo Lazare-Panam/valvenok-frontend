@@ -182,7 +182,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             What Is a Single Agitator Mechanical Seal?
@@ -226,7 +226,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Design and Components
@@ -269,7 +269,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Mechanical Seal Working Principle
@@ -326,7 +326,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Operating Envelope
@@ -367,7 +367,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Single vs Double Agitator Seal: Quick Comparison
@@ -419,7 +419,7 @@ export default function MechanicalSealsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                     }}
                   >
@@ -450,7 +450,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Materials of Construction
@@ -489,7 +489,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Industrial Applications
@@ -527,7 +527,7 @@ export default function MechanicalSealsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                     }}
                   >
@@ -552,7 +552,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Advantages and Limitations
@@ -637,7 +637,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Common Failure Modes
@@ -684,7 +684,7 @@ export default function MechanicalSealsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                     }}
                   >
@@ -720,7 +720,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Selection Guide
@@ -761,7 +761,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Maintenance Best Practices
@@ -798,7 +798,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 4,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             FAQ: Fast Answers for the Job Site
@@ -856,7 +856,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Related Components That Complete the Build
@@ -892,7 +892,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Next Steps
@@ -967,7 +967,7 @@ export default function MechanicalSealsPage() {
                   sx={{
                     fontWeight: 600,
                     fontSize: "0.875rem",
-                    color: "primary.main",
+                    color: "primary.dark",
                   }}
                 >
                   {item.text}

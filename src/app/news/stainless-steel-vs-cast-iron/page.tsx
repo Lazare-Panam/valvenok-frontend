@@ -176,7 +176,7 @@ export default function SubmersiblePumpsPage() {
               fontFamily: '"Barlow Condensed"',
               fontWeight: 800,
               letterSpacing: "0.3em",
-              color: "primary.main",
+              color: "primary.dark",
               fontSize: "0.8rem",
             }}
           >
@@ -190,7 +190,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             What the Wetted Parts Actually Have to Survive
@@ -241,7 +241,7 @@ export default function SubmersiblePumpsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                       textTransform: "uppercase",
                     }}
@@ -326,7 +326,7 @@ export default function SubmersiblePumpsPage() {
                   </Typography>
                   <Typography
                     variant="h5"
-                    sx={{ fontWeight: 900, color: "primary.main" }}
+                    sx={{ fontWeight: 900, color: "text.primary" }}
                   >
                     {item.pren}
                   </Typography>
@@ -385,7 +385,7 @@ export default function SubmersiblePumpsPage() {
               fontFamily: '"Barlow Condensed"',
               fontWeight: 800,
               letterSpacing: "0.3em",
-              color: "primary.main",
+              color: "primary.dark",
               fontSize: "0.8rem",
             }}
           >
@@ -399,7 +399,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             How a Tormac Submersible Pump Is Built
@@ -504,7 +504,7 @@ export default function SubmersiblePumpsPage() {
               fontFamily: '"Barlow Condensed"',
               fontWeight: 800,
               letterSpacing: "0.3em",
-              color: "primary.main",
+              color: "primary.dark",
               fontSize: "0.8rem",
             }}
           >
@@ -518,7 +518,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             The TS, TN and 904L Series — Built for the Borewell That Cannot Be
@@ -604,7 +604,7 @@ export default function SubmersiblePumpsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 900,
-                      color: "primary.main",
+                      color: "primary.dark",
                       textTransform: "uppercase",
                       display: "block",
                       mb: 0.5,
@@ -718,7 +718,7 @@ export default function SubmersiblePumpsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                       textTransform: "uppercase",
                     }}
@@ -756,7 +756,7 @@ export default function SubmersiblePumpsPage() {
               fontFamily: '"Barlow Condensed"',
               fontWeight: 800,
               letterSpacing: "0.3em",
-              color: "primary.main",
+              color: "primary.dark",
               fontSize: "0.8rem",
             }}
           >
@@ -770,7 +770,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             The TC and TB Series — Workhorses for Dewatering and Irrigation
@@ -836,7 +836,7 @@ export default function SubmersiblePumpsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 900,
-                      color: "primary.main",
+                      color: "primary.dark",
                       textTransform: "uppercase",
                       display: "block",
                       mb: 0.5,
@@ -890,7 +890,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Stainless Steel vs Cast Iron: Quick Comparison
@@ -940,7 +940,7 @@ export default function SubmersiblePumpsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                       textTransform: "uppercase",
                     }}
@@ -972,7 +972,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Advantages and Limitations
@@ -1057,7 +1057,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Selection Guide
@@ -1098,7 +1098,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Industrial Applications
@@ -1136,7 +1136,7 @@ export default function SubmersiblePumpsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                     }}
                   >
@@ -1161,7 +1161,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 4,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             FAQ: Fast Answers for the Job Site
@@ -1219,7 +1219,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Maintenance Best Practices
@@ -1256,7 +1256,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Related Products That Complete the Build
@@ -1292,7 +1292,7 @@ export default function SubmersiblePumpsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Next Steps
@@ -1363,7 +1363,7 @@ export default function SubmersiblePumpsPage() {
                   sx={{
                     fontWeight: 600,
                     fontSize: "0.875rem",
-                    color: "primary.main",
+                    color: "primary.dark",
                   }}
                 >
                   {item.text}

@@ -55,10 +55,10 @@ function productPaths(): string[] {
 }
 
 export function GET() {
-  const now = new Date().toISOString();
+  // No lastmod: the request time on every URL tells Google nothing (SEO audit, 14 Dec 2026).
   const body =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    productPaths().map((p) => `<url><loc>${SITE}${p}</loc><lastmod>${now}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`).join("\n") +
+    productPaths().map((p) => `<url><loc>${SITE}${p}</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`).join("\n") +
     `\n</urlset>\n`;
   return new Response(body, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 }

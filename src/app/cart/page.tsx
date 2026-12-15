@@ -100,7 +100,7 @@ export default function CartPage() {
         </Box>
         <Typography sx={{ 
           fontWeight: 800, 
-          color: 'primary.main', 
+          color: 'text.primary', 
           textTransform: 'uppercase', 
           borderBottom: '2px solid', 
           borderColor: 'primary.main', 

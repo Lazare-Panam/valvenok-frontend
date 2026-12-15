@@ -34,7 +34,7 @@ function PipelineTracker({ currentStage }: { currentStage: string }) {
               <Box sx={{
                 width: 28, height: 28,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                bgcolor: isCompleted ? 'primary.main' : isCurrent ? '#1c2e1a' : 'grey.200',
+                bgcolor: isCompleted ? 'primary.main' : isCurrent ? '#18212B' : 'grey.200',
                 border: '2px solid',
                 borderColor: isCompleted ? 'primary.main' : isCurrent ? 'primary.main' : 'transparent',
                 transition: 'all 0.2s',
@@ -51,7 +51,7 @@ function PipelineTracker({ currentStage }: { currentStage: string }) {
               <Typography sx={{
                 mt: 0.75,
                 fontWeight: isCurrent ? 800 : isCompleted ? 700 : 500,
-                color: isCompleted ? 'primary.main' : isCurrent ? '#1c2e1a' : 'grey.400',
+                color: isCompleted ? 'primary.main' : isCurrent ? '#18212B' : 'grey.400',
                 fontSize: '0.6rem',
                 textTransform: 'uppercase',
                 letterSpacing: 0.5,
@@ -126,7 +126,7 @@ export default function DealAccordion({ deal }: { deal: Deal }) {
             </Typography>
           )}
           {deal.properties.amount && (
-            <Typography fontWeight={900} color="primary.main" sx={{ ml: 'auto' }}>
+            <Typography fontWeight={900} color="text.primary" sx={{ ml: 'auto' }}>
               £{parseFloat(deal.properties.amount).toFixed(2)}
             </Typography>
           )}
@@ -181,7 +181,7 @@ export default function DealAccordion({ deal }: { deal: Deal }) {
                     <TableCell align="right" sx={{ fontWeight: 700 }}>
                       {item.unitPrice != null ? `£${item.unitPrice.toFixed(2)}` : '—'}
                     </TableCell>
-                    <TableCell align="right" sx={{ fontWeight: 900, color: 'primary.main' }}>
+                    <TableCell align="right" sx={{ fontWeight: 900, color: 'text.primary' }}>
                       {item.unitPrice != null ? `£${(item.unitPrice * item.quantity).toFixed(2)}` : '—'}
                     </TableCell>
                   </TableRow>

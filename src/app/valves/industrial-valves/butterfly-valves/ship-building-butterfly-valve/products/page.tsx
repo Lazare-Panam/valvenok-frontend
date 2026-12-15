@@ -139,7 +139,7 @@ function VF265ARow({ row }: { row: VF265ASeriesDTO }) {
                   </Box>
                   <Box sx={{ flex: 1 }}>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       SPECIFICATIONS
                     </Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
@@ -149,7 +149,7 @@ function VF265ARow({ row }: { row: VF265ASeriesDTO }) {
                       <Spec label="Seat Options"    value={row.seatOptions} />
                     </Stack>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       CLASS SOCIETY APPROVALS
                     </Typography>
                     <Stack direction="row" flexWrap="wrap" gap={1} mb={3}>
@@ -159,7 +159,7 @@ function VF265ARow({ row }: { row: VF265ASeriesDTO }) {
                       ))}
                     </Stack>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       KEY FEATURES
                     </Typography>
                     <Box component="ul" sx={{ m: 0, pl: 2, mb: 3 }}>
@@ -212,7 +212,7 @@ export default function ShipBuildingProductsPage() {
             sx={{ height: 28, objectFit: "contain" }}
           />
         </Box>
-        <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+        <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}>
           VF-265A — Ship-Building Butterfly Valves
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>

@@ -94,7 +94,7 @@ export default function DeliveryInformationPage() {
               fontWeight: 700,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: 'primary.dark',
               mb: 1.5,
             }}
           >
@@ -196,7 +196,7 @@ export default function DeliveryInformationPage() {
                 fontSize: '1.1rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.1em',
-                color: 'primary.main',
+                color: 'text.primary',
                 mb: 3,
               }}
             >
@@ -274,7 +274,7 @@ export default function DeliveryInformationPage() {
                       fontFamily: '"Barlow Condensed", sans-serif',
                       fontSize: '13px',
                       fontWeight: 700,
-                      color: 'primary.main',
+                      color: 'text.primary',
                     }}
                   >
                     {row.cost}
@@ -293,7 +293,7 @@ export default function DeliveryInformationPage() {
                 fontSize: '1.1rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.1em',
-                color: 'primary.main',
+                color: 'text.primary',
                 mb: 3,
               }}
             >
@@ -324,7 +324,7 @@ export default function DeliveryInformationPage() {
               fontSize: '1.1rem',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              color: 'primary.main',
+              color: 'text.primary',
               mb: 4,
             }}
           >

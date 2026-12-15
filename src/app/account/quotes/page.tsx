@@ -40,7 +40,7 @@ function PipelineTracker({ currentStage }: { currentStage: string }) {
                 width: 32, height: 32,
                 borderRadius: '50%',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                bgcolor: isCompleted ? '#61D649' : isCurrent ? '#1c2e1a' : '#e0e0e0',
+                bgcolor: isCompleted ? '#61D649' : isCurrent ? '#18212B' : '#e0e0e0',
                 border: isCurrent ? '2px solid #61D649' : 'none',
                 transition: 'all 0.3s ease',
               }}>
@@ -55,7 +55,7 @@ function PipelineTracker({ currentStage }: { currentStage: string }) {
               <Typography variant="caption" sx={{
                 mt: 0.75,
                 fontWeight: isCurrent ? 800 : isCompleted ? 700 : 500,
-                color: isCompleted ? '#61D649' : isCurrent ? '#1c2e1a' : '#9e9e9e',
+                color: isCompleted ? '#61D649' : isCurrent ? '#18212B' : '#9e9e9e',
                 fontSize: '0.65rem',
                 textTransform: 'uppercase',
                 letterSpacing: 0.5,
@@ -96,14 +96,14 @@ function DealCard({ deal }: { deal: Deal }) {
         flexWrap: 'wrap', gap: 1,
       }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          <Typography sx={{ fontFamily: 'monospace', fontWeight: 800, fontSize: '1rem', color: '#1c2e1a' }}>
+          <Typography sx={{ fontFamily: 'monospace', fontWeight: 800, fontSize: '1rem', color: '#18212B' }}>
             {deal.properties.dealName}
           </Typography>
           <Chip
             label={deal.properties.dealStage}
             size="small"
             sx={{
-              bgcolor: '#1c2e1a', color: '#61D649',
+              bgcolor: '#18212B', color: '#61D649',
               fontWeight: 800, borderRadius: 0,
               fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: 0.5,
             }}
@@ -111,7 +111,7 @@ function DealCard({ deal }: { deal: Deal }) {
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           {deal.properties.amount && (
-            <Typography sx={{ fontWeight: 900, color: '#1c2e1a', fontSize: '1rem' }}>
+            <Typography sx={{ fontWeight: 900, color: '#18212B', fontSize: '1rem' }}>
               £{parseFloat(deal.properties.amount).toLocaleString('en-GB', { minimumFractionDigits: 2 })}
             </Typography>
           )}
@@ -121,8 +121,8 @@ function DealCard({ deal }: { deal: Deal }) {
               onClick={() => setExpanded(!expanded)}
               sx={{
                 borderRadius: 0, fontWeight: 800, fontSize: '0.7rem',
-                textTransform: 'uppercase', borderColor: '#1c2e1a', color: '#1c2e1a',
-                '&:hover': { bgcolor: '#1c2e1a', color: '#fff' },
+                textTransform: 'uppercase', borderColor: '#18212B', color: '#18212B',
+                '&:hover': { bgcolor: '#18212B', color: '#fff' },
               }}
             >
               {expanded ? 'Hide Items' : `View Items (${deal.lineItems.length})`}
@@ -141,7 +141,7 @@ function DealCard({ deal }: { deal: Deal }) {
         <>
           <Divider />
           <Box sx={{ px: 3, py: 2 }}>
-            <Typography sx={{ fontWeight: 900, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: 1, color: '#4a6b45', mb: 1.5 }}>
+            <Typography sx={{ fontWeight: 900, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: 1, color: '#4A5562', mb: 1.5 }}>
               Line Items
             </Typography>
             {deal.lineItems.map((item, i) => (
@@ -150,21 +150,21 @@ function DealCard({ deal }: { deal: Deal }) {
                 py: 1, borderBottom: '1px solid', borderColor: '#f0f0f0',
               }}>
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: '0.875rem', color: '#1c2e1a' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: '0.875rem', color: '#18212B' }}>
                     {item.name}
                   </Typography>
                   {item.description && (
-                    <Typography sx={{ fontSize: '0.75rem', color: '#4a6b45' }}>
+                    <Typography sx={{ fontSize: '0.75rem', color: '#4A5562' }}>
                       {item.description}
                     </Typography>
                   )}
                 </Box>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 3, ml: 2 }}>
-                  <Typography sx={{ fontSize: '0.8rem', color: '#4a6b45', fontWeight: 600 }}>
+                  <Typography sx={{ fontSize: '0.8rem', color: '#4A5562', fontWeight: 600 }}>
                     Qty: {item.quantity}
                   </Typography>
                   {item.unitPrice != null && (
-                    <Typography sx={{ fontWeight: 800, color: '#1c2e1a', minWidth: 80, textAlign: 'right' }}>
+                    <Typography sx={{ fontWeight: 800, color: '#18212B', minWidth: 80, textAlign: 'right' }}>
                       £{item.unitPrice.toFixed(2)}
                     </Typography>
                   )}

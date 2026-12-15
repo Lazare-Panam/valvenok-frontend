@@ -37,7 +37,7 @@ export default function TubeSupportsPage() {
           sx={{ mb: 1, fontWeight: 700, color: 'text.secondary', textTransform: 'capitalize' }}>
           Tubing overview
         </Button>
-        <Typography variant="h1" fontWeight={800} mb={1} color="primary" sx={{ fontSize: '1.8rem' }}>
+        <Typography variant="h1" fontWeight={800} mb={1} color="text.primary" sx={{ fontSize: '1.8rem' }}>
           Tube Supports
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 760 }}>

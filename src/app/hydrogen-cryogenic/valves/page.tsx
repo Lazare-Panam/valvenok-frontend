@@ -187,7 +187,7 @@ export default function HifluxValvesPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: ACCENT,
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                   display: "block",

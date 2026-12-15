@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gate-valves" },
   title: "Gate Valves for Industrial & Process Applications",
   description:
-    "Gate valves and brass gate valves for industrial and instrumentation projects — with engineering support and international shipping from Bicester-based Valvenok. 24-hour response on specifications and bills of materials.",
+    "Gate valves and brass gate valves for industrial and instrumentation projects, with engineering support and UK and international shipping from Valvenok.",
   keywords: [
     "gate valves",
     "brass gate valves",

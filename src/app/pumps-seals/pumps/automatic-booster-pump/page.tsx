@@ -180,7 +180,7 @@ function SeriesSpecCard({
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: "100%" }}>
       <Typography
         variant="overline"
-        sx={{ color: "primary.main", fontWeight: 700 }}
+        sx={{ color: "primary.dark", fontWeight: 700 }}
       >
         {hz} Hz
       </Typography>
@@ -288,7 +288,7 @@ export default function AutomaticBoosterPumpPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -379,8 +379,8 @@ export default function AutomaticBoosterPumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    borderColor: "#1c2e1a",
-                    color: "#1c2e1a",
+                    borderColor: "#18212B",
+                    color: "#18212B",
                     "&:hover": {
                       borderColor: "primary.main",
                       color: "primary.main",
@@ -402,7 +402,7 @@ export default function AutomaticBoosterPumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    bgcolor: "#1c2e1a",
+                    bgcolor: "#18212B",
                     "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
                   }}
                 >

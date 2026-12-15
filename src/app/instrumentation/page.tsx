@@ -3,9 +3,31 @@ import TrustStrip from "../Common/Products_Page/TrustStrip";
 import { Category } from "../Common/Products_Page/ProductCard";
 import InstrumentationGrid from "./InstrumentationGrid";
 
+import InstrumentationGuide from "./InstrumentationGuide";
+
 import type { Metadata } from "next";
+
+const SITE = "https://www.valvenok.com";
+const OG_IMAGE = "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/hp-nv.webp";
+const OG_TITLE = "Instrumentation Fittings, Valves & Manifolds | Valvenok";
+const OG_DESCRIPTION =
+  "Tube and pipe fittings, instrumentation valves, DBB valves and manifolds, high pressure cone and thread parts, couplings and gas regulators.";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/instrumentation" },
+  openGraph: {
+    type: "website",
+    url: "/instrumentation",
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: [{ url: OG_IMAGE, alt: "High pressure needle valve from the Valvenok instrumentation range" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 
@@ -13,11 +35,11 @@ const INSTRUMENTATION_FAMILIES: Category[] = [
   {
     code: "HP",
     title: "High Pressure / Hydrogen",
-    subtitle: "Fittings, Valves & Connectors — ratings vary by product",
+    subtitle: "Cone & Thread Fittings, Valves & Connectors",
     description:
-      "A comprehensive range of high pressure fittings, pipe fittings, ball valves, needle valves, DBB valves, manifolds and seals engineered for hydrogen, oil & gas and high pressure process applications. Ratings vary by product, up to 60,000 psi on selected needle valves.",
+      "A comprehensive range of high pressure fittings, pipe fittings, ball valves, needle valves, DBB valves, manifolds and seals engineered for hydrogen, oil & gas and high pressure process applications. Ratings vary by product, up to 4,137 bar (60,000 psi) on selected needle valves.",
     specs: [
-      "Up to 60,000 psi",
+      "Up to 4,137 bar (60,000 psi)",
       "SS 316",
       "Cone & Thread",
       "NPT · MP · HP",
@@ -43,6 +65,17 @@ const INSTRUMENTATION_FAMILIES: Category[] = [
     applications: "Process Control, Instrumentation, Oil & Gas, Chemical, Power Generation",
     href: "/fittings-tubing",
     image: "https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/dielectric-fittings.jpg",
+  },
+  {
+    code: "IV",
+    title: "Instrumentation Valves",
+    subtitle: "Ball, Needle, Check & Relief Valves",
+    description:
+      "SS316 instrumentation valves for isolation, flow metering, backflow protection and overpressure relief on impulse lines, gauge lines and sampling systems. NPT, BSPT and BSPP ends.",
+    specs: ["Ball Valves", "Needle Valves", "Check Valves", "Relief Valves", "SS 316"],
+    applications: "Instrumentation, Gauge Lines, Sampling, Hydraulics, Process Lines",
+    href: "/valves/instrumentation-valves",
+    image: "https://pblol2.blob.core.windows.net/panam-images/products/ball-valves/PBV-2-S-04-FF-1.png",
   },
   {
     code: "DBB",
@@ -83,33 +116,60 @@ const INSTRUMENTATION_FAMILIES: Category[] = [
   title: "Gas Pressure Regulators",
   subtitle: "Direct Operated — Pietro Fiorentini",
   description:
-    "Pietro Fiorentini direct-operated gas pressure regulators for high-pressure transmission systems and medium pressure natural gas distribution networks. Four diaphragm-controlled models with Fail Open behaviour. Hydrogen-ready versions available on selected models — contact us to confirm.",
-  specs: ["Fail Open", "Up to 250 bar", "4 Models", "H2 Ready — Selected Models"],
+    "Pietro Fiorentini direct-operated gas pressure regulators for high-pressure transmission systems and medium pressure natural gas distribution networks: Dival 160 AP (85 bar), Staflux 185 (100 bar), Staflux 187 (250 bar) and ATF 15 (220 barg design pressure). Fail Open. Hydrogen-ready versions available on selected models — contact us to confirm.",
+  specs: ["Fail Open", "Up to 250 bar (Staflux 187)", "Dival 160 AP · Staflux 185 · Staflux 187 · ATF 15", "H2 Ready — Selected Models"],
   applications: "Natural Gas Transmission, Medium Pressure Distribution, Hydrogen Blending, Industrial Gas",
   href: "/instrumentation/gas-pressure-regulator",
   image: "https://pblol2.blob.core.windows.net/valvenok-images/products/gas-regulator/staflux-187.jpg",
 },
 ];
 
+// Buyer facts only — each one is stated elsewhere on the site (delivery, quality and JOSCAR pages).
 const TRUST_POINTS = [
-  { value: "60,000 psi", label: "Max Rating — High Pressure Range" },
-  { value: "Cone & Thread", label: "HP Connection Type" },
-  { value: "2, 3 & 5-Valve", label: "Manifold Options" },
-  { value: "5", label: "Product Families" },
+  { value: "2–3 Working Days", label: "Stocked Items Dispatched" },
+  { value: "No Minimum Order", label: "Standard Catalogue Items" },
+  { value: "JOSCAR", label: "Registered Supplier" },
+  { value: "EN 10204 3.1", label: "Material Certificates" },
 ];
+
+const COLLECTION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE}/instrumentation#collection`,
+  url: `${SITE}/instrumentation`,
+  name: "Instrumentation Fittings, Valves & Manifolds",
+  description: OG_DESCRIPTION,
+  image: OG_IMAGE,
+  isPartOf: { "@type": "WebSite", url: SITE, name: "Valvenok" },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: INSTRUMENTATION_FAMILIES.length,
+    itemListElement: INSTRUMENTATION_FAMILIES.map((f, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: f.title,
+      url: `${SITE}${f.href}`,
+    })),
+  },
+};
 
 export default function InstrumentationIndexPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(COLLECTION_JSON_LD) }}
+      />
       <ProductHero
-        title="Instrumentation"
-        subtitle="High Pressure Fittings, Valves & Instrumentation Products"
-        description="A complete range of instrumentation products engineered for oil & gas, petrochemical and process industries. High pressure fittings and valves (ratings vary by product, up to 60,000 psi on selected models), instrumentation tube and pipe fittings, DBB and manifold valves, quick couplings and SS tubing."
+        title="Instrumentation Fittings, Valves & Manifolds"
+        subtitle="Tube & Pipe Fittings, Instrumentation Valves, DBB, High Pressure & Regulators"
+        description="Instrumentation products for oil & gas, petrochemical and process plants: tube and pipe fittings, ball, needle, check and relief valves, DBB valves and manifolds, high pressure cone and thread parts (ratings vary by product, up to 4,137 bar (60,000 psi) on selected models), quick couplings, SS tubing and gas pressure regulators."
         imageSrc="https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/hp-nv.webp"
         imageAlt="Valvenok Instrumentation Products"
         breadcrumb="Products / Instrumentation"
       />
       <InstrumentationGrid families={INSTRUMENTATION_FAMILIES} />
+      <InstrumentationGuide />
       <TrustStrip points={TRUST_POINTS} />
     </>
   );

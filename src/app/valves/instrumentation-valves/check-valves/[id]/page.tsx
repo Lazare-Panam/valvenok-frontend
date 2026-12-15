@@ -122,7 +122,7 @@ function SimilarProductCard({ p }: { p: PCVDto }) {
           <Typography
             variant="caption"
             sx={{
-              color: "primary.main",
+              color: "primary.dark",
               fontWeight: 700,
               textTransform: "uppercase",
               letterSpacing: 1,
@@ -269,7 +269,7 @@ export default function PCVDetailPage() {
                 variant="overline"
                 sx={{
                   fontFamily: '"Barlow Condensed"',
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 800,
                   letterSpacing: 2,
                 }}
@@ -432,7 +432,7 @@ export default function PCVDetailPage() {
                   variant="overline"
                   sx={{
                     fontFamily: '"Barlow Condensed"',
-                    color: "primary.main",
+                    color: "primary.dark",
                     fontWeight: 100,
                     letterSpacing: 2,
                   }}

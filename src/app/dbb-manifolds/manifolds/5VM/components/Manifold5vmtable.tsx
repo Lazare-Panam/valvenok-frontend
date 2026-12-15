@@ -63,7 +63,7 @@ const openQuote = () => setQuoteProduct({
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ fontFamily: "monospace", fontWeight: 700, color: BRAND_GREEN, fontSize: "0.78rem", py: 1 }}>
+        <TableCell sx={{ fontFamily: "monospace", fontWeight: 700, color: "text.primary", fontSize: "0.78rem", py: 1 }}>
           {row.partNumber}
         </TableCell>
         <TableCell sx={{ py: 1, fontSize: "0.82rem", fontFamily: PRIMARY_FONT }}>{row.connectionSize}</TableCell>
@@ -116,13 +116,13 @@ const openQuote = () => setQuoteProduct({
                     </Box>
                   )}
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       DESCRIPTION
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6, fontFamily: PRIMARY_FONT }}>
                       {row.description}
                     </Typography>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       SPECIFICATIONS
                     </Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
@@ -211,7 +211,7 @@ export default function Manifold5VMTable({ models, isFetching }: { models: Manif
               animation: "pulse 1s ease-in-out infinite",
               "@keyframes pulse": { "0%, 100%": { opacity: 1 }, "50%": { opacity: 0.3 } },
             }} />
-            <Typography variant="caption" fontWeight={700} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+            <Typography variant="caption" fontWeight={700} sx={{ color: "primary.dark", fontFamily: PRIMARY_FONT }}>
               UPDATING
             </Typography>
           </Box>

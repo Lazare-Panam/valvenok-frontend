@@ -51,9 +51,13 @@ const scroll = keyframes`from { transform: translateX(0); } to { transform: tran
 
 export default function AnnouncementBar() {
   const [open, setOpen] = useState(true);
+  // Server HTML carries the message once (crawlers read it once, before the H1).
+  // The repeats that make the marquee loop are added in the browser after mount.
+  const [full, setFull] = useState(false);
 
   useEffect(() => {
     if (ANNOUNCEMENT && localStorage.getItem(KEY) === ANNOUNCEMENT.id) setOpen(false);
+    setFull(true);
   }, []);
 
   if (!ANNOUNCEMENT || !open) return null;
@@ -89,7 +93,7 @@ export default function AnnouncementBar() {
   // One run of the announcement; repeated so the strip fills wide screens and loops seamlessly
   const run = (
     <Box sx={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-      {Array.from({ length: 3 }).flatMap((_, r) => [
+      {Array.from({ length: full ? 3 : 1 }).flatMap((_, r) => [
         // Megaphone + tag as one bold pill, with a thin divider before the logo
         <Box key={`tag-${r}`} sx={{ display: "flex", alignItems: "center", pr: 2.5, mr: 2.5, borderRight: `1px solid ${withAlpha("#FFFFFF", 0.25)}` }}>
           <Box
@@ -169,7 +173,7 @@ export default function AnnouncementBar() {
           }}
         >
           {run}
-          {run}
+          {full && run}
         </Box>
       </Box>
 

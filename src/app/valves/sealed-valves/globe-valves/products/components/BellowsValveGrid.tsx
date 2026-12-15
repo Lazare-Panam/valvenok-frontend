@@ -80,7 +80,7 @@ function BellowsRow({ row }: { row: BellowsValveDTO }) {
                   </Box>
                   <Box sx={{ flex: 1 }}>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       KEY FEATURES
                     </Typography>
                     <Box component="ul" sx={{ m: 0, pl: 2, mb: 3 }}>

@@ -51,7 +51,7 @@ export const BALL_VALVES: FeaturedValve[] = [
     thumbnail:
       "https://pblol2.blob.core.windows.net/valvenok-images/products/valves/ball-valves/deltaflux.jpg",
     specs: [
-      { label: "Size Range", value: '2"–48" | NPS 50–1200' },
+      { label: "Size Range", value: '2"–48" | DN 50–1200' },
       { label: "Pressure Rating", value: "ANSI Class 150–2500" },
       {
         label: "Design Temperature",
@@ -82,10 +82,11 @@ export const BALL_VALVES: FeaturedValve[] = [
       },
       {
         label: "Certifications",
-        value: "API 6D, API 6A, API 6DSS, IEC 61508 SIL 2, PED 2014/68/EU",
+        value:
+          "API 6D. TIV Valves (the maker) also holds API 6A, API 6DSS, IEC 61508 SIL 2 and PED 2014/68/EU certificates: which apply depends on the version, confirmed on quotation",
       },
-      { label: "Fire Safe", value: "API 607 / API 6FA" },
-      { label: "Fugitive Emissions", value: "ISO 15848-1" },
+      { label: "Fire Safe", value: "API 607 / API 6FA by version, on request" },
+      { label: "Fugitive Emissions", value: "ISO 15848-1 by version, on request" },
       {
         label: "Operator",
         value: "Bare Stem / Pneumatic / Hydraulic / Electric Actuator",
@@ -123,3 +124,39 @@ export const BALL_VALVES: FeaturedValve[] = [
     ],
   },
 ];
+
+/** Product-specific copy for the detail page. Products without an entry use the generic text. */
+export interface BallValveExtra {
+  intro: string;
+  benefits: string[];
+  about?: { heading: string; text: string }[];
+}
+
+// Deltaflux facts from the Pietro Fiorentini / TIV Valves Deltaflux technical brochure (TB0037ENG rev A).
+export const BALL_VALVE_EXTRAS: Record<string, BallValveExtra> = {
+  "pf-deltaflux": {
+    intro:
+      "Pietro Fiorentini Deltaflux is a trunnion mounted control ball valve, made by Group company TIV Valves. It modulates flow rate and pressure drop where differential pressure or flow is high, and still gives tight shut-off when closed.",
+    benefits: [
+      "High Kv with minimum pressure drop when fully open",
+      "Control and shut-off in one quarter-turn valve",
+      "Replaceable control trim: change the Kv curve without changing the valve",
+      "Top entry option: maintain in line without removing the valve",
+      "DIB-1, DIB-2 or DBB seats per API 6D, chosen for the duty",
+    ],
+    about: [
+      {
+        heading: "Trunnion vs floating ball",
+        text: "In a floating ball valve the ball is held only by the seats, so line pressure pushes it onto the downstream seat. That works in small sizes and low classes, but the seat load and operating torque rise quickly with size and pressure. In a trunnion mounted valve, like Deltaflux, the ball is fixed top and bottom and the seats are spring-loaded onto it. Torque stays manageable, so trunnion designs are the norm for large bores and high ASME classes.",
+      },
+      {
+        heading: "DBB, DIB-1 and DIB-2",
+        text: "Double block and bleed (DBB) means one valve seals against pressure from both ends, with a vent to bleed the cavity between the seats, so one valve does the job of two isolation valves. In Deltaflux, DIB-1 has both seats bidirectional (double piston effect). DIB-2 has an upstream self-relieving seat and a bidirectional downstream seat. The standard Deltaflux has a unidirectional upstream seat and the control element downstream. The right choice depends on the process and on what the valve must isolate.",
+      },
+      {
+        heading: "Side entry vs top entry",
+        text: "The standard Deltaflux is side entry: a body with bolted connectors that hold the seats, or a welded body that removes two potential leak paths for clean gas lines. Top entry has one body with a top cover, so the trim and seats can be serviced without cutting the valve out of the line. Choose top entry where in-line maintenance matters.",
+      },
+    ],
+  },
+};

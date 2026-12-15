@@ -149,7 +149,7 @@ export default function DanfossValveComponentsPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -242,7 +242,7 @@ export default function DanfossValveComponentsPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    bgcolor: "#1c2e1a",
+                    bgcolor: "#18212B",
                     "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
                   }}
                 >

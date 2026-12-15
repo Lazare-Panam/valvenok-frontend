@@ -348,7 +348,7 @@ export default function CryogenicValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Engineered Performance for Cryogenic Service
@@ -378,7 +378,7 @@ export default function CryogenicValvesPage() {
                       fontWeight: 800,
                       fontSize: "1rem",
                       textTransform: "uppercase",
-                      color: "primary.dark",
+                      color: "text.primary",
                       mb: 1,
                     }}
                   >
@@ -415,7 +415,7 @@ export default function CryogenicValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Integration With Instrumentation &amp; Flow Control
@@ -498,7 +498,7 @@ export default function CryogenicValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             System Connection &amp; Piping Interfaces
@@ -539,7 +539,7 @@ export default function CryogenicValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             What to Expect When You Send a Specification
@@ -557,7 +557,7 @@ export default function CryogenicValvesPage() {
                   fontFamily: DISPLAY_FONT,
                   fontWeight: 900,
                   fontSize: "2rem",
-                  color: "primary.main",
+                  color: "text.primary",
                   minWidth: 48,
                   lineHeight: 1,
                 }}
@@ -631,7 +631,7 @@ export default function CryogenicValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Cryogenic Valves in Bicester &amp; Global Projects
@@ -663,7 +663,7 @@ export default function CryogenicValvesPage() {
               fontWeight: 800,
               mb: 4,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Frequently Asked Questions

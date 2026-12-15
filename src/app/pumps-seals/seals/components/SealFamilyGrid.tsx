@@ -65,7 +65,7 @@ export function SealFamilyGrid({ families, onSelect }: Props) {
             <Typography
               variant="h5"
               fontWeight={800}
-              color="primary"
+              color="text.primary"
               sx={{ fontFamily: 'monospace', letterSpacing: 0.5, mb: 1.5 }}
             >
               {f.code}
@@ -95,7 +95,7 @@ export function SealFamilyGrid({ families, onSelect }: Props) {
               borderTop: `1px solid ${theme.palette.divider}`,
               textAlign: 'center',
             }}>
-              <Typography variant="caption" fontWeight={700} color="primary" sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
+              <Typography variant="caption" fontWeight={700} color="primary.dark" sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
                 View variants →
               </Typography>
             </Box>

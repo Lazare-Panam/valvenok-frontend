@@ -388,7 +388,7 @@ export default function TripleOffsetButterflyValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             What Is a Triple Offset Butterfly Valve?
@@ -420,7 +420,7 @@ export default function TripleOffsetButterflyValvesPage() {
                       fontWeight: 800,
                       fontSize: "1rem",
                       textTransform: "uppercase",
-                      color: "primary.dark",
+                      color: "text.primary",
                       mb: 1,
                     }}
                   >
@@ -453,7 +453,7 @@ export default function TripleOffsetButterflyValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Triple Offset vs Other Butterfly Valve Designs
@@ -472,7 +472,7 @@ export default function TripleOffsetButterflyValvesPage() {
                   fontFamily: DISPLAY_FONT,
                   fontWeight: 900,
                   fontSize: "2rem",
-                  color: "primary.main",
+                  color: "text.primary",
                   minWidth: 48,
                   lineHeight: 1,
                 }}
@@ -523,7 +523,7 @@ export default function TripleOffsetButterflyValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Applications Where Triple Offset Butterfly Valves Are Considered
@@ -591,7 +591,7 @@ export default function TripleOffsetButterflyValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Valve Automation and Control Options
@@ -638,7 +638,7 @@ export default function TripleOffsetButterflyValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             What to Expect When You Contact Valvenok
@@ -656,7 +656,7 @@ export default function TripleOffsetButterflyValvesPage() {
                   fontFamily: DISPLAY_FONT,
                   fontWeight: 900,
                   fontSize: "2rem",
-                  color: "primary.main",
+                  color: "text.primary",
                   minWidth: 48,
                   lineHeight: 1,
                 }}
@@ -742,7 +742,7 @@ export default function TripleOffsetButterflyValvesPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             Triple Offset Butterfly Valves in the UK
@@ -786,7 +786,7 @@ export default function TripleOffsetButterflyValvesPage() {
               fontWeight: 800,
               mb: 4,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "text.primary",
             }}
           >
             FAQs: Triple Offset Butterfly Valves &amp; UK Supply

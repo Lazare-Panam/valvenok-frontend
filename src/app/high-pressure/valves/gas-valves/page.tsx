@@ -192,7 +192,7 @@ export default function GasValvesPage() {
     <Box sx={{ width: 240, flexShrink: 0, p: 2, borderRight: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', boxSizing: 'border-box' }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="caption" fontWeight={900} letterSpacing={1} color="text.secondary">FILTER</Typography>
-        {activeCount > 0 && <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: GREEN }} onClick={() => setFilters(EMPTY_GAS_FILTERS)}>Clear all</Typography>}
+        {activeCount > 0 && <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: "primary.dark" }} onClick={() => setFilters(EMPTY_GAS_FILTERS)}>Clear all</Typography>}
       </Stack>
       <FilterGroup title="GAS TYPE" count={filters.gasTypes.length || undefined}>
         <CheckList options={gasTypeOptions} selected={filters.gasTypes} counts={counts.gasTypes} onToggle={v => toggle('gasTypes', v)} />
@@ -216,7 +216,7 @@ export default function GasValvesPage() {
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
       <Box sx={{ p: 4, borderBottom: '1px solid rgba(0,0,0,0.08)', bgcolor: 'background.paper' }}>
         <Box component="img" src={YOUNGDO_LOGO} alt="Youngdo" sx={{ maxHeight: 32, maxWidth: 120, objectFit: 'contain', bgcolor: GREEN, p: 1, borderRadius: 1, mb: 2 }} />
-        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: GREEN, fontFamily: FONT, fontSize: '1.9rem' }}>{GAS_VALVE_DESCRIPTION.title}</Typography>
+        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: FONT, fontSize: '1.9rem' }}>{GAS_VALVE_DESCRIPTION.title}</Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 820, fontFamily: FONT }}>{GAS_VALVE_DESCRIPTION.description}</Typography>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
           {GAS_VALVE_DESCRIPTION.specs.map(s => (

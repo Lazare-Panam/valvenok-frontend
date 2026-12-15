@@ -24,7 +24,7 @@ export const FilterSection = ({
         sx={{
           fontSize: "11px",
           fontWeight: 900,
-          color: "primary.main",
+          color: "primary.dark",
           textTransform: "uppercase",
         }}
       >

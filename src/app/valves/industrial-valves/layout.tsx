@@ -5,9 +5,9 @@ import { Suspense } from 'react';
 import { pageMetadata } from "@/src/app/Common/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Industrial Valves",
+  title: "Industrial Ball, Globe, Check & Butterfly Valves",
   description:
-    "Browse Valvenok's full range of industrial valves — API 6D ball valves, DBB, trunnion, needle, check, and gas valves from Batu Valve and Atam. High-pressure rated up to 1000 bar.",
+    "Industrial ball, globe, check and butterfly valves from MARS, Fisher, Bonney Forge and Velan, with UK engineering support and quotes from Valvenok.",
   path: "/valves/industrial-valves",
 });
 

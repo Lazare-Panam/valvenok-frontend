@@ -211,7 +211,7 @@ export default function DoubleOffsetButterflyValve401NPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -303,7 +303,7 @@ export default function DoubleOffsetButterflyValve401NPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    bgcolor: "#1c2e1a",
+                    bgcolor: "#18212B",
                     "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
                   }}
                 >

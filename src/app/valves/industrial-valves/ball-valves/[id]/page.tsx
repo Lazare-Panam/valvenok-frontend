@@ -19,7 +19,8 @@ import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import RFQModal from "../../../../Common/RFQCard/RFQModal";
 import { ProductForRFQ } from "../../../../Common/RFQCard/RequestForQuoteCard";
-import { BALL_VALVES } from "./data";
+import Link from "next/link";
+import { BALL_VALVES, BALL_VALVE_EXTRAS } from "./data";
 
 export const BALL_VALVE_RFQ: ProductForRFQ[] = BALL_VALVES.map((valve) => ({
   id: valve.id,
@@ -29,7 +30,9 @@ export const BALL_VALVE_RFQ: ProductForRFQ[] = BALL_VALVES.map((valve) => ({
   categoryId: valve.categoryId,
   subCategory: valve.category,
   thumbnail: valve.thumbnail,
-  description: `${valve.name} by ${valve.brand} — engineered for reliable, leak-tight isolation and flow control in demanding industrial process conditions.`,
+  description:
+    BALL_VALVE_EXTRAS[valve.id]?.intro ??
+    `${valve.name} by ${valve.brand} for reliable isolation in demanding industrial process conditions.`,
   keySpecs: valve.specs,
   variantInfo: {
     count: 1,
@@ -83,7 +86,7 @@ function SimilarProductCard({ product }: { product: ProductForRFQ }) {
           <Typography
             variant="caption"
             sx={{
-              color: "primary.main",
+              color: "primary.dark",
               fontWeight: 700,
               textTransform: "uppercase",
               letterSpacing: 1,
@@ -150,6 +153,7 @@ export default function BallValveDetailPage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   const valve = BALL_VALVES.find((v) => v.id === id);
+  const extra = valve ? BALL_VALVE_EXTRAS[valve.id] : undefined;
   const product = BALL_VALVE_RFQ.find((p) => p.id === id);
   const similarProducts = BALL_VALVE_RFQ.filter(
     (p) => p.categoryId === valve?.categoryId && p.id !== id,
@@ -352,12 +356,13 @@ export default function BallValveDetailPage() {
               <Box
                 sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 4 }}
               >
-                {[
-                  "Engineered for demanding industrial environments",
-                  "Reliable leak-tight isolation across full pressure range",
-                  "Sourced from trusted global manufacturers",
-                  "Available on request — lead time confirmed on quotation",
-                ].map((benefit, i) => (
+                {(
+                  extra?.benefits ?? [
+                    "Engineered for demanding industrial environments",
+                    "Reliable leak-tight isolation across full pressure range",
+                    "Available on request — lead time confirmed on quotation",
+                  ]
+                ).map((benefit, i) => (
                   <Box
                     key={i}
                     sx={{ display: "flex", alignItems: "center", gap: 1 }}
@@ -417,6 +422,55 @@ export default function BallValveDetailPage() {
           </Grid>
         </Container>
 
+        {extra?.about && (
+          <Container maxWidth="lg" sx={{ mt: 10 }}>
+            <Divider sx={{ mb: 6 }} />
+            <Typography
+              variant="h2"
+              sx={{
+                fontFamily: '"Barlow Condensed"',
+                fontWeight: 100,
+                textTransform: "uppercase",
+                lineHeight: 1,
+                fontSize: { xs: "2rem", md: "2.5rem" },
+                mb: 4,
+              }}
+            >
+              About {valve.name}
+            </Typography>
+            <Grid container spacing={4}>
+              {extra.about.map((block) => (
+                <Grid key={block.heading} size={{ xs: 12, md: 4 }}>
+                  <Typography
+                    variant="h3"
+                    sx={{
+                      fontFamily: '"Barlow Condensed"',
+                      fontWeight: 800,
+                      fontSize: "1.25rem",
+                      color: "text.primary",
+                      mb: 1.5,
+                    }}
+                  >
+                    {block.heading}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{ color: "text.secondary", lineHeight: 1.8 }}
+                  >
+                    {block.text}
+                  </Typography>
+                </Grid>
+              ))}
+            </Grid>
+            <Typography variant="body2" sx={{ color: "text.secondary", mt: 4 }}>
+              More on choosing ball valves:{" "}
+              <Link href="/news/l-port-vs-t-port-3-way-ball-valve">L-port vs T-port 3-way ball valves</Link>
+              {" · "}
+              <Link href="/news/ball-valve-vs-gate-valve">Ball valve vs gate valve</Link>
+            </Typography>
+          </Container>
+        )}
+
         {similarProducts.length > 0 && (
           <Container maxWidth="lg" sx={{ mt: 10 }}>
             <Divider sx={{ mb: 6 }} />
@@ -433,7 +487,7 @@ export default function BallValveDetailPage() {
                   variant="overline"
                   sx={{
                     fontFamily: '"Barlow Condensed"',
-                    color: "primary.main",
+                    color: "primary.dark",
                     fontWeight: 100,
                     letterSpacing: 2,
                   }}

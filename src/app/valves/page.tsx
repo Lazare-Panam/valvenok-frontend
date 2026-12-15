@@ -28,7 +28,7 @@ export default function ValvesPage() {
   return (
     <>
       <ValvesHub />
-      <RelatedLinks links={[{ label: "Marine Valves", href: "/valves/marine-valves" }, { label: "Safety & Relief Valves", href: "/valves/safety-relief-valves" }, { label: "All Product Categories", href: "/categories" }, { label: "Why Buy Valves From a UK Stockist", href: "/news/uk-valve-stockist" }]} />
+      <RelatedLinks links={[{ label: "Marine Valves", href: "/valves/marine-valves" }, { label: "Safety & Relief Valves", href: "/valves/safety-relief-valves" }, { label: "Cryogenic Valves", href: "/cryogenic-valves" }, { label: "Triple Offset Butterfly Valves", href: "/triple-offset-butterfly-valves" }, { label: "All Product Categories", href: "/categories" }, { label: "Why Buy Valves From a UK Stockist", href: "/news/uk-valve-stockist" }, { label: "L-port vs T-port 3-way ball valves", href: "/news/l-port-vs-t-port-3-way-ball-valve" }, { label: "Ball valve vs gate valve", href: "/news/ball-valve-vs-gate-valve" }]} />
     </>
   );
 }

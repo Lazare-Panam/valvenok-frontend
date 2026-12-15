@@ -83,7 +83,7 @@ export function AutomaticBoosterPumpSidebar({ filters, setFilters, filterOptions
           SPECIFICATIONS
         </Typography>
         {activeCount > 0 && (
-          <Typography variant="caption" color="primary" fontWeight={700}
+          <Typography variant="caption" color="primary.dark" fontWeight={700}
             sx={{ cursor: 'pointer' }} onClick={onClear}>
             Clear all
           </Typography>

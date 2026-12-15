@@ -9,6 +9,7 @@ import Grid from '@mui/material/Grid'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import ContactSupportIcon from '@mui/icons-material/ContactSupport'
+import Link from 'next/link'
 import { MARS_BALL_VALVES_DATA } from '../components/data'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
@@ -140,12 +141,20 @@ export default function MarsSeriesDetailPage() {
               <Typography variant="caption" fontWeight={700} letterSpacing={2} color="text.disabled" sx={{ display: 'block', mb: 0.5 }}>
                 SERIES {series.seriesCode}
               </Typography>
-              <Typography variant="h4" component="h1" fontWeight={800} color="primary" mb={1} lineHeight={1.1}>
+              <Typography variant="h4" component="h1" fontWeight={800} color="text.primary" mb={1} lineHeight={1.1}>
                 {series.name}
               </Typography>
               <Typography variant="body1" color="text.secondary" mb={4} lineHeight={1.7}>
                 {series.description}
               </Typography>
+              {/3-way/i.test(series.description) && (
+                <Typography variant="body2" color="text.secondary" mt={-3} mb={4}>
+                  Choosing a port? Read our guide:{' '}
+                  <Link href="/news/l-port-vs-t-port-3-way-ball-valve" style={{ fontWeight: 700 }}>
+                    L-port vs T-port 3-way ball valves
+                  </Link>
+                </Typography>
+              )}
 
               <Divider sx={{ mb: 3 }} />
 
@@ -234,7 +243,7 @@ export default function MarsSeriesDetailPage() {
             <Divider sx={{ mb: 6 }} />
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4 }}>
               <Box>
-                <Typography variant="overline" color="primary" fontWeight={700} letterSpacing={2}>
+                <Typography variant="overline" color="primary.dark" fontWeight={700} letterSpacing={2}>
                   {series.category}
                 </Typography>
                 <Typography variant="h4" fontWeight={800} lineHeight={1}>
@@ -265,7 +274,7 @@ export default function MarsSeriesDetailPage() {
                       <Box component="img" src={s.imageUrl} alt={s.name} sx={{ maxHeight: 110, maxWidth: '100%', objectFit: 'contain' }} />
                     </Box>
                     <Box sx={{ p: 2 }}>
-                      <Typography variant="caption" fontWeight={700} color="primary" sx={{ display: 'block', letterSpacing: 1, mb: 0.5 }}>
+                      <Typography variant="caption" fontWeight={700} color="primary.dark" sx={{ display: 'block', letterSpacing: 1, mb: 0.5 }}>
                         SERIES {s.seriesCode}
                       </Typography>
                       <Typography variant="body2" fontWeight={700} mb={0.5}>{s.shortName}</Typography>

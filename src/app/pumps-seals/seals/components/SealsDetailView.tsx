@@ -51,7 +51,7 @@ export function SealsDetailView({ model, onBack }: Props) {
         >
           Back to all models
         </Button>
-        <Typography variant="h4" fontWeight={800} mb={1} color="primary" sx={{ fontFamily: 'monospace' }}>
+        <Typography variant="h4" fontWeight={800} mb={1} color="text.primary" sx={{ fontFamily: 'monospace' }}>
           {model.code}
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 700 }}>

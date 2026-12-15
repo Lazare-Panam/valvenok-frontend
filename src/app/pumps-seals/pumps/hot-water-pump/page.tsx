@@ -271,7 +271,7 @@ function SeriesSpecCard({
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: "100%" }}>
       <Typography
         variant="overline"
-        sx={{ color: "primary.main", fontWeight: 700 }}
+        sx={{ color: "primary.dark", fontWeight: 700 }}
       >
         {hz} Hz
       </Typography>
@@ -380,7 +380,7 @@ export default function HotWaterPumpPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -469,8 +469,8 @@ export default function HotWaterPumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    borderColor: "#1c2e1a",
-                    color: "#1c2e1a",
+                    borderColor: "#18212B",
+                    color: "#18212B",
                     "&:hover": {
                       borderColor: "primary.main",
                       color: "primary.main",
@@ -492,7 +492,7 @@ export default function HotWaterPumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    bgcolor: "#1c2e1a",
+                    bgcolor: "#18212B",
                     "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
                   }}
                 >
@@ -522,7 +522,7 @@ export default function HotWaterPumpPage() {
                 <Typography
                   variant="caption"
                   sx={{
-                    color: "primary.main",
+                    color: "primary.dark",
                     fontWeight: 700,
                     display: "block",
                     mb: 1,
@@ -538,7 +538,7 @@ export default function HotWaterPumpPage() {
                 <Typography
                   variant="caption"
                   sx={{
-                    color: "primary.main",
+                    color: "primary.dark",
                     fontWeight: 700,
                     display: "block",
                     mb: 1,
@@ -585,7 +585,7 @@ export default function HotWaterPumpPage() {
               <TableBody>
                 {HQCN_MODEL_TABLE.map((r, i) => (
                   <TableRow key={`${r.model}-${r.hz}-${i}`} hover>
-                    <TableCell sx={{ fontWeight: 700, color: "primary.main" }}>
+                    <TableCell sx={{ fontWeight: 700, color: "text.primary" }}>
                       {r.model}
                     </TableCell>
                     <TableCell>{r.hz}</TableCell>
@@ -623,7 +623,7 @@ export default function HotWaterPumpPage() {
               <TableBody>
                 {DIMENSIONS_HQCN.map((d) => (
                   <TableRow key={d.model} hover>
-                    <TableCell sx={{ fontWeight: 700, color: "primary.main" }}>
+                    <TableCell sx={{ fontWeight: 700, color: "text.primary" }}>
                       {d.model}
                     </TableCell>
                     <TableCell>{d.cycle}</TableCell>

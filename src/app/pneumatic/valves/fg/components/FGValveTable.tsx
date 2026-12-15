@@ -71,7 +71,7 @@ function FGValveRow({ p }: { p: FGValveProduct }) {
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ fontFamily: 'monospace', fontWeight: 700, color: BRAND_GREEN, fontSize: '0.75rem', py: 1 }}>
+        <TableCell sx={{ fontFamily: 'monospace', fontWeight: 700, color: "text.primary", fontSize: '0.75rem', py: 1 }}>
           {p.partNumber}
         </TableCell>
         <TableCell sx={{ py: 1 }}>
@@ -105,9 +105,9 @@ function FGValveRow({ p }: { p: FGValveProduct }) {
                     <Box component="img" src={IMAGE} alt={p.partNumber} sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                   </Box>
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>DESCRIPTION</Typography>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}>DESCRIPTION</Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6, fontFamily: PRIMARY_FONT }}>{p.description}</Typography>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       <Spec label="Part Number"  value={p.partNumber} />
                       <Spec label="Type"         value={valveTypeLabel} />

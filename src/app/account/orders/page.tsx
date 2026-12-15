@@ -151,7 +151,7 @@ export default function OrderHistoryPage() {
                     </Typography>
 
                     {/* Total */}
-                    <Typography fontWeight={900} color="primary.main" sx={{ ml: 'auto' }}>
+                    <Typography fontWeight={900} color="text.primary" sx={{ ml: 'auto' }}>
                       £{order.totalAmount.toFixed(2)}
                     </Typography>
                   </Box>
@@ -199,7 +199,7 @@ export default function OrderHistoryPage() {
                             <TableCell sx={{ fontWeight: 600 }}>{item.productDescription}</TableCell>
                             <TableCell align="right" sx={{ fontWeight: 700 }}>{item.quantity}</TableCell>
                             <TableCell align="right" sx={{ fontWeight: 700 }}>£{item.unitPrice.toFixed(2)}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 900, color: 'primary.main' }}>
+                            <TableCell align="right" sx={{ fontWeight: 900, color: 'text.primary' }}>
                               £{(item.unitPrice * item.quantity).toFixed(2)}
                             </TableCell>
                           </TableRow>

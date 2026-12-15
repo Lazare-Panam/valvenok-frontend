@@ -211,7 +211,7 @@ export default function SavedCartPage() {
                       </TableCell>
 
                       {/* ── LINE TOTAL ── */}
-                      <TableCell align="right" sx={{ fontWeight: 900, color: 'primary.main' }}>
+                      <TableCell align="right" sx={{ fontWeight: 900, color: 'text.primary' }}>
                         £{(item.unitPrice * item.quantity).toFixed(2)}
                       </TableCell>
 
@@ -279,7 +279,7 @@ export default function SavedCartPage() {
                 {/* ── EST TOTAL ── */}
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', pt: 2, borderTop: '1px solid', borderColor: 'divider', mb: 2 }}>
                   <Typography fontWeight={900} textTransform="uppercase">Est. Total</Typography>
-                  <Typography fontWeight={900} color="primary.main" variant="h6">
+                  <Typography fontWeight={900} color="text.primary" variant="h6">
                     £{cartTotal.toFixed(2)}
                   </Typography>
                 </Box>

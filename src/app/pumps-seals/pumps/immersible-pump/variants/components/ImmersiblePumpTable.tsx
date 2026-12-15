@@ -91,7 +91,7 @@ function Row({ model }: { model: ImmersiblePumpModel }) {
           <TableCell colSpan={8} sx={{ p: 0, borderBottom: 'none' }}>
             <Collapse in unmountOnExit>
               <Box sx={{ p: 3, bgcolor: alpha(theme.palette.primary.main, 0.02), borderLeft: `4px solid ${theme.palette.primary.main}`, borderBottom: `1px solid ${theme.palette.divider}` }}>
-                <Typography variant="caption" fontWeight={900} color="primary"
+                <Typography variant="caption" fontWeight={900} color="primary.dark"
                   sx={{ display: 'block', mb: 2, letterSpacing: 1 }}>TECHNICAL SPECIFICATIONS</Typography>
                 <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                   <Spec label="Model Code" value={model.modelCode} />

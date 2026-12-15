@@ -252,7 +252,7 @@ export default function ProductsPage() {
                       spacing={0.5}
                       className="view-link"
                       sx={{
-                        color: 'primary.dark',
+                        color: 'text.primary',
                         fontWeight: 600,
                         fontSize: 14,
                         transition: 'transform 0.25s ease',

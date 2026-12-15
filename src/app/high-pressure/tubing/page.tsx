@@ -51,7 +51,7 @@ export default function HighPressureTubingLanding() {
               </Box>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="overline" sx={{ color: ACCENT, fontWeight: 700, letterSpacing: 2, display: 'block' }}>High Pressure</Typography>
+              <Typography variant="overline" sx={{ color: "primary.dark", fontWeight: 700, letterSpacing: 2, display: 'block' }}>High Pressure</Typography>
               <Typography variant="h1" sx={{ fontWeight: 800, mt: 1, mb: 2, lineHeight: 1.15, fontSize: { xs: '2rem', md: '2.6rem' } }}>{TUBING_DESCRIPTION.title}</Typography>
               <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3, lineHeight: 1.8 }}>{TUBING_DESCRIPTION.description}</Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 4 }}>
@@ -92,7 +92,7 @@ export default function HighPressureTubingLanding() {
                     <Chip label={`${b.count} items`} sx={{ bgcolor: ACCENT, color: '#fff', fontWeight: 700 }} />
                   </Box>
                   <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7, mb: 2 }}>{b.blurb}</Typography>
-                  <Typography variant="button" sx={{ color: ACCENT, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+                  <Typography variant="button" sx={{ color: "text.primary", fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
                     View {b.name} tubing <ArrowForwardIcon fontSize="small" />
                   </Typography>
                 </Paper>

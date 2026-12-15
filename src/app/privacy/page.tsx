@@ -139,7 +139,7 @@ export default function PrivacyPolicy() {
               fontWeight: 700,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: 'primary.dark',
               mb: 1.5,
             }}
           >
@@ -196,7 +196,7 @@ export default function PrivacyPolicy() {
               fontWeight: 600,
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: 'primary.dark',
               mb: 0.5,
             }}
           >

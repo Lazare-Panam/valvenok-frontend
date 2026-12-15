@@ -158,7 +158,7 @@ function SimilarProductCard({ product }: { product: ProductForRFQ }) {
           <Typography
             variant="caption"
             sx={{
-              color: "primary.main",
+              color: "primary.dark",
               fontWeight: 700,
               textTransform: "uppercase",
               letterSpacing: 1,
@@ -499,8 +499,8 @@ export default function ButterflyValveDetailPage() {
                       px: 3,
                       fontSize: "1rem",
                       boxShadow: "none",
-                      borderColor: "#1c2e1a",
-                      color: "#1c2e1a",
+                      borderColor: "#18212B",
+                      color: "#18212B",
                       "&:hover": {
                         borderColor: "primary.main",
                         color: "primary.main",
@@ -532,7 +532,7 @@ export default function ButterflyValveDetailPage() {
                   variant="overline"
                   sx={{
                     fontFamily: '"Barlow Condensed"',
-                    color: "primary.main",
+                    color: "primary.dark",
                     fontWeight: 100,
                     letterSpacing: 2,
                   }}

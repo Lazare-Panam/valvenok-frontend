@@ -60,7 +60,7 @@ function TGValveRow({ v }: { v: TGValveDTO }) {
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ fontFamily: 'monospace', fontWeight: 700, color: BRAND_GREEN, fontSize: '0.75rem', py: 1 }}>
+        <TableCell sx={{ fontFamily: 'monospace', fontWeight: 700, color: "text.primary", fontSize: '0.75rem', py: 1 }}>
           {v.partNumber}
         </TableCell>
         <TableCell sx={{ py: 1 }}>
@@ -87,9 +87,9 @@ function TGValveRow({ v }: { v: TGValveDTO }) {
                     <Box component="img" src={TG_IMAGE} alt={v.partNumber} sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                   </Box>
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>DESCRIPTION</Typography>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}>DESCRIPTION</Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6, fontFamily: PRIMARY_FONT }}>{v.description}</Typography>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       <Spec label="Part Number"   value={v.partNumber} />
                       <Spec label="Way Type"      value={`${v.wayType} Way`} />
@@ -135,7 +135,7 @@ export default function TGValvesPage() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
       <Box sx={{ p: 4, borderBottom: '1px solid rgba(0,0,0,0.08)', bgcolor: 'background.paper' }}>
-        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}>
           {TG_DESCRIPTION.title}
         </Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 700, fontFamily: PRIMARY_FONT }}>

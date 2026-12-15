@@ -2,9 +2,10 @@
 // roll out page by page without touching the global MUI theme yet.
 export const T = {
   font: "var(--font-geist-sans), Inter, system-ui, sans-serif",
-  ink: "#0E1B12",
-  body: "#4B5A50",
-  muted: "#7A877F",
+  // Neutral text (15 Dec 2026), was green-tinted #0E1B12 / #4B5A50 / #7A877F.
+  ink: "#18212B",
+  body: "#3A4552",
+  muted: "#5F6A77",
   green: "#61D649",
   greenDark: "#2E8B1E",
   greenDeep: "#123D17",

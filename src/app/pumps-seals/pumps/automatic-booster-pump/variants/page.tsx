@@ -62,7 +62,7 @@ export default function AutomaticBoosterPumpProductsPage() {
             bgcolor: "background.paper",
           }}
         >
-          <Typography variant="h1" fontWeight={800} mb={1} color="primary">
+          <Typography variant="h1" fontWeight={800} mb={1} color="text.primary">
             Automatic Booster Pump — Model Range
           </Typography>
           <Typography

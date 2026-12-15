@@ -176,7 +176,7 @@ export default function PietroFiorentiniPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             A Shared Commitment to Quality and Innovation
@@ -216,7 +216,7 @@ export default function PietroFiorentiniPage() {
                 fontSize: "1rem",
                 textTransform: "uppercase",
                 letterSpacing: "0.1em",
-                color: "primary.main",
+                color: "text.primary",
                 mb: 1,
               }}
             >
@@ -247,7 +247,7 @@ export default function PietroFiorentiniPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Expanding Access to Industry-Leading Solutions
@@ -321,7 +321,7 @@ export default function PietroFiorentiniPage() {
               mb: 1,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Now Available Through Valvenok
@@ -399,7 +399,7 @@ export default function PietroFiorentiniPage() {
                         fontSize: "11px",
                         letterSpacing: "0.2em",
                         textTransform: "uppercase",
-                        color: "primary.main",
+                        color: "primary.dark",
                         mb: 1,
                       }}
                     >
@@ -440,7 +440,7 @@ export default function PietroFiorentiniPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Delivering Value Through Partnership
@@ -497,7 +497,7 @@ export default function PietroFiorentiniPage() {
                       fontSize: "1rem",
                       textTransform: "uppercase",
                       letterSpacing: "0.1em",
-                      color: "primary.main",
+                      color: "text.primary",
                       mb: 1,
                     }}
                   >
@@ -525,7 +525,7 @@ export default function PietroFiorentiniPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Looking Ahead

@@ -259,7 +259,7 @@ export default function ManufacturerSpotlightPage() {
                 fontWeight: 800,
                 mb: 3,
                 textTransform: "uppercase",
-                color: "primary.main",
+                color: "primary.dark",
               }}
             >
               16 of Our Manufacturer Partners
@@ -323,7 +323,7 @@ export default function ManufacturerSpotlightPage() {
                         fontWeight: 800,
                         letterSpacing: "0.1em",
                         textTransform: "uppercase",
-                        color: "primary.main",
+                        color: "primary.dark",
                         display: "block",
                         mb: 0.5,
                         fontSize: "0.65rem",
@@ -370,7 +370,7 @@ export default function ManufacturerSpotlightPage() {
                 fontWeight: 800,
                 mb: 2,
                 textTransform: "uppercase",
-                color: "primary.main",
+                color: "primary.dark",
               }}
             >
               Why Partner with Us?

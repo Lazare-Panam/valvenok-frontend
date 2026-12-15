@@ -301,7 +301,7 @@ export default function CategoryListingPage() {
             variant="overline" 
             sx={{ 
                 fontFamily: '"Barlow Condensed"', 
-                color: 'primary.main', 
+                color: 'primary.dark', 
                 fontWeight: 800, 
                 letterSpacing: 2 
             }}

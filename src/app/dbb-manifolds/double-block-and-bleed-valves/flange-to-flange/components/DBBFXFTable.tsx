@@ -77,9 +77,9 @@ function DBBRow({ row }: { row: DBBValveDTO }) {
                     </Box>
                   )}
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} color="primary" sx={{ display: 'block', mb: 1, letterSpacing: 1 }}>DESCRIPTION</Typography>
+                    <Typography variant="caption" fontWeight={900} color="primary.dark" sx={{ display: 'block', mb: 1, letterSpacing: 1 }}>DESCRIPTION</Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6 }}>{row.description}</Typography>
-                    <Typography variant="caption" fontWeight={900} color="primary" sx={{ display: 'block', mb: 2, letterSpacing: 1 }}>SPECIFICATIONS</Typography>
+                    <Typography variant="caption" fontWeight={900} color="primary.dark" sx={{ display: 'block', mb: 2, letterSpacing: 1 }}>SPECIFICATIONS</Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       <Spec label="Part Number" value={row.partNumber} />
                       <Spec label="Construction" value={row.constructionType} />
@@ -157,7 +157,7 @@ export default function DBBFXFTable({ models, isFetching, filters, setFilters, a
           <Box sx={{ position: 'absolute', inset: 0, backdropFilter: 'blur(2px)', bgcolor: 'rgba(255,255,255,0.4)', zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Box sx={{ bgcolor: 'background.paper', px: 3, py: 1.5, borderRadius: '20px', boxShadow: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
               <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: theme.palette.primary.main, animation: 'pulse 1s ease-in-out infinite', '@keyframes pulse': { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.3 } } }} />
-              <Typography variant="caption" fontWeight={700} color="primary">UPDATING</Typography>
+              <Typography variant="caption" fontWeight={700} color="primary.dark">UPDATING</Typography>
             </Box>
           </Box>
         )}

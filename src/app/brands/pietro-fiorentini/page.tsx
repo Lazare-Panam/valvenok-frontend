@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/brands/pietro-fiorentini" },
   title: { absolute: "Pietro Fiorentini Gas Valves & Regulators | Valvenok" },
   description:
-    "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators to 250 bar, with hydrogen-ready models available.",
+    "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators, with hydrogen-ready models available.",
   openGraph: {
     title: "Pietro Fiorentini Gas Valves & Regulators | Valvenok",
-    description: "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators to 250 bar, with hydrogen-ready models available.",
+    description: "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators, with hydrogen-ready models available.",
     url: "/brands/pietro-fiorentini",
     siteName: "Valvenok",
     type: "website",
@@ -25,17 +25,17 @@ export const metadata: Metadata = {
 const PIETRO_FIORENTINI_SERIES: Category[] = [
   {
     code: "PF-DFX",
-    title: "Pietro Fiorentini Gas Valves & Regulators | Valvenok",
+    title: "Deltaflux Control Ball Valve",
     subtitle: "Trunnion Mounted — ANSI Class 150–2500",
     description:
-      "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators to 250 bar, with hydrogen-ready models available.",
+      "Trunnion mounted control ball valve made by TIV Valves for Pietro Fiorentini. Modulates flow and pressure drop with high Kv when fully open, in side entry, welded body and top entry versions.",
     specs: [
-      '2"–48" | NPS 50–1200',
+      '2"–48" | DN 50–1200',
       "ANSI Class 150–2500",
       "-196°C to +425°C",
-      "API 6D / API 6A / API 6DSS",
-      "SIL 2 / PED 2014/68/EU",
-      "API 607 Fire Safe",
+      "API 6D",
+      "6A / 6DSS / SIL 2 By Version",
+      "API 607 By Version",
     ],
     applications:
       "Oil & Gas, LNG, Hydrogen, Carbon Capture, Water Management, High-Pressure Process",
@@ -46,10 +46,10 @@ const PIETRO_FIORENTINI_SERIES: Category[] = [
   },
   {
     code: "PF-BF31",
-    title: "Pietro Fiorentini Gas Valves & Regulators | Valvenok",
+    title: "BF 31 Butterfly Valve",
     subtitle: "Large Bore Butterfly Valve — DN 300–600",
     description:
-      "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators to 250 bar, with hydrogen-ready models available.",
+      "Butterfly valve for medium and low pressure gas distribution. Hermetic internal seal, 360° self-cleaning rotation, rated to 16 bar UNI PN16 / 19 bar ANSI 150 RF.",
     specs: [
       'DN 300–600 | 12"–24"',
       "16 bar (UNI PN16) / 19 bar (ANSI 150 RF)",
@@ -66,10 +66,10 @@ const PIETRO_FIORENTINI_SERIES: Category[] = [
   },
   {
     code: "PF-BF32",
-    title: "Pietro Fiorentini Gas Valves & Regulators | Valvenok",
+    title: "BF 32 Butterfly Valve",
     subtitle: "Medium Bore Butterfly Valve — DN 50–250",
     description:
-      "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators to 250 bar, with hydrogen-ready models available.",
+      "Butterfly valve for medium and low pressure gas distribution, with dual sealing rings and an in-line seal check port. Rated to 16 bar UNI PN16 / 19 bar ANSI 150 RF.",
     specs: [
       'DN 50–250 | 2"–10"',
       "16 bar (UNI PN16) / 19 bar (ANSI 150 RF)",
@@ -86,17 +86,16 @@ const PIETRO_FIORENTINI_SERIES: Category[] = [
   },
   {
     code: "PF-REG",
-    title: "Pietro Fiorentini Gas Valves & Regulators | Valvenok",
+    title: "Direct Operated Gas Pressure Regulators",
     subtitle: "Direct Operated — Dival 160 AP · Staflux 185 / 187 · ATF 15",
     description:
-      "Pietro Fiorentini trunnion ball valves, BF 31 and BF 32 butterfly valves and gas pressure regulators to 250 bar, with hydrogen-ready models available.",
+      "Dival 160 AP, Staflux 185, Staflux 187 and ATF 15 direct-operated regulators. Inlet pressure is model dependent: Staflux 187 is the model rated to 250 bar.",
     specs: [
-      "Up to 250 bar Design Pressure",
+      "Up to 250 bar (Staflux 187)",
       "Fail Open",
       "H₂ Ready — Selected Models",
       "ASME B16.5 CL 300 / 600 / 1500",
       "Biomethane Compatible",
-      "4 Models",
     ],
     applications:
       "Natural Gas Transmission, Medium Pressure Distribution, Hydrogen Blending, Biomethane",
@@ -108,9 +107,9 @@ const PIETRO_FIORENTINI_SERIES: Category[] = [
 ];
 
 const TRUST_POINTS = [
-  { value: "Up to 250 bar", label: "Max Design Pressure" },
+  { value: "Up to 250 bar", label: "Deltaflux Design Pressure" },
   { value: "ANSI CL 150–2500", label: "Pressure Classes" },
-  { value: "API 6D / 6A", label: "Deltaflux Standards" },
+  { value: "API 6D", label: "Deltaflux Standard" },
   { value: "H₂ Ready", label: "Selected Models" },
   { value: "Ball · Butterfly · Regulator", label: "Product Range" },
 ];
@@ -121,7 +120,7 @@ export default function PietroFiorentiniBrandPage() {
       <ProductHero
         title="Pietro Fiorentini"
         subtitle="Gas Distribution Valves & Pressure Regulators"
-        description="The Pietro Fiorentini range for natural gas transmission and distribution — Deltaflux trunnion mounted control ball valves rated to ANSI Class 2500, BF 31 and BF 32 gas distribution butterfly valves with hermetic sealing, and direct-operated gas pressure regulators up to 250 bar. Hydrogen-ready versions available on selected models, engineered by Pietro Fiorentini and operating in over 100 countries since 1940."
+        description="The Pietro Fiorentini range for natural gas transmission and distribution — Deltaflux trunnion mounted control ball valves rated to ANSI Class 2500, BF 31 and BF 32 gas distribution butterfly valves with hermetic sealing, and direct-operated gas pressure regulators. Hydrogen-ready versions available on selected models, engineered by Pietro Fiorentini and operating in over 100 countries since 1940."
         imageSrc="https://pblol2.blob.core.windows.net/valvenok-images/products/valves/ball-valves/deltaflux.jpg"
         imageAlt="Pietro Fiorentini Gas Valves & Regulators"
         breadcrumb="Products / Gas Distribution / Pietro Fiorentini"

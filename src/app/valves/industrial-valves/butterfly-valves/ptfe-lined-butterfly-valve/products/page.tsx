@@ -166,7 +166,7 @@ function VF75Row({ row }: { row: VF75DTO }) {
                   </Box>
                   <Box sx={{ flex: 1 }}>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       SPECIFICATIONS
                     </Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
@@ -178,7 +178,7 @@ function VF75Row({ row }: { row: VF75DTO }) {
                       <Spec label="Flange Options" value={row.flangeOptions} />
                     </Stack>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       STANDARDS
                     </Typography>
                     <Stack direction="row" flexWrap="wrap" gap={1} mb={3}>
@@ -189,7 +189,7 @@ function VF75Row({ row }: { row: VF75DTO }) {
                       ))}
                     </Stack>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       KEY FEATURES
                     </Typography>
                     <Box component="ul" sx={{ m: 0, pl: 2, mb: 3 }}>
@@ -241,7 +241,7 @@ export default function PTFELinedProductsPage() {
             sx={{ height: 28, objectFit: 'contain' }}
           />
         </Box>
-        <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+        <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}>
           VF-75 — PTFE / PFA Lined Centric Butterfly Valves
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 900, fontFamily: PRIMARY_FONT }}>

@@ -3,9 +3,9 @@ import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 const TITLE = "Hiflux High Pressure Fittings & Manifold Blocks | Valvenok";
 const DESCRIPTION =
-  "27 Hiflux high pressure fittings, accessories, manifold blocks and tube caps rated 15,000 to 150,000 psi. Certification varies by product.";
+  "27 Hiflux high pressure fitting lines: fittings, accessories, manifold blocks and tube caps, 1,034 to 10,342 bar (15,000 to 150,000 psi).";
 const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png";
+  "https://pblol2.blob.core.windows.net/hiflux/updated%20images/images/rf.jpeg";
 
 // Section C (Option C, 30 Nov 2026): hiflux.uk.com owns Hiflux product searches, so this
 // model list stays live for ordering but points Google at the matching hiflux.uk.com page.

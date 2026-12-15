@@ -40,7 +40,7 @@ export default function RegisterInfo() {
 
       <Typography
         variant="body1"
-        sx={{ color: "#4a6b45", fontSize: "1.1rem", mb: 4 }}
+        sx={{ color: "#4A5562", fontSize: "1.1rem", mb: 4 }}
       >
         Join the Valvenok ecosystem for industrial excellence:
       </Typography>
@@ -55,7 +55,7 @@ export default function RegisterInfo() {
               primary={
                 <Typography
                   sx={{
-                    color: "#1c2e1a",
+                    color: "#18212B",
                     fontSize: "1.05rem",
                     fontWeight: 500,
                   }}

@@ -20,7 +20,7 @@ export default function BallValvePage() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
       <Box sx={{ p: 4, borderBottom: `1px solid ${theme.palette.divider}`, bgcolor: 'background.paper' }}>
-        <Typography variant="h4" component="h1" fontWeight={800} mb={1} color="primary">
+        <Typography variant="h4" component="h1" fontWeight={800} mb={1} color="text.primary">
           Ball Valves{' '}
           <Box component="span" sx={{ color: 'text.primary', fontWeight: 400 }}>
             — 2-Way, 3-Way & High Bore
@@ -32,7 +32,7 @@ export default function BallValvePage() {
         </Typography>
         <Typography variant="body2" color="text.secondary" mb={2} sx={{ maxWidth: 700 }}>
           PBV-3 3-way valves are available with L-port and T-port bores. See our guide to{' '}
-          <Box component={Link} href="/news/l-port-vs-t-port-3-way-ball-valve" sx={{ color: 'primary.main', fontWeight: 700 }}>
+          <Box component={Link} href="/news/l-port-vs-t-port-3-way-ball-valve" sx={{ color: 'primary.dark', fontWeight: 700 }}>
             L-port vs T-port 3-way ball valves
           </Box>{' '}
           to choose the right flow pattern.

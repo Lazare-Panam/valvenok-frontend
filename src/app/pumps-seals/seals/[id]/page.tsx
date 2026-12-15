@@ -124,7 +124,7 @@ export default function SealDetailPage() {
               Sealflex {sealType} Series — Industrial Mechanical Seal
             </Typography>
           </Box>
-          <Typography variant="h5" fontWeight={800} color="primary.main">
+          <Typography variant="h5" fontWeight={800} color="text.primary">
             £{seal.price.toFixed(2)}
           </Typography>
         </Stack>
@@ -153,7 +153,7 @@ export default function SealDetailPage() {
           <Box sx={{ flex: 1, width: '100%' }}>
 
             {/* Specs */}
-            <Typography variant="caption" fontWeight={900} color="primary"
+            <Typography variant="caption" fontWeight={900} color="primary.dark"
               sx={{ letterSpacing: 1, display: 'block', mb: 1.5, textTransform: 'uppercase', fontSize: '0.7rem' }}>
               Specifications
             </Typography>
@@ -168,7 +168,7 @@ export default function SealDetailPage() {
             <Divider sx={{ mb: 3 }} />
 
             {/* Product Details */}
-            <Typography variant="caption" fontWeight={900} color="primary"
+            <Typography variant="caption" fontWeight={900} color="primary.dark"
               sx={{ letterSpacing: 1, display: 'block', mb: 1.5, textTransform: 'uppercase', fontSize: '0.7rem' }}>
               Product Details
             </Typography>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
-const TITLE = "Youngdo Industrial Gas Cylinder Valve Models | Valvenok";
+const TITLE = "Industrial Gas Cylinder Valves: 75 Youngdo Models | Valvenok";
 const DESCRIPTION =
-  "Compare Youngdo industrial gas cylinder valve models across 7 categories and request a quote from Valvenok. Certification and standards vary by model.";
+  "All 75 Youngdo industrial gas cylinder valves in one table: BS 341, DIN 477, CGA, acetylene, chlorine and tube trailer models to 250 bar.";
 const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/brands/youngdo-logo.png";
+  "https://pblol2.blob.core.windows.net/valvenok-images/products/cryogenic/NH-03BBN.png";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/hydrogen-cryogenic/industrial-gas/products" },

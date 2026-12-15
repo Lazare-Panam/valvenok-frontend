@@ -32,7 +32,7 @@ export default function DBBIndexPage() {
           <Typography
             variant="overline"
             sx={{
-              color: "#61D649",
+              color: "primary.dark",
               letterSpacing: 3,
               fontSize: 11,
               fontWeight: 700,
@@ -65,7 +65,8 @@ export default function DBBIndexPage() {
             }}
           >
             Three connection families — Flange-to-Pipe, Flange-to-Flange, and
-            Pipe-to-Pipe — covering every instrument isolation application.
+            Pipe-to-Pipe — for instrument isolation, transmitter mounting and
+            process bleed.
             SS316 construction, ANSI 150 to 2500 Class, with NACE MR-0175 sour
             gas options available.
           </Typography>
@@ -186,13 +187,34 @@ export default function DBBIndexPage() {
             <Typography
               sx={{ color: "text.secondary", lineHeight: 1.8, mb: 2 }}
             >
-              PANAM® Double Block & Bleed valves cover the full instrument
-              isolation spectrum — Flange-to-Pipe, Flange-to-Flange, and
-              Pipe-to-Pipe configurations engineered for primary isolation,
+              PANAM® Double Block & Bleed valves come in Flange-to-Pipe,
+              Flange-to-Flange, and Pipe-to-Pipe configurations engineered for primary isolation,
               pressure transmitter mounting, and process bleed applications. All
               three families share the same SS316 construction with ball,
               needle, and combination internal configurations.
             </Typography>
+            <Box
+              component="section"
+              aria-labelledby="dbb-meaning"
+              sx={{ borderLeft: "3px solid", borderColor: "primary.main", pl: 2.5, my: 3 }}
+            >
+              <Typography
+                id="dbb-meaning"
+                variant="h3"
+                sx={{ fontSize: 18, fontWeight: 700, mb: 1, color: "text.primary" }}
+              >
+                What double block and bleed means
+              </Typography>
+              <Typography sx={{ color: "text.secondary", lineHeight: 1.8 }}>
+                Double block and bleed (DBB) means two isolation points in
+                series with a bleed (vent) between them. With both blocks closed
+                and the bleed open, you can prove that the first block is
+                holding before you work on the instrument or line downstream. A
+                DBB valve puts the two blocks and the bleed in one compact body,
+                in place of two separate valves, a vent valve and the fittings
+                between them, which saves weight, space and leak paths.
+              </Typography>
+            </Box>
             <Typography sx={{ color: "text.secondary", lineHeight: 1.8 }}>
               Options available include{" "}
               <strong>NACE MR-0175 sour gas options</strong>, fire-safe
@@ -279,7 +301,7 @@ export default function DBBIndexPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "#61D649",
+                  color: "primary.dark",
                   fontWeight: 600,
                   letterSpacing: 2,
                   fontSize: 11,
@@ -399,7 +421,7 @@ export default function DBBIndexPage() {
             <Typography
               variant="overline"
               sx={{
-                color: "#61D649",
+                color: "primary.dark",
                 fontWeight: 600,
                 letterSpacing: 2,
                 fontSize: 11,
@@ -494,7 +516,7 @@ export default function DBBIndexPage() {
             <Typography
               variant="overline"
               sx={{
-                color: "#61D649",
+                color: "primary.dark",
                 fontWeight: 600,
                 letterSpacing: 2,
                 fontSize: 11,

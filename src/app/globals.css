@@ -1,6 +1,6 @@
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #18212b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,7 +28,8 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Readable body text (15 Dec 2026): Geist, as on the homepage */
+  font-family: var(--font-geist-sans), "Segoe UI", Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

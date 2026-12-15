@@ -49,7 +49,7 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
               <Typography 
                 variant="caption" 
                 sx={{ 
-                  color: 'primary.main', 
+                  color: 'primary.dark', 
                   fontWeight: 900, 
                   letterSpacing: 1,
                   display: 'block',
@@ -144,7 +144,7 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
             <Typography variant="caption" sx={{ display: { md: 'none' }, fontWeight: 900, color: 'text.secondary' }}>
               SUBTOTAL
             </Typography>
-            <Typography sx={{ fontWeight: 900, color: 'primary.main', fontSize: '1.2rem', fontFamily: '"Barlow Condensed"' }}>
+            <Typography sx={{ fontWeight: 900, color: 'text.primary', fontSize: '1.2rem', fontFamily: '"Barlow Condensed"' }}>
               £{subtotal.toFixed(2)}
             </Typography>
           </Box>

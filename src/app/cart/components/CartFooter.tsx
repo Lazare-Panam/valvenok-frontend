@@ -64,7 +64,7 @@ export default function CartFooter({
             variant="h1"
             sx={{
               fontWeight: 900,
-              color: "primary.main",
+              color: "text.primary",
               fontFamily: '"Barlow Condensed"',
             }}
           >

@@ -238,11 +238,11 @@ export const HP_FITTINGS_DESCRIPTION = {
   panamCount: PANAM_COUNT,
   hifluxCount: HIFLUX_COUNT,
   description:
-    'Panam and Hiflux high-pressure cone-and-thread fittings in one filterable catalogue — adapters, reducers, connectors, elbows, tees, crosses, hex nipples, unions, caps, plugs and dedicated accessories (glands, sleeves, collars, collets) in SS 316 / STS 316 from 10,000 to 150,000 psi.',
+    'Panam and Hiflux high-pressure cone-and-thread fittings in one filterable catalogue — adapters, reducers, connectors, elbows, tees, crosses, hex nipples, unions, caps, plugs and dedicated accessories (glands, sleeves, collars, collets) in SS 316 / STS 316 from 690 to 10,342 bar (10,000 to 150,000 psi).',
   specs: [
     'Panam · Hiflux',
     'SS 316 · STS 316',
-    '10,000 – 150,000 psi',
+    '690 – 10,342 bar (10,000 – 150,000 psi)',
     'Cone & Thread · NPT',
     '1/8" – 1"',
   ],

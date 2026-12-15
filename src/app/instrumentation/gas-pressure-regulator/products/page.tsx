@@ -259,7 +259,7 @@ function RegulatorRow({ row }: { row: GasRegulatorDTO }) {
             fontSize: "0.82rem",
             py: 1,
             fontFamily: "monospace",
-            color: BRAND_GREEN,
+            color: "text.primary",
           }}
         >
           {row.model}
@@ -384,7 +384,7 @@ function RegulatorRow({ row }: { row: GasRegulatorDTO }) {
                       letterSpacing: 1,
                       display: "block",
                       mb: 1,
-                      color: BRAND_GREEN,
+                      color: "primary.dark",
                       fontFamily: PRIMARY_FONT,
                     }}
                   >
@@ -404,7 +404,7 @@ function RegulatorRow({ row }: { row: GasRegulatorDTO }) {
                       letterSpacing: 1,
                       display: "block",
                       mb: 2,
-                      color: BRAND_GREEN,
+                      color: "primary.dark",
                       fontFamily: PRIMARY_FONT,
                     }}
                   >
@@ -566,7 +566,7 @@ function Sidebar({
           <Typography
             variant="caption"
             fontWeight={700}
-            sx={{ cursor: "pointer", color: BRAND_GREEN }}
+            sx={{ cursor: "pointer", color: "primary.dark" }}
             onClick={() => setFilters(EMPTY_FILTERS)}
           >
             Clear all
@@ -781,7 +781,7 @@ export default function GasRegulatorPage() {
             variant="h1"
             fontWeight={800}
             mb={1}
-            sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}
+            sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}
           >
             Gas Pressure Regulators
           </Typography>

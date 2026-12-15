@@ -331,7 +331,7 @@ function SeriesSpecCard({
       <Typography
         variant="caption"
         sx={{
-          color: "primary.main",
+          color: "primary.dark",
           fontWeight: 700,
           display: "block",
           mb: 0.5,
@@ -427,7 +427,7 @@ function ModelTable({
           <TableBody>
             {rows.map((r, i) => (
               <TableRow key={`${r.model}-${r.hz}-${i}`} hover>
-                <TableCell sx={{ fontWeight: 700, color: "primary.main" }}>
+                <TableCell sx={{ fontWeight: 700, color: "text.primary" }}>
                   {r.model}
                 </TableCell>
                 <TableCell>{r.hz}</TableCell>
@@ -473,7 +473,7 @@ function DimensionsTable({
           <TableBody>
             {rows.map((d, i) => (
               <TableRow key={`${d.model}-${i}`} hover>
-                <TableCell sx={{ fontWeight: 700, color: "primary.main" }}>
+                <TableCell sx={{ fontWeight: 700, color: "text.primary" }}>
                   {d.model}
                 </TableCell>
                 <TableCell>{d.cycle}</TableCell>
@@ -542,7 +542,7 @@ export default function AutomaticFlowControlledPumpPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -632,8 +632,8 @@ export default function AutomaticFlowControlledPumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    borderColor: "#1c2e1a",
-                    color: "#1c2e1a",
+                    borderColor: "#18212B",
+                    color: "#18212B",
                     "&:hover": {
                       borderColor: "primary.main",
                       color: "primary.main",
@@ -655,7 +655,7 @@ export default function AutomaticFlowControlledPumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    bgcolor: "#1c2e1a",
+                    bgcolor: "#18212B",
                     "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
                   }}
                 >

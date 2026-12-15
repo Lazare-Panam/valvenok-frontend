@@ -81,7 +81,7 @@ export function PipeAdapterSidebar({ filters, setFilters, availableCounts, activ
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="caption" fontWeight={900} letterSpacing={1} color="text.secondary">FILTER</Typography>
         {activeCount > 0 && (
-          <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: BRAND_GREEN }}
+          <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: "primary.dark" }}
             onClick={() => setFilters(EMPTY_ADAPTER_PIPE_FILTERS)}>Clear all</Typography>
         )}
       </Stack>

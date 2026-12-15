@@ -166,7 +166,7 @@ function SimilarProductCard({ product }: { product: ProductForRFQ }) {
           <Typography
             variant="caption"
             sx={{
-              color: "primary.main",
+              color: "primary.dark",
               fontWeight: 700,
               textTransform: "uppercase",
               letterSpacing: 1,
@@ -513,7 +513,7 @@ export default function GlobeValveDetailPage() {
                   variant="overline"
                   sx={{
                     fontFamily: '"Barlow Condensed"',
-                    color: "primary.main",
+                    color: "primary.dark",
                     fontWeight: 100,
                     letterSpacing: 2,
                   }}

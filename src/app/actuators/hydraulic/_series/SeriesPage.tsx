@@ -52,7 +52,7 @@ export default function SeriesPage({ def }: { def: SeriesDef }) {
               </Box>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="overline" sx={{ color: "primary.main", fontWeight: 700, letterSpacing: 2 }}>
+              <Typography variant="overline" sx={{ color: "primary.dark", fontWeight: 700, letterSpacing: 2 }}>
                 {def.overline}
               </Typography>
               <Typography variant="h1" sx={{ fontWeight: 800, mt: 1, mb: 1, lineHeight: 1.2 }}>

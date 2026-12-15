@@ -223,8 +223,13 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
           <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 1, mb: 2.5 }}>
               <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Nearby Models</Box>
-              <Box component={Link} href={series.products} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
-                All {others.length + 1} {series.name} models <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
+              <Box sx={{ display: "flex", gap: 2.5, flexWrap: "wrap" }}>
+                <Box component={Link} href="/news/valve-actuator-sizing-torque-guide" sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+                  How to size an actuator <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
+                </Box>
+                <Box component={Link} href={series.products} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+                  All {others.length + 1} {series.name} models <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
+                </Box>
               </Box>
             </Box>
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.25, md: 2 } }}>

@@ -1,27 +1,56 @@
-'use client'
+// Model list for the Hiflux high pressure safety valves, rupture discs and safety heads.
+// Server page: the table (SafetyModelsView) renders in full in the HTML, with an
+// ItemList of Product entries for the 13 models. The selection guide is the parent page.
+import SafetyModelsView from "./SafetyModelsView";
+import { RAW, SAFETY_PRODUCTS, imgOf, rating, CONNECTION } from "../items";
 
-// Hiflux safety valve, rupture disc and safety head models ("View all models"). Rows come from ../items.
-import ModelList, { type ListDef } from '@/src/app/actuators/pneumatic/_series/ModelList'
-import { ITEMS, HIFLUX_CATALOG, SAFETY_OVERVIEW } from '../items'
+const SITE = "https://www.valvenok.com";
+const PAGE = `${SITE}${SAFETY_PRODUCTS}`;
 
-const DEF: ListDef = {
-  title: 'High pressure safety valve and rupture disc models',
-  intro: "Hiflux high pressure relief valves, rupture discs and safety heads, 1,000 to 60,000 psi, UNF connections. Protect high pressure systems from overpressure. Request a quote from our UK team.",
-  back: { href: SAFETY_OVERVIEW, label: 'Safety valves overview' },
-  catalog: { href: HIFLUX_CATALOG, label: 'Hiflux catalogue (PDF)' },
-  columns: ['Type', 'Pressure (psi)', 'Pressure (bar)', 'Service', 'Connection'],
-  facets: [
-    { key: 'type', title: 'Type', options: ['Relief valve', 'Gas relief valve', 'Rupture disc', 'Safety head'] },
-    { key: 'service', title: 'Service', options: ['Water', 'Liquid', 'Gas', 'Liquid and gas', 'Holds the rupture disc'] },
-    { key: 'band', title: 'Pressure', options: ['Up to 15,000 psi', '15,000 – 30,000 psi', 'Up to 60,000 psi'] },
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${PAGE}#webpage`,
+      url: PAGE,
+      name: "Hiflux Relief Valve & Rupture Disc Models",
+      inLanguage: "en-GB",
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: RAW.length,
+        itemListElement: RAW.map((r, k) => ({
+          "@type": "ListItem",
+          position: k + 1,
+          item: {
+            "@type": "Product",
+            name: `Hiflux ${r.name}`,
+            url: `${SITE}${SAFETY_PRODUCTS}/${r.slug}`,
+            image: imgOf(r),
+            brand: { "@type": "Brand", name: "Hiflux" },
+            category: r.type,
+            description: `Hiflux high pressure ${r.type.toLowerCase()}, ${rating(r)}, ${r.service.toLowerCase()} service, ${CONNECTION.toLowerCase()} connection.`,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        { "@type": "ListItem", position: 2, name: "Hydrogen & High Pressure", item: `${SITE}/hydrogen-cryogenic` },
+        { "@type": "ListItem", position: 3, name: "High Pressure Safety Valves", item: `${SITE}/hydrogen-cryogenic/valves/safety-valves` },
+        { "@type": "ListItem", position: 4, name: "Models", item: PAGE },
+      ],
+    },
   ],
-  sorts: [{ key: 'model', label: 'Type' }, { key: 'pressure', label: 'Pressure', desc: true }],
-  placeholder: 'Search, e.g. rupture disc or 20,000 psi',
-  items: ITEMS,
-  autoFacets: false,
-  fromParams: (sp): Record<string, string[]> => { const t = sp.get('type'); return t ? { type: [t] } : {} },
-}
+};
 
 export default function SafetyValveModelsPage() {
-  return <ModelList def={DEF} />
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
+      <SafetyModelsView />
+    </>
+  );
 }

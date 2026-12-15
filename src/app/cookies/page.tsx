@@ -106,7 +106,7 @@ export default function CookiePolicy() {
               fontWeight: 700,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: 'primary.dark',
               mb: 1.5,
             }}
           >
@@ -162,7 +162,7 @@ export default function CookiePolicy() {
               fontWeight: 600,
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: 'primary.dark',
               mb: 0.5,
             }}
           >
@@ -253,7 +253,7 @@ export default function CookiePolicy() {
                       fontWeight: 800,
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em',
-                      color: 'primary.main',
+                      color: 'primary.dark',
                       mb: 0.5,
                     }}
                   >

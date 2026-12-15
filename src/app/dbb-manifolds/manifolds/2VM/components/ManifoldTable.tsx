@@ -61,7 +61,7 @@ function ManifoldRow({ row }: { row: ManifoldDTO }) {
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ fontFamily: "monospace", fontWeight: 700, color: BRAND_GREEN, fontSize: "0.78rem", py: 1 }}>{row.partNumber}</TableCell>
+        <TableCell sx={{ fontFamily: "monospace", fontWeight: 700, color: "text.primary", fontSize: "0.78rem", py: 1 }}>{row.partNumber}</TableCell>
         <TableCell sx={{ py: 1 }}>
           <Chip label={MATERIAL_LABELS[row.material] ?? row.material} size="small"
             sx={{ fontSize: "0.65rem", fontWeight: 700, bgcolor: alpha(BRAND_GREEN, 0.1), color: "#2d8a1e" }} />
@@ -98,9 +98,9 @@ function ManifoldRow({ row }: { row: ManifoldDTO }) {
                     </Box>
                   )}
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>DESCRIPTION</Typography>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}>DESCRIPTION</Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6, fontFamily: PRIMARY_FONT }}>{row.description}</Typography>
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: "block", mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       <Spec label="Part Number" value={row.partNumber} />
                       <Spec label="Material" value={MATERIAL_LABELS[row.material] ?? row.material} />
@@ -171,7 +171,7 @@ export default function ManifoldTable({ models, isFetching }: { models: Manifold
         <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backdropFilter: "blur(2px)", bgcolor: "rgba(255,255,255,0.4)", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Box sx={{ bgcolor: "background.paper", px: 3, py: 1.5, borderRadius: "20px", boxShadow: 2, display: "flex", alignItems: "center", gap: 1 }}>
             <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: BRAND_GREEN, animation: "pulse 1s ease-in-out infinite", "@keyframes pulse": { "0%, 100%": { opacity: 1 }, "50%": { opacity: 0.3 } } }} />
-            <Typography variant="caption" fontWeight={700} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>UPDATING</Typography>
+            <Typography variant="caption" fontWeight={700} sx={{ color: "primary.dark", fontFamily: PRIMARY_FONT }}>UPDATING</Typography>
           </Box>
         </Box>
       )}

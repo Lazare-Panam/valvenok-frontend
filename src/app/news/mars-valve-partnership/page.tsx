@@ -179,7 +179,7 @@ export default function ValvenokMarsPartnershipPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             About Mars Valves
@@ -249,7 +249,7 @@ export default function ValvenokMarsPartnershipPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             More Than an Expanded Product Range
@@ -274,7 +274,7 @@ export default function ValvenokMarsPartnershipPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Industries We Serve Together
@@ -301,7 +301,7 @@ export default function ValvenokMarsPartnershipPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       textTransform: "uppercase",
                       letterSpacing: "0.1em",
                     }}
@@ -324,7 +324,7 @@ export default function ValvenokMarsPartnershipPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Key Benefits for Our Customers
@@ -373,7 +373,7 @@ export default function ValvenokMarsPartnershipPage() {
                 sx={{
                   fontFamily: '"Barlow Condensed"',
                   fontWeight: 900,
-                  color: "primary.main",
+                  color: "text.primary",
                   minWidth: 48,
                 }}
               >
@@ -385,7 +385,7 @@ export default function ValvenokMarsPartnershipPage() {
                   sx={{
                     fontWeight: 800,
                     letterSpacing: "0.25em",
-                    color: "primary.main",
+                    color: "primary.dark",
                     display: "block",
                     mb: 0.5,
                   }}
@@ -408,7 +408,7 @@ export default function ValvenokMarsPartnershipPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             A Stronger Platform for the Future

@@ -78,7 +78,7 @@ function Row({ model }: { model: NeedleValveIBDTO }) {
                     </Box>
                   )}
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} color="primary" sx={{ letterSpacing: 1, display: 'block', mb: 2 }}>SPECIFICATIONS</Typography>
+                    <Typography variant="caption" fontWeight={900} color="primary.dark" sx={{ letterSpacing: 1, display: 'block', mb: 2 }}>SPECIFICATIONS</Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       <Spec label="Part Number" value={model.partNumber} />
                       <Spec label="Body Material" value={model.bodyMaterial} />

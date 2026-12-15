@@ -32,7 +32,7 @@ export default function QuickCouplingIndexPage() {
           <Typography
             variant="overline"
             sx={{
-              color: "#61D649",
+              color: "primary.dark",
               letterSpacing: 3,
               fontSize: 11,
               fontWeight: 700,
@@ -265,7 +265,7 @@ export default function QuickCouplingIndexPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "#61D649",
+                  color: "primary.dark",
                   fontWeight: 600,
                   letterSpacing: 2,
                   fontSize: 11,

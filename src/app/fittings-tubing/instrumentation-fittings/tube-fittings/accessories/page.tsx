@@ -151,7 +151,7 @@ function Row({ row }: { row: AccessoryItem }) {
                     <Box component="img" src={row.imageUrl} alt={row.partNumber} sx={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   </Box>
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} color="primary" sx={{ display: 'block', mb: 2, letterSpacing: 1 }}>SPECIFICATIONS</Typography>
+                    <Typography variant="caption" fontWeight={900} color="primary.dark" sx={{ display: 'block', mb: 2, letterSpacing: 1 }}>SPECIFICATIONS</Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3}>
                       <Spec label="Part Number" value={row.partNumber} />
                       <Spec label="Fitting Type" value={FITTING_TYPE_LABELS[row.fittingType] ?? row.fittingType} />

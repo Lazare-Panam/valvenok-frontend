@@ -57,7 +57,7 @@ const InfoCard = ({
         },
       }}
     >
-      <Box sx={{ color: "primary.main", display: "flex" }}>{icon}</Box>
+      <Box sx={{ color: "text.primary", display: "flex" }}>{icon}</Box>
       <Typography
         variant="subtitle1"
         sx={{ fontWeight: 800, color: "text.primary" }}
@@ -96,7 +96,7 @@ const ReturnsPolicyPage = () => {
               variant="overline"
               sx={{
                 fontWeight: 800,
-                color: "primary.main",
+                color: "primary.dark",
                 letterSpacing: 1.5,
               }}
             >
@@ -109,7 +109,7 @@ const ReturnsPolicyPage = () => {
             sx={{ fontWeight: 800, fontSize: { xs: "2.25rem", md: "3rem" } }}
           >
             Returns{" "}
-            <Box component="span" sx={{ color: "primary.main" }}>
+            <Box component="span" sx={{ color: "text.primary" }}>
               Policy
             </Box>
           </Typography>

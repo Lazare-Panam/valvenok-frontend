@@ -193,7 +193,7 @@ export default function KosaPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             A New Strategic Alliance
@@ -226,7 +226,7 @@ export default function KosaPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Expanding Our Automation Portfolio
@@ -376,7 +376,7 @@ export default function KosaPartnershipPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             What This Means for Customers
@@ -428,7 +428,7 @@ export default function KosaPartnershipPage() {
                   fontFamily: DISPLAY_FONT,
                   fontWeight: 900,
                   fontSize: "2rem",
-                  color: "primary.main",
+                  color: "text.primary",
                   minWidth: 48,
                   lineHeight: 1,
                 }}
@@ -475,7 +475,7 @@ export default function KosaPartnershipPage() {
               mb: 2,
               mt: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             South Korean Manufacturing Excellence
@@ -542,7 +542,7 @@ export default function KosaPartnershipPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             A Milestone Built on Shared Vision

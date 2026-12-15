@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/globe-valve" },
   title: "Globe Valve Sourcing & Instrumentation Support",
   description:
-    "Globe valve engineering, sourcing and documentation from Valvenok in Bicester, supporting critical process and instrumentation projects worldwide. UK-based engineering support.",
+    "Globe valves for process and instrumentation projects: sourcing, documentation and UK-based engineering support from Valvenok in Bicester.",
   keywords: [
     "globe valve",
     "globe valve supplier UK",

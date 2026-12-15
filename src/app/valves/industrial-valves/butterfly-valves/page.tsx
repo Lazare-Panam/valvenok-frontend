@@ -302,7 +302,7 @@ export default function ButterflyValvesIndexPage() {
         breadcrumb="Products / Valves / Butterfly Valves"
       />
       <ProcessValvesGrid families={BUTTERFLY_VALVE_SERIES} />
-      <RelatedLinks links={[{ label: "Triple Offset Butterfly Valves", href: "/triple-offset-butterfly-valves" }]} />
+      <RelatedLinks links={[{ label: "Triple Offset Butterfly Valves", href: "/triple-offset-butterfly-valves" }, { label: "Cryogenic Valves", href: "/cryogenic-valves" }]} />
       <TrustStrip points={TRUST_POINTS} />
     </>
   );

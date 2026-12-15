@@ -155,7 +155,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Understanding Mechanical Seals and Their Importance
@@ -217,7 +217,7 @@ export default function MechanicalSealsPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             The Anatomy of a Seaflex Mechanical Seal
@@ -293,7 +293,7 @@ export default function MechanicalSealsPage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             How Seaflex Mechanical Seals Work
@@ -325,7 +325,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             The Seaflex Seal Range: Types and Applications
@@ -445,7 +445,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Selecting the Right Seaflex Seal
@@ -508,7 +508,7 @@ export default function MechanicalSealsPage() {
                     variant="caption"
                     sx={{
                       fontWeight: 800,
-                      color: "primary.main",
+                      color: "primary.dark",
                       display: "block",
                     }}
                   >
@@ -542,7 +542,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 3,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Installation, Troubleshooting & Maintenance
@@ -633,7 +633,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 2,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Summary
@@ -661,7 +661,7 @@ export default function MechanicalSealsPage() {
               fontWeight: 800,
               mb: 4,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Frequently Asked Questions

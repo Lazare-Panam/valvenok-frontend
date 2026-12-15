@@ -34,7 +34,7 @@ export default function PipeAdapterPage() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
       <Box sx={{ p: 4, borderBottom: '1px solid rgba(0,0,0,0.08)', bgcolor: 'background.paper' }}>
-        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}>
           {PIPE_ADAPTER_DESCRIPTION.title}
         </Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>
@@ -43,7 +43,7 @@ export default function PipeAdapterPage() {
         <GroupSiteLinks variant="inline" sites={groupSitesIn(PIPE_ADAPTER_DESCRIPTION.description)} />
         <Typography variant="body2" color="text.secondary" mb={2} sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>
           Need to change thread type, for example NPT to BSPP or NPT to 37° JIC? See our{' '}
-          <Link href="/high-pressure/pipe-fittings/hex-nipples" style={{ color: '#2d8a1e', fontWeight: 600 }}>
+          <Link href="/high-pressure/pipe-fittings/hex-nipples" style={{ color: 'primary.dark', fontWeight: 600 }}>
             high pressure hex nipples
           </Link>
           .

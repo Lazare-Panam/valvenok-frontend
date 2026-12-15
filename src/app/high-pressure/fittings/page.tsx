@@ -13,7 +13,7 @@ const { total, panamCount, hifluxCount } = HP_FITTINGS_DESCRIPTION
 
 const TECH_SPECS = [
   { label: 'Total Fittings', value: `${total} — Panam & Hiflux` },
-  { label: 'Pressure Range', value: '10,000 – 150,000 psi' },
+  { label: 'Pressure Range', value: '690 – 10,342 bar (10,000 – 150,000 psi)' },
   { label: 'Material', value: 'SS 316 / STS 316' },
   { label: 'Connections', value: 'Cone & Thread · NPT' },
   { label: 'Size Range', value: '1/8" – 1" (cone & thread catalogue)' },
@@ -26,14 +26,37 @@ const BRANDS = [
     logo: 'https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png',
     href: '/high-pressure/fittings/products?brand=Panam',
     count: panamCount,
-    blurb: 'SS 316 cone & thread fittings from 10,000 to 60,000 psi — adapters, reducers, male & female connectors, elbows, tees, crosses, hex nipples, unions, reducing & bulkhead unions, caps and plugs with NPT, MP and HP cone connections.',
+    blurb: 'SS 316 cone & thread fittings from 690 to 4,137 bar (10,000 to 60,000 psi) — adapters, reducers, male & female connectors, elbows, tees, crosses, hex nipples, unions, reducing & bulkhead unions, caps and plugs with NPT, MP and HP cone connections.',
   },
   {
     name: 'Hiflux',
     logo: 'https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png',
     href: '/high-pressure/fittings/products?brand=Hiflux',
     count: hifluxCount,
-    blurb: 'STS 316 cold-formed cone & thread fittings and dedicated accessories to 150,000 psi — elbows, tees, crosses plus glands, sleeves, collars, collets and plugs, including anti-vibration variants for high-vibration service.',
+    blurb: 'STS 316 cold-formed cone & thread fittings and dedicated accessories to 10,342 bar (150,000 psi) — elbows, tees, crosses plus glands, sleeves, collars, collets and plugs, including anti-vibration variants for high-vibration service.',
+  },
+]
+
+const HIFLUX_EXTRAS = [
+  {
+    title: 'Anti-Vibration Accessories',
+    body: 'Hiflux gland and collar assemblies with an anti-vibration design, at 1,379 and 4,137 bar (20,000 and 60,000 psi), for lines exposed to pump pulsation or machine vibration.',
+    href: '/hydrogen-cryogenic/fittings/products?type=Fitting%20Accessory',
+  },
+  {
+    title: 'Manifold Blocks',
+    body: 'Multi-port blocks that split one supply to several outlets, 1,034 to 4,137 bar (15,000 to 60,000 psi), with cone and thread (UNF), NPT female or PT female (= BSPT / Rc) ports.',
+    href: '/hydrogen-cryogenic/fittings/products?type=Manifold%20Block',
+  },
+  {
+    title: 'Tube Caps',
+    body: 'Caps that seal off unused coned and threaded lines, at 1,034, 1,379 and 4,137 bar (15,000, 20,000 and 60,000 psi).',
+    href: '/hydrogen-cryogenic/fittings/products?type=Tube%20Cap',
+  },
+  {
+    title: 'Blue Lube Thread Lubricant',
+    body: 'Oil-based thread lubricant for stainless steel high pressure threads, used to prevent galling and seizing when glands are tightened.',
+    href: '/hydrogen-cryogenic/fittings/products?type=Thread%20Lubricant',
   },
 ]
 
@@ -50,7 +73,7 @@ export default function HighPressureFittingsLanding() {
               </Box>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="overline" sx={{ color: ACCENT, fontWeight: 700, letterSpacing: 2, display: 'block' }}>
+              <Typography variant="overline" sx={{ color: "primary.dark", fontWeight: 700, letterSpacing: 2, display: 'block' }}>
                 High Pressure Cone &amp; Thread
               </Typography>
               <Typography variant="h1" sx={{ fontWeight: 800, mt: 1, mb: 2, lineHeight: 1.15, fontSize: { xs: '2rem', md: '2.6rem' } }}>
@@ -62,7 +85,7 @@ export default function HighPressureFittingsLanding() {
               <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3, lineHeight: 1.7 }}>
                 This catalogue covers cone &amp; thread tube fittings from 1/8&quot; to 1&quot;. Threaded
                 pipe fittings (NPT, ISO Parallel and 37° JIC hex nipples, couplings, adapters, elbows,
-                tees, plugs and caps, 10,000 – 15,000 psi, 1/8&quot; to 2&quot;) are a separate range — see{' '}
+                tees, plugs and caps, 690 – 1,034 bar (10,000 – 15,000 psi), 1/8&quot; to 2&quot;) are a separate range — see{' '}
                 <Box component={Link} href="/high-pressure/pipe-fittings" sx={{ color: ACCENT, fontWeight: 700 }}>
                   High Pressure Pipe Fittings
                 </Box>
@@ -108,6 +131,29 @@ export default function HighPressureFittingsLanding() {
                   <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>{b.blurb}</Typography>
                 </Paper>
                 <GroupSiteLinks variant="inline" sites={groupSitesIn(b.name)} />
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
+
+      <Divider />
+
+      {/* Hiflux accessories, manifold blocks and lubricant (folded in from /hydrogen-cryogenic/fittings) */}
+      <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: '#fff' }}>
+        <Container maxWidth="lg">
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 2 }}>Accessories, Manifold Blocks &amp; Thread Lubricant</Typography>
+          <Typography variant="body1" sx={{ color: 'text.secondary', mb: 5, maxWidth: 760 }}>
+            Parts from Hiflux that complete a cone and thread system. Match each part to the pressure class of the line.
+          </Typography>
+          <Grid container spacing={3}>
+            {HIFLUX_EXTRAS.map(x => (
+              <Grid size={{ xs: 12, sm: 6, md: 3 }} key={x.title}>
+                <Paper variant="outlined" component={Link} href={x.href}
+                  sx={{ p: 3, borderRadius: 2, height: '100%', display: 'block', textDecoration: 'none', color: 'inherit', '&:hover': { borderColor: ACCENT } }}>
+                  <Typography variant="body1" sx={{ fontWeight: 700, mb: 1 }}>{x.title}</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>{x.body}</Typography>
+                </Paper>
               </Grid>
             ))}
           </Grid>

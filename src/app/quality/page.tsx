@@ -84,7 +84,7 @@ export default function QualityPage() {
               fontWeight: 700,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: "primary.dark",
               mb: 1.5,
             }}
           >
@@ -130,7 +130,7 @@ export default function QualityPage() {
               fontSize: '1.1rem',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              color: 'primary.main',
+              color: "text.primary",
               mb: 4,
             }}
           >
@@ -203,7 +203,7 @@ export default function QualityPage() {
                 fontSize: '1.1rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.1em',
-                color: 'primary.main',
+                color: "text.primary",
                 mb: 2,
               }}
             >
@@ -299,7 +299,7 @@ export default function QualityPage() {
               fontSize: '1.1rem',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              color: 'primary.main',
+              color: "text.primary",
               mb: 1.5,
             }}
           >
@@ -363,7 +363,7 @@ export default function QualityPage() {
                     fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.06em',
-                    color: 'primary.main',
+                    color: "primary.dark",
                   }}
                 >
                   {mat.grade}

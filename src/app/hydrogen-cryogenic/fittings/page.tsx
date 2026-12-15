@@ -30,8 +30,8 @@ const HIFLUX_PRODUCT: ProductForRFQ = {
   description:
     "Hiflux high pressure fittings, accessories, manifold blocks, tube caps and thread lubricant rated up to 150,000 psi for industrial, hydrogen and wellhead applications.",
   keySpecs: [
-    { label: "Max Pressure", value: "~150,000 psi" },
-    { label: "Certifications", value: "KC, KGS (varies by product)" },
+    { label: "Max Pressure", value: "10,342 bar (150,000 psi)" },
+    { label: "Certifications", value: "Certificates on request" },
     {
       label: "Types",
       value: "Fittings, Accessories, Manifold Blocks, Tube Caps, Lubricant",
@@ -44,22 +44,22 @@ const HIFLUX_PRODUCT: ProductForRFQ = {
 const TECH_SPECS = [
   {
     label: "Max Working Pressure",
-    value: "~150,000 psi (Ultra High Pressure Fittings)",
+    value: "10,342 bar (150,000 psi), ultra high pressure fittings",
   },
-  { label: "Min Working Pressure", value: "~15,000 psi" },
-  { label: "Reducing Fitting Range", value: "~20,000 – 60,000 psi" },
-  { label: "Standard Fitting Range", value: "~15,000 – 150,000 psi" },
-  { label: "Fitting Accessory Range", value: "~15,000 – 150,000 psi" },
-  { label: "Manifold Block Range", value: "~15,000 – 60,000 psi" },
-  { label: "Tube Cap Range", value: "~15,000 – 60,000 psi" },
-  { label: "Connection Types", value: "PT Female, NPT Female, UNF" },
+  { label: "Lowest Class", value: "1,034 bar (15,000 psi)" },
+  { label: "Reducing Fitting Range", value: "1,379 – 4,137 bar (20,000 – 60,000 psi)" },
+  { label: "Standard Fitting Range", value: "1,034 – 10,342 bar (15,000 – 150,000 psi)" },
+  { label: "Fitting Accessory Range", value: "1,034 – 10,342 bar (15,000 – 150,000 psi)" },
+  { label: "Manifold Block Range", value: "1,034 – 4,137 bar (15,000 – 60,000 psi)" },
+  { label: "Tube Cap Range", value: "1,034 – 4,137 bar (15,000 – 60,000 psi)" },
+  { label: "Connection Types", value: "Cone and thread (UNF), NPT female, PT female (= BSPT / Rc)" },
   {
     label: "Anti-Vibration Options",
-    value: "Available at 20,000 and 60,000 psi",
+    value: "Available at 1,379 and 4,137 bar (20,000 and 60,000 psi)",
   },
   { label: "Thread Lubricant", value: "Oil Based — Blue Lube" },
-  { label: "Certifications", value: "KC, KGS — varies by product" },
-  { label: "Total Products", value: "27 Products across 5 categories" },
+  { label: "Certifications", value: "Varies by product; certificates on request" },
+  { label: "Range", value: "27 product lines across 5 types" },
 ];
 
 const FEATURES = [
@@ -71,12 +71,12 @@ const FEATURES = [
   {
     letter: "B",
     title: "Reducing Fittings",
-    body: "High pressure reducing fittings at 20,000 and 60,000 psi for pressure step-down between lines.",
+    body: "High pressure reducing fittings at 20,000 and 60,000 psi for joining two different tube sizes.",
   },
   {
     letter: "C",
     title: "PT & NPT Female Options",
-    body: "Standard fittings available in PT and NPT female connections for Korean and North American system compatibility.",
+    body: "Standard fittings with PT female (= BSPT / Rc) or NPT female ports, for joining to standard pipe threads.",
   },
   {
     letter: "D",
@@ -105,8 +105,8 @@ const FEATURES = [
   },
   {
     letter: "I",
-    title: "KC & KGS Certification",
-    body: "KC and KGS certification varies by product — please confirm the marks required for your item when requesting a quote.",
+    title: "Certificates on Request",
+    body: "Certification varies by product. For UK and EU use, small-bore piping parts normally fall under sound engineering practice (PED Article 4(3)); confirm the classification for your system.",
   },
   {
     letter: "J",
@@ -121,14 +121,14 @@ const FEATURES = [
   {
     letter: "L",
     title: "27 Product Range",
-    body: "Comprehensive catalogue of fittings, accessories, manifold blocks, tube caps and lubricant for all high pressure connection needs.",
+    body: "Fittings, accessories, manifold blocks, tube caps and thread lubricant for cone and thread systems.",
   },
 ];
 
 const CERTIFICATIONS = [
-  "KC / KGS by product",
-  "150,000 psi Max",
-  "27 Products",
+  "Up to 10,342 bar (150,000 psi)",
+  "Cone & Thread",
+  "27 Product Lines",
 ];
 
 export default function HifluxFittingsPage() {
@@ -194,7 +194,7 @@ export default function HifluxFittingsPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: ACCENT,
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                   display: "block",
@@ -220,12 +220,12 @@ export default function HifluxFittingsPage() {
                 variant="body1"
                 sx={{ color: "text.secondary", mb: 3, lineHeight: 1.8 }}
               >
-                Hiflux manufactures a comprehensive range of high pressure
-                fittings and accessories rated up to 150,000 psi. 27 products
-                across fittings, accessories, manifold blocks, tube caps and
-                thread lubricant for industrial, hydrogen and wellhead
-                applications. Certification varies by product — please confirm
-                when requesting a quote.
+                Hiflux high pressure fittings and accessories rated up to
+                10,342 bar (150,000 psi): 27 product lines across fittings,
+                accessories, manifold blocks, tube caps and thread lubricant.
+                Hiflux describes the range for industrial, hydrogen and
+                wellhead service; confirm the rating and certificates for your
+                item when requesting a quote.
               </Typography>
               <GroupSiteLinks variant="inline" sites={groupSitesIn("Hiflux")} />
 
@@ -254,9 +254,9 @@ export default function HifluxFittingsPage() {
                 }}
               >
                 {[
-                  { label: "Max Pressure", value: "150,000 psi" },
+                  { label: "Max Pressure", value: "10,342 bar (150,000 psi)" },
                   { label: "Products", value: "27 Items" },
-                  { label: "Certifications", value: "KC · KGS (by product)" },
+                  { label: "Certifications", value: "On request, by product" },
                   { label: "Service", value: "Industrial · H₂ · Wellhead" },
                 ].map(({ label, value }) => (
                   <Box key={label}>

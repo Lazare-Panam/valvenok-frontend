@@ -319,7 +319,7 @@ function DeliveryPanel() {
               fontWeight: 800,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: ACCENT,
+              color: "text.primary",
               mb: 2,
               textDecoration: "underline",
             }}
@@ -359,7 +359,7 @@ function DeliveryPanel() {
               fontWeight: 800,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: ACCENT,
+              color: "text.primary",
               mb: 2,
               textDecoration: "underline",
             }}

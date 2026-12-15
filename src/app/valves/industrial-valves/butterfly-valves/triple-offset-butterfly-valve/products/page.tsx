@@ -119,7 +119,7 @@ function TOBVSidebar({ filters, setFilters, onClear }: {
           SPECIFICATIONS
         </Typography>
         {activeCount > 0 && (
-          <Typography variant="caption" fontWeight={700} sx={{ color: BRAND_GREEN, cursor: 'pointer', fontFamily: PRIMARY_FONT }} onClick={onClear}>
+          <Typography variant="caption" fontWeight={700} sx={{ color: "primary.dark", cursor: 'pointer', fontFamily: PRIMARY_FONT }} onClick={onClear}>
             Clear all
           </Typography>
         )}
@@ -244,7 +244,7 @@ function TOBVRow({ row }: { row: TOBVModelDTO }) {
                   </Box>
                   <Box sx={{ flex: 1 }}>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       SPECIFICATIONS
                     </Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
@@ -255,7 +255,7 @@ function TOBVRow({ row }: { row: TOBVModelDTO }) {
                       <Spec label="Temperature"    value={row.tempRange} />
                     </Stack>
                     <Typography variant="caption" fontWeight={900}
-                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+                      sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>
                       KEY FEATURES
                     </Typography>
                     <Box component="ul" sx={{ m: 0, pl: 2, mb: 3 }}>
@@ -318,7 +318,7 @@ export default function TOBVProductsPage() {
               sx={{ height: 28, objectFit: "contain" }}
             />
           </Box>
-          <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+          <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}>
             VF-8A Series — Triple Offset Butterfly Valves
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>

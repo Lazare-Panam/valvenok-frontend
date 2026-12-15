@@ -7,8 +7,9 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Hiflux HP Tubes, Nipples & Tools — Models",
     description:
-      "Hiflux high pressure tubes, nipples, tube supports and coning and threading tools, 20,000 to 100,000 psi, for cone and thread hydrogen systems. UK stock.",
+      "Hiflux high pressure tubes, nipples, tube supports and coning and threading tools for cone and thread systems, up to 6,895 bar (100,000 psi).",
     path: "/hydrogen-cryogenic/tube/products",
+    image: "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/tube.png",
   }),
   alternates: { canonical: "https://www.hiflux.uk.com/products/high-pressure-tubing" },
 };

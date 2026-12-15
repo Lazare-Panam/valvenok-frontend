@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
-const TITLE = "Youngdo LPG Cylinder Valve Models — Compare Range | Valvenok";
+const TITLE = "Youngdo LPG Cylinder Valve Models: 20 to Compare | Valvenok";
 const DESCRIPTION =
-  "Compare 20 Youngdo LPG cylinder valves, OPD devices and piping valves, then request a quote. Certification (KGS, KS, CGA V-1, UL) varies by model.";
+  "All 20 Youngdo LPG cylinder valves, OPD devices and piping valves in one table, pressures in bar. Approvals (KGS, KS, UL 2227) vary by model.";
 const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/brands/youngdo-logo.png";
+  "https://pblol2.blob.core.windows.net/valvenok-images/products/cryogenic/YLC-2821.png";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/hydrogen-cryogenic/lpg/products" },

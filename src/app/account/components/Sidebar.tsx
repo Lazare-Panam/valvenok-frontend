@@ -84,7 +84,7 @@ export default function DashboardLayout({
             variant="h6"
             sx={{
               fontWeight: 900,
-              color: "primary.main",
+              color: "text.primary",
               letterSpacing: 2,
               textTransform: "uppercase",
             }}

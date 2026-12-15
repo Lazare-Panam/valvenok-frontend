@@ -136,7 +136,7 @@ function YoungdoRow({ row }: { row: YoungdoValve }) {
                   </Box>
                   <Box sx={{ flex: 1 }}>
                     <Box component="img" src={YOUNGDO_LOGO} alt="Youngdo" sx={{ maxHeight: 28, maxWidth: 110, objectFit: 'contain', bgcolor: DARK_GREEN, p: 1, borderRadius: 1, mb: 2 }} />
-                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 2, color: DARK_GREEN, fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
+                    <Typography variant="caption" fontWeight={900} sx={{ letterSpacing: 1, display: 'block', mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}>SPECIFICATIONS</Typography>
                     <Stack direction="row" flexWrap="wrap" gap={3} mb={3}>
                       {[
                         { label: 'Model', value: row.model },
@@ -207,7 +207,7 @@ export default function HydrogenProductsPage() {
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="caption" fontWeight={900} letterSpacing={1} color="text.secondary">FILTER</Typography>
         {selectedSeries.length > 0 && (
-          <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: DARK_GREEN }} onClick={() => setSelectedSeries([])}>
+          <Typography variant="caption" fontWeight={700} sx={{ cursor: 'pointer', color: "primary.dark" }} onClick={() => setSelectedSeries([])}>
             Clear all
           </Typography>
         )}
@@ -254,7 +254,7 @@ export default function HydrogenProductsPage() {
       {/* Header */}
       <Box sx={{ p: 4, borderBottom: '1px solid rgba(0,0,0,0.08)', bgcolor: 'background.paper' }}>
         <Box component="img" src={YOUNGDO_LOGO} alt="Youngdo" sx={{ maxHeight: 32, maxWidth: 120, objectFit: 'contain', bgcolor: DARK_GREEN, p: 1, borderRadius: 1, mb: 2 }} />
-        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: DARK_GREEN, fontFamily: PRIMARY_FONT }}>
+        <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}>
           Youngdo Hydrogen Cylinder Valves 3–70 MPa | UK Supplier
         </Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 800, fontFamily: PRIMARY_FONT }}>

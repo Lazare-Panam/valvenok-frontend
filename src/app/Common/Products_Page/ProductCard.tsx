@@ -143,7 +143,7 @@ export default function ProductCard({ category }: { category: Category }) {
           justifyContent: 'flex-end',
         }}>
           <Typography variant="caption" fontWeight={700} sx={{
-            color: 'primary.main',
+            color: 'primary.dark',
             letterSpacing: hovered ? '0.06em' : '0.02em',
             transition: 'letter-spacing 0.2s ease',
           }}>

@@ -1,4 +1,41 @@
 /** @type {import('next-sitemap').IConfig} */
+const { execSync } = require('child_process')
+const fs = require('fs')
+const path = require('path')
+
+// lastmod from the page's own source files (git), not the build date: an
+// identical date on every URL tells Google nothing (SEO audit, 14 Dec 2026).
+// Pages without their own folder (dynamic product routes) and builds from a
+// shallow clone get no lastmod at all rather than a made-up one.
+const lastmodCache = new Map()
+let gitUsable
+function gitLastmod(urlPath) {
+  if (gitUsable === undefined) {
+    try {
+      gitUsable = execSync('git rev-parse --is-shallow-repository', { stdio: ['ignore', 'pipe', 'ignore'] })
+        .toString().trim() === 'false'
+    } catch {
+      gitUsable = false
+    }
+  }
+  if (!gitUsable) return undefined
+  const dir = path.join('src/app', urlPath === '/' ? '' : urlPath)
+  if (lastmodCache.has(dir)) return lastmodCache.get(dir)
+  let value
+  if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
+    try {
+      const out = execSync(`git log -1 --format=%cI -- ':(glob)${dir}/*.ts' ':(glob)${dir}/*.tsx'`, {
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).toString().trim()
+      value = out || undefined
+    } catch {
+      value = undefined
+    }
+  }
+  lastmodCache.set(dir, value)
+  return value
+}
+
 module.exports = {
   siteUrl: 'https://www.valvenok.com',
   generateRobotsTxt: true,
@@ -25,6 +62,11 @@ module.exports = {
     "/brands/kosaplus",
     '/api/*',
     '/_not-found',
+    // noindex thank-you page and icon files (SEO audit, 14 Dec 2026)
+    '/contact/thank-you',
+    '/apple-icon.png',
+    '/icon.svg',
+    '/favicon.ico',
     // Account, cart and utility pages carry noindex; keep them out of the sitemap too
     '/account',
     '/account/*',
@@ -65,8 +107,8 @@ module.exports = {
       loc: path,
       changefreq: config.changefreq,
       priority: priorities[path] ?? 0.6,
-      // Build date, so Google sees when pages were last deployed
-      lastmod: config.autoLastmod ? new Date().toISOString() : undefined,
+      // Last real change to the page's own files (see gitLastmod above)
+      lastmod: gitLastmod(path),
     }
   },
 }

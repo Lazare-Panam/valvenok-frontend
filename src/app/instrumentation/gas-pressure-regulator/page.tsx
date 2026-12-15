@@ -30,8 +30,8 @@ const GAS_REG_PRODUCT: ProductForRFQ = {
       label: "Models",
       value: "Dival 160 AP · Staflux 185 · 187 · ATF 15",
     },
-    { label: "Design Pressure", value: "Up to 250 bar" },
-    { label: "Inlet Pressure", value: "Up to 250 bar" },
+    { label: "Design Pressure", value: "Up to 250 bar (Staflux 187)" },
+    { label: "Inlet Pressure", value: "Up to 250 bar (Staflux 187)" },
     { label: "Fail Mode", value: "Fail Open" },
   ],
   variantInfo: {
@@ -120,7 +120,7 @@ const FEATURES = [
 ];
 
 const TRUST_POINTS = [
-  { value: "Up to 250 bar", label: "Max Design Pressure" },
+  { value: "Up to 250 bar", label: "Max Design Pressure (Staflux 187)" },
   { value: "Fail Open", label: "Safety Classification" },
   { value: "H2 Ready", label: "Selected Models" },
   { value: `${GAS_REG_PRODUCT.variantInfo.count} Models`, label: "Product Range" },
@@ -178,7 +178,7 @@ export default function GasPressureRegulatorsPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -237,8 +237,8 @@ export default function GasPressureRegulatorsPage() {
                 }}
               >
                 {[
-                  { label: "Design Pressure", value: "Up to 250 bar" },
-                  { label: "Inlet Pressure", value: "Up to 250 bar" },
+                  { label: "Design Pressure", value: "Up to 250 bar (Staflux 187)" },
+                  { label: "Inlet Pressure", value: "Up to 250 bar (Staflux 187)" },
                   { label: "Outlet Pressure", value: "0.85 – 75 bar" },
                   { label: "Temperature", value: "-20°C to +60°C" },
                 ].map(({ label, value }) => (

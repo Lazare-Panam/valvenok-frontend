@@ -124,7 +124,7 @@ export default function FittingDetailPage() {
                   <Box component={Link} href={`/high-pressure/fittings/products/${s.id}`}
                     sx={{ display: 'block', textDecoration: 'none', color: 'inherit', border: '1px solid', borderColor: 'divider', p: 2, transition: 'border-color 0.15s', '&:hover': { borderColor: ACCENT } }}>
                     <Box component="img" src={s.imageUrl} alt={s.partNumber} sx={{ width: '100%', height: 90, objectFit: 'contain', mb: 1 }} />
-                    <Typography variant="caption" sx={{ fontFamily: 'monospace', fontWeight: 700, color: ACCENT, display: 'block' }}>{s.partNumber}</Typography>
+                    <Typography variant="caption" sx={{ fontFamily: 'monospace', fontWeight: 700, color: "primary.dark", display: 'block' }}>{s.partNumber}</Typography>
                     <Typography variant="caption" color="text.secondary">{s.brand} · {s.pressureRating}</Typography>
                   </Box>
                 </Grid>

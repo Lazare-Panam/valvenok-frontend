@@ -80,7 +80,7 @@ export function GroupSiteLinks({ sites, variant }: { sites: GroupSite[]; variant
                   }
                 : {
                     fontSize: "0.82rem",
-                    color: "#2E8B1E",
+                    color: "primary.dark",
                     "&:hover": { textDecoration: "underline" },
                   }),
           }}

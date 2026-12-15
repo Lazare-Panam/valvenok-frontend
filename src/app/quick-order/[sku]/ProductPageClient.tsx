@@ -65,7 +65,7 @@ export default function ProductPageClient({ product, content }: Props) {
                   fontWeight: 700,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "primary.main",
+                  color: "text.primary",
                   mb: 0.5,
                 }}
               >
@@ -207,7 +207,7 @@ export default function ProductPageClient({ product, content }: Props) {
                   href={v.href}
                   sx={{ display: "block", p: 2, border: "1px solid", borderColor: "divider", borderRadius: "6px", textDecoration: "none", color: "text.primary", "&:hover": { borderColor: "primary.main" } }}
                 >
-                  <Box className="nocap" sx={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "13px", fontWeight: 800, color: "primary.main", textTransform: "none !important" }}>
+                  <Box className="nocap" sx={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "13px", fontWeight: 800, color: "text.primary", textTransform: "none !important" }}>
                     {v.sku}
                   </Box>
                   <Box sx={{ fontSize: "14px", mt: 0.5 }}>{v.label}</Box>

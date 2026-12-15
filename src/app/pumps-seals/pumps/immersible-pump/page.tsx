@@ -198,7 +198,7 @@ function SeriesOverviewCard({
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, height: "100%" }}>
       <Typography
         variant="subtitle1"
-        sx={{ fontWeight: 800, color: "primary.main" }}
+        sx={{ fontWeight: 800, color: "text.primary" }}
       >
         {series}
       </Typography>
@@ -322,7 +322,7 @@ export default function ImmersiblePumpPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -412,8 +412,8 @@ export default function ImmersiblePumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    borderColor: "#1c2e1a",
-                    color: "#1c2e1a",
+                    borderColor: "#18212B",
+                    color: "#18212B",
                     "&:hover": {
                       borderColor: "primary.main",
                       color: "primary.main",
@@ -435,7 +435,7 @@ export default function ImmersiblePumpPage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    bgcolor: "#1c2e1a",
+                    bgcolor: "#18212B",
                     "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
                   }}
                 >
@@ -486,7 +486,7 @@ export default function ImmersiblePumpPage() {
                 >
                   <Typography
                     variant="subtitle2"
-                    sx={{ fontWeight: 800, color: "primary.main", mb: 0.5 }}
+                    sx={{ fontWeight: 800, color: "text.primary", mb: 0.5 }}
                   >
                     {d.series}
                   </Typography>

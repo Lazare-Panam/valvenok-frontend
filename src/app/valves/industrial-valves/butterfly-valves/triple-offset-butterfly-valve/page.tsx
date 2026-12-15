@@ -88,7 +88,7 @@ const FEATURES = [
   {
     letter: "E",
     title: "Extreme Temperature Range",
-    body: "Metal seat variants rated from -100°C to +760°C. Laminated seat variants rated from -75°C to +550°C for cryogenic and high temperature service.",
+    body: "Metal seat variants rated from -100°C to +760°C. Laminated seat variants rated from -75°C to +550°C for low and high temperature service.",
   },
   {
     letter: "F",
@@ -123,7 +123,7 @@ const FEATURES = [
   {
     letter: "L",
     title: "Cryogenic Service",
-    body: "Cryogenic variant available to BS 6364, rated down to -100°C for LNG, liquid nitrogen and other low temperature process applications.",
+    body: "Cryogenic variant to BS 6364 for low temperature service down to -100°C. Not for LNG (-162°C) or liquid nitrogen (-196°C): for those, see the butt-welded cryogenic butterfly valves, rated to -196°C.",
   },
 ];
 
@@ -199,7 +199,7 @@ export default function TripleOffsetButterflyValvePage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -288,8 +288,8 @@ export default function TripleOffsetButterflyValvePage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    borderColor: "#1c2e1a",
-                    color: "#1c2e1a",
+                    borderColor: "#18212B",
+                    color: "#18212B",
                     "&:hover": {
                       borderColor: "primary.main",
                       color: "primary.main",
@@ -311,7 +311,7 @@ export default function TripleOffsetButterflyValvePage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    bgcolor: "#1c2e1a",
+                    bgcolor: "#18212B",
                     "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
                   }}
                 >
@@ -330,8 +330,8 @@ export default function TripleOffsetButterflyValvePage() {
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
-                    borderColor: "#1c2e1a",
-                    color: "#1c2e1a",
+                    borderColor: "#18212B",
+                    color: "#18212B",
                     "&:hover": {
                       borderColor: "primary.main",
                       color: "primary.main",

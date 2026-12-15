@@ -113,7 +113,7 @@ export default function TermsAndConditions() {
               fontWeight: 700,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: 'primary.dark',
               mb: 1.5,
             }}
           >
@@ -169,7 +169,7 @@ export default function TermsAndConditions() {
               fontWeight: 600,
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
-              color: 'primary.main',
+              color: 'primary.dark',
               mb: 0.5,
             }}
           >

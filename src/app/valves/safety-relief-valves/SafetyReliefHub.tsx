@@ -26,7 +26,8 @@ import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, L } from "@/src
 import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
 
 const PAGE = "https://www.valvenok.com/valves/safety-relief-valves";
-const HIFLUX_SAFETY = "/hydrogen-cryogenic/valves/safety-valves";
+const HIFLUX_SAFETY = "/hydrogen-cryogenic/valves/safety-valves"; // selection guide
+const HIFLUX_MODELS = `${HIFLUX_SAFETY}/products`; // the high pressure subset: all 13 Hiflux models
 
 /* ───────────────────────── data ───────────────────────── */
 
@@ -42,6 +43,7 @@ type Range = {
   cta: string;
   tint: string;
   note?: string;
+  more?: { href: string; label: string }; // second link, e.g. the high pressure model list
 };
 
 const RANGES: Range[] = [
@@ -67,14 +69,15 @@ const RANGES: Range[] = [
     key: "hiflux",
     brand: "Hiflux",
     title: "High-pressure safety and relief valves",
-    text: "Relief valves for test rigs, hydraulic systems, hydrogen and other high-pressure service, with UNF connections.",
+    text: "Relief valves for test rigs, hydraulic systems and other high pressure service, with cone and thread (UNF) connections.",
     points: [
       "Proportional and field-adjustable relief valves for water and liquid service",
-      "Factory-set relief valves from 3,000 to 60,000 psi",
-      "KC-certified proportional gas relief valves, 1,000 to 29,000 psi",
+      "Factory-set relief valves from 207 to 4,137 bar (3,000 to 60,000 psi)",
+      "Proportional gas relief valves, 69 to 1,999 bar (1,000 to 29,000 psi): KC certification, UK conformity on request",
       "Certification varies by model",
     ],
-    tag: "1,000 – 60,000 psi",
+    tag: "69 – 4,137 bar",
+    more: { href: HIFLUX_MODELS, label: "High pressure: all 13 Hiflux models" },
     img: "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/relief-valve.png",
     href: HIFLUX_SAFETY,
     cta: "View Hiflux safety and relief valves",
@@ -85,8 +88,9 @@ const RANGES: Range[] = [
     brand: "Hiflux",
     title: "Rupture discs and safety heads",
     text: "Non-reclosing pressure relief. A rupture disc bursts at a set pressure; the safety head holds it in the line. Use it alone, or upstream of a relief valve to protect the valve from the process fluid.",
-    points: ["Low, medium and high pressure discs, about 11,500 to 60,000 psi", "Matching safety heads", "UNF connections"],
-    tag: "~11,500 – 60,000 psi",
+    points: ["Low, medium and high pressure classes, rated up to 4,137 bar (60,000 psi)", "Burst pressure and tolerance specified per order, at a stated temperature", "Matching safety heads, cone and thread (UNF) connections"],
+    tag: "Up to 4,137 bar",
+    more: { href: `${HIFLUX_MODELS}#rupture-discs`, label: "Rupture disc and safety head models" },
     img: "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/rupture-disc.png",
     href: HIFLUX_SAFETY,
     cta: "View rupture discs",
@@ -129,8 +133,8 @@ const COMPARE = {
   head: ["Range", "Type", "Pressure range", "Service", "Connections", "Brand"],
   rows: [
     ["RVL / RVH / PRVH", "Spring-adjustable relief", "50 – 15,000 psi", "Liquids and gases on instrument lines", "NPT, BSPT, BSPP, tube fitting", "PANAM"],
-    ["High-pressure relief valves", "Proportional, field-adjustable, factory-set", "1,000 – 60,000 psi", "Water, liquid, gas", "UNF", "Hiflux"],
-    ["Rupture discs", "Non-reclosing", "~11,500 – 60,000 psi", "Liquid and gas", "Safety head, UNF", "Hiflux"],
+    ["High-pressure relief valves", "Proportional, field-adjustable, factory-set", "69 – 4,137 bar (1,000 – 60,000 psi)", "Water, liquid, gas", "Cone and thread (UNF)", "Hiflux"],
+    ["Rupture discs", "Non-reclosing", "Rated up to 4,137 bar (60,000 psi); burst pressure per order", "Liquid and gas", "Safety head, cone and thread (UNF)", "Hiflux"],
     ["Thermal relief", "Thermally activated", "Activates ~105–110 °C", "Hydrogen cylinders", "Integral to cylinder valve", "Youngdo"],
     ["VS/AM 58", "Relief and monitor valve", "By model", "Natural gas networks", "By model", "Pietro Fiorentini"],
   ],
@@ -157,7 +161,7 @@ const STANDARDS = [
 
 const BRANDS = [
   { name: "PANAM", logo: "https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png", text: "RVL, RVH and PRVH instrumentation relief valves in SS 316.", href: "/valves/instrumentation-valves/relief-valves", site: "https://www.panamvalve.com/" },
-  { name: "Hiflux", logo: "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png", text: "High-pressure relief valves, rupture discs and safety heads to 60,000 psi.", href: "/brands/hiflux", site: "https://www.hiflux.uk.com/" },
+  { name: "Hiflux", logo: "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png", text: "High-pressure relief valves, rupture discs and safety heads to 4,137 bar (60,000 psi).", href: HIFLUX_MODELS, site: "https://www.hiflux.uk.com/" },
   { name: "Youngdo", logo: "https://pblol2.blob.core.windows.net/valvenok-images/brands/youngdo-logo.png", text: "Hydrogen cylinder valves with thermally activated pressure relief.", href: "/brands/youngdo" },
   { name: "Pietro Fiorentini", logo: "https://pblol2.blob.core.windows.net/valvenok-images/products/industrial-valves/logo.svg", text: "VS/AM 58 relief and monitor valve for gas networks.", href: "/brands/pietro-fiorentini" },
 ];
@@ -167,7 +171,7 @@ const FAQ_ICONS = [CompareArrowsOutlinedIcon, HelpOutlineRoundedIcon, SpeedOutli
 const FAQ = [
   { q: "What is the difference between a safety valve and a relief valve?", a: "A safety valve opens fully and quickly at its set pressure and is used for gases, steam and air. A relief valve opens gradually in proportion to the overpressure and is used for liquids. A safety relief valve can work either way." },
   { q: "What is a pressure relief valve?", a: "Pressure relief valve is the general term for any valve that opens automatically to release pressure above a set point. Safety valves, relief valves and safety relief valves are all types of pressure relief valve." },
-  { q: "What pressure ranges do you supply?", a: "PANAM instrumentation relief valves cover 50 to 15,000 psi, and Hiflux high-pressure relief valves cover 1,000 to 60,000 psi. Hiflux rupture discs run from about 11,500 to 60,000 psi." },
+  { q: "What pressure ranges do you supply?", a: "PANAM instrumentation relief valves cover 50 to 15,000 psi, and Hiflux high-pressure relief valves cover 69 to 4,137 bar (1,000 to 60,000 psi). Hiflux rupture discs are rated up to 4,137 bar (60,000 psi), with the burst pressure and tolerance specified per order." },
   { q: "Can an instrumentation relief valve be used as a safety valve?", a: "Not where a code requires a certified safety valve. Instrumentation relief valves protect lines and instruments; boilers and pressure vessels need a safety valve certified to the relevant code. Ask us which certificates are available for a given model." },
   { q: "What is a rupture disc?", a: "A rupture disc is a thin, non-reclosing membrane that bursts at a set pressure. It is used alone, or upstream of a relief valve to protect the valve from the process fluid." },
   { q: "Do you supply certificates with safety and relief valves?", a: "Certificates are available on request and vary by model. Tell us the code and certificates you need when you request a quote." },
@@ -188,6 +192,7 @@ const SCHEMA = {
         itemListElement: [
           { name: "Instrumentation relief valves", url: "https://www.valvenok.com/valves/instrumentation-valves/relief-valves" },
           { name: "Hiflux high-pressure safety and relief valves", url: `https://www.valvenok.com${HIFLUX_SAFETY}` },
+          { name: "Hiflux high-pressure relief valve and rupture disc models", url: `https://www.valvenok.com${HIFLUX_MODELS}` },
           { name: "Hydrogen cylinder valves with thermal relief", url: "https://www.valvenok.com/hydrogen-cryogenic/hydrogen" },
           { name: "Pietro Fiorentini gas network relief valves", url: "https://www.valvenok.com/brands/pietro-fiorentini" },
         ].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
@@ -333,6 +338,11 @@ function RangeCard({ r }: { r: Range }) {
           {r.points.map((p) => <li key={p}>{p}</li>)}
         </Box>
         {r.note && <Box component="p" sx={{ m: 0, mb: 2, fontSize: "0.82rem", color: T.muted, fontStyle: "italic" }}>{r.note}</Box>}
+        {r.more && (
+          <Box component={Link} href={r.more.href} sx={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.75, fontSize: "0.85rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+            {r.more.label} <ArrowForwardRoundedIcon sx={{ fontSize: 15 }} />
+          </Box>
+        )}
         <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
           <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.78rem", fontWeight: 700 }}>{r.tag}</Box>
           <Box component={Link} href={r.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink, textDecoration: "none", "&:hover": { bgcolor: T.green, color: T.greenDeep, borderColor: T.green } }}>

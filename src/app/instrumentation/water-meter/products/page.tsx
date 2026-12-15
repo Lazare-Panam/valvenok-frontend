@@ -236,7 +236,7 @@ function MeterRow({ row }: { row: WaterMeterDTO }) {
             {open ? <KeyboardArrowUpIcon sx={{ fontSize: 12 }} /> : <KeyboardArrowDownIcon sx={{ fontSize: 12 }} />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ fontWeight: 700, fontSize: "0.82rem", py: 1, fontFamily: "monospace", color: BRAND_GREEN }}>
+        <TableCell sx={{ fontWeight: 700, fontSize: "0.82rem", py: 1, fontFamily: "monospace", color: "text.primary" }}>
           {row.model}
         </TableCell>
         <TableCell sx={{ py: 1, fontSize: "0.82rem", fontFamily: PRIMARY_FONT, fontWeight: 600 }}>
@@ -321,7 +321,7 @@ function MeterRow({ row }: { row: WaterMeterDTO }) {
                   <Typography
                     variant="caption"
                     fontWeight={900}
-                    sx={{ letterSpacing: 1, display: "block", mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}
+                    sx={{ letterSpacing: 1, display: "block", mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}
                   >
                     DESCRIPTION
                   </Typography>
@@ -332,7 +332,7 @@ function MeterRow({ row }: { row: WaterMeterDTO }) {
                   <Typography
                     variant="caption"
                     fontWeight={900}
-                    sx={{ letterSpacing: 1, display: "block", mb: 2, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}
+                    sx={{ letterSpacing: 1, display: "block", mb: 2, color: "primary.dark", fontFamily: PRIMARY_FONT }}
                   >
                     SPECIFICATIONS
                   </Typography>
@@ -349,7 +349,7 @@ function MeterRow({ row }: { row: WaterMeterDTO }) {
                   <Typography
                     variant="caption"
                     fontWeight={900}
-                    sx={{ letterSpacing: 1, display: "block", mb: 1, color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}
+                    sx={{ letterSpacing: 1, display: "block", mb: 1, color: "primary.dark", fontFamily: PRIMARY_FONT }}
                   >
                     FEATURES
                   </Typography>
@@ -489,7 +489,7 @@ function Sidebar({
           <Typography
             variant="caption"
             fontWeight={700}
-            sx={{ cursor: "pointer", color: BRAND_GREEN }}
+            sx={{ cursor: "pointer", color: "primary.dark" }}
             onClick={() => setFilters(EMPTY_FILTERS)}
           >
             Clear all
@@ -578,7 +578,7 @@ export default function WaterMeterProductsPage() {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh", bgcolor: "#f8f9fa" }}>
       <Box sx={{ p: 4, borderBottom: "1px solid rgba(0,0,0,0.08)", bgcolor: "background.paper" }}>
-        <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT }}>
+        <Typography variant="h4" component="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT }}>
           Water Meters
         </Typography>
         <Typography variant="body1" color="text.secondary" mb={2} sx={{ maxWidth: 700, fontFamily: PRIMARY_FONT }}>

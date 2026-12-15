@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     path: "/valves/safety-relief-valves",
     image: "https://pblol2.blob.core.windows.net/panam-images/products/reflief-valves/relief-no-bg.png",
   }),
+  twitter: { card: "summary_large_image", images: ["https://pblol2.blob.core.windows.net/panam-images/products/reflief-valves/relief-no-bg.png"] },
   keywords: [
     "safety valves",
     "pressure relief valves",

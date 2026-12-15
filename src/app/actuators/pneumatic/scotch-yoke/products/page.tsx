@@ -417,7 +417,7 @@ function ActuatorRow({ row }: { row: ActuatorItem }) {
                     <Typography
                       variant="caption"
                       fontWeight={900}
-                      color="primary"
+                      color="primary.dark"
                       sx={{ display: "block", mb: 2, letterSpacing: 1 }}
                     >
                       SPECIFICATIONS

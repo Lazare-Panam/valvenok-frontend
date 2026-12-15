@@ -28,7 +28,7 @@ function PageHeader() {
         sx={{ mb: 1, fontWeight: 700, color: 'text.secondary', textTransform: 'capitalize' }}>
         Fittings overview
       </Button>
-      <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: BRAND_GREEN, fontFamily: PRIMARY_FONT, fontSize: '1.8rem' }}>
+      <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: "text.primary", fontFamily: PRIMARY_FONT, fontSize: '1.8rem' }}>
         {HP_FITTINGS_DESCRIPTION.title} — Products
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ fontFamily: PRIMARY_FONT }}>

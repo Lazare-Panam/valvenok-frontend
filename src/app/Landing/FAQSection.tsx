@@ -64,7 +64,7 @@ export default function FAQSection() {
                 fontWeight: 800,
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: "primary.main",
+                color: "primary.dark",
                 mb: 1,
               }}
             >

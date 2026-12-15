@@ -110,12 +110,12 @@ export const HIGH_PRESSURE_COPY: RangeCopyMap = {
     heading: "About Hiflux High Pressure Fittings and Accessories",
     paragraphs: [
       "This page lists Hiflux high pressure fittings and the parts that go with them: reducing fittings, straight fittings, fitting accessories, manifold blocks, tube caps and an oil-based thread lubricant. Hiflux describes the range for industrial, hydrogen and wellhead applications. Certification varies by product, so confirm what a specific item carries before specifying it for a regulated service.",
-      "Products are grouped by pressure class from about 15,000 psi through 20,000, 30,000 and 60,000 psi up to 100,000 and 150,000 psi. Most use UNF connections, the threaded form used with coned-and-threaded high pressure tubing, while some 15,000 psi fittings and manifold blocks are offered with PT female or NPT female ports for connection to standard pipe threads. Accessories at 20,000 and 60,000 psi include anti-vibration versions for lines exposed to pump pulsation or machine vibration.",
+      "Products are grouped by pressure class: 1,034 bar (15,000 psi), 1,379 bar (20,000 psi), 2,068 bar (30,000 psi), 4,137 bar (60,000 psi), 6,895 bar (100,000 psi) and 10,342 bar (150,000 psi). Most use cone and thread (UNF) connections for coned-and-threaded high pressure tubing, while some 1,034 bar (15,000 psi) fittings and manifold blocks are offered with PT female (= BSPT / Rc, the JIS 55° taper pipe thread) or NPT female ports for connection to standard pipe threads. Accessories at 20,000 and 60,000 psi include anti-vibration versions for lines exposed to pump pulsation or machine vibration.",
       "Manifold blocks distribute one supply to several outlets, and tube caps seal off unused lines. The Blue Lube thread lubricant is intended to prevent galling and seizing when stainless steel threads are tightened.",
     ],
     points: [
       "Select the pressure class at or above the system rating.",
-      "Choose UNF for coned-and-threaded tubing, or PT or NPT female for pipe threads.",
+      "Choose cone and thread (UNF) for coned-and-threaded tubing, or PT female (= BSPT / Rc) or NPT female for pipe threads.",
       "Consider anti-vibration accessories where the line vibrates.",
       "Filter by type, pressure and connection, then request a quote from Valvenok's UK team.",
     ],
@@ -155,7 +155,7 @@ export const HIGH_PRESSURE_COPY: RangeCopyMap = {
     heading: "About Youngdo Industrial Gas Cylinder Valves",
     paragraphs: [
       "Industrial gas cylinder valves are fitted to cylinders of oxygen, nitrogen, argon, carbon dioxide, acetylene, chlorine, ammonia and similar gases. Outlet connections are deliberately different from gas to gas so that equipment for one gas cannot be connected to a cylinder of another, which is why the outlet thread or CGA number is as important as the pressure rating.",
-      "The 75 Youngdo models in this table fall into seven categories. Tapered inlet thread valves use W28-14th, 3/4-14 NGT or 1\"-11 1/2 NGT inlets with working pressures of 11.8, 14.7 or 19.6 MPa. Unified inlet thread valves include models with CGA 320, 326, 350, 540 and 580 outlets, BS 341 and DIN 477 outlets. Non-return valves reference ISO 15996 and ISO 10297. Acetylene valves cover CGA 200, 510 and 520 outlets, chlorine and ammonia valves include CGA 820, and tube trailer valves use W39-12th inlets at up to 25 MPa. Piping connection valves complete the range.",
+      "The 75 Youngdo models in this table cover cylinder valves, non-return valves, acetylene, chlorine and ammonia valves, tube trailer valves and piping connection valves. Cylinder valves use W28-14th, 3/4-14 NGT or 1\"-11 1/2 NGT inlets, among others, with working pressures of 118, 147 or 196 bar (11.8, 14.7 or 19.6 MPa); the highest-rated BS 341 model is 250 bar. Outlets include CGA 320, 326, 350, 540 and 580, BS 341 and DIN 477. Non-return valves reference ISO 15996 and ISO 10297. Acetylene valves cover CGA 200, 510 and 520 outlets, chlorine and ammonia valves include CGA 820, and tube trailer valves use W39-12th inlets at up to 250 bar (25 MPa). Piping connection valves complete the range.",
       "Certification (KGS, KS) and design standards vary by model, and some rows list standards only, so check each entry against your requirements.",
     ],
     points: [
@@ -169,9 +169,9 @@ export const HIGH_PRESSURE_COPY: RangeCopyMap = {
   "/hydrogen-cryogenic/lpg/products": {
     heading: "About Youngdo LPG Valves and OPD Devices",
     paragraphs: [
-      "LPG valves control liquefied petroleum gas at the cylinder and in the supply pipework. Because LPG is stored as a liquid under its own vapour pressure, cylinder valves typically include a spring-loaded relief function, and some designs add a fusible element that releases pressure if the cylinder is exposed to heat. This range lists spring working pressures such as 1.96 to 2.35 MPa or 375 psi depending on model, and fuse metal temperatures of 97.8°C to 105.7°C where fitted.",
-      "The table covers 20 Youngdo models. Cylinder valves in the YLC and LP series use W28-14th or W20-14th inlets with W22.5-14th-LH outlets at about 1.82 MPa, referencing KS B 6212 and KGS AA312. Models such as YLC-2821 and MT-2000 use 3/4-14 NGT inlets with a CGA 510 outlet at 250 psi to CGA V-1, and YBC valves use a quick-on outlet. OPD overfilling prevention devices, including OPD-3000 with a CGA 791 outlet, shut off filling before the cylinder is overfilled and reference UL 2227. YLG piping valves are rated 2.35 MPa with PT threads.",
-      "Certification varies by model across KGS, KS, CGA V-1 and UL.",
+      "LPG valves control liquefied petroleum gas at the cylinder and in the supply pipework. Because LPG is stored as a liquid under its own vapour pressure, cylinder valves typically include a spring-loaded relief function, and some designs add a fusible element that releases pressure if the cylinder is exposed to heat. This range lists spring working pressures of 20.3–24.3 bar (2.03–2.43 MPa) on the YLC W28 models, 19.6–23.5 bar (1.96–2.35 MPa) on YLC-2021 and LP-2010, or 25.9 bar (375 psi), depending on model, and fuse metal temperatures of 97.8°C to 105.7°C where fitted.",
+      "The table covers 20 Youngdo models. Cylinder valves in the YLC and LP series use W28-14th or W20-14th inlets with W22.5-14th-LH outlets at 18.2 bar (1.82 MPa), referencing KS B 6212 and KGS AA312. Models such as YLC-2821 and MT-2000 use 3/4-14 NGT inlets with a CGA 510 outlet to CGA V-1 at 17.2 bar (250 psi), and YBC valves use a quick-on outlet. OPD overfilling prevention devices, including OPD-3000 with a CGA 791 outlet, shut off filling before the cylinder is overfilled and reference UL 2227. YLG piping valves are rated 23.5 bar (2.35 MPa) with PT threads.",
+      "Certification varies by model across KGS, KS and UL 2227; CGA V-1 is the outlet connection standard, not an approval. UK / EU (π / TPED) conformity: confirm on request.",
     ],
     points: [
       "Cylinder, OPD or piping valve: start with the category filter.",

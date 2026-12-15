@@ -117,7 +117,7 @@ function DataRow({ p }: { p: ActuatorProduct }) {
           </Typography>
         </TableCell>
         <TableCell sx={{ py: 1 }}>
-          <Typography variant="body2" fontWeight={800} color="primary.main">
+          <Typography variant="body2" fontWeight={800} color="text.primary">
             {fmt(p.price)}
           </Typography>
         </TableCell>
@@ -148,7 +148,7 @@ function DataRow({ p }: { p: ActuatorProduct }) {
                       sx={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   </Box>
                   <Box sx={{ flex: 1 }}>
-                    <Typography variant="caption" fontWeight={900} color="primary"
+                    <Typography variant="caption" fontWeight={900} color="primary.dark"
                       sx={{ display: 'block', mb: 2, letterSpacing: 1 }}>
                       PRODUCT SPECIFICATIONS
                     </Typography>
@@ -167,7 +167,7 @@ function DataRow({ p }: { p: ActuatorProduct }) {
                     sx={{ display: 'block', mb: 2, letterSpacing: 1 }}>
                     ORDER SUMMARY
                   </Typography>
-                  <Typography variant="h5" fontWeight={800} color="primary.main" sx={{ mb: 0.5 }}>
+                  <Typography variant="h5" fontWeight={800} color="text.primary" sx={{ mb: 0.5 }}>
                     {fmt(p.price)}
                   </Typography>
                   <Typography variant="caption" color="text.secondary" display="block" mb={2}>
@@ -175,7 +175,7 @@ function DataRow({ p }: { p: ActuatorProduct }) {
                   </Typography>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 3 }}>
                     <Box sx={{ width: 8, height: 8, bgcolor: 'success.main', borderRadius: '50%' }} />
-                    <Typography variant="caption" fontWeight={700} color="success.main">Available to Order</Typography>
+                    <Typography variant="caption" fontWeight={700} color="primary.dark">Available to Order</Typography>
                   </Stack>
                   <Button
                     variant="contained"

@@ -380,7 +380,7 @@ export default function GlobeValvePage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             What Is a Globe Valve?
@@ -444,7 +444,7 @@ export default function GlobeValvePage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Globe Valve vs Alternative Valve Technologies
@@ -483,7 +483,7 @@ export default function GlobeValvePage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             How Valvenok Supports Globe Valve Specifications
@@ -562,7 +562,7 @@ export default function GlobeValvePage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Integration With Control &amp; Safety Functions
@@ -599,7 +599,7 @@ export default function GlobeValvePage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Materials, Connections &amp; Standards to Consider
@@ -659,7 +659,7 @@ export default function GlobeValvePage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             What to Expect When You Send a Globe Valve Enquiry
@@ -676,7 +676,7 @@ export default function GlobeValvePage() {
                   fontFamily: DISPLAY_FONT,
                   fontWeight: 900,
                   fontSize: "2rem",
-                  color: "primary.main",
+                  color: "text.primary",
                   minWidth: 48,
                   lineHeight: 1,
                 }}
@@ -750,7 +750,7 @@ export default function GlobeValvePage() {
               mb: 2,
               mt: 6,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             Globe Valve Support in Bicester &amp; Worldwide
@@ -781,7 +781,7 @@ export default function GlobeValvePage() {
               fontWeight: 800,
               mb: 4,
               textTransform: "uppercase",
-              color: "primary.main",
+              color: "primary.dark",
             }}
           >
             FAQs — Globe Valve &amp; Valvenok

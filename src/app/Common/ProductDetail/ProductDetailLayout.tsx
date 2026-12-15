@@ -88,7 +88,7 @@ export default function ProductDetailLayout({
                   sx={{ fontWeight: 800, fontSize: '0.68rem', mb: 1.5, bgcolor: alpha(accent, 0.12), color: GREEN_DARK }} />
               )}
 
-              <Typography variant="h1" sx={{ fontWeight: 800, lineHeight: 1, mb: 1, color: GREEN_DARK }}>
+              <Typography variant="h1" sx={{ fontWeight: 800, lineHeight: 1, mb: 1, color: "text.primary" }}>
                 {heading}
               </Typography>
 
@@ -163,7 +163,7 @@ export default function ProductDetailLayout({
                     <CardContent sx={{ p: 2 }}>
                       <Typography variant="body2" sx={{ fontWeight: 800, lineHeight: 1.2, mb: 0.5 }}>{s.title}</Typography>
                       {s.subtitle && <Typography variant="caption" sx={{ color: 'text.secondary' }}>{s.subtitle}</Typography>}
-                      <Typography variant="caption" sx={{ display: 'block', mt: 1, fontWeight: 700, color: GREEN_DARK }}>View Details →</Typography>
+                      <Typography variant="caption" sx={{ display: 'block', mt: 1, fontWeight: 700, color: "primary.dark" }}>View Details →</Typography>
                     </CardContent>
                   </Card>
                 </Grid>

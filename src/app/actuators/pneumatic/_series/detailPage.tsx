@@ -21,6 +21,24 @@ const slimItem = (x: Item): Item => ({
   cells: [], sort: {}, search: "", specs: [], rfq: x.rfq && { ...x.rfq, keySpecs: [], description: "" },
 });
 
+// Keep descriptions to ~160 characters (SEO audit, 14 Dec 2026: PLDS-930 was 255):
+// whole sentences/clauses of the model text first, then the suffix if it still fits.
+function metaDescription(text: string, suffix: string, max = 160): string {
+  const t = text.trim();
+  if (`${t} ${suffix}`.length <= max) return `${t} ${suffix}`;
+  if (t.length <= max) return t;
+  const parts = t.split(/(?<=[.;])\s+/);
+  let out = "";
+  for (const part of parts) {
+    const next = out ? `${out} ${part}` : part;
+    if (next.length > max) break;
+    out = next;
+  }
+  if (!out) out = `${t.slice(0, max - 1).replace(/[\s,;:–-]+\S*$/, "")}…`;
+  out = out.replace(/;$/, ".");
+  return `${out} ${suffix}`.length <= max ? `${out} ${suffix}` : out;
+}
+
 export function detailPage(items: Item[], series: SeriesMeta) {
   const slim = items.map(slimItem);
   return {
@@ -34,7 +52,7 @@ export function detailPage(items: Item[], series: SeriesMeta) {
       const i = items.find((x) => x.slug === slug);
       if (!i) return {};
       const title = series.kind ? `${i.model} ${series.kind}, ${badgeOf(i)} | Valvenok` : `${i.rfq.name} | Valvenok`;
-      const description = `${i.rfq.description} Full specifications, ${i.rfq.brand} catalogue data and a quote from Valvenok.`;
+      const description = metaDescription(i.rfq.description, `Specs and a quote from Valvenok.`);
       return {
         alternates: { canonical: i.href },
         title: { absolute: title },

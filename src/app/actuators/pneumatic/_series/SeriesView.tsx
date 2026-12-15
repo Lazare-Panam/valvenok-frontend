@@ -265,6 +265,7 @@ function Cta({ d }: { d: SeriesDef }) {
               Compare models <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
             </Box>
             <Box component={Link} href={d.parent?.href ?? "/actuators/pneumatic"} sx={pillBtn(false)}>{d.parent?.label ?? "All pneumatic actuators"}</Box>
+            <Box component={Link} href="/news/valve-actuator-sizing-torque-guide" sx={pillBtn(false)}>Actuator sizing guide</Box>
           </Box>
         </Box>
       </Box>

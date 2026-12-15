@@ -383,7 +383,7 @@ export default function KESeriesActuatorPage() {
               <Typography
                 variant="overline"
                 sx={{
-                  color: "primary.main",
+                  color: "primary.dark",
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
@@ -575,7 +575,7 @@ export default function KESeriesActuatorPage() {
               <TableBody>
                 {MODEL_TABLE.map((r) => (
                   <TableRow key={r.model} hover>
-                    <TableCell sx={{ fontWeight: 700, color: "primary.main" }}>
+                    <TableCell sx={{ fontWeight: 700, color: "text.primary" }}>
                       {r.model}
                     </TableCell>
                     <TableCell>{r.torque}</TableCell>
@@ -750,7 +750,7 @@ export default function KESeriesActuatorPage() {
                   <Typography
                     variant="caption"
                     sx={{
-                      color: "primary.main",
+                      color: "primary.dark",
                       fontWeight: 700,
                       display: "block",
                       mb: 1,
