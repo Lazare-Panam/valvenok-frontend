@@ -17,7 +17,6 @@ import { KeepUnits } from "@/src/app/Common/KeepUnits";
 import Photo from "./Photo";
 import { productHref, type RangeDef, type RangeItem } from "./types";
 
-const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
 const gbp = (n: number) => `£${n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const chip = (on: boolean) => ({
   cursor: "pointer", fontFamily: "inherit", px: 1.5, py: 0.6, borderRadius: 999, fontSize: "0.82rem", fontWeight: 700, transition: "all .15s",
@@ -117,7 +116,7 @@ export default function RangeModels({ def, items, heading, id = "models" }: { de
                       <Photo src={i.image} alt={i.name} size="82%" small />
                     </Box>
                     <Box sx={{ minWidth: 0 }}>
-                      <Box sx={{ fontFamily: `${mono} !important`, fontWeight: 800, fontSize: "0.92rem", color: UI.ink }}>{i.code}</Box>
+                      <Box sx={{ fontWeight: 800, fontSize: "0.92rem", color: UI.ink }}>{i.code}</Box>
                       <Box sx={{ fontSize: "0.8rem", fontWeight: 400, color: UI.muted }}>{i.group}</Box>
                     </Box>
                   </Box>

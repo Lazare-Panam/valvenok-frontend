@@ -168,7 +168,13 @@ export default function Breadcrumbs({
       for (let n = segments.length; n > 0; n--) {
         const trail = MENU_TRAILS.get('/' + segments.slice(0, n).join('/'));
         if (!trail) continue;
-        trail.forEach((st) => generated.push({ label: st.label, href: st.href }));
+        trail.forEach((st) => {
+          // A menu item named the same as its column (e.g. Gas Pressure Regulators > Gas Pressure Regulators
+          // for the model list) reads as a repeat: call the second one "Models" when it is a /products page.
+          const prev = generated[generated.length - 1];
+          const label = prev && prev.label === st.label && /\/products$/.test(st.href) ? 'Models' : st.label;
+          generated.push({ label, href: st.href });
+        });
         segments.slice(n).forEach((segment, i) => {
           const href = '/' + segments.slice(0, n + i + 1).join('/');
           generated.push({ label: labelMap[segment] ?? DEFAULT_LABELS[segment] ?? humanize(segment), href });

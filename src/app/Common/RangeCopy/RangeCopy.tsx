@@ -14,6 +14,7 @@ export default function RangeCopy({ path }: { path: string }) {
       <Box
         component="section"
         sx={{
+          width: "100%", // full width even inside a centring flex parent (it shrank to the 860px text before)
           maxWidth: 1536, // header width (site theme, 15 Dec 2026); was 1200
           boxSizing: "border-box",
           mx: "auto",

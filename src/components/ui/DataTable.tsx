@@ -43,11 +43,13 @@ const tableSx = {
     bgcolor: UI.tableHead, color: UI.ink, fontWeight: 700, fontSize: "0.8125rem",
     textAlign: "left", whiteSpace: "nowrap", px: 2, py: 1.5, borderBottom: `1px solid ${UI.border}`,
   },
-  "& td": { px: 2, py: 1.4, color: UI.body, borderTop: `1px solid ${UI.divider}`, verticalAlign: "top", lineHeight: 1.5 },
+  "& td": { px: 2, py: 1.4, color: UI.body, borderTop: `1px solid ${UI.divider}`, verticalAlign: "middle", lineHeight: 1.5 },
   "& tbody tr:first-of-type td": { borderTop: 0 },
   "& tbody tr:hover td": { bgcolor: UI.tint },
   "& td:first-of-type": { color: UI.ink, fontWeight: 600 },
-  "& td a": { color: UI.action, fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } },
+  // :where() keeps this at zero extra specificity, so buttons placed in a cell keep their own colours.
+  "& :where(td a)": { color: UI.action, fontWeight: 700, textDecoration: "none" },
+  "& :where(td a):hover": { textDecoration: "underline" },
   "& .num": { fontVariantNumeric: "tabular-nums" },
   "& .nocap": { textTransform: "none" },
 } as const;
