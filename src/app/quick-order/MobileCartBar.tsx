@@ -21,7 +21,7 @@ export default function MobileCartBar() {
         <Box sx={{ fontSize: '1.05rem', fontWeight: 800 }}>£{total.toFixed(2)} <Box component="span" sx={{ fontSize: '0.75rem', fontWeight: 500, color: 'rgba(255,255,255,0.7)' }}>ex VAT guide</Box></Box>
       </Box>
       <Box component="button" type="button" onClick={() => setOpen(true)}
-        sx={{ border: 0, font: 'inherit', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 0.75, px: 2.25, height: 44, borderRadius: '14px', bgcolor: T.green, color: T.greenDeep, fontWeight: 700, fontSize: '0.92rem' }}>
+        sx={{ border: 0, font: 'inherit', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 0.75, px: 2.25, height: 44, borderRadius: '14px', bgcolor: T.green, color: "#fff", fontWeight: 700, fontSize: '0.92rem' }}>
         Send enquiry <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
       </Box>
       <EnquiryModal open={open} onClose={() => setOpen(false)} />

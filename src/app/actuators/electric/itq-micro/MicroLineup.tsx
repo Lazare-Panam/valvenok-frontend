@@ -52,7 +52,7 @@ export default function MicroLineup() {
                 <Box component="img" src={x.image} alt={x.model} sx={{ display: "block", height: { xs: Math.round(64 * (0.6 + (x.torqueNm / MAX) * 0.4)), sm: Math.round(92 * (0.6 + (x.torqueNm / MAX) * 0.4)) }, width: "auto", maxWidth: "100%", objectFit: "contain", mixBlendMode: "multiply", transition: "transform .3s", transform: sel ? "scale(1.05)" : "none", transformOrigin: "bottom center" }} />
               </Box>
               <Box sx={{ fontSize: "0.82rem", fontWeight: 800, color: T.ink }}>{x.model}</Box>
-              <Box sx={{ fontSize: "0.74rem", fontWeight: 700, color: sel ? T.greenDark : T.muted }}>{x.torqueNm} Nm</Box>
+              <Box sx={{ fontSize: "0.74rem", fontWeight: 700, color: sel ? T.green : T.muted }}>{x.torqueNm} Nm</Box>
             </Box>
           );
         })}
@@ -61,7 +61,7 @@ export default function MicroLineup() {
       <Box sx={{ mt: 2, p: 2, borderRadius: "16px", bgcolor: T.surface, border: `1px solid ${T.border}` }} aria-live="polite">
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", mb: 0.75 }}>
           <Box sx={{ fontSize: "0.95rem", fontWeight: 800, color: T.ink }}>{m.model}</Box>
-          <Box sx={{ fontSize: "0.8rem", fontWeight: 700, color: T.greenDark }}>{m.torqueNm} Nm rated torque</Box>
+          <Box sx={{ fontSize: "0.8rem", fontWeight: 700, color: T.green }}>{m.torqueNm} Nm rated torque</Box>
         </Box>
         <Box sx={{ height: 8, borderRadius: 999, bgcolor: "#E3EAE5", overflow: "hidden" }}>
           <Box sx={{ height: "100%", width: `${(m.torqueNm / MAX) * 100}%`, borderRadius: 999, bgcolor: T.green, transition: "width .6s ease" }} />

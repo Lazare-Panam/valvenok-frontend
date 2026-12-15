@@ -17,6 +17,7 @@ import PolicyPage from '@/src/app/Common/PolicyPage/PolicyPage';
 import { T } from '@/src/app/Landing/modern/tokens';
 import { PASTELS } from '@/src/app/Common/LightMotion';
 
+import { DataTable } from '@/src/components/ui';
 const UK_DELIVERY = [
   { service: 'Standard UK Delivery',    time: '3–5 Working Days', cost: 'From £6.95' },
   { service: 'Express UK Delivery',     time: '1–2 Working Days', cost: 'From £12.95' },
@@ -103,27 +104,11 @@ function Pillars() {
 }
 
 function DeliveryTable() {
+  // Shared site table (15 Dec 2026)
   return (
-    <Box sx={{ overflowX: 'auto', borderRadius: '18px', border: `1px solid ${T.border}` }}>
-      <Box component="table" sx={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: '0.95rem' }}>
-        <Box component="thead">
-          <Box component="tr" sx={{ bgcolor: T.greenSoft }}>
-            {['Service', 'Timescale', 'Cost'].map((h) => (
-              <Box component="th" key={h} scope="col" sx={{ textAlign: 'left', px: 2, py: 1.4, fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase !important', color: T.greenDark }}>{h}</Box>
-            ))}
-          </Box>
-        </Box>
-        <Box component="tbody">
-          {UK_DELIVERY.map((r, i) => (
-            <Box component="tr" key={r.service} sx={{ bgcolor: i % 2 ? T.surface : '#fff' }}>
-              <Box component="th" scope="row" sx={{ textAlign: 'left', px: 2, py: 1.6, fontWeight: 800, color: T.ink, borderTop: `1px solid ${T.border}` }}>{r.service}</Box>
-              <Box component="td" sx={{ px: 2, py: 1.6, color: T.body, borderTop: `1px solid ${T.border}` }}>{r.time}</Box>
-              <Box component="td" sx={{ px: 2, py: 1.6, color: T.ink, fontWeight: 700, borderTop: `1px solid ${T.border}` }}>{r.cost}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+    <DataTable caption="UK delivery services" minWidth={520}
+      columns={[{ key: 'service', label: 'Service' }, { key: 'time', label: 'Timescale' }, { key: 'cost', label: 'Cost' }]}
+      rows={UK_DELIVERY.map((r) => ({ id: r.service, service: r.service, time: r.time, cost: r.cost }))} />
   );
 }
 

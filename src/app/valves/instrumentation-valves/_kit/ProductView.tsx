@@ -19,7 +19,9 @@ import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import type { ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
 import { GroupSiteLinks, groupSitesIn } from "@/src/app/Common/GroupVisitLinks";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { WHATSAPP, mono, pillBtn } from "./ui";
+import { WHATSAPP, mono, pillBtn, wrap } from "./ui";
+import { UI } from "@/src/theme/brand";
+import { SpecTable } from "@/src/components/ui";
 import type { Model, Related } from "./types";
 
 const PANAM_LOGO = "https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png";
@@ -35,15 +37,15 @@ export default function ProductView({ m, related, guide }: { m: Model; related: 
   const copy = () => { navigator.clipboard?.writeText(m.partNumber); setCopied(true); setTimeout(() => setCopied(false), 1500); };
 
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff" }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white }}>
       {/* Top: photo + key facts */}
-      <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)", pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+      <Box component="section" sx={{ background: `linear-gradient(180deg, ${UI.surface} 0%, ${UI.white} 100%)`, pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
+        <Box sx={wrap}>
           <Box component={Link} href={m.listHref} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> {m.listLabel}
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 6 }, alignItems: "center" }}>
-            <Box sx={{ position: "relative", aspectRatio: { xs: "1 / 1", md: "5 / 4" }, borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
+            <Box sx={{ position: "relative", aspectRatio: { xs: "1 / 1", md: "5 / 4" }, borderRadius: "28px", bgcolor: UI.white, border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
               <Box component="img" src={m.image} alt={`Panam ${m.partNumber} ${m.noun}`} sx={{ width: "70%", height: "74%", objectFit: "contain" }} />
               <Box component="img" src={PANAM_LOGO} alt="Panam" sx={{ position: "absolute", top: 18, left: 18, height: 32, maxWidth: 110, objectFit: "contain" }} />
               <Box sx={{ position: "absolute", top: 16, right: 16, maxWidth: "55%", px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.8rem", fontWeight: 800, textAlign: "center" }}>{m.badge}</Box>
@@ -58,7 +60,7 @@ export default function ProductView({ m, related, guide }: { m: Model; related: 
                 <Box component="h1" className="nocap" sx={{ m: 0, fontSize: { xs: "1.7rem", md: "2.4rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: T.ink, fontFamily: `${mono} !important`, wordBreak: "break-word" }}>
                   {m.partNumber}
                 </Box>
-                <Box component="button" type="button" onClick={copy} aria-label="Copy part number" sx={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.25, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, bgcolor: "#fff", color: T.ink, fontFamily: "inherit", fontSize: "0.78rem", fontWeight: 700 }}>
+                <Box component="button" type="button" onClick={copy} aria-label="Copy part number" sx={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.25, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, bgcolor: UI.white, color: T.ink, fontFamily: "inherit", fontSize: "0.78rem", fontWeight: 700 }}>
                   {copied ? <CheckRoundedIcon sx={{ fontSize: 15 }} /> : <ContentCopyRoundedIcon sx={{ fontSize: 14 }} />} {copied ? "Copied" : "Copy"}
                 </Box>
               </Box>
@@ -67,7 +69,7 @@ export default function ProductView({ m, related, guide }: { m: Model; related: 
 
               <Box sx={{ mt: 3, display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(4, 1fr)" }, gap: 1 }}>
                 {m.facts.map(([k, v]) => (
-                  <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
+                  <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: UI.white, border: `1px solid ${T.border}` }}>
                     <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase !important", color: T.muted }}>{k}</Box>
                     <Box sx={{ mt: 0.25, fontSize: "0.9rem", fontWeight: 800, color: T.ink, lineHeight: 1.3 }}>{v}</Box>
                   </Box>
@@ -83,7 +85,7 @@ export default function ProductView({ m, related, guide }: { m: Model; related: 
               <Box sx={{ mt: 1.5, fontSize: "0.85rem", color: T.body }}>Price and lead time are confirmed on your quote.</Box>
               <GroupSiteLinks variant="inline" sites={groupSitesIn("Panam")} />
 
-              <Box sx={{ mt: 2, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, borderRadius: "18px", border: `1px solid ${T.border}`, bgcolor: "#fff", overflow: "hidden" }}>
+              <Box sx={{ mt: 2, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, borderRadius: "18px", border: `1px solid ${T.border}`, bgcolor: UI.white, overflow: "hidden" }}>
                 {[
                   { icon: <VerifiedOutlinedIcon />, t: "Genuine Panam", d: "Supplied through Valvenok, a Panam group company" },
                   { icon: <DescriptionOutlinedIcon />, t: "Certificates on request", d: "Ask for material or test certificates with your quote" },
@@ -106,30 +108,19 @@ export default function ProductView({ m, related, guide }: { m: Model; related: 
 
       {/* Specifications */}
       <Box component="section" aria-labelledby="h2-spec" sx={{ pt: 2, pb: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box sx={wrap}>
           <Box component="h2" id="h2-spec" sx={{ m: 0, mb: 2, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Specifications</Box>
-          <Box component="dl" sx={{
-            m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, borderRadius: "18px", border: `1px solid ${T.border}`, overflow: "hidden", bgcolor: "#fff",
-            "& > div": { display: "grid", gridTemplateColumns: { xs: "140px 1fr", sm: "210px 1fr" }, borderTop: `1px solid ${T.border}` },
-            "& > div:nth-of-type(1), & > div:nth-of-type(2)": { borderTop: { md: 0 } },
-            "& > div:nth-of-type(1)": { borderTop: 0 },
-            "& > div:nth-of-type(odd)": { borderRight: { md: `1px solid ${T.border}` } },
-            "& > div:nth-of-type(4n+1), & > div:nth-of-type(4n+2)": { bgcolor: { md: "#FAFCFA" } },
-            "& dt": { px: 2.25, py: 1.5, fontSize: "0.85rem", fontWeight: 600, color: T.body },
-            "& dd": { m: 0, px: 2.25, py: 1.5, fontSize: "0.92rem", fontWeight: 700, color: T.ink },
-          }}>
-            {m.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </Box>
+          <SpecTable columns={2} caption={`${m.partNumber} specifications`} rows={m.specs} />
           {m.note && <Box component="p" sx={{ m: 0, mt: 1.5, fontSize: "0.86rem", lineHeight: 1.6, color: T.muted }}>{m.note}</Box>}
 
           <Box sx={{ mt: 3, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
             {[
-              { k: "Guide", t: guide.title, d: guide.text, cta: guide.cta, href: guide.href, ext: false, bg: "linear-gradient(135deg, #EEF9EA 0%, #EAF4FF 100%)" },
-              { k: "Ordering", t: "Certificates and delivery", d: "Ask for material or test certificates with your quote. Free UK delivery on orders over £150.", cta: "Delivery information", href: "/delivery", ext: false, bg: "linear-gradient(135deg, #FFF7E6 0%, #FFFDF5 100%)" },
-              { k: "Need help?", t: "Talk to our team", d: "Send your pressure, media and connection and we will confirm the right model, or call +44 7368 137917.", cta: "Ask on WhatsApp", href: wa, ext: true, bg: "linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)" },
+              { k: "Guide", t: guide.title, d: guide.text, cta: guide.cta, href: guide.href, ext: false, bg: UI.tint },
+              { k: "Ordering", t: "Certificates and delivery", d: "Ask for material or test certificates with your quote. Free UK delivery on orders over £150.", cta: "Delivery information", href: "/delivery", ext: false, bg: UI.surface },
+              { k: "Need help?", t: "Talk to our team", d: "Send your pressure, media and connection and we will confirm the right model, or call +44 7368 137917.", cta: "Ask on WhatsApp", href: wa, ext: true, bg: UI.white },
             ].map((c) => (
-              <Box key={c.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: "22px", background: c.bg, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.greenDark, mb: 1 }}>{c.k}</Box>
+              <Box key={c.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: `${UI.radius}px`, background: c.bg, border: `1px solid ${UI.border}` }}>
+                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: UI.action, mb: 1 }}>{c.k}</Box>
                 <Box component="h3" sx={{ m: 0, fontSize: "1.08rem", fontWeight: 800, color: T.ink, mb: 0.75 }}>{c.t}</Box>
                 <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: "0.9rem", lineHeight: 1.6, color: T.body }}>{c.d}</Box>
                 <Box component={c.ext ? "a" : Link} href={c.href} {...(c.ext ? { target: "_blank", rel: "noopener" } : {})} sx={{ ...pillBtn(false), alignSelf: "flex-start", py: 1 }}>
@@ -144,16 +135,16 @@ export default function ProductView({ m, related, guide }: { m: Model; related: 
       {/* Related */}
       {related.length > 0 && (
         <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-          <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+          <Box sx={wrap}>
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 1, mb: 2.5 }}>
               <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Similar models</Box>
-              <Box component={Link} href={m.listHref} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+              <Box component={Link} href={m.listHref} sx={{ fontSize: "0.9rem", fontWeight: 700, color: UI.action, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
                 {m.listLabel} <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
               </Box>
             </Box>
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.25, md: 2 } }}>
               {related.map((r) => (
-                <Box key={r.partNumber} component={Link} href={r.href} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: T.greenDark, boxShadow: T.shadowHover } }}>
+                <Box key={r.partNumber} component={Link} href={r.href} sx={{ display: "block", p: 1.5, borderRadius: `${UI.radius}px`, bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.action, boxShadow: T.shadowHover } }}>
                   <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: T.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                     <Box component="img" src={r.image} alt={`${r.partNumber} ${m.noun}`} loading="lazy" sx={{ width: "70%", height: "75%", objectFit: "contain", mixBlendMode: "multiply" }} />
                   </Box>

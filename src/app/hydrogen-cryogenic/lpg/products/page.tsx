@@ -1,6 +1,7 @@
 // /hydrogen-cryogenic/lpg/products — the Youngdo LPG model list. The parent page
 // (/hydrogen-cryogenic/lpg) is the selection guide and shows the same table.
-import { Box, Container, Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
+import { PageContainer } from "@/src/components/ui";
 import { BRAND } from '@/src/theme/brand'
 import RangeCopy from '@/src/app/Common/RangeCopy/RangeCopy'
 import LPGTable from '../LPGTable'
@@ -36,7 +37,7 @@ export default function LPGProductsPage() {
     <Box sx={{ bgcolor: BRAND.surface, minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Box sx={{ py: 5, borderBottom: `1px solid ${BRAND.border}`, bgcolor: BRAND.white }}>
-        <Container maxWidth="xl">
+        <PageContainer>
           <Typography variant="overline" sx={{ color: BRAND.main, fontWeight: 700, letterSpacing: 2 }}>Youngdo · 20 Models</Typography>
           <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: BRAND.ink }}>LPG Cylinder Valve Models</Typography>
           <Typography variant="body1" sx={{ maxWidth: 820, color: BRAND.body }}>
@@ -44,11 +45,11 @@ export default function LPGProductsPage() {
             OPD, YLG and YPC series. Pressures in bar with the catalogue figure in brackets. Approvals are listed per model;
             for help choosing, see the <a href="/hydrogen-cryogenic/lpg" style={{ color: BRAND.hover, fontWeight: 600 }}>LPG valve guide</a>.
           </Typography>
-        </Container>
+        </PageContainer>
       </Box>
-      <Container maxWidth="xl" sx={{ py: 4 }}>
+      <PageContainer sx={{ py: 4 }}>
         <LPGTable />
-      </Container>
+      </PageContainer>
       <RangeCopy path="/hydrogen-cryogenic/lpg/products" />
     </Box>
   )

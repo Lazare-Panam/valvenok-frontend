@@ -53,13 +53,13 @@ export default function TorqueCurve() {
         <line x1={X0} x2={X1} y1={RP} y2={RP} stroke="#9AA9B6" strokeWidth="3" strokeDasharray="8 6" />
         {/* scotch yoke */}
         <path className="yoke" d={YOKE} fill="none" stroke={T.green} strokeWidth="5" strokeLinecap="round" />
-        <circle className="dot" r="8" fill="#fff" stroke={T.greenDark} strokeWidth="3" />
+        <circle className="dot" r="8" fill="#fff" stroke={T.green} strokeWidth="3" />
 
         {/* end-of-stroke callouts */}
         <g className="pop">
-          <rect x={X0 + 22} y={PTS.a - 24} width="126" height="22" rx="11" fill={T.greenDark} />
+          <rect x={X0 + 22} y={PTS.a - 24} width="126" height="22" rx="11" fill={T.green} />
           <text x={X0 + 85} y={PTS.a - 9} textAnchor="middle" style={{ ...lbl, fill: "#fff" }}>449 Nm break-out</text>
-          <rect x={X1 - 118} y={PTS.c - 34} width="114" height="22" rx="11" fill={T.greenDark} />
+          <rect x={X1 - 118} y={PTS.c - 34} width="114" height="22" rx="11" fill={T.green} />
           <text x={X1 - 61} y={PTS.c - 19} textAnchor="middle" style={{ ...lbl, fill: "#fff" }}>314 Nm seating</text>
           <text x={(X0 + X1) / 2} y={PTS.b + 22} textAnchor="middle" style={lbl}>188 Nm mid-stroke</text>
         </g>

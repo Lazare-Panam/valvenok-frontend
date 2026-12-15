@@ -11,11 +11,12 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { useSendEnquiry } from '../../contact/hooks/useEnquiry';
 import { useNotificationStore } from '@/src/store/useNotificationStore';
 import { ProductForRFQ } from './RequestForQuoteCard';
+import { UI, withAlpha } from "@/src/theme/brand";
 
 const INK = '#0E1B12';
 const BODY = '#4B5A50';
 const MUTED = '#7A877F';
-const GREEN = '#61D649';
+const GREEN = UI.action; // site theme (15 Dec 2026), was #61D649
 const GREEN_DARK = '#2E8B1E';
 const GREEN_DEEP = '#123D17';
 const SOFT = '#EEF9EA';
@@ -117,7 +118,7 @@ export default function RFQModal({ open, onClose, product }: RFQModalProps) {
         <Field label="Message" name="message" value={form.message} onChange={set} multiline hint="Add the quantity and delivery location for a faster quote." />
 
         <Box component="button" type="submit" disabled={isPending}
-          sx={{ mt: 0.5, position: 'relative', overflow: 'hidden', cursor: isPending ? 'default' : 'pointer', border: 0, borderRadius: '12px', py: 1.6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 1, background: `linear-gradient(90deg, ${GREEN}, #7FDB6A)`, color: GREEN_DEEP, fontSize: '1rem', fontWeight: 800, transition: 'transform .2s, box-shadow .2s', '&::after': { content: '""', position: 'absolute', top: 0, bottom: 0, width: '40%', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)', animation: 'rfqSweep 2.8s ease-in-out infinite' }, '@keyframes rfqSweep': { '0%': { left: '-40%' }, '100%': { left: '120%' } }, '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 12px 28px -8px rgba(97,214,73,0.6)' }, '&:disabled': { opacity: 0.7 } }}>
+          sx={{ mt: 0.5, position: 'relative', overflow: 'hidden', cursor: isPending ? 'default' : 'pointer', border: 0, borderRadius: '12px', py: 1.6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 1, bgcolor: GREEN, color: UI.white, fontSize: '1rem', fontWeight: 800, transition: 'transform .2s, box-shadow .2s', '&::after': { content: '""', position: 'absolute', top: 0, bottom: 0, width: '40%', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)', animation: 'rfqSweep 2.8s ease-in-out infinite' }, '@keyframes rfqSweep': { '0%': { left: '-40%' }, '100%': { left: '120%' } }, '&:hover': { transform: 'translateY(-2px)', boxShadow: `0 12px 28px -8px ${withAlpha(UI.action, 0.5)}`, bgcolor: UI.actionHover }, '&:disabled': { opacity: 0.7 } }}>
           {isPending ? <CircularProgress size={22} sx={{ color: GREEN_DEEP }} /> : <>Send quote request <ArrowForwardRoundedIcon sx={{ fontSize: 19 }} /></>}
         </Box>
         <Box sx={{ textAlign: 'center', fontSize: '0.8rem', color: MUTED, lineHeight: 1.5 }}>

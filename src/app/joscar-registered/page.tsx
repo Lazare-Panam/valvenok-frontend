@@ -34,8 +34,10 @@ import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined';
 import EditNoteOutlinedIcon from '@mui/icons-material/EditNoteOutlined';
 import ManageSearchOutlinedIcon from '@mui/icons-material/ManageSearchOutlined';
 import { T, textReset } from '@/src/app/Landing/modern/tokens';
-import { wrap, Kicker, H2, Lead, pillBtn } from '@/src/app/hydrogen-cryogenic/components/HydrogenHub';
+import { Kicker, H2, Lead } from '@/src/app/hydrogen-cryogenic/components/HydrogenHub';
+import { wrap, pillBtn } from '@/src/app/Common/pageKit';
 
+import { FaqSection } from "@/src/components/ui";
 const CERT = 'https://pblol2.blob.core.windows.net/valvenok-images/certfiicates/Joscar_Cert';
 const LOGO = 'https://pblol2.blob.core.windows.net/valvenok-images/joscar-registered.png';
 
@@ -413,34 +415,7 @@ export default function JoscarRegisteredPage() {
       </Box>
 
       {/* ── FAQ ── */}
-      <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-        <Box sx={{ ...wrap, maxWidth: 900 }}>
-          <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <Kicker>FAQ</Kicker>
-            <H2 id="h2-faq">JOSCAR questions</H2>
-          </Box>
-          <Box sx={{ display: 'grid', gap: 1.25 }}>
-            {FAQS.map((f, i) => (
-              <Box component="details" key={f.q} open={i === 0}
-                sx={{
-                  borderRadius: '16px', bgcolor: '#fff', border: `1px solid ${T.border}`,
-                  '& summary': { listStyle: 'none', cursor: 'pointer', px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 },
-                  '& summary::-webkit-details-marker': { display: 'none' },
-                  '& summary::after': { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: '50%', bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: 'grid', placeItems: 'center', lineHeight: '28px', textAlign: 'center' },
-                  '&[open] summary::after': { content: '"–"' },
-                }}>
-                <Box component="summary">
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
-                    <Box sx={{ ...iconBox(), width: 40, height: 40 }}>{React.createElement(f.icon, { sx: { fontSize: 21 } })}</Box>
-                    <Box component="h3" sx={{ m: 0, font: 'inherit' }}>{f.q}</Box>
-                  </Box>
-                </Box>
-                <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: '78px' }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Box>
+      <FaqSection id="faq" title={"JOSCAR questions"} items={FAQS} bg="surface" schema={false} />
 
       {/* ── CTA ── */}
       <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 } }}>

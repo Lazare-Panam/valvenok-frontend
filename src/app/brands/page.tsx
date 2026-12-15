@@ -28,7 +28,8 @@ import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOu
 import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import { MotionRoot, LightBackdrop, Words, gradientText, Reveal, L, Blob, PASTELS } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 
 import { ON_SITE, type Cat } from "./brandsData";
 

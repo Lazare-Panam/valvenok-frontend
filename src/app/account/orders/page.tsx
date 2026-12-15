@@ -161,12 +161,12 @@ export default function OrderHistoryPage() {
                   <TableContainer>
                     <Table size="small">
                       <TableHead>
-                        <TableRow sx={{ bgcolor: 'background.default' }}>
+                        <TableRow>
                           {['', 'Product Code', 'Description', 'Qty', 'Unit Price', 'Line Total'].map((h, i) => (
                             <TableCell
                               key={i}
                               align={i >= 3 ? 'right' : 'left'}
-                              sx={{ fontWeight: 900, textTransform: 'uppercase', fontSize: '0.7rem', letterSpacing: 1 }}
+                              
                             >
                               {h}
                             </TableCell>

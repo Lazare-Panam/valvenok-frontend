@@ -12,7 +12,7 @@ import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { wrap, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 
 const NEXT = [
   { icon: MarkEmailReadOutlinedIcon, t: "We’ve got your message", b: "It has gone straight to our sales team at sales@valvenok.com." },

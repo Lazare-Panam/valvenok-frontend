@@ -10,6 +10,8 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
+import { tableWrap, tableLook } from '@/src/app/hydrogen-cryogenic/components/look'
 import type { FamilyRow } from './familyPart'
 
 const nocap = (s: string) => s.split(/\b(bar|psi)\b/).map((p, i) => (i % 2 ? <span key={i} className="nocap">{p}</span> : p))
@@ -25,13 +27,13 @@ export default function FamilyList({ rows, base, title, titleByType, intro, note
   const shown = rows.filter(r => (!pick.length || pick.includes(r.type)) && (psi === null || r.pressurePsi === psi))
   const toggle = (t: string) => setPick(p => (p.includes(t) ? p.filter(x => x !== t) : [...p, t]))
   const h1 = pick.length === 1 && titleByType?.[pick[0]] ? titleByType[pick[0]] : title
-  const chip = (on: boolean) => ({ cursor: 'pointer', px: 1.5, py: 0.6, borderRadius: 999, fontFamily: 'inherit', fontSize: '0.82rem', fontWeight: 700, border: `1px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : '#fff', color: on ? T.greenDark : T.ink })
+  const chip = (on: boolean) => ({ cursor: 'pointer', px: 1.5, py: 0.6, borderRadius: 999, fontFamily: 'inherit', fontSize: '0.82rem', fontWeight: 700, border: `1px solid ${on ? UI.action : UI.border}`, bgcolor: on ? UI.tint : UI.white, color: on ? UI.action : UI.ink })
   const bar = (r: FamilyRow) => rows.find(x => x.pressurePsi === r.pressurePsi)?.pressureLabel.split(' (')[0] ?? ''
 
   return (
-    <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
-      <Box sx={{ background: 'linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)', borderBottom: `1px solid ${T.border}` }}>
-        <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
+      <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
+        <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
           <Box>
             <Box component={Link} href={overview.href} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
               <ArrowBackIcon sx={{ fontSize: 17 }} /> {overview.label}
@@ -49,7 +51,7 @@ export default function FamilyList({ rows, base, title, titleByType, intro, note
         </Box>
       </Box>
 
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+      <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 1.25 }}>
           <Box sx={{ fontSize: '0.8rem', fontWeight: 700, color: T.muted, mr: 0.5, minWidth: 70 }}>Type:</Box>
           {types.map(t => (
@@ -70,8 +72,8 @@ export default function FamilyList({ rows, base, title, titleByType, intro, note
           {(pick.length > 0 || psi !== null) && <Box component="button" type="button" onClick={() => { setPick([]); setPsi(null) }} sx={{ cursor: 'pointer', border: 0, bgcolor: 'transparent', fontFamily: 'inherit', fontSize: '0.82rem', fontWeight: 700, color: T.greenDark }}>Clear filters</Box>}
         </Box>
 
-        <Box sx={{ borderRadius: '18px', border: `1px solid ${T.border}`, bgcolor: '#fff', overflowX: 'auto' }}>
-          <Box component="table" sx={{ width: '100%', minWidth: 860, borderCollapse: 'collapse', '& th, & td': { textAlign: 'left', px: 2, py: 1.4, borderTop: `1px solid ${T.border}`, fontSize: '0.9rem', color: T.ink, verticalAlign: 'middle' }, '& thead th': { borderTop: 0, bgcolor: '#FAFCFA', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase !important', color: T.muted, fontWeight: 700 }, '& td.d': { color: T.body, fontSize: '0.86rem' }, '& tbody tr:hover': { bgcolor: '#FAFCFA' } }}>
+        <Box sx={tableWrap}>
+          <Box component="table" sx={{ ...tableLook, minWidth: 860, '& td.d': { color: UI.body, fontSize: '0.86rem' } }}>
             <thead><tr><th scope="col" aria-label="Photo" /><th scope="col">Product line</th><th scope="col">Type</th><th scope="col">Working pressure</th><th scope="col">Connection</th><th scope="col">Description</th><th scope="col" aria-label="Link" /></tr></thead>
             <tbody>
               {shown.map(r => (

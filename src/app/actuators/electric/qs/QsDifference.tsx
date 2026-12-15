@@ -9,7 +9,7 @@ import CallSplitOutlinedIcon from "@mui/icons-material/CallSplitOutlined";
 import CompressOutlinedIcon from "@mui/icons-material/CompressOutlined";
 import EnergySavingsLeafOutlinedIcon from "@mui/icons-material/EnergySavingsLeafOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 
 const POINTS: { icon: SvgIconComponent; title: string; text: string }[] = [
   { icon: CallSplitOutlinedIcon, title: "Independent spring", text: "In most spring return actuators the motor turns the reducer and the spring together. In the QS the motor turns only the reducer for normal running, and the spring works only in an emergency." },
@@ -29,7 +29,7 @@ export default function QsDifference() {
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
           {POINTS.map(({ icon: Icon, title, text }) => (
             <Box key={title} sx={{ p: 2.75, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column", gap: 1.25 }}>
-              <Box component="span" sx={{ width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
+              <Box component="span" sx={{ width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center" }}>
                 <Icon sx={{ fontSize: 22 }} />
               </Box>
               <Box sx={{ fontSize: "1.05rem", fontWeight: 800, color: T.ink }}>{title}</Box>

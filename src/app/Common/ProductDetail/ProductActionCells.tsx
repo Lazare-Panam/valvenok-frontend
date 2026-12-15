@@ -2,8 +2,9 @@
 
 import { TableCell, Button } from '@mui/material'
 import { useRouter } from 'next/navigation'
+import { UI } from "@/src/theme/brand";
 
-const GREEN = '#61D649'
+const GREEN = UI.action // site theme (15 Dec 2026), was #61D649
 
 const baseBtn = {
   fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px',

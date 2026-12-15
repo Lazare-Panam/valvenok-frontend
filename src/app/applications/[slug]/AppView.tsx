@@ -12,7 +12,8 @@ import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 import { APPS, appBySlug } from "../data";
 
 export default function AppView({ slug }: { slug: string }) {
@@ -76,7 +77,7 @@ export default function AppView({ slug }: { slug: string }) {
                     textDecoration: "none",
                     transition: "all .2s",
                     "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-3px)", boxShadow: T.shadowHover },
-                    "&:hover .go": { bgcolor: T.green, color: T.greenDeep, borderColor: T.green },
+                    "&:hover .go": { bgcolor: T.green, color: "#fff", borderColor: T.green },
                     "&:hover .ph img": { transform: "scale(1.04)" },
                   }}
                 >

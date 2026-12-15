@@ -20,8 +20,8 @@ import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import ExtensionOutlinedIcon from "@mui/icons-material/ExtensionOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { MotionRoot, Words, Reveal, L } from "@/src/app/Common/LightMotion";
+import { wrap, Kicker, H2, Lead, pillBtn, accentWords } from "@/src/app/actuators/components/theme";
 import { FAQ } from "@/src/app/news/components/Article";
 
 const P = "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators";
@@ -157,7 +157,7 @@ function Hero() {
         </Box>
         <Box component="h1" sx={{ m: 0, mb: 2, fontSize: { xs: "2.4rem", sm: "3.2rem", md: "4.2rem" }, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.02, color: T.ink }}>
           <Words text="Valve" />
-          <Words text="Actuators" start={200} sx={gradientText} />
+          <Words text="Actuators" start={200} sx={accentWords} />
         </Box>
         <Box component="p" sx={{ m: 0, mx: "auto", maxWidth: 700, fontSize: { xs: "1rem", md: "1.12rem" }, lineHeight: 1.7, color: T.body }}>
           Pneumatic, electric, hydraulic and manual actuators to open, close and position your valves, plus limit switch boxes to report where they are. One UK supplier for the whole package.
@@ -185,7 +185,7 @@ function Hero() {
               textDecoration: "none",
               animation: `wordIn .6s cubic-bezier(.2,.8,.2,1) ${300 + i * 80}ms both`,
               "&:hover .ph": { transform: "translateY(-6px)", boxShadow: T.shadowHover, borderColor: "#BFD6F2" },
-              "&:hover .nm": { color: T.greenDark },
+              "&:hover .nm": { color: T.green },
             }}
           >
             <Box className="ph" sx={{ mx: "auto", width: { xs: 110, md: 132 }, height: { xs: 110, md: 132 }, borderRadius: "50%", bgcolor: "#fff", border: "1px solid #DCE6F2", boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden", transition: "all .25s" }}>
@@ -209,7 +209,7 @@ function Stats() {
             <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2, md: 3 }, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, borderTop: `4px solid ${[L.lime, L.sky, L.sun, "rgba(183,166,240,0.6)"][i]}` }}>
               <Box sx={{ fontSize: { xs: "1.2rem", sm: "1.5rem", md: "2.1rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>
                 {s.value}
-                {s.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.75, color: T.greenDark }}>{s.unit}</Box>}
+                {s.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.75, color: T.green }}>{s.unit}</Box>}
               </Box>
               <Box component="p" sx={{ m: 0, mt: 0.75, fontSize: "0.85rem", color: T.body, lineHeight: 1.4 }}>{s.label}</Box>
             </Box>
@@ -226,7 +226,7 @@ function Finder() {
   const c = CAT[j.pick];
   const chip = (on: boolean) => ({
     cursor: "pointer", fontFamily: "inherit", px: 1.5, py: 0.8, borderRadius: 999, fontSize: "0.84rem", fontWeight: on ? 700 : 600,
-    border: `1px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenDark : "#fff", color: on ? "#fff" : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark },
+    border: `1px solid ${on ? T.green : T.border}`, bgcolor: on ? T.green : "#fff", color: on ? "#fff" : T.ink, transition: "all .15s", "&:hover": { borderColor: T.green },
   });
   return (
     <Box component="section" id="finder" aria-labelledby="h2-finder" sx={{ py: { xs: 7, md: 10 }, scrollMarginTop: 140 }}>
@@ -302,7 +302,7 @@ function Categories() {
                     ))}
                   </Box>
                   <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-                    <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.78rem", fontWeight: 700 }}>{c.tag}</Box>
+                    <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.green, fontSize: "0.78rem", fontWeight: 700 }}>{c.tag}</Box>
                     <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink, whiteSpace: "nowrap" }}>
                       View range <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
                     </Box>
@@ -331,7 +331,7 @@ function HowToChoose() {
             <Reveal key={s.title} delay={i * 80}>
               <Box component="li" sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2.25, md: 2.75 }, borderRadius: "22px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1.75 }}>
-                  <Box sx={{ width: 44, height: 44, borderRadius: "14px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center", "& svg": { fontSize: 22 } }}>{s.icon}</Box>
+                  <Box sx={{ width: 44, height: 44, borderRadius: "14px", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center", "& svg": { fontSize: 22 } }}>{s.icon}</Box>
                   <Box sx={{ fontSize: "2rem", fontWeight: 800, color: "#E3EAE5", lineHeight: 1 }}>{i + 1}</Box>
                 </Box>
                 <Box sx={{ fontWeight: 800, color: T.ink, fontSize: "1.05rem", mb: 0.5 }}>{s.title}</Box>
@@ -367,7 +367,7 @@ function WithEvery() {
             <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2.25 }}>
               {WITH_ORDER.map((it) => (
                 <Box component="li" key={it.title} sx={{ display: "flex", gap: 1.75, alignItems: "flex-start" }}>
-                  <Box sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: "50%", bgcolor: "#fff", color: T.greenDark, display: "grid", placeItems: "center", boxShadow: "0 2px 8px rgba(14,27,18,0.06)", "& svg": { fontSize: 22 } }}>{it.icon}</Box>
+                  <Box sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: "50%", bgcolor: "#fff", color: T.green, display: "grid", placeItems: "center", boxShadow: "0 2px 8px rgba(14,27,18,0.06)", "& svg": { fontSize: 22 } }}>{it.icon}</Box>
                   <Box>
                     <Box sx={{ fontWeight: 800, color: T.ink, fontSize: "1rem", lineHeight: 1.3 }}>{it.title}</Box>
                     <Box sx={{ fontSize: "0.88rem", color: T.body, lineHeight: 1.45 }}>{it.text}</Box>
@@ -391,7 +391,7 @@ function Uses() {
           <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none", display: "flex", flexWrap: "wrap", gap: 1 }}>
             {USES.map(([u, href]) => (
               <Box component="li" key={u}>
-                <Box component={Link} href={href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, fontSize: "0.88rem", fontWeight: 600, color: T.body, textDecoration: "none", transition: "all .15s", "&:hover": { borderColor: T.greenDark, color: T.greenDark, bgcolor: T.greenSoft }, "&:hover svg": { transform: "translateX(2px)" } }}>
+                <Box component={Link} href={href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, fontSize: "0.88rem", fontWeight: 600, color: T.body, textDecoration: "none", transition: "all .15s", "&:hover": { borderColor: T.green, color: T.green, bgcolor: T.greenSoft }, "&:hover svg": { transform: "translateX(2px)" } }}>
                   {u} <ArrowForwardRoundedIcon sx={{ fontSize: 15, opacity: 0.6, transition: "transform .15s" }} />
                 </Box>
               </Box>

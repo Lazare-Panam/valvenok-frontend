@@ -14,9 +14,11 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { MotionRoot, Words, Reveal, L } from "@/src/app/Common/LightMotion";
+import { wrap, Kicker, H2, Lead, pillBtn, accentWords } from "@/src/app/actuators/components/theme";
 import { brandOf } from "./brands";
+import { FaqSection } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
 
 const mono = "ui-monospace, Menlo, monospace";
 
@@ -72,7 +74,7 @@ function Hero({ d }: { d: SeriesDef }) {
           </Box>
           <Box component="h1" sx={{ m: 0, mb: 2.5, fontSize: { xs: "2.4rem", sm: "3rem", md: "3.8rem" }, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.04, color: T.ink }}>
             <Words text={titleCase(d.h1[0])} />
-            <Words text={titleCase(d.h1[1])} start={200} sx={gradientText} />
+            <Words text={titleCase(d.h1[1])} start={200} sx={accentWords} />
           </Box>
           <Lead>{d.lead}</Lead>
           <Box component="dl" sx={{ m: 0, mt: 3, display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(3, 1fr)" }, gap: 1, "& > div": { p: 1.5, borderRadius: "14px", bgcolor: "rgba(255,255,255,0.85)", border: `1px solid ${T.border}` }, "& dt": { fontSize: "0.72rem", fontWeight: 700, color: T.muted, textTransform: "uppercase", letterSpacing: "0.06em" }, "& dd": { m: 0, mt: 0.25, fontSize: "0.9rem", fontWeight: 700, color: T.ink } }}>
@@ -90,10 +92,10 @@ function Hero({ d }: { d: SeriesDef }) {
             <Box component={Link} href="/contact" sx={{ ...pillBtn(false), justifyContent: "center" }}>Get a quote</Box>
           </Box>
           <Box sx={{ display: "flex", flexWrap: "wrap", columnGap: 2.5, rowGap: 0.75, mt: 2, fontSize: "0.85rem" }}>
-            <Box component={b.external ? "a" : Link} href={b.href} {...(b.external ? { target: "_blank", rel: "noopener" } : {})} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+            <Box component={b.external ? "a" : Link} href={b.href} {...(b.external ? { target: "_blank", rel: "noopener" } : {})} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: UI.action, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               {b.about} {b.external ? <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} /> : <ArrowForwardRoundedIcon sx={{ fontSize: 14 }} />}
             </Box>
-            <Box component="a" href={d.catalog} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+            <Box component="a" href={d.catalog} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: UI.action, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               {d.catalogLabel ? <>{d.catalogLabel} <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} /></> : <><DownloadRoundedIcon sx={{ fontSize: 16 }} /> Download catalogue (PDF)</>}
             </Box>
           </Box>
@@ -102,7 +104,7 @@ function Hero({ d }: { d: SeriesDef }) {
         <Reveal from="right">
           {/* Natural height (no empty space inside), centred against the text column */}
           <Box sx={{ p: { xs: 2, md: 3 }, borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
-            <Box sx={{ mb: 1, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.greenDark }}>{d.howTitle}</Box>
+            <Box sx={{ mb: 1, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.green }}>{d.howTitle}</Box>
             {d.how}
           </Box>
         </Reveal>
@@ -145,7 +147,7 @@ function Ladder({ d }: { d: SeriesDef }) {
                 sx={{
                   display: "grid", gridTemplateColumns: { xs: "72px 1fr 32px", md: "96px 1.3fr 1.4fr 1fr 40px" }, gap: { xs: 1.5, md: 3 }, alignItems: "center", p: { xs: 1.5, md: 2 },
                   borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s",
-                  "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-2px)" }, "&:hover .arr": { bgcolor: T.green, color: T.greenDeep, borderColor: T.green },
+                  "&:hover": { borderColor: UI.tintBorder, boxShadow: T.shadowHover, transform: "translateY(-2px)" }, "&:hover .arr": { bgcolor: T.green, color: "#fff", borderColor: T.green },
                 }}>
                 <Box sx={{ width: { xs: 72, md: 96 }, height: { xs: 72, md: 96 }, borderRadius: "16px", bgcolor: r.tone === "amber" ? "#FFF7DD" : "#EAF4FF", display: "grid", placeItems: "center", overflow: "hidden" }}>
                   <Box component="img" src={d.image} alt={`${r.code} ${r.name}`} loading="lazy" sx={{ width: "86%", height: "86%", objectFit: "contain", mixBlendMode: "multiply" }} />
@@ -163,8 +165,8 @@ function Ladder({ d }: { d: SeriesDef }) {
                     <Box component="span" sx={{ fontWeight: 800, color: T.ink }}>{r.range}</Box>
                     <Box component="span" sx={{ color: T.muted, textAlign: "right" }}>{r.side}</Box>
                   </Box>
-                  <Box sx={{ position: "relative", height: 10, borderRadius: 999, bgcolor: "#EEF2EF", overflow: "hidden" }}>
-                    <Box sx={{ position: "absolute", top: 0, bottom: 0, left: `${pct(r.lo)}%`, width: `${Math.max(1.5, pct(r.hi) - pct(r.lo))}%`, borderRadius: 999, background: `linear-gradient(90deg, #B8EAA8, ${T.green})` }} />
+                  <Box sx={{ position: "relative", height: 10, borderRadius: 999, bgcolor: UI.divider, overflow: "hidden" }}>
+                    <Box sx={{ position: "absolute", top: 0, bottom: 0, left: `${pct(r.lo)}%`, width: `${Math.max(1.5, pct(r.hi) - pct(r.lo))}%`, borderRadius: 999, background: `linear-gradient(90deg, ${UI.tintBorder}, ${UI.accent})` }} />
                   </Box>
                 </Box>
                 <Box sx={{ display: { xs: "none", md: "flex" }, flexWrap: "wrap", gap: 0.5 }}>
@@ -216,41 +218,6 @@ function Build({ d }: { d: SeriesDef }) {
   );
 }
 
-function Faq({ d }: { d: SeriesDef }) {
-  return (
-    <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">{titleCase(d.faqTitle)}</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {d.faq.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(f.icon, { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
-}
-
 function Cta({ d }: { d: SeriesDef }) {
   return (
     <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 } }}>
@@ -274,19 +241,13 @@ function Cta({ d }: { d: SeriesDef }) {
 }
 
 export default function SeriesView({ def }: { def: SeriesDef }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: def.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
   return (
     <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Hero d={def} />
       <Ladder d={def} />
       <Build d={def} />
       {def.extra}
-      <Faq d={def} />
+      <FaqSection title={titleCase(def.faqTitle)} items={def.faq} />
       <Cta d={def} />
     </MotionRoot>
   );

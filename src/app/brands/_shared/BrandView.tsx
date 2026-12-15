@@ -18,8 +18,10 @@ import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, Words, Reveal, gradientText, L, PASTELS } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 
+import { FaqSection } from "@/src/components/ui";
 export type BrandCategory = { id: string; title: string; lead: string; href?: string; icon: SvgIconComponent };
 export type BrandCard = { key: string; code: string; name: string; kind: string; cat: string; text: string; tag: string; img?: string; href: string };
 export type BrandDoc = { label: string; href: string; kind?: string; cover?: string };
@@ -276,35 +278,9 @@ function Catalogues({ c }: { c: BrandConfig }) {
 
 function Faq({ c }: { c: BrandConfig }) {
   return (
-    <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 } }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">{c.name} Questions</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {c.faq.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    <f.icon sx={{ fontSize: 21 }} />
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-        {c.guides?.length ? (
+    <>
+<FaqSection id="faq" title={<>{c.name} Questions</>} items={c.faq} bg="white" schema={false} />
+<Box sx={{ ...wrap, mt: -4, pb: { xs: 7, md: 10 } }}>{c.guides?.length ? (
           <Box sx={{ mt: 4, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1 }}>
             {c.guides.map((g) => (
               <Box key={g.href} component={Link} href={g.href}
@@ -313,9 +289,8 @@ function Faq({ c }: { c: BrandConfig }) {
               </Box>
             ))}
           </Box>
-        ) : null}
-      </Box>
-    </Box>
+        ) : null}</Box>
+</>
   );
 }
 

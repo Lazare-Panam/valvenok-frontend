@@ -11,6 +11,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded'
 import PartNumberIndex from '@/src/app/Common/PartNumberIndex'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
 import { TUBING_DATA } from '@/src/app/fittings-tubing/tubing/components/data'
 import TubingModelTable, { EMPTY_TUBE_FILTERS, tubeHref, type TubeFilters } from '@/src/app/fittings-tubing/tubing/components/TubingModelTable'
 
@@ -19,8 +20,8 @@ const SITES = [{ name: 'Panam Valves', url: 'https://www.panamvalve.com/' }, { n
 
 function Header() {
   return (
-    <Box sx={{ background: 'linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)', borderBottom: `1px solid ${T.border}` }}>
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 } }}>
+    <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
+      <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 } }}>
         <Box component={Link} href="/high-pressure/tubing" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
           <ArrowBackIcon sx={{ fontSize: 17 }} /> High pressure tubing overview
         </Box>
@@ -49,7 +50,7 @@ function Products({ brand }: { brand: string | null }) {
   const b = HP.find(t => t.brand.toLowerCase() === (brand ?? '').toLowerCase())?.brand
   const [filters, setFilters] = useState<TubeFilters>({ ...EMPTY_TUBE_FILTERS, brands: b ? [b] : [] })
   return (
-    <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+    <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
       <TubingModelTable data={HP} filters={filters} setFilters={setFilters} />
     </Box>
   )
@@ -62,12 +63,12 @@ function WithParams() {
 
 export default function HighPressureTubingModels() {
   return (
-    <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
       <Header />
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams />
       </Suspense>
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 } }}>
+      <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
         <PartNumberIndex links={HP.map(t => ({ href: tubeHref(t), label: t.partNumber }))} />
       </Box>
     </Box>

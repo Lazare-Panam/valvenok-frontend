@@ -8,6 +8,7 @@
 import * as React from "react";
 import { Box } from "@mui/material";
 import { textReset } from "@/src/app/Landing/modern/tokens";
+import { UI } from "@/src/theme/brand";
 import { FitHero, About, Cards, WhichFor, FaqBlock, GuidesAndCta, type Card, type Fact, type FaqItem, type Which } from "./Blocks";
 
 export type TypeConfig = {
@@ -22,7 +23,7 @@ export type TypeConfig = {
 
 export default function TypePage({ hero, about, cards, which, faq, guides, cta }: TypeConfig) {
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff" }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white }}>
       <FitHero {...hero} />
       <About {...about} />
       <Cards {...cards} />
@@ -36,7 +37,7 @@ export default function TypePage({ hero, about, cards, which, faq, guides, cta }
 /** The sections under a series model list (A-/E-series, pneumatic tubing, swivel gauge adaptors, quick couplings) */
 export function SeriesSections({ about, which, faq, guides, cta }: Omit<TypeConfig, "hero" | "cards">) {
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff", mt: { xs: 4, md: 6 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white, mt: { xs: 4, md: 6 } }}>
       <About {...about} />
       <WhichFor {...which} />
       <FaqBlock items={faq} />

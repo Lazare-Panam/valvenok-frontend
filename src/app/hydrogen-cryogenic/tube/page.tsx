@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { PageContainer } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
 import Chip from "@mui/material/Chip";
@@ -22,7 +23,8 @@ import { GroupSiteLinks, groupSitesIn } from "@/src/app/Common/GroupVisitLinks";
 
 const HIFLUX_LOGO =
   "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png";
-const ACCENT = "#61D649";
+// Site theme (15 Dec 2026): deep action green for buttons and badges, not the bright logo green
+const ACCENT = UI.action;
 const TUBE_IMAGE =
   "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/tube.png";
 
@@ -145,14 +147,14 @@ export default function HifluxTubingPage() {
           pb: { xs: 6, md: 8 },
         }}
       >
-        <Container maxWidth="lg">
+        <PageContainer>
           <Grid container spacing={6} alignItems="center">
             <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 sx={{
                   borderRadius: 3,
                   overflow: "hidden",
-                  bgcolor: "#f5f5f5",
+                  bgcolor: UI.surface,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -286,16 +288,15 @@ export default function HifluxTubingPage() {
                   fullWidth
                   href="/hydrogen-cryogenic/tube/products"
                   sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
                     borderColor: ACCENT,
                     color: ACCENT,
                     "&:hover": {
-                      borderColor: "#4ab534",
-                      color: "#4ab534",
+                      borderColor: UI.actionHover,
+                      color: UI.actionHover,
                       boxShadow: "none",
                     },
                   }}
@@ -309,13 +310,12 @@ export default function HifluxTubingPage() {
                   startIcon={<ContactSupportIcon />}
                   onClick={() => setModalOpen(true)}
                   sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
                     bgcolor: ACCENT,
-                    "&:hover": { bgcolor: "#4ab534", boxShadow: "none" },
+                    "&:hover": { bgcolor: UI.actionHover, boxShadow: "none" },
                   }}
                 >
                   Request a Quote
@@ -323,13 +323,13 @@ export default function HifluxTubingPage() {
               </Box>
             </Grid>
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 6 }}>
             Technical Specifications
           </Typography>
@@ -357,13 +357,13 @@ export default function HifluxTubingPage() {
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
             Pressure Classes
           </Typography>
@@ -392,7 +392,7 @@ export default function HifluxTubingPage() {
             Bend radius is measured to the centre line of the tube. Dimensions from
             the HIFLUX catalogue, for reference.
           </Typography>
-          <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2, mb: 8 }}>
+          <TableContainer component={Paper} variant="outlined" sx={{ mb: 8 }}>
             <Table size="small">
               <TableHead>
                 <TableRow>
@@ -439,13 +439,13 @@ export default function HifluxTubingPage() {
               </TableBody>
             </Table>
           </TableContainer>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 6 }}>
             Buying Notes
           </Typography>
@@ -497,7 +497,7 @@ export default function HifluxTubingPage() {
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <RFQModal

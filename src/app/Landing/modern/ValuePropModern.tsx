@@ -3,8 +3,9 @@
 import { Box, Typography } from "@mui/material";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import { T, accentText, textReset } from "./homeTokens";
-import { AQUA, BRAND, withAlpha, PILL } from "@/src/theme/brand";
+import { AQUA, BRAND, withAlpha } from "@/src/theme/brand";
 
+import { ACTION } from "./HomeButtons";
 // Same copy as the original ValuePropBanner.
 const POINTS = [
   "Authorised distributor for our partner brands",
@@ -62,7 +63,7 @@ export default function ValuePropModern() {
                 "&:hover": { transform: "translateX(6px)" },
               }}
             >
-              <Box sx={{ flexShrink: 0, width: 24, height: 24, borderRadius: "50%", display: "grid", placeItems: "center", background: PILL.green, color: PILL.greenDeep }}>
+              <Box sx={{ flexShrink: 0, width: 24, height: 24, borderRadius: "50%", display: "grid", placeItems: "center", background: ACTION.green, color: ACTION.ink }}>
                 <CheckRoundedIcon sx={{ fontSize: 16 }} />
               </Box>
               <Typography sx={{ color: T.ink, fontWeight: 500 }}>{pt}</Typography>

@@ -50,6 +50,7 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { POSTS } from "../posts";
 
+import { UI } from "@/src/theme/brand";
 // ───────────────────────── tokens for long-form reading ─────────────────────
 const READ = {
   text: "#26332B",
@@ -269,7 +270,7 @@ function Hero({ meta }: { meta: ArticleMeta }) {
         },
       }}
     >
-      <Box sx={{ position: "relative", maxWidth: 1760, mx: "auto", px: { xs: 2, md: 4 } }}>
+      <Box sx={{ position: "relative", maxWidth: 1536, boxSizing: "border-box", mx: "auto", px: { xs: 2, md: 4 } }}>
        <Box sx={{ ...GRID_PAD }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", mb: 3 }}>
           <Box component={Link} href="/news" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.85rem", fontWeight: 600, color: T.body, textDecoration: "none", "&:hover": { color: T.greenDark } }}>
@@ -360,7 +361,7 @@ function Cover({ meta }: { meta: ArticleMeta }) {
   if (!meta.cover) return null;
   const contain = meta.coverFit === "contain";
   return (
-    <Box sx={{ maxWidth: 1760, mx: "auto", px: { xs: 2, md: 4 }, mt: { xs: -10, md: -17 }, position: "relative", zIndex: 1 }}>
+    <Box sx={{ maxWidth: 1536, boxSizing: "border-box", mx: "auto", px: { xs: 2, md: 4 }, mt: { xs: -10, md: -17 }, position: "relative", zIndex: 1 }}>
      <Box sx={{ ...GRID_PAD }}>
       <Box
         component="img"
@@ -388,7 +389,7 @@ function KeepReading({ slug }: { slug: string }) {
   const posts = POSTS.filter((p) => p.link !== slug).slice(0, 3);
   return (
     <Box component="section" aria-labelledby="keep-reading" sx={{ bgcolor: T.surface, borderTop: `1px solid ${T.border}`, py: { xs: 7, md: 10 }, mt: { xs: 8, md: 12 } }}>
-      <Box sx={{ maxWidth: 1180, mx: "auto", px: { xs: 2, md: 4 } }}>
+      <Box sx={{ maxWidth: 1536, boxSizing: "border-box", mx: "auto", px: { xs: 2, md: 4 } }}>
         <Box sx={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 2, mb: 4, flexWrap: "wrap" }}>
           <Box component="h2" id="keep-reading" sx={{ m: 0, fontSize: { xs: "1.6rem", md: "2rem" }, fontWeight: 800, letterSpacing: "-0.02em", color: T.ink }}>
             Keep reading
@@ -437,12 +438,12 @@ function SideRail({ slug }: { slug: string }) {
   return (
     <Box sx={{ position: "sticky", top: 150, display: "grid", gap: 3 }}>
       <Box sx={{ p: 3, borderRadius: T.radius, color: "#fff", background: `linear-gradient(160deg, ${T.greenDeep} 0%, #1E5A22 100%)` }}>
-        <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.green }}>Need help choosing?</Box>
+        <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.accent }}>Need help choosing?</Box>
         <Box sx={{ mt: 1, fontSize: "1.15rem", fontWeight: 800, lineHeight: 1.3 }}>Talk to an engineer</Box>
         <Box sx={{ mt: 1, fontSize: "0.9rem", lineHeight: 1.6, color: "rgba(255,255,255,0.78)" }}>
           Send your application details and we&apos;ll recommend the right part and quote it.
         </Box>
-        <Box component={Link} href="/contact" data-plain sx={{ mt: 2.5, display: "block", textAlign: "center", py: 1.2, borderRadius: 999, bgcolor: T.green, color: T.greenDeep, fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", "&:hover": { bgcolor: "#55C93E" } }}>
+        <Box component={Link} href="/contact" data-plain sx={{ mt: 2.5, display: "block", textAlign: "center", py: 1.2, borderRadius: 999, bgcolor: T.green, color: "#fff", fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", "&:hover": { bgcolor: T.greenHover } }}>
           Request a quote
         </Box>
         <Box sx={{ mt: 2, display: "grid", gap: 1, fontSize: "0.88rem", "& a": { color: "#fff", textDecoration: "none", display: "flex", alignItems: "center", gap: 1, opacity: 0.9 }, "& a:hover": { opacity: 1, textDecoration: "underline" }, "& svg": { fontSize: 18, color: T.green } }}>
@@ -520,7 +521,8 @@ export function ArticleLayout({
         <Cover meta={meta} />
         <Box
           sx={{
-            maxWidth: 1760,
+            maxWidth: 1536, // header width (site theme, 15 Dec 2026); was 1760
+            boxSizing: "border-box",
             mx: "auto",
             px: { xs: 2, md: 4 },
             pt: { xs: 5, md: 8 },
@@ -738,7 +740,7 @@ export function DataTable({
   if (mode === "compare") return <CompareTable head={head} rows={rows} caption={caption} />;
   return (
     <Box component="figure" sx={{ my: 4.5, mx: 0 }}>
-      <Box sx={{ overflowX: { xs: "visible", sm: "auto" }, border: { xs: 0, sm: `1px solid ${T.border}` }, borderRadius: T.radiusSm, bgcolor: { xs: "transparent", sm: "#fff" } }}>
+      <Box sx={{ overflowX: { xs: "visible", sm: "auto" }, border: { xs: 0, sm: `1px solid ${UI.border}` }, borderRadius: `${UI.radius}px`, bgcolor: { xs: "transparent", sm: UI.white } }}>
         <Box
           component="table"
           sx={{
@@ -748,13 +750,14 @@ export function DataTable({
             borderCollapse: "collapse",
             fontSize: "0.92rem",
             lineHeight: 1.55,
-            "& th": { textAlign: "left", fontSize: "0.74rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase !important", color: T.muted, bgcolor: T.surface, px: 2, py: 1.5, borderBottom: `1px solid ${T.border}`, whiteSpace: "nowrap" },
+            // Same header and rows as the site DataTable (src/components/ui, 15 Dec 2026)
+            "& th": { textAlign: "left", fontSize: "0.8125rem", fontWeight: 700, color: UI.ink, bgcolor: UI.tableHead, px: 2, py: 1.5, borderBottom: `1px solid ${UI.border}`, whiteSpace: "nowrap" },
             // Wide tables scroll sideways instead of squeezing cells into tall, narrow columns
-            "& td": { px: 2, py: 1.6, verticalAlign: "top", color: T.body, borderBottom: `1px solid ${T.border}`, minWidth: 90, maxWidth: 300 },
+            "& td": { px: 2, py: 1.4, verticalAlign: "top", color: UI.body, borderBottom: `1px solid ${UI.divider}`, minWidth: 90, maxWidth: 300 },
             "& td:nth-of-type(n+2)": { minWidth: 120 },
             "& tr:last-of-type td": { borderBottom: 0 },
             "& td:first-of-type": { color: T.ink, fontWeight: 600 },
-            "& tbody tr:hover td": { bgcolor: "#FAFCFA" },
+            "& tbody tr:hover td": { bgcolor: UI.tint },
             // Phones: every row becomes a card (first cell = title, the rest labelled
             // with their column name), so nothing hides off the side of the screen.
             "@media (max-width:599.95px)": {
@@ -885,7 +888,7 @@ function CompareTable({ head, rows, caption }: { head: string[]; rows: Cell[][];
           </Box>
         ))}
       </Box>
-      <Box sx={{ overflowX: "auto", border: `1px solid ${T.border}`, borderRadius: T.radius, bgcolor: "#fff", boxShadow: T.shadow }}>
+      <Box sx={{ overflowX: "auto", border: `1px solid ${UI.border}`, borderRadius: `${UI.radius}px`, bgcolor: UI.white }}>
         <Box
           component="table"
           sx={{
@@ -898,8 +901,8 @@ function CompareTable({ head, rows, caption }: { head: string[]; rows: Cell[][];
             lineHeight: 1.5,
             "& th, & td": { px: 2, py: 1.6, verticalAlign: "top", textAlign: "left", borderBottom: `1px solid ${T.border}` },
             "& tbody tr:last-of-type > *": { borderBottom: 0 },
-            "& tbody th": { position: "sticky", left: 0, zIndex: 1, bgcolor: T.surface, color: T.muted, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase !important", borderRight: `1px solid ${T.border}`, width: LABELW },
-            "& tbody tr:hover > *": { bgcolor: "#F7FBF6" },
+            "& tbody th": { position: "sticky", left: 0, zIndex: 1, bgcolor: UI.tableHead, color: UI.muted, fontSize: "0.8125rem", fontWeight: 600, borderRight: `1px solid ${UI.border}`, width: LABELW },
+            "& tbody tr:hover > *": { bgcolor: UI.tint },
             "& tbody tr:hover > th": { color: T.greenDark },
             "& td": { color: T.ink },
           }}
@@ -907,13 +910,13 @@ function CompareTable({ head, rows, caption }: { head: string[]; rows: Cell[][];
           {caption && <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{caption}</caption>}
           <thead>
             <tr>
-              <Box component="th" scope="col" sx={{ position: "sticky", left: 0, zIndex: 2, bgcolor: T.surface, borderRight: `1px solid ${T.border}`, width: LABELW, fontSize: "0.72rem", color: T.muted, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase !important", verticalAlign: "bottom !important" }}>
+              <Box component="th" scope="col" sx={{ position: "sticky", left: 0, zIndex: 2, bgcolor: UI.tableHead, borderRight: `1px solid ${UI.border}`, width: LABELW, fontSize: "0.8125rem", color: UI.ink, fontWeight: 700, verticalAlign: "bottom !important" }}>
                 {head[0]}
               </Box>
               {visible.map((i) => {
                 const on = pin === i;
                 return (
-                  <Box component="th" scope="col" key={i} sx={{ p: "0 !important", bgcolor: on ? T.greenDeep : T.surface, transition: "background-color .15s" }}>
+                  <Box component="th" scope="col" key={i} sx={{ p: "0 !important", bgcolor: on ? UI.dark : UI.tableHead, transition: "background-color .15s" }}>
                     <Box
                       component="button"
                       type="button"
@@ -1171,7 +1174,7 @@ export function FAQ({ items, title = "Frequently asked questions" }: { items: { 
                 "& summary::-webkit-details-marker": { display: "none" },
                 "& .faq-plus": { transition: "transform .2s, background-color .2s, color .2s" },
                 "&[open] .faq-plus": { transform: "rotate(45deg)", bgcolor: T.greenDeep, color: "#fff" },
-                "&[open] .faq-ic": { bgcolor: T.green, color: T.greenDeep },
+                "&[open] .faq-ic": { bgcolor: T.green, color: "#fff" },
               }}
             >
               <summary>
@@ -1198,7 +1201,7 @@ export function CTA({ title, body, primary, secondary }: { title: string; body?:
       <Box component="p" sx={{ m: 0, mb: 1, fontSize: { xs: "1.45rem", md: "1.75rem" }, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.2, color: "#fff" }}>{title}</Box>
       {body && <Box component="p" sx={{ m: 0, mb: 3, color: "rgba(255,255,255,0.82)", fontSize: "1.02rem", lineHeight: 1.7, maxWidth: 560 }}>{body}</Box>}
       <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
-        <Box component={isExternal(primary.href) ? "a" : Link} {...newTab(primary.href)} href={primary.href} data-plain sx={{ px: 3, py: 1.35, borderRadius: 999, bgcolor: T.green, color: T.greenDeep, fontWeight: 700, textDecoration: "none", fontSize: "0.95rem", "&:hover": { bgcolor: "#55C93E" } }}>
+        <Box component={isExternal(primary.href) ? "a" : Link} {...newTab(primary.href)} href={primary.href} data-plain sx={{ px: 3, py: 1.35, borderRadius: 999, bgcolor: T.green, color: "#fff", fontWeight: 700, textDecoration: "none", fontSize: "0.95rem", "&:hover": { bgcolor: T.greenHover } }}>
           {primary.label}
         </Box>
         {secondary && (

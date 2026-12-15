@@ -14,7 +14,7 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepartmentOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 
 const ITEMS: { icon: SvgIconComponent; name: string; text: string; tag: string }[] = [
   { icon: SettingsRemoteOutlinedIcon, name: "Non-intrusive setting", text: "Open / close and local / stop / remote selectors on the cover, with a graphic LCD and 4 LEDs. Set up with the handheld remote control, so the cover stays closed.", tag: "Standard" },
@@ -40,10 +40,10 @@ export default function ItmControls() {
           {ITEMS.map(({ icon: Icon, name, text, tag }) => (
             <Box key={name} sx={{ p: 2.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column", gap: 1.25 }}>
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-                <Box component="span" sx={{ width: 36, height: 36, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
+                <Box component="span" sx={{ width: 36, height: 36, borderRadius: "12px", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center" }}>
                   <Icon sx={{ fontSize: 20 }} />
                 </Box>
-                <Box component="span" sx={{ px: 1, py: 0.25, borderRadius: 999, fontSize: "0.7rem", fontWeight: 700, bgcolor: tag === "Standard" ? T.greenSoft : T.surface, color: tag === "Standard" ? T.greenDark : T.muted, border: `1px solid ${T.border}` }}>{tag}</Box>
+                <Box component="span" sx={{ px: 1, py: 0.25, borderRadius: 999, fontSize: "0.7rem", fontWeight: 700, bgcolor: tag === "Standard" ? T.greenSoft : T.surface, color: tag === "Standard" ? T.green : T.muted, border: `1px solid ${T.border}` }}>{tag}</Box>
               </Box>
               <Box sx={{ fontSize: "1rem", fontWeight: 800, color: T.ink }}>{name}</Box>
               <Box sx={{ fontSize: "0.86rem", color: T.body, lineHeight: 1.55 }}>{text}</Box>

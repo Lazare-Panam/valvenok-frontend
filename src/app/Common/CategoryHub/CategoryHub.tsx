@@ -17,7 +17,12 @@ import { titleCase } from "@/src/app/Common/titleCase";
 import { brandsFor, type ProductType } from "@/src/app/Common/brandRegistry";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, useInView, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { FaqSection } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
+
+// Site theme (15 Dec 2026): sections use the header width; buttons are action green (see Common/pageKit).
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 
 /* ───────────────────────── config ───────────────────────── */
 
@@ -107,9 +112,9 @@ function SectionNav({ c }: { c: HubConfig }) {
   const Icon = c.icon;
   return (
     <Box component="nav" aria-label="On this page" sx={{ position: "sticky", top: { xs: 84, md: 135 }, zIndex: 150, mt: { xs: 4, md: 6 }, px: { xs: 1.5, md: 4 }, pointerEvents: "none" }}>
-      <Box sx={{ position: "relative", maxWidth: 1180, mx: "auto", display: "flex", alignItems: "center", gap: 1, pl: { xs: 0.75, md: 1 }, pr: 0.75, py: 0.6, borderRadius: 999, bgcolor: "rgba(255,255,255,0.82)", backdropFilter: "saturate(1.6) blur(14px)", border: "1px solid rgba(207,235,198,0.9)", boxShadow: "0 10px 30px -12px rgba(14,27,18,0.22)", overflow: "hidden", pointerEvents: "auto" }}>
+      <Box sx={{ position: "relative", maxWidth: 1472, mx: "auto", display: "flex", alignItems: "center", gap: 1, pl: { xs: 0.75, md: 1 }, pr: 0.75, py: 0.6, borderRadius: 999, bgcolor: "rgba(255,255,255,0.82)", backdropFilter: "saturate(1.6) blur(14px)", border: "1px solid rgba(207,235,198,0.9)", boxShadow: "0 10px 30px -12px rgba(14,27,18,0.22)", overflow: "hidden", pointerEvents: "auto" }}>
         <Box sx={{ display: { xs: "none", md: "inline-flex" }, alignItems: "center", gap: 1, flexShrink: 0, pl: 0.5, pr: 1.75, mr: 0.5, borderRight: `1px solid ${T.border}` }}>
-          <Box sx={{ width: 30, height: 30, borderRadius: "50%", background: `linear-gradient(135deg, ${T.green}, #9BEA7E)`, color: T.greenDeep, display: "grid", placeItems: "center", "& svg": { fontSize: 17 } }}>
+          <Box sx={{ width: 30, height: 30, borderRadius: "50%", bgcolor: UI.tint, color: UI.action, display: "grid", placeItems: "center", "& svg": { fontSize: 17 } }}>
             <Icon />
           </Box>
           <Box component="span" sx={{ fontSize: "0.86rem", fontWeight: 800, color: T.ink, whiteSpace: "nowrap" }}>{c.name}</Box>
@@ -125,7 +130,7 @@ function SectionNav({ c }: { c: HubConfig }) {
             );
           })}
         </Box>
-        <Box aria-hidden sx={{ position: "absolute", left: 0, bottom: 0, height: 2, width: `${progress * 100}%`, background: `linear-gradient(90deg, ${T.green}, #9BEA7E)`, transition: "width .1s linear" }} />
+        <Box aria-hidden sx={{ position: "absolute", left: 0, bottom: 0, height: 2, width: `${progress * 100}%`, bgcolor: UI.accent, transition: "width .1s linear" }} />
       </Box>
     </Box>
   );
@@ -311,7 +316,7 @@ function CatCard({ x }: { x: HubCat }) {
         display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box", borderRadius: { xs: "16px", sm: "22px" }, bgcolor: "#fff", border: `1px solid ${T.border}`,
         overflow: "hidden", textDecoration: "none", color: "inherit", transition: "transform .25s, box-shadow .25s, border-color .25s",
         "&:hover": { transform: "translateY(-4px)", boxShadow: T.shadowHover, borderColor: "#CFEBC6" },
-        "&:hover .go": { bgcolor: T.green, color: T.greenDeep }, "&:hover img": { transform: "scale(1.06)" },
+        "&:hover .go": { bgcolor: T.green, color: "#fff" }, "&:hover img": { transform: "scale(1.06)" },
       }}>
       <Box sx={{ height: { xs: 150, sm: 210 }, bgcolor: x.tint, display: "grid", placeItems: "center", overflow: "hidden" }}>
         <Box component="img" src={x.img} alt={x.title} loading="lazy" sx={{ height: { xs: 120, sm: 170 }, width: "auto", maxWidth: "78%", transition: "transform .4s", ...photo }} />
@@ -572,38 +577,8 @@ function Brands({ c }: { c: HubConfig }) {
 }
 
 function Faq({ c }: { c: HubConfig }) {
-  return (
-    <Box component="section" id="faq" aria-labelledby="h2-faq" sx={{ scrollMarginTop: 190, py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">{c.faq.title}</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {c.faq.items.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(f.icon, { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
+  // Shared site FAQ (header width, icon per question, FAQPage JSON-LD)
+  return <FaqSection id="faq" title={c.faq.title} items={c.faq.items} bg="surface" />;
 }
 
 function Cta({ c }: { c: HubConfig }) {
@@ -628,14 +603,8 @@ function Cta({ c }: { c: HubConfig }) {
 }
 
 export default function CategoryHub({ config: c }: { config: HubConfig }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: c.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
   return (
     <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Hero c={c} />
       <Stats c={c} />
       <SectionNav c={c} />

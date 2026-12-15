@@ -1,4 +1,4 @@
-import { ACCENT, AQUA, BRAND, accentGradient, withAlpha, PILL } from "@/src/theme/brand";
+import { ACCENT, AQUA, BRAND, withAlpha, UI } from "@/src/theme/brand";
 // HOMEPAGE-ONLY tokens (teal, 23 Nov 2026). The rest of the site still uses ./tokens
 // (green) until the new colours roll out page by page. Colours are aliases of
 // src/theme/brand.ts — change them there.
@@ -39,14 +39,15 @@ export const textReset = {
 export const CHIP = {
   aqua: { bgcolor: AQUA.mistFaint, color: T.brandDark },
   soft: { bgcolor: ACCENT.light, color: ACCENT.text }, // default icon box
-  accent: { background: PILL.green, color: PILL.greenDeep }, // active / open state (flat green, 24 Nov 2026)
+  accent: { background: UI.action, color: UI.white }, // site theme 15 Dec 2026 (was bright PILL.green) // active / open state (flat green, 24 Nov 2026)
 } as const;
 /** Icon-box colours (23 Nov 2026: one consistent style, no alternating). */
 export const chipTone = () => CHIP.soft;
 export const WARM_HOVER = { bgcolor: ACCENT.light, borderColor: ACCENT.soft, color: ACCENT.text } as const;
 /** Highlighted word in a heading: accent gradient text. */
+// Site theme (15 Dec 2026): highlighted heading words in the deep action greens (was the bright accent gradient).
 export const accentText = {
-  background: accentGradient(ACCENT),
+  background: `linear-gradient(170deg, ${UI.actionHover} 0%, ${UI.action} 100%)`,
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",

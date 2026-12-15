@@ -13,7 +13,7 @@ import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepart
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
 import HydraulicScotchYoke from "@/src/app/actuators/pneumatic/_series/HydraulicScotchYoke";
 import { LP_MODELS, LP_IMAGE, LP_IMAGE_NC, LP_CATALOG, maxTorque, type LpKind } from "./lpData";
@@ -64,7 +64,7 @@ function NoAir() {
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "1fr 1.2fr 1.2fr" }, bgcolor: T.surface, borderBottom: `1px solid ${T.border}`, "& > div": { px: 2, py: 1.5, fontSize: "0.8rem", fontWeight: 800, color: T.muted, textTransform: "uppercase", letterSpacing: "0.06em" } }}>
             <Box sx={{ display: { xs: "none", sm: "block" } }} />
             <Box>Pneumatic scotch yoke (PDS)</Box>
-            <Box sx={{ color: `${T.greenDark} !important` }}>LP-HD / LP-HS</Box>
+            <Box sx={{ color: `${T.green} !important` }}>LP-HD / LP-HS</Box>
           </Box>
           {rows.map(([k, a, b], i) => (
             <Box key={k} sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "1fr 1.2fr 1.2fr" }, borderTop: i ? `1px solid ${T.border}` : 0, "& > div": { px: 2, py: 1.5, fontSize: "0.9rem", lineHeight: 1.5 } }}>
@@ -78,7 +78,7 @@ function NoAir() {
           <Box sx={card}>
             <Box sx={{ fontWeight: 800, color: T.ink }}>Same yoke as the PDS range</Box>
             <Box sx={{ fontSize: "0.9rem", color: T.body, lineHeight: 1.55 }}>Sizes 45 to 200 match Susin I-Tork’s PDS pneumatic scotch yoke, with its hardened yoke, centre stopper bolts and NAMUR mounting.</Box>
-            <Box component={Link} href="/actuators/pneumatic/pds" sx={{ mt: "auto", display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none" }}>See the PDS range <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} /></Box>
+            <Box component={Link} href="/actuators/pneumatic/pds" sx={{ mt: "auto", display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.88rem", fontWeight: 700, color: T.green, textDecoration: "none" }}>See the PDS range <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} /></Box>
           </Box>
           <Box sx={card}>
             <Box sx={{ fontWeight: 800, color: T.ink }}>Hydraulic power unit (HPU) sizing</Box>

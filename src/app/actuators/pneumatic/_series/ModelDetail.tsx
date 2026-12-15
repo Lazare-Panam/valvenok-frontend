@@ -34,6 +34,9 @@ export type SeriesMeta = {
 };
 
 import { brandOf } from "./brands";
+import { DataTable, SpecTable } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
+import { wrap } from "@/src/app/actuators/components/theme";
 const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
 const WA = (model: string, url: string, brand = "Susin", noun = "actuator") =>
   `https://wa.me/447368137917?text=${encodeURIComponent(`Hello Valvenok, I have a question about the ${[model.startsWith(brand) ? "" : brand, model, noun].filter(Boolean).join(" ")} (https://www.valvenok.com${url}).`)}`;
@@ -42,12 +45,12 @@ const btn = (primary: boolean) =>
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 3, py: 1.4, borderRadius: 999, fontWeight: 700, fontSize: "0.95rem",
     textDecoration: "none", cursor: "pointer", fontFamily: "inherit", transition: "all .2s",
     ...(primary
-      ? { border: 0, bgcolor: T.green, color: T.greenDeep, "&:hover": { bgcolor: "#55C93E" } }
-      : { bgcolor: "#fff", color: T.ink, border: `1px solid ${T.border}`, "&:hover": { borderColor: T.greenDark, color: T.greenDark } }),
+      ? { border: 0, bgcolor: T.green, color: "#fff", "&:hover": { bgcolor: T.greenHover } }
+      : { bgcolor: "#fff", color: T.ink, border: `1px solid ${T.border}`, "&:hover": { borderColor: T.green, color: T.green } }),
   }) as const;
 const option = (on: boolean) => ({
   px: 1.4, py: 0.65, borderRadius: "10px", fontSize: "0.84rem", fontWeight: on ? 800 : 600, textDecoration: "none", fontFamily: mono,
-  border: `1.5px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark },
+  border: `1.5px solid ${on ? T.green : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, transition: "all .15s", "&:hover": { borderColor: T.green },
 });
 
 export default function ModelDetail({ item: m, items, series, badge }: { item: Item; items: Item[]; series: SeriesMeta; badge: string }) {
@@ -71,9 +74,9 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
     <Box sx={{ ...textReset, bgcolor: "#fff" }}>
 
       {/* Top: photo + key facts */}
-      <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)", pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
-          <Box component={Link} href={series.products} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+      <Box component="section" sx={{ background: `linear-gradient(180deg, ${UI.surface} 0%, ${UI.white} 100%)`, pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
+        <Box sx={wrap}>
+          <Box component={Link} href={series.products} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: T.green, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> All {series.name} models
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 6 }, alignItems: "start" }}>
@@ -82,7 +85,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
               <Box sx={{ position: "relative", aspectRatio: "1 / 1", borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
                 <Box component="img" src={m.image} alt={`${B.name} ${m.model} ${series.kind.toLowerCase()}`} sx={{ width: "74%", height: "74%", objectFit: "contain", mixBlendMode: "multiply" }} />
                 <Box component="img" src={B.logo} alt={B.name} sx={{ position: "absolute", top: 16, left: 16, height: 40, width: "auto" }} />
-                <Box sx={{ position: "absolute", top: 16, right: 16, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.8rem", fontWeight: 800 }}>{badge}</Box>
+                <Box sx={{ position: "absolute", top: 16, right: 16, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, color: T.green, fontSize: "0.8rem", fontWeight: 800 }}>{badge}</Box>
               </Box>
               <Box sx={{ mt: 1.5, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1 }}>
                 {[
@@ -90,7 +93,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
                   { icon: <MenuBookOutlinedIcon />, t: "Catalogue data" },
                   { icon: <SupportAgentOutlinedIcon />, t: "UK support" },
                 ].map((x) => (
-                  <Box key={x.t} sx={{ display: "flex", alignItems: "center", gap: 0.75, p: 1.25, borderRadius: "14px", bgcolor: T.surface, fontSize: "0.78rem", fontWeight: 700, color: T.ink, "& svg": { fontSize: 18, color: T.greenDark } }}>
+                  <Box key={x.t} sx={{ display: "flex", alignItems: "center", gap: 0.75, p: 1.25, borderRadius: "14px", bgcolor: T.surface, fontSize: "0.78rem", fontWeight: 700, color: T.ink, "& svg": { fontSize: 18, color: T.green } }}>
                     {x.icon}{x.t}
                   </Box>
                 ))}
@@ -125,7 +128,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
                       const on = g === group;
                       return (
                         <Box key={g} component={Link} href={on ? (m.href ?? series.products) : (first.href ?? series.products)} aria-current={on ? "true" : undefined}
-                          sx={{ px: 1.25, py: 0.4, borderRadius: 999, fontSize: "0.78rem", fontWeight: 800, textDecoration: "none", border: `1px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenDark : "#fff", color: on ? "#fff" : T.ink, "&:hover": { borderColor: T.greenDark } }}>
+                          sx={{ px: 1.25, py: 0.4, borderRadius: 999, fontSize: "0.78rem", fontWeight: 800, textDecoration: "none", border: `1px solid ${on ? T.green : T.border}`, bgcolor: on ? T.green : "#fff", color: on ? "#fff" : T.ink, "&:hover": { borderColor: T.green } }}>
                           {g}
                         </Box>
                       );
@@ -153,7 +156,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
               </Box>
               <Box sx={{ mt: 1.5, display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 1, fontSize: "0.85rem", color: T.body }}>
                 <span>Price and lead time confirmed on your quote.</span>
-                <Box component="a" href={series.catalog.href} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+                <Box component="a" href={series.catalog.href} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.green, fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
                   <DownloadRoundedIcon sx={{ fontSize: 16 }} /> {series.catalog.label}
                 </Box>
               </Box>
@@ -164,20 +167,9 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
 
       {/* Specifications */}
       <Box component="section" aria-labelledby="h2-spec" sx={{ pt: 2, pb: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box sx={wrap}>
           <Box component="h2" id="h2-spec" sx={{ m: 0, mb: 2, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Specifications</Box>
-          <Box component="dl" sx={{
-            m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, borderRadius: "18px", border: `1px solid ${T.border}`, overflow: "hidden", bgcolor: "#fff",
-            "& > div": { display: "grid", gridTemplateColumns: { xs: "150px 1fr", sm: "220px 1fr" }, borderTop: `1px solid ${T.border}` },
-            "& > div:nth-of-type(1), & > div:nth-of-type(2)": { borderTop: { md: 0 } },
-            "& > div:nth-of-type(1)": { borderTop: 0 },
-            "& > div:nth-of-type(odd)": { borderRight: { md: `1px solid ${T.border}` } },
-            "& > div:nth-of-type(4n+1), & > div:nth-of-type(4n+2)": { bgcolor: { md: "#FAFCFA" } },
-            "& dt": { px: 2.25, py: 1.5, fontSize: "0.85rem", fontWeight: 600, color: T.body },
-            "& dd": { m: 0, px: 2.25, py: 1.5, fontSize: "0.92rem", fontWeight: 700, color: T.ink },
-          }}>
-            {m.specs.map(([k, v]) => <div key={k}><dt><KeepUnits text={k} /></dt><dd><KeepUnits text={v} /></dd></div>)}
-          </Box>
+          <SpecTable columns={2} caption={`${m.model} specifications`} rows={m.specs.map(([k, v]) => [<KeepUnits key="k" text={k} />, <KeepUnits key="v" text={v} />])} />
 
           {m.configurator && (
             <ModelConfigurator cfg={m.configurator} onQuote={(code, picks) => {
@@ -188,12 +180,10 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
           {!m.configurator && m.table && (
             <Box sx={{ mt: 3 }}>
               <Box component="h3" sx={{ m: 0, mb: 1.25, fontSize: "1.15rem", fontWeight: 800, color: T.ink }}><KeepUnits text={titleCase(m.table.title ?? (m.table.head[0] === "Position" ? "Torque by air pressure (Nm)" : "Manual overrides for this size"))} /></Box>
-              <Box sx={{ overflowX: "auto", borderRadius: "16px", border: `1px solid ${T.border}`, bgcolor: "#fff" }}>
-                <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem", "& th, & td": { px: 2, py: 1.2, borderBottom: `1px solid ${T.border}`, textAlign: "left", whiteSpace: "nowrap" }, "& th": { fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: T.muted, bgcolor: "#FAFCFA" }, "& td": { color: T.ink }, "& td:first-of-type": { fontWeight: 800 } }}>
-                  <thead><tr>{m.table.head.map((h) => <th key={h}><KeepUnits text={h} /></th>)}</tr></thead>
-                  <tbody>{m.table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}><KeepUnits text={c} /></td>)}</tr>)}</tbody>
-                </Box>
-              </Box>
+              <DataTable
+                columns={m.table.head.map((h, j) => ({ key: String(j), label: <KeepUnits text={h} />, nowrap: true }))}
+                rows={m.table.rows.map((r, i) => ({ id: String(i), ...Object.fromEntries(r.map((c, j) => [String(j), <KeepUnits key={j} text={c} />])) }))}
+              />
             </Box>
           )}
           {m.note && <Box component="p" sx={{ m: 0, mt: 1.5, fontSize: "0.88rem", color: T.muted, lineHeight: 1.6 }}>{m.note}</Box>}
@@ -205,7 +195,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
               { k: "Need help?", t: "Talk to our team", d: series.help ?? `Send the valve, torque or thrust and ${m.rfq.category === "Electric Actuators" ? "power supply" : "air supply"} and we’ll confirm the right model, or call +44 7368 137917.`, cta: "Ask on WhatsApp", href: WA(m.model, url, B.name, series.noun), ext: true, bg: "linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)" },
             ].map((x) => (
               <Box key={x.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: "22px", background: x.bg, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.greenDark, mb: 1 }}>{x.k}</Box>
+                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.green, mb: 1 }}>{x.k}</Box>
                 <Box sx={{ fontSize: "1.08rem", fontWeight: 800, color: T.ink, mb: 0.75 }}>{x.t}</Box>
                 <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: "0.9rem", lineHeight: 1.6, color: T.body }}>{x.d}</Box>
                 <Box component={x.ext ? "a" : Link} href={x.href} {...(x.ext ? { target: "_blank", rel: "noopener" } : {})} sx={{ ...btn(false), alignSelf: "flex-start", py: 1 }}>
@@ -220,14 +210,14 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
       {/* Nearby models */}
       {related.length > 0 && (
         <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-          <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+          <Box sx={wrap}>
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 1, mb: 2.5 }}>
               <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Nearby Models</Box>
               <Box sx={{ display: "flex", gap: 2.5, flexWrap: "wrap" }}>
-                <Box component={Link} href="/news/valve-actuator-sizing-torque-guide" sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+                <Box component={Link} href="/news/valve-actuator-sizing-torque-guide" sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.green, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
                   How to size an actuator <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
                 </Box>
-                <Box component={Link} href={series.products} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+                <Box component={Link} href={series.products} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.green, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
                   All {others.length + 1} {series.name} models <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
                 </Box>
               </Box>
@@ -235,7 +225,7 @@ export default function ModelDetail({ item: m, items, series, badge }: { item: I
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.25, md: 2 } }}>
               {related.map((r) => (
                 <Box key={r.id} component={Link} href={r.href ?? series.products} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
-                  <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: "#F2F5F8", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                  <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                     <Box component="img" src={r.image} alt={`${B.name} ${r.model}`} loading="lazy" sx={{ width: "72%", height: "76%", objectFit: "contain", mixBlendMode: "multiply" }} />
                   </Box>
                   <Box sx={{ mt: 1.25, fontFamily: mono, fontWeight: 700, fontSize: "0.86rem", color: T.ink }}>{r.model}</Box>

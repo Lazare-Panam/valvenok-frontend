@@ -8,7 +8,7 @@ import Link from "next/link";
 import { Box } from "@mui/material";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 import { jack, mtg, mab, hmor, OVERRIDE_TYPES } from "./pldsOverrideData";
 
 const kn = (n: number) => Math.round(n / 1000).toLocaleString("en-GB");
@@ -38,7 +38,7 @@ export default function PldsOverrides() {
           {CARDS.map((c, i) => (
             <Box key={c.key} sx={{ p: 2.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column", gap: 1.25 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <Box component="span" sx={{ width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 800 }}>{i + 1}</Box>
+                <Box component="span" sx={{ width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 800 }}>{i + 1}</Box>
                 <Box sx={{ fontSize: "1.05rem", fontWeight: 800, color: T.ink }}>{c.name}</Box>
               </Box>
               <Box sx={{ fontSize: "0.86rem", color: T.body, lineHeight: 1.55, flex: 1 }}>{c.text}</Box>
@@ -50,7 +50,7 @@ export default function PldsOverrides() {
             </Box>
           ))}
         </Box>
-        <Box component={Link} href="/actuators/pneumatic/plds/products" sx={{ mt: 2.5, display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+        <Box component={Link} href="/actuators/pneumatic/plds/products" sx={{ mt: 2.5, display: "inline-flex", alignItems: "center", gap: 0.5, color: T.green, fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
           See the override for each size in the model list <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
         </Box>
       </Box>

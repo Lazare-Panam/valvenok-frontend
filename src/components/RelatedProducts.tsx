@@ -7,6 +7,8 @@ import Button from '@mui/material/Button';
 import { ProductQuickOrder, PRODUCTS } from '../app/quick-order/product';
 import RelatedProductCard from './RelatedProductCard';
 
+import { Eyebrow } from '@/src/components/ui';
+import { UI } from '@/src/theme/brand';
 interface Props {
   currentSku: string;
   category: string;
@@ -32,16 +34,15 @@ export default function RelatedProducts({ currentSku, category, count = 6 }: Pro
 
   return (
     <Box sx={{ mt: 8 }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3 }}>
+      {/* Same heading style as every other section (site theme, 15 Dec 2026) */}
+      <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap', mb: 3 }}>
         <Box>
-          <Typography sx={{ fontFamily: '"Barlow Condensed", sans-serif', fontSize: '10px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'text.secondary', mb: 0.25 }}>
-            More in this category
-          </Typography>
-          <Typography sx={{ fontFamily: '"Barlow Condensed", sans-serif', fontSize: '18px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'text.primary' }}>
+          <Box sx={{ mb: 1 }}><Eyebrow>More In This Category</Eyebrow></Box>
+          <Box component="h2" sx={{ m: 0, fontWeight: 800, fontSize: { xs: '1.4rem', md: '1.75rem' }, letterSpacing: '-0.02em', color: UI.ink, textTransform: 'capitalize' }}>
             {category}
-          </Typography>
+          </Box>
         </Box>
-        <Button href="/quick-order" sx={{ fontFamily: '"Barlow Condensed", sans-serif', fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'primary.main', p: 0, '&:hover': { bgcolor: 'transparent', textDecoration: 'underline' } }}>
+        <Button href="/quick-order" variant="outlined" sx={{ fontWeight: 700 }}>
           View All →
         </Button>
       </Box>

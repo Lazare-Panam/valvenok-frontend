@@ -18,6 +18,7 @@ import { T, textReset } from '@/src/app/Landing/modern/tokens';
 import { PRODUCTS, CATEGORIES } from './product';
 import { useCartStore } from '../cart/hooks/useCartStore';
 
+import { UI } from '@/src/theme/brand';
 type P = (typeof PRODUCTS)[number];
 const mono = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 const COUNTS: Record<string, number> = PRODUCTS.reduce((a, p) => ({ ...a, [p.category]: (a[p.category] ?? 0) + 1 }), { All: PRODUCTS.length } as Record<string, number>);
@@ -253,8 +254,9 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
       )}
 
       {/* List */}
-      <Box sx={{ borderRadius: '20px', bgcolor: '#fff', border: `1px solid ${T.border}`, overflow: 'hidden', containerType: 'inline-size' }}>
-        <Box sx={{ display: 'none', [WIDE]: { display: 'grid' }, gridTemplateColumns: COLS, gap: 2.5, px: 2.5, py: 1.25, bgcolor: T.surface, borderBottom: `1px solid ${T.border}`, fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase !important', color: T.muted }}>
+      {/* Same border, radius and header row as the site DataTable (15 Dec 2026) */}
+      <Box sx={{ borderRadius: `${UI.radius}px`, bgcolor: UI.white, border: `1px solid ${UI.border}`, overflow: 'hidden', containerType: 'inline-size' }}>
+        <Box sx={{ display: 'none', [WIDE]: { display: 'grid' }, gridTemplateColumns: COLS, gap: 2.5, px: 2.5, py: 1.5, bgcolor: UI.tableHead, borderBottom: `1px solid ${UI.border}`, fontSize: '0.8125rem', fontWeight: 700, color: UI.ink }}>
           <span />
           <span>Part</span>
           <span>Price &amp; stock</span>
@@ -321,7 +323,7 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
                   ) : (
                     <Box component="button" type="button" disabled={out} onClick={() => add(p)}
                       sx={{ flex: 1, [MID]: { flex: 'none' }, minWidth: 140, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 0.75, px: 2.25, height: 42, borderRadius: 999, border: 0, font: 'inherit', fontSize: '0.9rem', fontWeight: 700, cursor: out ? 'not-allowed' : 'pointer',
-                        bgcolor: out ? T.surface : T.green, color: out ? T.muted : T.greenDeep, transition: 'all .15s', '&:hover': out ? {} : { bgcolor: '#55C93E' } }}>
+                        bgcolor: out ? T.surface : T.green, color: out ? T.muted : '#fff', transition: 'all .15s', '&:hover': out ? {} : { bgcolor: T.greenHover } }}>
                       {out ? 'Unavailable' : <><AddShoppingCartRoundedIcon sx={{ fontSize: 18 }} />Add to enquiry</>}
                     </Box>
                   )}
@@ -380,7 +382,7 @@ export default function ProductTable({ initialSearch = "" }: { initialSearch?: s
             Clear all
           </Box>
           <Box component="button" type="button" onClick={() => { setSheet(false); setPage(1); setTimeout(() => listTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250); }}
-            sx={{ flex: 1, height: 48, borderRadius: 999, border: 0, bgcolor: T.green, font: 'inherit', fontSize: '0.95rem', fontWeight: 800, color: T.greenDeep, cursor: 'pointer' }}>
+            sx={{ flex: 1, height: 48, borderRadius: 999, border: 0, bgcolor: T.green, font: 'inherit', fontSize: '0.95rem', fontWeight: 800, color: "#fff", cursor: 'pointer' }}>
             Show {filtered.length} {filtered.length === 1 ? 'part' : 'parts'}
           </Box>
         </Box>

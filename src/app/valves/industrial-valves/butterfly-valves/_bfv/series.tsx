@@ -5,14 +5,17 @@
 // a "how it's built" band from the catalogue features, an overview, the full spec
 // table, the other butterfly families, FAQ with icons (+ FAQPage JSON-LD) and a quote CTA.
 import * as React from "react";
+import { UI } from "@/src/theme/brand";
 import Link from "next/link";
 import { Box } from "@mui/material";
 import type { SvgIconComponent } from "@mui/icons-material";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { T } from "@/src/app/Landing/modern/tokens";
 import { Reveal, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap } from "@/src/app/valves/_theme";
 import { KeepUnits } from "@/src/app/Common/KeepUnits";
+import { SpecTable } from "@/src/components/ui";
 import SeriesView, { type SeriesDef, type Rung } from "./SeriesView";
 import { FAMILIES, BRAND_LOGOS } from "./families";
 import type { BItem } from "./types";
@@ -40,7 +43,7 @@ export type SeriesSrc = {
 
 function HeroPhoto({ s }: { s: SeriesSrc }) {
   return (
-    <Box sx={{ position: "relative", borderRadius: "20px", bgcolor: "#fff", display: "grid", placeItems: "center", aspectRatio: "4 / 3", overflow: "hidden" }}>
+    <Box sx={{ position: "relative", borderRadius: "20px", bgcolor: UI.white, display: "grid", placeItems: "center", aspectRatio: "4 / 3", overflow: "hidden" }}>
       <Box component="img" src={s.image} alt={s.imageAlt} sx={{ width: "82%", height: "82%", objectFit: "contain", mixBlendMode: "multiply" }} />
       <Box component="img" src={BRAND_LOGOS["Value Valves"]} alt="Value Valves" sx={{ position: "absolute", top: 8, left: 8, height: 30, width: "auto" }} />
       <Box sx={{ position: "absolute", bottom: 8, left: 8, right: 8, display: "flex", flexWrap: "wrap", gap: 0.75, justifyContent: "center" }}>
@@ -77,16 +80,7 @@ function Extras({ s }: { s: SeriesSrc }) {
           </Box>
           <Box>
             <Box component="h3" sx={{ m: 0, mb: 1.5, fontSize: "1.2rem", fontWeight: 800, color: T.ink }}>Full Specification</Box>
-            <Box component="dl" sx={{
-              m: 0, borderRadius: "18px", border: `1px solid ${T.border}`, overflow: "hidden", bgcolor: "#fff",
-              "& > div": { display: "grid", gridTemplateColumns: { xs: "130px 1fr", sm: "190px 1fr" }, borderTop: `1px solid ${T.border}` },
-              "& > div:first-of-type": { borderTop: 0 },
-              "& > div:nth-of-type(odd)": { bgcolor: "#FAFCFA" },
-              "& dt": { px: 2, py: 1.3, fontSize: "0.85rem", fontWeight: 600, color: T.body },
-              "& dd": { m: 0, px: 2, py: 1.3, fontSize: "0.9rem", fontWeight: 700, color: T.ink },
-            }}>
-              {s.techSpecs.map((r) => <div key={r.label}><dt>{r.label}</dt><dd><KeepUnits text={clean(r.value)} /></dd></div>)}
-            </Box>
+            <SpecTable caption="Full specification" rows={s.techSpecs.map((r) => [r.label, <KeepUnits key={r.label} text={clean(r.value)} />])} />
           </Box>
         </Box>
       </Box>
@@ -102,7 +96,7 @@ function Extras({ s }: { s: SeriesSrc }) {
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(3, 1fr)" }, gap: 2 }}>
               {s.features.slice(6).map((f, i) => (
                 <Reveal key={f.title} delay={(i % 3) * 70}>
-                  <Box sx={{ height: "100%", boxSizing: "border-box", p: 2.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, borderTop: `4px solid ${[L.lime, L.sky, L.sun][i % 3]}` }}>
+                  <Box sx={{ height: "100%", boxSizing: "border-box", p: 2.5, borderRadius: "20px", bgcolor: UI.white, border: `1px solid ${T.border}`, borderTop: `4px solid ${[L.lime, L.sky, L.sun][i % 3]}` }}>
                     <Box component="h3" sx={{ m: 0, mb: 0.75, fontSize: "1.02rem", fontWeight: 800, color: T.ink }}>{f.title}</Box>
                     <Box component="p" sx={{ m: 0, fontSize: "0.9rem", lineHeight: 1.6, color: T.body }}><KeepUnits text={clean(f.body)} /></Box>
                   </Box>
@@ -123,10 +117,10 @@ function Extras({ s }: { s: SeriesSrc }) {
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.25, md: 2 } }}>
             {others.map((f) => (
-              <Box key={f.key} component={Link} href={f.href} sx={{ display: "flex", flexDirection: "column", borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}`, overflow: "hidden", textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-2px)" } }}>
+              <Box key={f.key} component={Link} href={f.href} sx={{ display: "flex", flexDirection: "column", borderRadius: "18px", bgcolor: UI.white, border: `1px solid ${T.border}`, overflow: "hidden", textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, boxShadow: T.shadowHover, transform: "translateY(-2px)" } }}>
                 <Box sx={{ position: "relative", height: { xs: 96, md: 130 }, bgcolor: L.mint, display: "grid", placeItems: "center" }}>
                   <Box component="img" src={f.img} alt={f.title} loading="lazy" sx={{ maxWidth: "62%", maxHeight: "78%", objectFit: "contain", mixBlendMode: "multiply" }} />
-                  <Box sx={{ position: "absolute", top: 8, left: 8, px: 1, py: 0.4, borderRadius: 999, bgcolor: "#fff", display: "flex" }}>
+                  <Box sx={{ position: "absolute", top: 8, left: 8, px: 1, py: 0.4, borderRadius: 999, bgcolor: UI.white, display: "flex" }}>
                     <Box component="img" src={BRAND_LOGOS[f.brand]} alt={f.brand} sx={{ height: 16, width: "auto" }} />
                   </Box>
                 </Box>

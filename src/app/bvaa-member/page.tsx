@@ -27,8 +27,10 @@ import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded';
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
 import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded';
 import { T, textReset } from '@/src/app/Landing/modern/tokens';
-import { wrap, H2, Lead, pillBtn } from '@/src/app/hydrogen-cryogenic/components/HydrogenHub';
+import { H2, Lead } from '@/src/app/hydrogen-cryogenic/components/HydrogenHub';
+import { wrap, pillBtn } from '@/src/app/Common/pageKit';
 
+import { FaqSection } from "@/src/components/ui";
 const LOGO = 'https://pblol2.blob.core.windows.net/valvenok-images/certfiicates/bvaa-logo.png';
 // Our entry in the BVAA members directory
 const TEAM_PHOTO = '/images/bvaa/valvenok-team-bvaa-plaque.webp';
@@ -293,7 +295,7 @@ function Plaque() {
 function DirectoryEntry() {
   return (
     <Box component="section" id="directory" aria-labelledby="h2-dir" sx={{ scrollMarginTop: 140, py: { xs: 8, md: 11 }, bgcolor: '#F4F6FA' }}>
-      <Box sx={{ ...wrap, maxWidth: 1000 }}>
+      <Box sx={wrap}>
         <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 5 } }}>
           <Box sx={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase !important', color: RED }}>Find us in the directory</Box>
           <Box component="h2" id="h2-dir" sx={{ m: 0, mt: 1.5, fontSize: { xs: '2rem', md: '2.6rem' }, fontWeight: 800, letterSpacing: '-0.03em', color: NAVY }}>Our BVAA directory entry</Box>
@@ -440,34 +442,7 @@ export default function BvaaMemberPage() {
       </Box>
 
       {/* ── FAQ ── */}
-      <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-        <Box sx={{ ...wrap, maxWidth: 900 }}>
-          <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <RedKicker>FAQ</RedKicker>
-            <H2 id="h2-faq">BVAA questions</H2>
-          </Box>
-          <Box sx={{ display: 'grid', gap: 1.25 }}>
-            {FAQS.map((f, i) => (
-              <Box component="details" key={f.q} open={i === 0}
-                sx={{
-                  borderRadius: '16px', bgcolor: '#fff', border: `1px solid ${T.border}`,
-                  '& summary': { listStyle: 'none', cursor: 'pointer', px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 },
-                  '& summary::-webkit-details-marker': { display: 'none' },
-                  '& summary::after': { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: '50%', bgcolor: '#E8EEF8', color: NAVY, fontWeight: 800, display: 'grid', placeItems: 'center', lineHeight: '28px', textAlign: 'center' },
-                  '&[open] summary::after': { content: '"–"' },
-                }}>
-                <Box component="summary">
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
-                    <Box sx={{ ...iconBox(), width: 40, height: 40 }}>{React.createElement(f.icon, { sx: { fontSize: 21 } })}</Box>
-                    <Box component="h3" sx={{ m: 0, font: 'inherit' }}>{f.q}</Box>
-                  </Box>
-                </Box>
-                <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: '78px' }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Box>
+      <FaqSection id="faq" title={"BVAA questions"} items={FAQS} bg="surface" schema={false} />
 
       {/* ── CTA ── */}
       <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 } }}>

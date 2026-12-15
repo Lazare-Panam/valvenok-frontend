@@ -9,6 +9,8 @@ import { Box } from '@mui/material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
+import { tableWrap, tableLook } from '@/src/app/hydrogen-cryogenic/components/look'
 import type { GasRow } from './gasPart'
 
 export type GasListRow = GasRow & { pressureBar: string }
@@ -24,9 +26,9 @@ export default function GasModelList({ rows, base, title, intro, overview, group
   const toggle = (g: string) => setPick(p => (p.includes(g) ? p.filter(x => x !== g) : [...p, g]))
 
   return (
-    <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
-      <Box sx={{ background: 'linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)', borderBottom: `1px solid ${T.border}` }}>
-        <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
+      <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
+        <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
           <Box>
             <Box component={Link} href={overview.href} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
               <ArrowBackIcon sx={{ fontSize: 17 }} /> {overview.label}
@@ -38,13 +40,13 @@ export default function GasModelList({ rows, base, title, intro, overview, group
         </Box>
       </Box>
 
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+      <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 2 }}>
           <Box sx={{ fontSize: '0.8rem', fontWeight: 700, color: T.muted, mr: 0.5 }}>{groupLabel}:</Box>
           {groups.map(g => {
             const on = pick.includes(g)
             return (
-              <Box key={g} component="button" type="button" onClick={() => toggle(g)} aria-pressed={on} sx={{ cursor: 'pointer', px: 1.5, py: 0.6, borderRadius: 999, fontFamily: 'inherit', fontSize: '0.82rem', fontWeight: 700, border: `1px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : '#fff', color: on ? T.greenDark : T.ink }}>
+              <Box key={g} component="button" type="button" onClick={() => toggle(g)} aria-pressed={on} sx={{ cursor: 'pointer', px: 1.5, py: 0.6, borderRadius: 999, fontFamily: 'inherit', fontSize: '0.82rem', fontWeight: 700, border: `1px solid ${on ? UI.action : UI.border}`, bgcolor: on ? UI.tint : UI.white, color: on ? UI.action : UI.ink }}>
                 {g} ({rows.filter(r => r.group === g).length})
               </Box>
             )
@@ -53,8 +55,8 @@ export default function GasModelList({ rows, base, title, intro, overview, group
           <Box sx={{ ml: 'auto', fontSize: '0.82rem', fontWeight: 700, color: T.muted }}>{shown.length} of {rows.length} models</Box>
         </Box>
 
-        <Box sx={{ borderRadius: '18px', border: `1px solid ${T.border}`, bgcolor: '#fff', overflowX: 'auto' }}>
-          <Box component="table" sx={{ width: '100%', minWidth: 900, borderCollapse: 'collapse', '& th, & td': { textAlign: 'left', px: 2, py: 1.4, borderTop: `1px solid ${T.border}`, fontSize: '0.9rem', color: T.ink, verticalAlign: 'middle' }, '& thead th': { borderTop: 0, bgcolor: '#FAFCFA', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase !important', color: T.muted, fontWeight: 700 }, '& tbody tr:hover': { bgcolor: '#FAFCFA' } }}>
+        <Box sx={tableWrap}>
+          <Box component="table" sx={{ ...tableLook, minWidth: 900, '& td.d': { color: UI.body, fontSize: '0.86rem' } }}>
             <thead>
               <tr><th scope="col" aria-label="Photo" /><th scope="col">Model</th><th scope="col">{groupLabel}</th><th scope="col">Working pressure</th><th scope="col">Inlet</th><th scope="col">Outlet</th><th scope="col">Approvals listed</th><th scope="col" aria-label="Link" /></tr>
             </thead>

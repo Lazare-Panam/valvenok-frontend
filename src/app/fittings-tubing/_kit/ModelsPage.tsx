@@ -17,7 +17,10 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import PartNumberIndex from "@/src/app/Common/PartNumberIndex";
 import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
-import { T, textReset } from "@/src/app/Landing/modern/tokens";
+import { textReset } from "@/src/app/Landing/modern/tokens";
+import { UI } from "@/src/theme/brand";
+import { DataTable, type Column } from "@/src/components/ui";
+import { W, btn } from "./look";
 import { useCartStore } from "@/src/app/cart/hooks/useCartStore";
 import type { FamilyConf, FitModel } from "./types";
 import { BrandPill } from "./Blocks";
@@ -71,17 +74,17 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
   const groupLabel = conf.groups.find((g) => g.slug === group)?.label;
 
   return (
-    <Box sx={{ ...textReset, bgcolor: "#F7FAF7", minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
       {/* header */}
-      <Box sx={{ background: "linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)", borderBottom: `1px solid ${T.border}` }}>
-        <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 } }}>
+      <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, ${UI.white} 100%)`, borderBottom: `1px solid ${UI.border}` }}>
+        <Box sx={{ ...W, py: { xs: 4, md: 5.5 } }}>
           <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, justifyContent: "space-between", alignItems: { md: "flex-end" }, gap: 3 }}>
             <Box>
-              <Box component={Link} href={conf.typeHref} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+              <Box component={Link} href={conf.typeHref} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
                 <ArrowBackIcon sx={{ fontSize: 17 }} /> {conf.typeLabel} overview
               </Box>
-              <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: T.ink }}>{title}</Box>
-              <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 720, fontSize: "1rem", lineHeight: 1.6, color: T.body }}>{intro}</Box>
+              <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: UI.ink }}>{title}</Box>
+              <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 720, fontSize: "1rem", lineHeight: 1.6, color: UI.body }}>{intro}</Box>
             </Box>
             <Box sx={{ alignSelf: { xs: "flex-start", md: "auto" } }}><BrandPill brands={[conf.brand]} /></Box>
           </Box>
@@ -93,7 +96,7 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
                 const n = counts[g.slug] ?? 0;
                 return (
                   <Box key={g.href} component={Link} href={g.href} aria-current={on ? "page" : undefined}
-                    sx={{ px: 1.6, py: 0.75, borderRadius: 999, fontSize: "0.85rem", fontWeight: on ? 800 : 600, textDecoration: "none", border: `1.5px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenDark : "#fff", color: on ? "#fff" : T.ink, "&:hover": { borderColor: T.greenDark } }}>
+                    sx={{ px: 1.6, py: 0.75, borderRadius: 999, fontSize: "0.85rem", fontWeight: on ? 800 : 600, textDecoration: "none", border: `1.5px solid ${on ? UI.action : UI.border}`, bgcolor: on ? UI.action : UI.white, color: on ? UI.white : UI.ink, "&:hover": { borderColor: UI.action } }}>
                     {g.label}{n ? <Box component="span" sx={{ ml: 0.75, opacity: 0.75, fontWeight: 600 }}>{n}</Box> : null}
                   </Box>
                 );
@@ -103,22 +106,22 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
         </Box>
       </Box>
 
-      <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+      <Box sx={{ ...W, pt: { xs: 3, md: 4 } }}>
         {/* filters */}
-        <Box sx={{ p: { xs: 1.75, md: 2.25 }, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexWrap: "wrap", gap: 1.25, alignItems: "center" }}>
+        <Box sx={{ p: { xs: 1.75, md: 2.25 }, borderRadius: `${UI.radius}px`, bgcolor: UI.white, border: `1px solid ${UI.border}`, display: "flex", flexWrap: "wrap", gap: 1.25, alignItems: "center" }}>
           <Box sx={{ position: "relative", flex: { xs: "1 1 100%", md: "0 1 280px" } }}>
-            <SearchRoundedIcon sx={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", fontSize: 19, color: T.muted }} />
+            <SearchRoundedIcon sx={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", fontSize: 19, color: UI.muted }} />
             <Box component="input" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setQ(e.target.value); setShown(PAGE); }} placeholder="Search part number" aria-label="Search part number"
-              sx={{ width: "100%", boxSizing: "border-box", pl: 4.5, pr: 1.5, py: 1.1, borderRadius: 999, border: `1px solid ${T.border}`, fontFamily: "inherit", fontSize: "0.9rem", color: T.ink, outline: "none", "&:focus": { borderColor: T.greenDark } }} />
+              sx={{ width: "100%", boxSizing: "border-box", pl: 4.5, pr: 1.5, py: 1.1, borderRadius: 999, border: `1px solid ${UI.border}`, fontFamily: "inherit", fontSize: "0.9rem", color: UI.ink, outline: "none", "&:focus": { borderColor: UI.action } }} />
           </Box>
           {facetKeys.map((f) => {
             const opts = options(f);
             const val = filters[f] ?? "";
             return (
               <Box key={f} component="label" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, flex: { xs: "1 1 45%", md: "0 0 auto" } }}>
-                <Box component="span" sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.muted, whiteSpace: "nowrap" }}>{f}</Box>
+                <Box component="span" sx={{ fontSize: "0.78rem", fontWeight: 700, color: UI.muted, whiteSpace: "nowrap" }}>{f}</Box>
                 <Box component="select" value={val} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => { setFilters((p) => ({ ...p, [f]: e.target.value })); setShown(PAGE); }}
-                  sx={{ flex: 1, minWidth: 0, maxWidth: { md: 240 }, px: 1.25, py: 0.95, borderRadius: "12px", border: `1.5px solid ${val ? T.greenDark : T.border}`, bgcolor: val ? T.greenSoft : "#fff", fontFamily: "inherit", fontSize: "0.86rem", fontWeight: 600, color: T.ink, cursor: "pointer" }}>
+                  sx={{ flex: 1, minWidth: 0, maxWidth: { md: 240 }, px: 1.25, py: 0.95, borderRadius: "12px", border: `1.5px solid ${val ? UI.action : UI.border}`, bgcolor: val ? UI.tintStrong : UI.white, fontFamily: "inherit", fontSize: "0.86rem", fontWeight: 600, color: UI.ink, cursor: "pointer" }}>
                   <option value="">All</option>
                   {opts.map(([v, n]) => <option key={v} value={v} className="nocap">{v} ({n})</option>)}
                 </Box>
@@ -127,65 +130,54 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
           })}
           {active > 0 && (
             <Box component="button" type="button" onClick={() => { setFilters({}); setQ(""); setShown(PAGE); }}
-              sx={{ ml: { md: "auto" }, display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.8, borderRadius: 999, border: `1px solid ${T.border}`, bgcolor: "#fff", fontFamily: "inherit", fontSize: "0.82rem", fontWeight: 700, color: T.body, cursor: "pointer" }}>
+              sx={{ ml: { md: "auto" }, display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.8, borderRadius: 999, border: `1px solid ${UI.border}`, bgcolor: UI.white, fontFamily: "inherit", fontSize: "0.82rem", fontWeight: 700, color: UI.body, cursor: "pointer" }}>
               <CloseRoundedIcon sx={{ fontSize: 16 }} /> Clear filters
             </Box>
           )}
         </Box>
 
-        <Box sx={{ mt: 2, mb: 1.25, fontSize: "0.9rem", color: T.body }}>
+        <Box sx={{ mt: 2, mb: 1.25, fontSize: "0.9rem", color: UI.body }}>
           <b>{rows.length.toLocaleString("en-GB")}</b> of {list.length.toLocaleString("en-GB")} {groupLabel ? groupLabel.toLowerCase() : conf.name.toLowerCase()}
         </Box>
 
-        {/* table */}
-        <Box sx={{ borderRadius: "18px", border: `1px solid ${T.border}`, bgcolor: "#fff", overflowX: "auto" }}>
-          <Box component="table" sx={{ width: "100%", minWidth: 720, borderCollapse: "collapse", "& th, & td": { textAlign: "left", px: 1.75, py: 1.1, borderTop: `1px solid ${T.border}`, fontSize: "0.88rem", verticalAlign: "middle" }, "& thead th": { borderTop: 0, bgcolor: T.surface, fontSize: "0.72rem", letterSpacing: "0.06em", textTransform: "uppercase !important", color: T.muted, fontWeight: 700, whiteSpace: "nowrap" }, "& tbody tr:hover": { bgcolor: "#FAFCFA" } }}>
-            <thead>
-              <tr>
-                <th aria-label="Photo" />
-                <th>Part number</th>
-                {conf.facets.filter((f) => f !== "Units").map((f) => <th key={f}>{f}</th>)}
-                {priced && <th>Price</th>}
-                <th aria-label="Actions" />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(0, shown).map((m) => (
-                <tr key={m.id}>
-                  <Box component="td" sx={{ width: 64 }}>
-                    <Box sx={{ width: 48, height: 48, borderRadius: "10px", bgcolor: "#F2F5F8", display: "grid", placeItems: "center", overflow: "hidden" }}>
-                      {m.img && <Box component="img" src={m.img} alt="" loading="lazy" sx={{ width: "85%", height: "85%", objectFit: "contain", mixBlendMode: "multiply" }} />}
+        {/* table: the site-wide DataTable design */}
+        {rows.length === 0 ? (
+          <Box sx={{ p: 4, textAlign: "center", borderRadius: `${UI.radius}px`, border: `1px solid ${UI.border}`, bgcolor: UI.white, color: UI.body }}>No models match these filters.</Box>
+        ) : (
+          <DataTable caption={title} minWidth={720}
+            columns={[
+              { key: "photo", label: <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Photo</Box>, width: 64 },
+              { key: "pn", label: "Part number", nowrap: true, nocap: true },
+              ...conf.facets.filter((f) => f !== "Units").map((f): Column => ({ key: `f:${f}`, label: f, nocap: f !== "Type" })),
+              ...(priced ? [{ key: "price", label: "Price", nowrap: true, align: "right" } as Column] : []),
+              { key: "act", label: <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Actions</Box>, align: "right", nowrap: true },
+            ]}
+            rows={rows.slice(0, shown).map((m) => ({
+              id: m.id,
+              photo: (
+                <Box sx={{ width: 48, height: 48, borderRadius: "10px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
+                  {m.img && <Box component="img" src={m.img} alt="" loading="lazy" sx={{ width: "85%", height: "85%", objectFit: "contain", mixBlendMode: "multiply" }} />}
+                </Box>
+              ),
+              pn: <Box component={Link} href={href(m)} prefetch={false} sx={{ fontFamily: mono }}>{m.pn}</Box>,
+              ...Object.fromEntries(conf.facets.filter((f) => f !== "Units").map((f) => [`f:${f}`, m.facets[f] ?? "–"])),
+              price: m.price ? `£${m.price.toFixed(2)}` : "–",
+              act: (
+                <>
+                  {m.price ? (
+                    <Box component="button" type="button" onClick={() => { addItem(toCart(conf, m)); setAdded(m.id); setTimeout(() => setAdded(null), 1500); }} sx={{ ...btn(true, true), mr: 0.75 }}>
+                      {added === m.id ? "Added" : "Add to cart"}
                     </Box>
-                  </Box>
-                  <td>
-                    <Box component={Link} href={href(m)} prefetch={false} sx={{ fontFamily: mono, fontWeight: 700, color: T.ink, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { color: T.greenDark, textDecoration: "underline" } }}>{m.pn}</Box>
-                  </td>
-                  {conf.facets.filter((f) => f !== "Units").map((f) => <Box component="td" key={f} className={f === "Type" ? undefined : "nocap"} sx={{ color: f === "Type" ? T.ink : T.body, fontWeight: f === "Type" ? 600 : 400 }}>{m.facets[f] ?? "–"}</Box>)}
-                  {priced && <Box component="td" sx={{ fontWeight: 700, color: T.ink, whiteSpace: "nowrap" }}>{m.price ? `£${m.price.toFixed(2)}` : "–"}</Box>}
-                  <Box component="td" sx={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                    {m.price ? (
-                      <Box component="button" type="button" onClick={() => { addItem(toCart(conf, m)); setAdded(m.id); setTimeout(() => setAdded(null), 1500); }}
-                        sx={{ mr: 0.75, px: 1.5, py: 0.6, borderRadius: 999, border: 0, bgcolor: T.green, color: T.greenDeep, fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, cursor: "pointer", "&:hover": { bgcolor: "#55C93E" } }}>
-                        {added === m.id ? "Added" : "Add to cart"}
-                      </Box>
-                    ) : null}
-                    <Box component="button" type="button" onClick={() => setRfq(m)}
-                      sx={{ px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, bgcolor: "#fff", color: T.ink, fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, cursor: "pointer", "&:hover": { borderColor: T.greenDark, color: T.greenDark } }}>
-                      Quote
-                    </Box>
-                  </Box>
-                </tr>
-              ))}
-              {rows.length === 0 && (
-                <tr><Box component="td" colSpan={conf.facets.length + 4} sx={{ textAlign: "center", py: "32px !important", color: T.body }}>No models match these filters.</Box></tr>
-              )}
-            </tbody>
-          </Box>
-        </Box>
+                  ) : null}
+                  <Box component="button" type="button" onClick={() => setRfq(m)} sx={btn(false, true)}>Quote</Box>
+                </>
+              ),
+            }))} />
+        )}
         {rows.length > shown && (
           <Box sx={{ mt: 2, textAlign: "center" }}>
             <Box component="button" type="button" onClick={() => setShown((s) => s + 120)}
-              sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, px: 3, py: 1.2, borderRadius: 999, border: `1px solid ${T.border}`, bgcolor: "#fff", fontFamily: "inherit", fontSize: "0.9rem", fontWeight: 700, color: T.ink, cursor: "pointer", "&:hover": { borderColor: T.greenDark, color: T.greenDark } }}>
+              sx={{ ...btn(false), "&:hover svg": { transform: "rotate(90deg) translateX(3px)" } }}>
               Show more ({(rows.length - shown).toLocaleString("en-GB")} left) <ArrowForwardRoundedIcon sx={{ fontSize: 17, transform: "rotate(90deg)" }} />
             </Box>
           </Box>

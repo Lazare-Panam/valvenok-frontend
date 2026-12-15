@@ -14,7 +14,9 @@ import CallSplitOutlinedIcon from "@mui/icons-material/CallSplitOutlined";
 import CableOutlinedIcon from "@mui/icons-material/CableOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, Words, Reveal, gradientText, L, useInView } from "@/src/app/Common/LightMotion";
+import { MotionRoot, Words, Reveal, L, useInView } from "@/src/app/Common/LightMotion";
+import { FaqSection } from "@/src/components/ui";
+import { actionText as gradientText } from "./look";
 import { groupSite } from "@/src/app/Common/group";
 import { HP_NEEDLE_VALVE_DATA as DATA } from "@/src/app/high-pressure/valves/ball-valves/hooks/hpNeedleValveData";
 import { wrap, Kicker, H2, Lead, pillBtn, BRAND_LOGO } from "./HydrogenHub";
@@ -57,11 +59,6 @@ const FAQ = [
 ];
 const FAQ_ICONS = [CompareArrowsOutlinedIcon, CallSplitOutlinedIcon, CableOutlinedIcon, VerifiedOutlinedIcon];
 
-const SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
 
 /* ── Animated cut-away: a quarter turn of the handle rotates the ball's bore across the flow ── */
 function BallCutaway() {
@@ -267,7 +264,7 @@ function SeriesLadder() {
                   textDecoration: "none",
                   transition: "all .2s",
                   "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-2px)" },
-                  "&:hover .arr": { bgcolor: T.green, color: T.greenDeep, borderColor: T.green },
+                  "&:hover .arr": { bgcolor: T.green, color: "#fff", borderColor: T.green },
                 }}
               >
                 <Box sx={{ width: { xs: 72, md: 96 }, height: { xs: 72, md: 96 }, borderRadius: "16px", bgcolor: s.brand === "Panam" ? "#EAF4FF" : "#FFF7DD", display: "grid", placeItems: "center", overflow: "hidden" }}>
@@ -341,42 +338,7 @@ function Patterns() {
 
 function Faq() {
   return (
-    <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">Ball valve questions</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {FAQ.map((f, i) => (
-            <Box
-              component="details"
-              key={f.q}
-              open={i === 0}
-              sx={{
-                borderRadius: "16px",
-                bgcolor: "#fff",
-                border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}
-            >
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(FAQ_ICONS[i % FAQ_ICONS.length], { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+    <FaqSection id="faq" title="Ball valve questions" items={FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} />
   );
 }
 
@@ -408,7 +370,6 @@ function Cta() {
 export default function BallValves() {
   return (
     <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       <Hero />
       <SeriesLadder />
       <Patterns />

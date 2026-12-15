@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { GROUP_SITES, type GroupSite } from "./group";
+import { UI } from "@/src/theme/brand";
 
 // "Visit … website" links to the group's own sites, placed right where a
 // group company is named: inside a hero whose text names it, or inside a
@@ -65,7 +66,7 @@ export function GroupSiteLinks({ sites, variant }: { sites: GroupSite[]; variant
                   color: "#fff",
                   bgcolor: "rgba(255,255,255,0.12)",
                   border: "1px solid rgba(255,255,255,0.45)",
-                  "&:hover": { bgcolor: "#61D649", borderColor: "#61D649", color: "#123D17" },
+                  "&:hover": { bgcolor: UI.accent, borderColor: UI.accent, color: UI.dark }, // on a dark band: bright accent allowed
                 }
               : variant === "inline"
                 ? {

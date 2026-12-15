@@ -7,6 +7,7 @@ import { Box } from '@mui/material';
 import PolicyPage from '@/src/app/Common/PolicyPage/PolicyPage';
 import { T } from '@/src/app/Landing/modern/tokens';
 
+import { DataTable } from '@/src/components/ui';
 const COMPANY = 'Valvenok Limited';
 const EMAIL = 'sales@valvenok.com';
 const EFFECTIVE_DATE = '1 January 2025';
@@ -87,34 +88,25 @@ You can delete all cookies at any time through your browser settings.`,
 ];
 
 function CookieTable() {
+  // Shared site table (15 Dec 2026)
   return (
-    <Box sx={{ overflowX: 'auto', borderRadius: '18px', border: `1px solid ${T.border}` }}>
-      <Box component="table" sx={{ width: '100%', minWidth: 560, borderCollapse: 'collapse', fontSize: '0.95rem' }}>
-        <Box component="thead">
-          <Box component="tr" sx={{ bgcolor: T.greenSoft }}>
-            {['Type', 'Purpose', 'Optional'].map((h) => (
-              <Box component="th" key={h} scope="col" sx={{ textAlign: 'left', px: 2, py: 1.4, fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase !important', color: T.greenDark }}>{h}</Box>
-            ))}
+    <DataTable caption="Cookie types" minWidth={560}
+      columns={[{ key: 'type', label: 'Type', nowrap: true }, { key: 'purpose', label: 'Purpose' }, { key: 'optional', label: 'Optional' }]}
+      rows={COOKIE_TYPES.map((c) => ({
+        id: c.type,
+        type: c.type,
+        purpose: (
+          <>
+            {c.description}
+            <Box component="span" sx={{ display: 'block', mt: 0.75, fontSize: '0.85rem', color: T.muted }}>{`e.g. ${c.examples}`}</Box>
+          </>
+        ),
+        optional: (
+          <Box component="span" sx={{ display: 'inline-block', px: 1.25, py: 0.35, borderRadius: 999, fontSize: '0.8rem', fontWeight: 700, bgcolor: c.canOptOut ? T.greenSoft : T.surface, color: c.canOptOut ? T.greenDark : T.muted, border: `1px solid ${c.canOptOut ? '#D6EDCE' : T.border}` }}>
+            {c.canOptOut ? 'Yes' : 'Required'}
           </Box>
-        </Box>
-        <Box component="tbody">
-          {COOKIE_TYPES.map((c, i) => (
-            <Box component="tr" key={c.type} sx={{ bgcolor: i % 2 ? T.surface : '#fff', verticalAlign: 'top' }}>
-              <Box component="th" scope="row" sx={{ textAlign: 'left', px: 2, py: 1.75, fontWeight: 800, color: T.ink, borderTop: `1px solid ${T.border}`, whiteSpace: { sm: 'nowrap' } }}>{c.type}</Box>
-              <Box component="td" sx={{ px: 2, py: 1.75, color: T.body, lineHeight: 1.65, borderTop: `1px solid ${T.border}` }}>
-                {c.description}
-                <Box component="span" sx={{ display: 'block', mt: 0.75, fontSize: '0.85rem', color: T.muted }}>{`e.g. ${c.examples}`}</Box>
-              </Box>
-              <Box component="td" sx={{ px: 2, py: 1.75, borderTop: `1px solid ${T.border}` }}>
-                <Box component="span" sx={{ display: 'inline-block', px: 1.25, py: 0.35, borderRadius: 999, fontSize: '0.8rem', fontWeight: 700, bgcolor: c.canOptOut ? T.greenSoft : T.surface, color: c.canOptOut ? T.greenDark : T.muted, border: `1px solid ${c.canOptOut ? '#D6EDCE' : T.border}` }}>
-                  {c.canOptOut ? 'Yes' : 'Required'}
-                </Box>
-              </Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+        ),
+      }))} />
   );
 }
 

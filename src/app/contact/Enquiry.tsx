@@ -96,7 +96,7 @@ export default function EnquiryForm() {
           position: "relative",
           width: "100%",
           boxSizing: "border-box",
-          maxWidth: 1240,
+          maxWidth: 1536, // header width (15 Dec 2026)
           mx: "auto",
           px: { xs: 2, md: 4 },
           py: { xs: 6, md: 11 },

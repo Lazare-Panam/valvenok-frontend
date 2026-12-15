@@ -16,7 +16,7 @@ import { POSTS, type Post } from "./posts";
 
 
 
-const WRAP = { width: "100%", boxSizing: "border-box", maxWidth: 1280, mx: "auto", px: { xs: 2, md: 4 } } as const;
+const WRAP = { width: "100%", boxSizing: "border-box", maxWidth: 1536, mx: "auto", px: { xs: 2, md: 4 } } as const; // header width (15 Dec 2026)
 
 // Topics for the scrolling band, taken from the subjects the articles cover.
 const TOPICS = [
@@ -99,7 +99,7 @@ const cardBase = {
   transition: "transform .3s ease, box-shadow .3s ease",
   "&:hover": { transform: "translateY(-4px)", boxShadow: T.shadowHover },
   "&:hover .thumb": { transform: "scale(1.05)" },
-  "&:hover .arrow": { bgcolor: T.green, color: T.greenDeep, transform: "rotate(45deg)" },
+  "&:hover .arrow": { bgcolor: T.green, color: "#fff", transform: "rotate(45deg)" },
 } as const;
 
 // Product cut-outs, logos and diagrams (PNG/WebP/SVG, or anything under /brands/)

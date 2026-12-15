@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Box, InputBase } from "@mui/material";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 
 import { STAGE_LABEL, RIM_LIMIT_N, rimEffort, type GearStage, type GearModel } from "./gearTypes";
 
@@ -89,11 +89,11 @@ export default function GearSizer({ name, models, products, text, lead, example 
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
               {picks.map(({ s, model, ok, rim }) =>
                 model ? (
-                  <Box key={s} component={Link} href={`${products}/${model.model}`} sx={{ p: 2, borderRadius: "16px", bgcolor: "#fff", border: `1.5px solid ${ok ? T.green : T.border}`, textDecoration: "none", display: "flex", flexDirection: "column", gap: 0.5, "&:hover": { borderColor: T.greenDark } }}>
+                  <Box key={s} component={Link} href={`${products}/${model.model}`} sx={{ p: 2, borderRadius: "16px", bgcolor: "#fff", border: `1.5px solid ${ok ? T.green : T.border}`, textDecoration: "none", display: "flex", flexDirection: "column", gap: 0.5, "&:hover": { borderColor: T.green } }}>
                     <Box sx={{ fontSize: "0.75rem", fontWeight: 700, color: T.muted }}>{STAGE_LABEL[s]}</Box>
                     <Box sx={{ fontSize: "1.15rem", fontWeight: 800, color: T.ink }}>{model.model}</Box>
                     <Box sx={{ fontSize: "0.86rem", color: T.body }}>Ø {model.handwheel} mm handwheel, MA {model.ma}</Box>
-                    <Box sx={{ mt: 0.5, fontSize: "0.95rem", fontWeight: 800, color: ok ? T.greenDark : "#B8741F" }}>
+                    <Box sx={{ mt: 0.5, fontSize: "0.95rem", fontWeight: 800, color: ok ? T.green : "#B8741F" }}>
                       ≈ {nm(rim)} N on the rim{ok ? "" : `, above ${nm(lim)} N`}
                     </Box>
                   </Box>

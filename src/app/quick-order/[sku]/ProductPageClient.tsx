@@ -29,7 +29,7 @@ export default function ProductPageClient({ product, content }: Props) {
     <Box sx={{ ...textReset, bgcolor: T.surface, minHeight: "100vh" }}>
       {/* Light info strip (replaces the old scrolling green promo bar): said once, in the HTML once */}
       <Box sx={{ borderBottom: `1px solid ${T.border}`, background: `linear-gradient(180deg, ${BRAND.white} 0%, ${T.greenSoft} 100%)` }}>
-        <Container maxWidth="lg" sx={{ py: 1.5, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
+        <Container maxWidth="xl" sx={{ px: { xs: 2, md: 4 }, py: 1.5, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
           <Box component={Link} href="/quick-order" sx={{ fontSize: "0.9rem", fontWeight: 600, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             ← Quick Order
           </Box>
@@ -47,7 +47,7 @@ export default function ProductPageClient({ product, content }: Props) {
         </Container>
       </Box>
 
-      <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
+      <Container maxWidth="xl" sx={{ px: { xs: 2, md: 4 }, py: { xs: 3, md: 5 } }}>
         <Box
           sx={{
             ...shopCard,

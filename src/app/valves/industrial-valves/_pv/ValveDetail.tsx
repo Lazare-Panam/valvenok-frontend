@@ -18,6 +18,9 @@ import { type ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard
 import { KeepUnits } from "@/src/app/Common/KeepUnits";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import type { Guide, VProduct } from "./types";
+import { wrap } from "@/src/app/valves/_theme";
+import { UI } from "@/src/theme/brand";
+import { SpecTable } from "@/src/components/ui";
 
 const WA = (p: VProduct) =>
   `https://wa.me/447368137917?text=${encodeURIComponent(`Hello Valvenok, I have a question about the ${p.brand} ${p.name} (https://www.valvenok.com${p.href}).`)}`;
@@ -27,8 +30,8 @@ const btn = (primary: boolean) =>
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 3, py: 1.4, borderRadius: 999, fontWeight: 700, fontSize: "0.95rem",
     textDecoration: "none", cursor: "pointer", fontFamily: "inherit", transition: "all .2s",
     ...(primary
-      ? { border: 0, bgcolor: T.green, color: T.greenDeep, "&:hover": { bgcolor: "#55C93E" } }
-      : { bgcolor: "#fff", color: T.ink, border: `1px solid ${T.border}`, "&:hover": { borderColor: T.greenDark, color: T.greenDark } }),
+      ? { border: 0, bgcolor: T.green, color: UI.white, "&:hover": { bgcolor: T.greenHover } }
+      : { bgcolor: UI.white, color: T.ink, border: `1px solid ${T.border}`, "&:hover": { borderColor: T.greenDark, color: T.greenDark } }),
   }) as const;
 
 const h2 = { m: 0, mb: 2, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink } as const;
@@ -58,19 +61,19 @@ export default function ValveDetail({ p, range, back, guides = [], note }: Valve
   const cards: (Guide & { ext?: boolean })[] = [...guides.slice(0, 3)];
   if (cards.length < 3)
     cards.push({ k: "Need help?", t: "Talk to our team", d: "Send the media, size, pressure and temperature and we’ll confirm the right valve, or call +44 7368 137917.", cta: "Ask on WhatsApp", href: WA(p), ext: true });
-  const bgs = ["linear-gradient(135deg, #EEF9EA 0%, #EAF4FF 100%)", "linear-gradient(135deg, #FFF7E6 0%, #FFFDF5 100%)", "linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)"];
+  const bgs = [UI.tint, UI.surface, UI.white];
 
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff" }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white }}>
       {/* Top: photo + key facts */}
       <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)", pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box sx={{ ...wrap }}>
           <Box component={Link} href={back.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> {back.label}
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 6 }, alignItems: "start" }}>
             <Box sx={{ position: { md: "sticky" }, top: { md: 150 } }}>
-              <Box sx={{ position: "relative", aspectRatio: "1 / 1", borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
+              <Box sx={{ position: "relative", aspectRatio: "1 / 1", borderRadius: "28px", bgcolor: UI.white, border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
                 <Box component="img" src={p.image} alt={`${p.brand} ${p.name}`} sx={{ width: "72%", height: "72%", objectFit: "contain", mixBlendMode: "multiply" }} />
                 {p.brandLogo && <Box component="img" src={p.brandLogo} alt={p.brand} sx={{ position: "absolute", top: 18, left: 18, height: 30, maxWidth: 120, width: "auto", objectFit: "contain", mixBlendMode: "multiply" }} />}
                 {p.badge && (
@@ -103,7 +106,7 @@ export default function ValveDetail({ p, range, back, guides = [], note }: Valve
               {facts.length > 0 && (
                 <Box sx={{ mt: 3, display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(3, 1fr)" }, gap: 1 }}>
                   {facts.map(([k, v]) => (
-                    <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
+                    <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: UI.white, border: `1px solid ${T.border}` }}>
                       <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase !important", color: T.muted }}>{k}</Box>
                       <Box sx={{ mt: 0.25, fontSize: "0.92rem", fontWeight: 800, color: T.ink, lineHeight: 1.3 }}><KeepUnits text={v} /></Box>
                     </Box>
@@ -138,27 +141,14 @@ export default function ValveDetail({ p, range, back, guides = [], note }: Valve
 
       {/* Specifications */}
       <Box component="section" aria-labelledby="h2-spec" sx={{ pt: 2, pb: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box sx={{ ...wrap }}>
           <Box component="h2" id="h2-spec" sx={h2}>Specifications</Box>
-          <Box component="dl" sx={{
-            m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, borderRadius: "18px", border: `1px solid ${T.border}`, overflow: "hidden", bgcolor: "#fff",
-            "& > div": { display: "grid", gridTemplateColumns: { xs: "140px 1fr", sm: "200px 1fr" }, borderTop: `1px solid ${T.border}` },
-            "& > div:nth-of-type(1), & > div:nth-of-type(2)": { borderTop: { md: 0 } },
-            "& > div:nth-of-type(1)": { borderTop: 0 },
-            "& > div:nth-of-type(odd)": { borderRight: { md: `1px solid ${T.border}` }, bgcolor: { xs: "#FAFCFA", md: "transparent" } },
-            "& > div:nth-of-type(4n+1), & > div:nth-of-type(4n+2)": { bgcolor: { md: "#FAFCFA" } },
-            "& dt": { px: 2.25, py: 1.5, fontSize: "0.85rem", fontWeight: 600, color: T.body },
-            "& dd": { m: 0, px: 2.25, py: 1.5, fontSize: "0.92rem", fontWeight: 700, color: T.ink },
-          }}>
-            {[["Brand", p.brand] as [string, string], ...p.specs].map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd><KeepUnits text={v} /></dd></div>
-            ))}
-          </Box>
+          <SpecTable columns={2} caption={`${p.name} specifications`} rows={[["Brand", p.brand] as [string, string], ...p.specs].map(([k, v]) => [k, <KeepUnits key={k} text={v} />])} />
 
           {p.about && p.about.length > 0 && (
             <Box sx={{ mt: 4, display: "grid", gridTemplateColumns: { xs: "1fr", md: `repeat(${Math.min(p.about.length, 3)}, 1fr)` }, gap: 2 }}>
               {p.about.map((a) => (
-                <Box key={a.heading} sx={{ p: 3, borderRadius: "22px", border: `1px solid ${T.border}`, bgcolor: "#fff" }}>
+                <Box key={a.heading} sx={{ p: 3, borderRadius: "22px", border: `1px solid ${T.border}`, bgcolor: UI.white }}>
                   <Box component="h3" sx={{ m: 0, mb: 1, fontSize: "1.08rem", fontWeight: 800, color: T.ink }}>{a.heading}</Box>
                   <Box component="p" sx={{ m: 0, fontSize: "0.92rem", lineHeight: 1.65, color: T.body }}>{a.text}</Box>
                 </Box>
@@ -184,7 +174,7 @@ export default function ValveDetail({ p, range, back, guides = [], note }: Valve
       {/* Related models */}
       {related.length > 0 && (
         <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-          <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+          <Box sx={{ ...wrap }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 1, mb: 2.5 }}>
               <Box component="h2" id="h2-rel" sx={{ ...h2, mb: 0 }}>Related models</Box>
               <Box component={Link} href={back.href} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
@@ -193,8 +183,8 @@ export default function ValveDetail({ p, range, back, guides = [], note }: Valve
             </Box>
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.25, md: 2 } }}>
               {related.map((r) => (
-                <Box key={r.id} component={Link} href={r.href} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
-                  <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: "#F2F5F8", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                <Box key={r.id} component={Link} href={r.href} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: UI.white, border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
+                  <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                     <Box component="img" src={r.image} alt={`${r.brand} ${r.name}`} loading="lazy" sx={{ width: "70%", height: "75%", objectFit: "contain", mixBlendMode: "multiply" }} />
                   </Box>
                   <Box sx={{ mt: 1.25, fontWeight: 800, fontSize: "0.9rem", color: T.ink, lineHeight: 1.3 }}>{r.name}</Box>

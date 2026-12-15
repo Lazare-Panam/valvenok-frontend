@@ -53,7 +53,7 @@ export default function LinearCutaway({ medium = "air" }: { medium?: "air" | "oi
         <rect x="140" y="232" width="140" height="12" rx="3" fill="#7C8B9A" />
         {/* piston + stem + plug, moving together */}
         <g className="mv">
-          <rect x="144" y="52" width="132" height="22" rx="4" fill={T.greenDark} />
+          <rect x="144" y="52" width="132" height="22" rx="4" fill={T.green} />
           <rect x="203" y="74" width="14" height="176" rx="3" fill="#9AA9B6" />
           <rect x="188" y="172" width="44" height="6" rx="2" fill={T.green} />
           <path d="M192 244 H228 V252 Q228 266 210 268 Q192 266 192 252 Z" fill="#5C6B7A" />
@@ -83,7 +83,7 @@ export default function LinearCutaway({ medium = "air" }: { medium?: "air" | "oi
           <Box component="span" sx={{ width: 18, height: 4, borderRadius: 2, bgcolor: C }} /> {M} drives the piston
         </Box>
         <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}>
-          <Box component="span" sx={{ width: 10, height: 10, borderRadius: 2, bgcolor: T.greenDark }} /> The stem moves in a straight line
+          <Box component="span" sx={{ width: 10, height: 10, borderRadius: 2, bgcolor: T.green }} /> The stem moves in a straight line
         </Box>
       </Box>
     </Box>

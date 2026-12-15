@@ -67,7 +67,7 @@ export default function YokeCutaway({ travel = "Output shaft turns 90°" }: { tr
         <path className="airR" d="M386 150 h-50" stroke="#7CB9F0" strokeWidth="6" strokeLinecap="round" strokeDasharray="8 7" />
         {/* yoke arm (behind rod), pivoting on the shaft */}
         <g className="arm">
-          <path d="M200 196 L200 110 Q210 94 220 110 L220 196 Z" fill={T.greenDark} />
+          <path d="M200 196 L200 110 Q210 94 220 110 L220 196 Z" fill={T.green} />
           <rect x="205" y="112" width="10" height="66" rx="5" fill="#fff" />
         </g>
         {/* pistons + rod + roller pin */}

@@ -6,7 +6,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Box } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import { T, textReset } from "@/src/app/Landing/modern/tokens";
+import { textReset } from "@/src/app/Landing/modern/tokens";
+import { UI } from "@/src/theme/brand";
+import { W } from "@/src/app/fittings-tubing/_kit/look";
 import { SAN_BRAND, SAN_BRAND_LOGO } from "../../data";
 import { CLAMPS, CLAMP_BASE, CLAMP_SIZES, typeFromSlug } from "../clamps";
 import ClampTable, { type ClampFilters } from "./ClampTable";
@@ -14,20 +16,20 @@ import ClampTable, { type ClampFilters } from "./ClampTable";
 // Server-rendered header: outside the Suspense boundary so the H1 and intro are in the HTML
 function Header() {
   return (
-      <Box sx={{ background: "linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)", borderBottom: `1px solid ${T.border}` }}>
-        <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: "flex", flexDirection: { xs: "column", md: "row" }, justifyContent: "space-between", alignItems: { md: "flex-end" }, gap: 3 }}>
+      <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, ${UI.white} 100%)`, borderBottom: `1px solid ${UI.border}` }}>
+        <Box sx={{ ...W, py: { xs: 4, md: 5.5 }, display: "flex", flexDirection: { xs: "column", md: "row" }, justifyContent: "space-between", alignItems: { md: "flex-end" }, gap: 3 }}>
           <Box>
-            <Box component={Link} href={CLAMP_BASE} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+            <Box component={Link} href={CLAMP_BASE} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               <ArrowBackIcon sx={{ fontSize: 17 }} /> Tri-clamp clamps overview
             </Box>
-            <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: T.ink }}>
+            <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: UI.ink }}>
               Tri-clamp clamp models
             </Box>
-            <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 640, fontSize: "1rem", lineHeight: 1.6, color: T.body }}>
+            <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 640, fontSize: "1rem", lineHeight: 1.6, color: UI.body }}>
               {CLAMPS.length} clamps from {SAN_BRAND}, single pin and double-bolted, DN 6 to DN 300. Filter by type and size, then open a model for its full specification or a quote.
             </Box>
           </Box>
-          <Box sx={{ alignSelf: { xs: "flex-start", md: "auto" }, display: "inline-flex", alignItems: "center", px: 2, py: 1.1, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}` }}>
+          <Box sx={{ alignSelf: { xs: "flex-start", md: "auto" }, display: "inline-flex", alignItems: "center", px: 2, py: 1.1, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
             <Box component="img" src={SAN_BRAND_LOGO} alt={SAN_BRAND} sx={{ height: 20, width: "auto", mixBlendMode: "multiply" }} />
           </Box>
         </Box>
@@ -47,7 +49,7 @@ function ClampProducts({ sp }: { sp: URLSearchParams }) {
   const [filters, setFilters] = useState<ClampFilters>(fromUrl);
 
   return (
-    <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+    <Box sx={{ ...W, pt: { xs: 3, md: 4 } }}>
       <ClampTable filters={filters} setFilters={setFilters} />
     </Box>
   );
@@ -61,13 +63,13 @@ function WithParams() {
 
 export default function ClampProductsPage() {
   return (
-    <Box sx={{ ...textReset, bgcolor: "#F7FAF7", minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
       <Header />
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams />
       </Suspense>
       {/* Outside Suspense: the list reads the URL, so it is browser-only on a pre-built page; this keeps every model link in the HTML */}
-      <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 } }}>
+      <Box sx={{ ...W }}>
         <PartNumberIndex links={CLAMPS.map(c => ({ href: `${CLAMP_BASE}/products/${c.id}`, label: c.partNumber }))} />
       </Box>
     </Box>

@@ -26,7 +26,7 @@ export default function QuickOrderPage() {
     <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 12, lg: 10 } }}>
       {/* Hero */}
       <Box sx={{ bgcolor: '#fff', borderBottom: `1px solid ${T.border}`, background: 'linear-gradient(180deg, #FFFFFF 0%, #F4FAF2 100%)' }}>
-        <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 3, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
+        <Box sx={{ maxWidth: 1536, boxSizing: 'border-box', mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 3, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
           <Box sx={{ maxWidth: 680 }}>
             <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: '0.78rem', fontWeight: 700 }}>
               <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: T.green }} />
@@ -54,7 +54,7 @@ export default function QuickOrderPage() {
         </Box>
       </Box>
 
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 }, display: 'flex', gap: 3, alignItems: 'flex-start' }}>
+      <Box sx={{ maxWidth: 1536, boxSizing: 'border-box', mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 }, display: 'flex', gap: 3, alignItems: 'flex-start' }}>
         {/* ?q= (from the homepage search box) pre-fills the search. While prerendering,
             the plain table renders, so the product list is still in the HTML. */}
         <Suspense fallback={<ProductTable />}>

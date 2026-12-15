@@ -85,7 +85,7 @@ export default function ElectricLinear({ speed = "1.2 mm/s", display = "Position
         {/* force switch note */}
         <g className="force">
           <rect x="18" y="186" width="136" height="28" rx="14" fill={T.greenSoft} stroke="#BFE3B4" />
-          <text x="86" y="205" textAnchor="middle" style={{ ...lbl, fontSize: 13, fill: T.greenDark }}>Force switch: stop</text>
+          <text x="86" y="205" textAnchor="middle" style={{ ...lbl, fontSize: 13, fill: T.green }}>Force switch: stop</text>
         </g>
 
         <text x="20" y="352" style={{ ...lbl, fontSize: 13, fill: T.muted, fontWeight: 600 }}>Globe valve</text>

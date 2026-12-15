@@ -70,7 +70,7 @@ export default function HydraulicScotchYoke({ pressure = "up to 200 bar" }: { pr
       <Box role="tablist" aria-label="Actuator type" sx={{ display: "flex", gap: 1, mb: 1.5, justifyContent: "center" }}>
         {(["da", "sr"] as Mode[]).map((m) => (
           <Box key={m} component="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
-            sx={{ cursor: "pointer", font: "inherit", fontSize: "0.82rem", fontWeight: 700, px: 1.75, py: 0.75, borderRadius: 999, border: `1px solid ${mode === m ? T.greenDark : T.border}`, bgcolor: mode === m ? T.greenSoft : "#fff", color: mode === m ? T.greenDark : T.body }}>
+            sx={{ cursor: "pointer", font: "inherit", fontSize: "0.82rem", fontWeight: 700, px: 1.75, py: 0.75, borderRadius: 999, border: `1px solid ${mode === m ? T.green : T.border}`, bgcolor: mode === m ? T.greenSoft : "#fff", color: mode === m ? T.green : T.body }}>
             {m === "da" ? "Double acting" : "Spring return"}
           </Box>
         ))}
@@ -118,7 +118,7 @@ export default function HydraulicScotchYoke({ pressure = "up to 200 bar" }: { pr
 
         {/* yoke, pivoting on the output shaft */}
         <g className="arm">
-          <path d={`M${SX - 11} ${SY} L${SX - 11} 116 Q${SX} 104 ${SX + 11} 116 L${SX + 11} ${SY} Z`} fill={T.greenDark} />
+          <path d={`M${SX - 11} ${SY} L${SX - 11} 116 Q${SX} 104 ${SX + 11} 116 L${SX + 11} ${SY} Z`} fill={T.green} />
           <rect x={SX - 5} y="118" width="10" height="56" rx="5" fill="#fff" />
         </g>
 

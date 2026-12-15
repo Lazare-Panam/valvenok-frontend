@@ -12,7 +12,7 @@ export default function ShopHero({
   title,
   intro,
   aside,
-  maxWidth = 1400,
+  maxWidth = 1536, // header width (site theme, 15 Dec 2026)
   children,
 }: {
   eyebrow: string;
@@ -28,6 +28,7 @@ export default function ShopHero({
         <Box
           sx={{
             maxWidth,
+            boxSizing: "border-box",
             mx: "auto",
             px: { xs: 2, md: 4 },
             py: { xs: 3, md: 5 },
@@ -55,7 +56,7 @@ export default function ShopHero({
           {aside}
         </Box>
       </Box>
-      <Box sx={{ maxWidth, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>{children}</Box>
+      <Box sx={{ maxWidth, boxSizing: "border-box", mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>{children}</Box>
     </Box>
   );
 }

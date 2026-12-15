@@ -14,9 +14,10 @@ export default function RangeCopy({ path }: { path: string }) {
       <Box
         component="section"
         sx={{
-          maxWidth: 1200,
+          maxWidth: 1536, // header width (site theme, 15 Dec 2026); was 1200
+          boxSizing: "border-box",
           mx: "auto",
-          px: { xs: 2, md: 5 },
+          px: { xs: 2, md: 4 },
           py: { xs: 5, md: 7 },
           "& p, & li, & h2": { textTransform: "capitalize" },
         }}
@@ -26,7 +27,8 @@ export default function RangeCopy({ path }: { path: string }) {
             borderTop: "1px solid",
             borderColor: "divider",
             pt: { xs: 4, md: 5 },
-            maxWidth: 860,
+            // full-width rule like every section; text keeps a readable line length
+            "& p, & ul, & ol": { maxWidth: 860 },
           }}
         >
           <Typography

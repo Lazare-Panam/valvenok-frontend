@@ -93,16 +93,16 @@ export default function ElectricDrive() {
         {/* lock note at each end of travel */}
         <g className="lock">
           <rect x="330" y="6" width="82" height="24" rx="12" fill={T.greenSoft} stroke="#BFE3B4" />
-          <path d="M343 16 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke={T.greenDark} strokeWidth="2" />
-          <rect x="341" y="16" width="12" height="9" rx="2" fill={T.greenDark} />
-          <text x="361" y="23" style={{ ...lbl, fontSize: 13, fill: T.greenDark }}>Holds</text>
+          <path d="M343 16 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke={T.green} strokeWidth="2" />
+          <rect x="341" y="16" width="12" height="9" rx="2" fill={T.green} />
+          <text x="361" y="23" style={{ ...lbl, fontSize: 13, fill: T.green }}>Holds</text>
         </g>
 
         {/* output shaft + valve position dial */}
         <g>
           <circle cx="262" cy="262" r="30" fill="#fff" stroke="#C9D3DD" strokeWidth="2" />
           <text className="lShut" x="222" y="266" textAnchor="end" style={{ ...lbl, fill: "#C2413B" }}>Shut</text>
-          <text className="lOpen" x="222" y="266" textAnchor="end" style={{ ...lbl, fill: T.greenDark }}>Open</text>
+          <text className="lOpen" x="222" y="266" textAnchor="end" style={{ ...lbl, fill: T.green }}>Open</text>
           <g className="out">
             <rect x="238" y="257" width="48" height="10" rx="5" fill={T.ink} />
             <circle cx="262" cy="262" r="5" fill="#fff" />
@@ -117,7 +117,7 @@ export default function ElectricDrive() {
           <Box component="span" sx={{ width: 10, height: 10, borderRadius: 2, bgcolor: BLUE }} /> Motor drives the worm
         </Box>
         <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}>
-          <Box component="span" sx={{ width: 10, height: 10, borderRadius: 2, bgcolor: T.greenDark }} /> Worm gear holds the valve, no brake
+          <Box component="span" sx={{ width: 10, height: 10, borderRadius: 2, bgcolor: T.green }} /> Worm gear holds the valve, no brake
         </Box>
       </Box>
     </Box>

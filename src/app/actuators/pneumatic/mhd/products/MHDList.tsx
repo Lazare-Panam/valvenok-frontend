@@ -66,8 +66,8 @@ const selectSx = { appearance: "none", WebkitAppearance: "none", backgroundImage
 const pill = { display: "inline-block", px: 1.1, py: 0.35, borderRadius: 999, fontSize: "0.76rem", fontWeight: 700, whiteSpace: "nowrap" } as const;
 const quoteBtn = {
   cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.6, py: 0.75, borderRadius: 999,
-  border: 0, bgcolor: T.green, color: T.greenDeep, fontSize: "0.8rem", fontWeight: 700, whiteSpace: "nowrap", transition: "background-color .15s",
-  "&:hover": { bgcolor: "#55C93E" },
+  border: 0, bgcolor: T.green, color: "#fff", fontSize: "0.8rem", fontWeight: 700, whiteSpace: "nowrap", transition: "background-color .15s",
+  "&:hover": { bgcolor: T.greenHover },
 } as const;
 const thumb = (m: MHDActuatorDTO, box: number) => (
   <Box sx={{ flexShrink: 0, width: box, height: box, borderRadius: "10px", bgcolor: T.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
@@ -86,14 +86,14 @@ function Sidebar({ filters, setFilters, counts, activeCount }: { filters: MHDFil
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
         <Box sx={{ fontSize: "1rem", fontWeight: 800, color: T.ink }}>Filters</Box>
         {activeCount > 0 && (
-          <Box component="button" type="button" onClick={() => setFilters(EMPTY_FILTERS)} sx={{ border: 0, bgcolor: "transparent", cursor: "pointer", fontFamily: "inherit", fontSize: "0.82rem", fontWeight: 700, color: T.greenDark, p: 0 }}>
+          <Box component="button" type="button" onClick={() => setFilters(EMPTY_FILTERS)} sx={{ border: 0, bgcolor: "transparent", cursor: "pointer", fontFamily: "inherit", fontSize: "0.82rem", fontWeight: 700, color: T.green, p: 0 }}>
             Clear all ({activeCount})
           </Box>
         )}
       </Box>
       {(["yokes", "actions", "sizes"] as Key[]).map((k) => (
         <Box key={k} sx={{ borderTop: `1px solid ${T.border}`, py: 1.5 }}>
-          <Box sx={{ mb: 1.25, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase !important", color: filters[k].length ? T.greenDark : T.muted }}>{TITLES[k]}</Box>
+          <Box sx={{ mb: 1.25, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase !important", color: filters[k].length ? T.green : T.muted }}>{TITLES[k]}</Box>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
             {OPTIONS[k].map((opt) => {
               const n = counts[k][opt] ?? 0;
@@ -101,7 +101,7 @@ function Sidebar({ filters, setFilters, counts, activeCount }: { filters: MHDFil
               const off = !on && n === 0;
               return (
                 <Box key={opt} component="button" type="button" aria-pressed={on} disabled={off} onClick={() => toggle(k, opt)}
-                  sx={{ cursor: off ? "default" : "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 0.6, px: 1.25, py: 0.55, borderRadius: 999, fontSize: "0.8rem", fontWeight: on ? 700 : 600, border: `1px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenDark : "#fff", color: on ? "#fff" : T.ink, opacity: off ? 0.4 : 1, transition: "all .15s", "&:hover": off ? {} : { borderColor: T.greenDark } }}>
+                  sx={{ cursor: off ? "default" : "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 0.6, px: 1.25, py: 0.55, borderRadius: 999, fontSize: "0.8rem", fontWeight: on ? 700 : 600, border: `1px solid ${on ? T.green : T.border}`, bgcolor: on ? T.green : "#fff", color: on ? "#fff" : T.ink, opacity: off ? 0.4 : 1, transition: "all .15s", "&:hover": off ? {} : { borderColor: T.green } }}>
                   {opt}
                   <Box component="span" sx={{ fontSize: "0.7rem", fontWeight: 700, color: on ? "rgba(255,255,255,0.8)" : T.muted }}>{n}</Box>
                 </Box>
@@ -181,7 +181,7 @@ export default function MHDList({ filters, setFilters }: { filters: MHDFilters; 
 
       <Box sx={{ minWidth: 0 }}>
         <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.25, mb: 1.5 }}>
-          <Box sx={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: 1, px: 1.75, height: 46, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, "&:focus-within": { borderColor: T.greenDark, boxShadow: "0 0 0 4px rgba(97,214,73,0.18)" } }}>
+          <Box sx={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: 1, px: 1.75, height: 46, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, "&:focus-within": { borderColor: T.green, boxShadow: "0 0 0 4px rgba(97,214,73,0.18)" } }}>
             <SearchRoundedIcon sx={{ fontSize: 20, color: T.muted }} />
             <Box component="input" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} placeholder="Search model, e.g. ISR-01-15" aria-label="Search models" sx={{ flex: 1, minWidth: 0, border: 0, outline: 0, fontFamily: "inherit", fontSize: "0.92rem", color: T.ink, bgcolor: "transparent" }} />
           </Box>
@@ -200,7 +200,7 @@ export default function MHDList({ filters, setFilters }: { filters: MHDFilters; 
           {chips.length > 0 && (
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
               {chips.map((ch) => (
-                <Box key={ch.k + ch.v} component="button" type="button" aria-label={`Remove ${ch.v}`} onClick={() => setFilters({ ...filters, [ch.k]: filters[ch.k].filter((x) => x !== ch.v) })} sx={{ cursor: "pointer", fontFamily: T.font, display: "inline-flex", alignItems: "center", gap: 0.5, pl: 1.25, pr: 0.75, py: 0.45, borderRadius: 999, border: "1px solid #CFEBC6", bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.8rem", fontWeight: 700 }}>
+                <Box key={ch.k + ch.v} component="button" type="button" aria-label={`Remove ${ch.v}`} onClick={() => setFilters({ ...filters, [ch.k]: filters[ch.k].filter((x) => x !== ch.v) })} sx={{ cursor: "pointer", fontFamily: T.font, display: "inline-flex", alignItems: "center", gap: 0.5, pl: 1.25, pr: 0.75, py: 0.45, borderRadius: 999, border: "1px solid #CFEBC6", bgcolor: T.greenSoft, color: T.green, fontSize: "0.8rem", fontWeight: 700 }}>
                   {ch.v} <CloseRoundedIcon sx={{ fontSize: 15 }} />
                 </Box>
               ))}
@@ -230,7 +230,7 @@ export default function MHDList({ filters, setFilters }: { filters: MHDFilters; 
                     <Box component="tr" onClick={() => setOpen(isOpen ? null : m.id)} sx={{ cursor: "pointer", bgcolor: isOpen ? T.greenSoft : "transparent", transition: "background-color .15s", "&:hover": { bgcolor: isOpen ? T.greenSoft : "#F7FBF6" } }}>
                       <td>
                         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                          <Box component="span" aria-label={isOpen ? "Hide details" : "Show details"} sx={{ flexShrink: 0, display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: "50%", border: `1px solid ${isOpen ? T.greenDark : T.border}`, bgcolor: isOpen ? T.greenSoft : "#fff", color: isOpen ? T.greenDark : T.ink, transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }}>
+                          <Box component="span" aria-label={isOpen ? "Hide details" : "Show details"} sx={{ flexShrink: 0, display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: "50%", border: `1px solid ${isOpen ? T.green : T.border}`, bgcolor: isOpen ? T.greenSoft : "#fff", color: isOpen ? T.green : T.ink, transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }}>
                             <KeyboardArrowDownRoundedIcon sx={{ fontSize: 18 }} />
                           </Box>
                           {thumb(m, 44)}
@@ -241,7 +241,7 @@ export default function MHDList({ filters, setFilters }: { filters: MHDFilters; 
                         </Box>
                       </td>
                       <td><Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}>{typeLabel(m)}</Box></td>
-                      <td><Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.greenDark }}>{nm(m.torqueNmMin)} – {nm(m.torqueNmMax)} Nm</Box></td>
+                      <td><Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.green }}>{nm(m.torqueNmMin)} – {nm(m.torqueNmMax)} Nm</Box></td>
                       <td style={{ whiteSpace: "nowrap" }}>{m.springEndTorqueNmMin !== undefined ? `${nm(m.springEndTorqueNmMin)} – ${nm(m.springEndTorqueNmMax)} Nm` : "—"}</td>
                       <td style={{ whiteSpace: "nowrap" }}>ISO 5211 {m.iso5211}</td>
                       <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
@@ -274,7 +274,7 @@ export default function MHDList({ filters, setFilters }: { filters: MHDFilters; 
                 </Box>
               </Box>
               <Box sx={{ mt: 1.25, display: "flex", flexWrap: "wrap", gap: 0.75 }}>
-                <Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.greenDark }}>{nm(m.torqueNmMin)} – {nm(m.torqueNmMax)} Nm</Box>
+                <Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.green }}>{nm(m.torqueNmMin)} – {nm(m.torqueNmMax)} Nm</Box>
                 {m.springEndTorqueNmMin !== undefined && <Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}>Spring {nm(m.springEndTorqueNmMin)} – {nm(m.springEndTorqueNmMax)} Nm</Box>}
               </Box>
               <Box component="button" type="button" onClick={() => setQuote(toRFQ(m))} sx={{ ...quoteBtn, mt: 1.5, width: "100%", justifyContent: "center" }}>Request quote</Box>

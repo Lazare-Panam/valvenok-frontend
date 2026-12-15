@@ -11,6 +11,8 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { KeepUnits } from "@/src/app/Common/KeepUnits";
+import { wrap, tableSx, tableWrapSx, rowBtn } from "@/src/app/valves/_theme";
+import { UI } from "@/src/theme/brand";
 import type { VProduct } from "./types";
 
 export type ModelListProps = {
@@ -27,7 +29,7 @@ export type ModelListProps = {
 
 const chip = (on: boolean) => ({
   cursor: "pointer", fontFamily: "inherit", px: 1.4, py: 0.6, borderRadius: 999, fontSize: "0.84rem", fontWeight: on ? 800 : 600,
-  border: `1.5px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark },
+  border: `1.5px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : UI.white, color: on ? T.greenDeep : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark },
 });
 
 export default function ModelList({ title, intro, back, items, columns, facets, links = [] }: ModelListProps) {
@@ -41,9 +43,9 @@ export default function ModelList({ title, intro, back, items, columns, facets, 
   const spec = (x: VProduct, label: string) => x.specs.find(([k]) => k === label)?.[1] ?? "–";
 
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff", color: T.ink }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white, color: T.ink }}>
       <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)", pt: { xs: 3, md: 5 }, pb: 3 }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box sx={{ ...wrap }}>
           <Box component={Link} href={back.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> {back.label}
           </Box>
@@ -75,10 +77,10 @@ export default function ModelList({ title, intro, back, items, columns, facets, 
       </Box>
 
       <Box component="section" sx={{ pb: { xs: 6, md: 9 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box sx={{ ...wrap }}>
           <Box sx={{ fontSize: "0.85rem", fontWeight: 700, color: T.muted, mb: 1.25 }}>{rows.length} of {visible.length} models</Box>
-          <Box sx={{ overflowX: "auto", borderRadius: "18px", border: `1px solid ${T.border}` }}>
-            <Box component="table" sx={{ width: "100%", minWidth: 760, borderCollapse: "collapse", fontSize: "0.9rem", "& th": { textAlign: "left", px: 2, py: 1.4, bgcolor: T.surface, fontWeight: 800, color: T.ink, borderBottom: `1px solid ${T.border}`, whiteSpace: "nowrap" }, "& td": { px: 2, py: 1.25, color: T.body, borderBottom: `1px solid ${T.border}`, verticalAlign: "middle" }, "& tbody tr:last-of-type td": { borderBottom: 0 }, "& tbody tr:hover": { bgcolor: "#FAFCFA" } }}>
+          <Box sx={tableWrapSx}>
+            <Box component="table" sx={{ ...tableSx, minWidth: 760, "& td": { ...tableSx["& td"], verticalAlign: "middle" } }}>
               <thead>
                 <tr><th>Model</th>{columns.map((c) => <th key={c}>{c}</th>)}<th aria-label="Open" /></tr>
               </thead>
@@ -87,7 +89,7 @@ export default function ModelList({ title, intro, back, items, columns, facets, 
                   <tr key={x.id}>
                     <td>
                       <Box component={Link} href={x.href} sx={{ display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", color: T.ink }}>
-                        <Box sx={{ width: 56, height: 56, flexShrink: 0, borderRadius: "12px", bgcolor: "#F2F5F8", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                        <Box sx={{ width: 56, height: 56, flexShrink: 0, borderRadius: "12px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                           <Box component="img" src={x.image} alt={x.name} loading="lazy" sx={{ width: "82%", height: "82%", objectFit: "contain", mixBlendMode: "multiply" }} />
                         </Box>
                         <Box sx={{ minWidth: 0 }}>
@@ -98,7 +100,7 @@ export default function ModelList({ title, intro, back, items, columns, facets, 
                     </td>
                     {columns.map((c) => <td key={c}><KeepUnits text={spec(x, c)} /></td>)}
                     <td>
-                      <Box component={Link} href={x.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.6, py: 0.75, borderRadius: 999, bgcolor: T.green, color: T.greenDeep, fontSize: "0.8rem", fontWeight: 700, whiteSpace: "nowrap", textDecoration: "none", "&:hover": { bgcolor: "#55C93E" } }}>
+                      <Box component={Link} href={x.href} sx={{ ...rowBtn, color: `${UI.white} !important` }}>
                         Specs & quote <ArrowForwardRoundedIcon sx={{ fontSize: 15 }} />
                       </Box>
                     </td>

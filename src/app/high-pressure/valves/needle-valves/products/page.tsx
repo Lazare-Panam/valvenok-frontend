@@ -12,14 +12,15 @@ import {
 } from '../hooks/hpNeedleValveData'
 import HPNVTable from '../components/HPNVTable'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
 
 const KNOWN_BRANDS = Array.from(new Set(HP_NEEDLE_VALVE_DATA.map(v => v.brand)))
 
 // Server-rendered header: outside the Suspense boundary so the H1 and intro are in the HTML
 function Header() {
   return (
-      <Box sx={{ background: `linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
-        <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
+      <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
+        <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
           <Box>
             <Box component={Link} href="/high-pressure/valves/needle-valves" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
               <ArrowBackIcon sx={{ fontSize: 17 }} /> Needle valves overview
@@ -69,7 +70,7 @@ function HPNeedleValveProducts({ initialBrand, initialSeries }: { initialBrand: 
   const activeCount = Object.values(filters).reduce((acc, v) => acc + v.length, 0)
 
   return (
-    <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+    <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
       <HPNVTable
         models={models}
         filters={filters}
@@ -87,7 +88,7 @@ function AllModels() {
   const bySeries = new Map<string, typeof HP_NEEDLE_VALVE_DATA>()
   for (const v of HP_NEEDLE_VALVE_DATA) bySeries.set(v.series, [...(bySeries.get(v.series) ?? []), v])
   return (
-    <Box component="section" aria-labelledby="all-models" sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 5, md: 7 } }}>
+    <Box component="section" aria-labelledby="all-models" sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 5, md: 7 } }}>
       <Box component="h2" id="all-models" sx={{ m: 0, mb: 0.75, fontSize: { xs: '1.3rem', md: '1.6rem' }, fontWeight: 800, letterSpacing: '-0.02em', color: T.ink }}>
         All {HP_NEEDLE_VALVE_DATA.length} needle valve models
       </Box>
@@ -124,7 +125,7 @@ function WithParams() {
 
 export default function HPNeedleValveProductsPage() {
   return (
-    <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
       <Header />
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams />

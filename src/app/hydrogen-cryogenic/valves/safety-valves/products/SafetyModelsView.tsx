@@ -13,6 +13,7 @@ import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { tableWrap, tableLook } from "@/src/app/hydrogen-cryogenic/components/look";
 import { RAW, barRange, psiRange, imgOf, KC_NOTE, BURST_NOTE, CONNECTION, SAFETY_OVERVIEW, SAFETY_PRODUCTS, HIFLUX_CATALOG, type Raw } from "../items";
 
 export const TYPES: { type: Raw["type"]; id: string; title: string; text: string; note?: string }[] = [
@@ -22,13 +23,8 @@ export const TYPES: { type: Raw["type"]; id: string; title: string; text: string
   { type: "Safety head", id: "safety-heads", title: "Safety heads", text: "Hold the rupture disc in the line. Choose the head for the disc's pressure class." },
 ];
 
-const cellSx = {
-  width: "100%", minWidth: 640, borderCollapse: "collapse", fontSize: "0.92rem",
-  "& th, & td": { textAlign: "left", px: 2, py: 1.4, borderBottom: `1px solid ${T.border}`, verticalAlign: "middle" },
-  "& thead th": { bgcolor: T.surface, color: T.ink, fontWeight: 800, fontSize: "0.82rem" },
-  "& tbody tr:last-of-type td": { borderBottom: 0 },
-  "& td": { color: T.body },
-} as const;
+// Same look as the site's DataTable
+const cellSx = { ...tableLook, minWidth: 640 } as const;
 
 function TypeTable({ t }: { t: (typeof TYPES)[number] }) {
   const rows = RAW.filter((r) => r.type === t.type);
@@ -42,7 +38,7 @@ function TypeTable({ t }: { t: (typeof TYPES)[number] }) {
           <Box component="p" sx={{ m: 0, fontSize: "0.88rem", color: T.body, lineHeight: 1.6 }}>{t.note}</Box>
         </Box>
       )}
-      <Box sx={{ overflowX: "auto", borderRadius: "16px", border: `1px solid ${T.border}`, bgcolor: "#fff" }}>
+      <Box sx={tableWrap}>
         <Box component="table" sx={cellSx}>
           <thead>
             <tr>

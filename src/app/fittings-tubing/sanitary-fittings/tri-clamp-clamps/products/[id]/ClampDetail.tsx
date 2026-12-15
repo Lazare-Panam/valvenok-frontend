@@ -17,6 +17,9 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import { type ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
+import { UI } from "@/src/theme/brand";
+import { SpecTable } from "@/src/components/ui";
+import { W } from "@/src/app/fittings-tubing/_kit/look";
 import { SAN_BRAND, SAN_BRAND_LOGO, SAN_BASE } from "../../../data";
 import { CLAMPS, CLAMP_TYPES, CLAMP_BASE, CLAMP_COMMON, typeSlug, type Clamp } from "../../clamps";
 
@@ -29,8 +32,8 @@ const btn = (primary: boolean) =>
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 3, py: 1.4, borderRadius: 999, fontWeight: 700, fontSize: "0.95rem",
     textDecoration: "none", cursor: "pointer", fontFamily: "inherit", transition: "all .2s",
     ...(primary
-      ? { border: 0, bgcolor: T.green, color: T.greenDeep, "&:hover": { bgcolor: "#55C93E" } }
-      : { bgcolor: "#fff", color: T.ink, border: `1px solid ${T.border}`, "&:hover": { borderColor: T.greenDark, color: T.greenDark } }),
+      ? { border: 0, bgcolor: T.green, color: UI.white, "&:hover": { bgcolor: T.greenHover } }
+      : { bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, "&:hover": { borderColor: UI.action, color: UI.action } }),
   }) as const;
 
 // Options from the Adaptix datasheets; the letter codes for MX / FX aren't published there
@@ -39,7 +42,7 @@ const FINISHES = ["Mechanically polished", "Electropolished", "Mirror polished"]
 const plainName = (c: Clamp) => `${SAN_BRAND} ${c.type.toLowerCase()} heavy-duty tri-clamp (${c.typeCode}), ${c.size}`;
 const option = (on: boolean) => ({
   cursor: "pointer", fontFamily: "inherit", px: 1.5, py: 0.7, borderRadius: "10px", fontSize: "0.85rem", fontWeight: on ? 800 : 600, textDecoration: "none",
-  border: `1.5px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark },
+  border: `1.5px solid ${on ? UI.action : UI.border}`, bgcolor: on ? UI.tintStrong : "#fff", color: on ? UI.action : UI.ink, transition: "all .15s", "&:hover": { borderColor: UI.action },
 });
 
 /** Switch type (keeping the size) or size (keeping the type) */
@@ -48,8 +51,8 @@ function Picker({ c }: { c: Clamp }) {
   return (
     <Box sx={{ display: "grid", gap: 2 }}>
       <Box>
-        <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.muted, mb: 0.75 }}>
-          Type: <Box component="span" sx={{ color: T.ink }}>{c.type} ({c.typeCode})</Box>
+        <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: UI.muted, mb: 0.75 }}>
+          Type: <Box component="span" sx={{ color: UI.ink }}>{c.type} ({c.typeCode})</Box>
         </Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
           {CLAMP_TYPES.map((t) => {
@@ -63,8 +66,8 @@ function Picker({ c }: { c: Clamp }) {
         </Box>
       </Box>
       <Box>
-        <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.muted, mb: 0.75 }}>
-          Size: <Box component="span" sx={{ color: T.ink }}>{c.size}</Box>
+        <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: UI.muted, mb: 0.75 }}>
+          Size: <Box component="span" sx={{ color: UI.ink }}>{c.size}</Box>
         </Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
           {sameType.map((x) => (
@@ -110,22 +113,22 @@ export default function ClampDetail({ id }: { id: string }) {
   const related = [...sameType.slice(Math.max(0, idx - 2), idx), ...sameType.slice(idx, idx + 2)].slice(0, 4);
 
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff" }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white }}>
 
       {/* Top: photo + key facts */}
-      <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)", pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
-          <Box component={Link} href={`${CLAMP_BASE}/products?type=${typeSlug(c.type)}`} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+      <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, ${UI.white} 100%)", pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
+        <Box sx={{ ...W }}>
+          <Box component={Link} href={`${CLAMP_BASE}/products?type=${typeSlug(c.type)}`} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> All {c.type.toLowerCase()} clamps
           </Box>
 
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 6 }, alignItems: "start" }}>
             {/* photo */}
             <Box sx={{ position: { md: "sticky" }, top: { md: 150 } }}>
-              <Box sx={{ position: "relative", aspectRatio: "1 / 1", borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
+              <Box sx={{ position: "relative", aspectRatio: "1 / 1", borderRadius: "28px", bgcolor: UI.white, border: `1px solid ${UI.border}`, boxShadow: UI.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
                 <Box component="img" src={c.img} alt={`${SAN_BRAND} ${c.partNumber} tri-clamp`} sx={{ width: "72%", height: "72%", objectFit: "contain", mixBlendMode: "multiply" }} />
                 <Box component="img" src={SAN_BRAND_LOGO} alt={SAN_BRAND} sx={{ position: "absolute", top: 18, left: 18, height: 22, width: "auto", mixBlendMode: "multiply" }} />
-                <Box sx={{ position: "absolute", top: 16, right: 16, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.8rem", fontWeight: 800 }}>{c.a} mm</Box>
+                <Box sx={{ position: "absolute", top: 16, right: 16, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: UI.tintStrong, color: UI.action, fontSize: "0.8rem", fontWeight: 800 }}>{c.a} mm</Box>
               </Box>
               <Box sx={{ mt: 1.5, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1 }}>
                 {[
@@ -133,7 +136,7 @@ export default function ClampDetail({ id }: { id: string }) {
                   { icon: <VerifiedOutlinedIcon />, t: "3.1 certificate" },
                   { icon: <SupportAgentOutlinedIcon />, t: "UK support" },
                 ].map((x) => (
-                  <Box key={x.t} sx={{ display: "flex", alignItems: "center", gap: 0.75, p: 1.25, borderRadius: "14px", bgcolor: T.surface, fontSize: "0.78rem", fontWeight: 700, color: T.ink, "& svg": { fontSize: 18, color: T.greenDark } }}>
+                  <Box key={x.t} sx={{ display: "flex", alignItems: "center", gap: 0.75, p: 1.25, borderRadius: "14px", bgcolor: UI.surface, fontSize: "0.78rem", fontWeight: 700, color: UI.ink, "& svg": { fontSize: 18, color: UI.action } }}>
                     {x.icon}{x.t}
                   </Box>
                 ))}
@@ -143,28 +146,28 @@ export default function ClampDetail({ id }: { id: string }) {
             {/* facts + picker + actions */}
             <Box>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", mb: 1.5 }}>
-                <Box component="span" sx={{ px: 1.25, py: 0.4, borderRadius: 999, bgcolor: T.surface, border: `1px solid ${T.border}`, fontSize: "0.78rem", fontWeight: 700, color: T.ink }}>{c.typeCode}</Box>
-                <Box component="span" sx={{ fontSize: "0.82rem", fontWeight: 600, color: T.muted }}>Tri-clamp clamp · {SAN_BRAND}</Box>
+                <Box component="span" sx={{ px: 1.25, py: 0.4, borderRadius: 999, bgcolor: UI.surface, border: `1px solid ${UI.border}`, fontSize: "0.78rem", fontWeight: 700, color: UI.ink }}>{c.typeCode}</Box>
+                <Box component="span" sx={{ fontSize: "0.82rem", fontWeight: 600, color: UI.muted }}>Tri-clamp clamp · {SAN_BRAND}</Box>
               </Box>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, flexWrap: "wrap" }}>
-                <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, color: T.ink, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace !important" }}>
+                <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, color: UI.ink, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace !important" }}>
                   {c.partNumber}
                 </Box>
               </Box>
-              <Box component="p" sx={{ m: 0, mt: 1.25, fontSize: "1.05rem", lineHeight: 1.6, color: T.body }}>{plainName(c)}.</Box>
+              <Box component="p" sx={{ m: 0, mt: 1.25, fontSize: "1.05rem", lineHeight: 1.6, color: UI.body }}>{plainName(c)}.</Box>
 
               {/* order code: what goes on the purchase order */}
-              <Box sx={{ mt: 2.5, p: { xs: 1.75, md: 2 }, borderRadius: "18px", border: `1.5px solid ${T.greenDark}`, bgcolor: T.greenSoft }}>
+              <Box sx={{ mt: 2.5, p: { xs: 1.75, md: 2 }, borderRadius: "18px", border: `1.5px solid ${UI.action}`, bgcolor: UI.tintStrong }}>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, flexWrap: "wrap" }}>
                   <Box sx={{ minWidth: 0 }}>
-                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase !important", color: T.greenDark }}>Order code</Box>
-                    <Box sx={{ mt: 0.25, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace !important", fontWeight: 800, fontSize: { xs: "1.1rem", md: "1.3rem" }, color: T.ink, wordBreak: "break-all" }}>
+                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase !important", color: UI.action }}>Order code</Box>
+                    <Box sx={{ mt: 0.25, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace !important", fontWeight: 800, fontSize: { xs: "1.1rem", md: "1.3rem" }, color: UI.ink, wordBreak: "break-all" }}>
                       {c.partNumber}
-                      <Box component="span" sx={{ color: T.greenDark }}>.MX.FX.{c.orderCode.split(".").pop()}</Box>
+                      <Box component="span" sx={{ color: UI.action }}>.MX.FX.{c.orderCode.split(".").pop()}</Box>
                     </Box>
                   </Box>
                   <Box component="button" type="button" onClick={() => { navigator.clipboard?.writeText(c.orderCode); setCopiedOrder(true); setTimeout(() => setCopiedOrder(false), 1500); }} aria-label="Copy order code"
-                    sx={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, border: `1px solid ${T.greenDark}`, bgcolor: "#fff", fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, color: T.greenDark }}>
+                    sx={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, border: `1px solid ${UI.action}`, bgcolor: UI.white, fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, color: UI.action }}>
                     {copiedOrder ? <CheckRoundedIcon sx={{ fontSize: 15 }} /> : <ContentCopyRoundedIcon sx={{ fontSize: 14 }} />} {copiedOrder ? "Copied" : "Copy order code"}
                   </Box>
                 </Box>
@@ -175,16 +178,16 @@ export default function ClampDetail({ id }: { id: string }) {
                     ["FX", "Finish", FINISHES, fin, setFin],
                   ] as const).map(([tag, label, opts, val, set]) => (
                     <Box key={tag}>
-                      <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.body, mb: 0.75 }}>
-                        <Box component="span" sx={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: T.greenDark, fontWeight: 800 }}>{tag}</Box> · {label}
-                        {tag === "MX" && <Box component="span" sx={{ color: T.muted, fontWeight: 600 }}> (1.4301 / 304 is standard)</Box>}
+                      <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: UI.body, mb: 0.75 }}>
+                        <Box component="span" sx={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: UI.action, fontWeight: 800 }}>{tag}</Box> · {label}
+                        {tag === "MX" && <Box component="span" sx={{ color: UI.muted, fontWeight: 600 }}> (1.4301 / 304 is standard)</Box>}
                       </Box>
                       <Box role="group" aria-label={label} sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
                         {opts.map((o) => {
                           const on = val === o;
                           return (
                             <Box key={o} component="button" type="button" aria-pressed={on} onClick={() => set(on ? null : o)}
-                              sx={{ cursor: "pointer", fontFamily: "inherit", px: 1.4, py: 0.6, borderRadius: "10px", fontSize: "0.84rem", fontWeight: on ? 800 : 600, border: `1.5px solid ${on ? T.greenDark : "#CFE6C8"}`, bgcolor: on ? T.greenDark : "#fff", color: on ? "#fff" : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark } }}>
+                              sx={{ cursor: "pointer", fontFamily: "inherit", px: 1.4, py: 0.6, borderRadius: "10px", fontSize: "0.84rem", fontWeight: on ? 800 : 600, border: `1.5px solid ${on ? UI.action : "#CFE6C8"}`, bgcolor: on ? UI.action : "#fff", color: on ? "#fff" : UI.ink, transition: "all .15s", "&:hover": { borderColor: UI.action } }}>
                               {o}
                             </Box>
                           );
@@ -192,7 +195,7 @@ export default function ClampDetail({ id }: { id: string }) {
                       </Box>
                     </Box>
                   ))}
-                  <Box sx={{ fontSize: "0.82rem", color: T.body, lineHeight: 1.5 }}>
+                  <Box sx={{ fontSize: "0.82rem", color: UI.body, lineHeight: 1.5 }}>
                     {mat && fin
                       ? <>Your order: <b>{c.partNumber}</b> in <b>{mat}</b>, <b>{fin}</b>. We’ll confirm the full code on your quote.</>
                       : <>Pick the material and finish and they’ll be sent with your quote request.</>}
@@ -208,16 +211,16 @@ export default function ClampDetail({ id }: { id: string }) {
                   [c.dimLabel === "T" ? "Thickness T" : "Width W", `${c.dim} mm`],
                   ["Working pressure", c.pressure],
                 ].map(([k, val]) => (
-                  <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
-                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase !important", color: T.muted }}>{k}</Box>
-                    <Box sx={{ mt: 0.25, fontSize: "0.92rem", fontWeight: 800, color: T.ink, lineHeight: 1.3 }}>{val}</Box>
+                  <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
+                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase !important", color: UI.muted }}>{k}</Box>
+                    <Box sx={{ mt: 0.25, fontSize: "0.92rem", fontWeight: 800, color: UI.ink, lineHeight: 1.3 }}>{val}</Box>
                   </Box>
                 ))}
               </Box>
 
               {/* picker */}
-              <Box sx={{ mt: 3, p: { xs: 2, md: 2.5 }, borderRadius: "20px", bgcolor: T.surface, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: "0.95rem", fontWeight: 800, color: T.ink, mb: 1.5 }}>Choose another type or size</Box>
+              <Box sx={{ mt: 3, p: { xs: 2, md: 2.5 }, borderRadius: "20px", bgcolor: UI.surface, border: `1px solid ${UI.border}` }}>
+                <Box sx={{ fontSize: "0.95rem", fontWeight: 800, color: UI.ink, mb: 1.5 }}>Choose another type or size</Box>
                 <Picker c={c} />
               </Box>
 
@@ -230,7 +233,7 @@ export default function ClampDetail({ id }: { id: string }) {
                   Ask on WhatsApp
                 </Box>
               </Box>
-              <Box sx={{ mt: 1.5, fontSize: "0.85rem", color: T.body }}>Price and lead time confirmed on your quote.</Box>
+              <Box sx={{ mt: 1.5, fontSize: "0.85rem", color: UI.body }}>Price and lead time confirmed on your quote.</Box>
             </Box>
           </Box>
         </Box>
@@ -238,33 +241,20 @@ export default function ClampDetail({ id }: { id: string }) {
 
       {/* Specifications */}
       <Box component="section" aria-labelledby="h2-spec" sx={{ pt: 2, pb: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
-          <Box component="h2" id="h2-spec" sx={{ m: 0, mb: 2, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Specifications</Box>
-          <Box component="dl" sx={{
-            m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, borderRadius: "18px", border: `1px solid ${T.border}`, overflow: "hidden", bgcolor: "#fff",
-            "& > div": { display: "grid", gridTemplateColumns: { xs: "140px 1fr", sm: "200px 1fr" }, borderTop: `1px solid ${T.border}` },
-            "& > div:nth-of-type(1), & > div:nth-of-type(2)": { borderTop: { md: 0 } },
-            "& > div:nth-of-type(1)": { borderTop: 0 },
-            "& > div:nth-of-type(odd)": { borderRight: { md: `1px solid ${T.border}` }, bgcolor: { xs: "#FAFCFA", md: "transparent" } },
-            "& > div:nth-of-type(4n+1), & > div:nth-of-type(4n+2)": { bgcolor: { md: "#FAFCFA" } },
-            "& dt": { px: 2.25, py: 1.5, fontSize: "0.85rem", fontWeight: 600, color: T.body },
-            "& dd": { m: 0, px: 2.25, py: 1.5, fontSize: "0.92rem", fontWeight: 700, color: T.ink },
-          }}>
-            {specs.map(([k, val]) => (
-              <div key={k}><dt>{k}</dt><dd>{val}</dd></div>
-            ))}
-          </Box>
+        <Box sx={{ ...W }}>
+          <Box component="h2" id="h2-spec" sx={{ m: 0, mb: 2, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: UI.ink }}>Specifications</Box>
+          <SpecTable caption="Specifications" columns={specs.length > 6 ? 2 : 1} rows={specs.map(([k, val]) => [<span key="k">{k}</span>, <span key="v">{val}</span>])} />
 
           <Box sx={{ mt: 2.5, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
             {[
-              { k: "Single pin or double-bolted?", t: "Compare the two clamp types", d: "How each one closes, its working pressure and the options, side by side.", cta: "Tri-clamp clamps guide", href: CLAMP_BASE, ext: false, bg: "linear-gradient(135deg, #EEF9EA 0%, #EAF4FF 100%)" },
-              { k: "Complete the joint", t: "Ferrules and caps", d: "Every joint needs two ferrules and a gasket as well as the clamp. Find the ferrule for your tube.", cta: "Ferrules & end caps", href: `${SAN_BASE}/ferrules-end-caps`, ext: false, bg: "linear-gradient(135deg, #FFF7E6 0%, #FFFDF5 100%)" },
-              { k: "Need help?", t: "Talk to our team", d: "Send your line size, material and finish and we’ll confirm the right clamp, or call +44 7368 137917.", cta: "Ask on WhatsApp", href: WA(c.partNumber), ext: true, bg: "linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)" },
+              { k: "Single pin or double-bolted?", t: "Compare the two clamp types", d: "How each one closes, its working pressure and the options, side by side.", cta: "Tri-clamp clamps guide", href: CLAMP_BASE, ext: false, bg: "linear-gradient(135deg, ${UI.tintStrong} 0%, ${PASTELS[1].tint} 100%)" },
+              { k: "Complete the joint", t: "Ferrules and caps", d: "Every joint needs two ferrules and a gasket as well as the clamp. Find the ferrule for your tube.", cta: "Ferrules & end caps", href: `${SAN_BASE}/ferrules-end-caps`, ext: false, bg: "linear-gradient(135deg, ${PASTELS[2].tint} 0%, #FFFDF5 100%)" },
+              { k: "Need help?", t: "Talk to our team", d: "Send your line size, material and finish and we’ll confirm the right clamp, or call +44 7368 137917.", cta: "Ask on WhatsApp", href: WA(c.partNumber), ext: true, bg: "linear-gradient(135deg, ${PASTELS[3].tint} 0%, ${PASTELS[1].tint} 100%)" },
             ].map((x) => (
-              <Box key={x.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: "22px", background: x.bg, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.greenDark, mb: 1 }}>{x.k}</Box>
-                <Box sx={{ fontSize: "1.08rem", fontWeight: 800, color: T.ink, mb: 0.75 }}>{x.t}</Box>
-                <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: "0.9rem", lineHeight: 1.6, color: T.body }}>{x.d}</Box>
+              <Box key={x.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: "22px", background: x.bg, border: `1px solid ${UI.border}` }}>
+                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: UI.action, mb: 1 }}>{x.k}</Box>
+                <Box sx={{ fontSize: "1.08rem", fontWeight: 800, color: UI.ink, mb: 0.75 }}>{x.t}</Box>
+                <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: "0.9rem", lineHeight: 1.6, color: UI.body }}>{x.d}</Box>
                 <Box component={x.ext ? "a" : Link} href={x.href} {...(x.ext ? { target: "_blank", rel: "noopener" } : {})} sx={{ ...btn(false), alignSelf: "flex-start", py: 1 }}>
                   {x.cta} <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
                 </Box>
@@ -275,22 +265,22 @@ export default function ClampDetail({ id }: { id: string }) {
       </Box>
 
       {/* Related */}
-      <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+      <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: UI.surface }}>
+        <Box sx={{ ...W }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 1, mb: 2.5 }}>
-            <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Nearby sizes</Box>
-            <Box component={Link} href={`${CLAMP_BASE}/products?type=${typeSlug(c.type)}`} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+            <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: UI.ink }}>Nearby sizes</Box>
+            <Box component={Link} href={`${CLAMP_BASE}/products?type=${typeSlug(c.type)}`} sx={{ fontSize: "0.9rem", fontWeight: 700, color: UI.action, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
               All {sameType.length + 1} {c.type.toLowerCase()} clamps <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
             </Box>
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.25, md: 2 } }}>
             {related.map((r) => (
-              <Box key={r.id} component={Link} href={href(r)} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
-                <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: "#F2F5F8", display: "grid", placeItems: "center", overflow: "hidden" }}>
+              <Box key={r.id} component={Link} href={href(r)} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
+                <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                   <Box component="img" src={r.img} alt={`${r.type} tri-clamp ${r.id}`} loading="lazy" sx={{ width: "70%", height: "75%", objectFit: "contain", mixBlendMode: "multiply" }} />
                 </Box>
-                <Box sx={{ mt: 1.25, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 700, fontSize: "0.86rem", color: T.ink }}>{r.partNumber}</Box>
-                <Box sx={{ mt: 0.25, fontSize: "0.8rem", color: T.body }}>{r.size}</Box>
+                <Box sx={{ mt: 1.25, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 700, fontSize: "0.86rem", color: UI.ink }}>{r.partNumber}</Box>
+                <Box sx={{ mt: 0.25, fontSize: "0.8rem", color: UI.body }}>{r.size}</Box>
               </Box>
             ))}
           </Box>

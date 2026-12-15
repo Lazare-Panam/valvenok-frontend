@@ -14,9 +14,14 @@ import QrCode2OutlinedIcon from "@mui/icons-material/QrCode2Outlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, Words, Reveal, gradientText, L, useInView } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
-import { FAQ } from "@/src/app/news/components/Article";
+import { UI } from "@/src/theme/brand";
+import { W as wrap, btn as pillBtn, accentWord as gradientText } from "@/src/app/fittings-tubing/_kit/look";
+import { MotionRoot, Words, Reveal, L, useInView, PASTELS } from "@/src/app/Common/LightMotion";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import LinkRoundedIcon from "@mui/icons-material/LinkRounded";
+import RuleRoundedIcon from "@mui/icons-material/RuleRounded";
+import CleaningServicesOutlinedIcon from "@mui/icons-material/CleaningServicesOutlined";
+import { FaqSection } from "@/src/components/ui";
 import { SAN_FERRULE_IMG, SAN_BRAND, SAN_BRAND_LOGO } from "./data";
 
 const IMG = "https://pblol2.blob.core.windows.net/valvenok-images/brands/Adaptix";
@@ -80,12 +85,8 @@ const FAQS = [
   { q: "Do they come with a material certificate?", a: "Yes. Every delivery comes with an EN 10204 3.1 material certificate, and each part is marked with size, heat number and material grade." },
   { q: "Are tri-clamp fittings suitable for CIP and SIP?", a: "Yes. Adaptix lists CIP / SIP among their applications. Ferrules and blind covers are rated for sterilising at 150 °C, and sight glass end caps work from −30 to 230 °C." },
 ];
-
-const SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
+/** One icon per question, in order */
+const FAQ_ICONS = [LinkRoundedIcon, RuleRoundedIcon, VerifiedOutlinedIcon, CleaningServicesOutlinedIcon];
 
 /* A link when the category page exists; a plain box until then */
 function MaybeLink({ href, sx, children }: { href?: string; sx: object; children: React.ReactNode }) {
@@ -98,17 +99,17 @@ function MaybeLink({ href, sx, children }: { href?: string; sx: object; children
 
 function Hero() {
   return (
-    <Box component="section" sx={{ position: "relative", overflow: "hidden", background: "linear-gradient(180deg, #EEF5FF 0%, #F6FAFF 55%, #FFFFFF 100%)", pt: { xs: 5, md: 8 }, pb: { xs: 5, md: 7 } }}>
+    <Box component="section" sx={{ position: "relative", overflow: "hidden", background: "linear-gradient(180deg, #EEF5FF 0%, #F6FAFF 55%, ${UI.white} 100%)", pt: { xs: 5, md: 8 }, pb: { xs: 5, md: 7 } }}>
       <Box aria-hidden sx={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(60,110,180,0.10) 1px, transparent 1px)", backgroundSize: "22px 22px", maskImage: "linear-gradient(180deg, black, transparent 80%)", pointerEvents: "none" }} />
       <Box sx={{ ...wrap, position: "relative", textAlign: "center" }}>
         <Box sx={{ display: "flex", justifyContent: "center" }}>
           <Kicker>Tubings & Fittings</Kicker>
         </Box>
-        <Box component="h1" sx={{ m: 0, mb: 2, fontSize: { xs: "2.4rem", sm: "3.2rem", md: "4.2rem" }, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.02, color: T.ink }}>
+        <Box component="h1" sx={{ m: 0, mb: 2, fontSize: { xs: "2.4rem", sm: "3.2rem", md: "4.2rem" }, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.02, color: UI.ink }}>
           <Words text="Sanitary" />
           <Words text="fittings" start={200} sx={gradientText} />
         </Box>
-        <Box component="p" sx={{ m: 0, mx: "auto", maxWidth: 700, fontSize: { xs: "1rem", md: "1.12rem" }, lineHeight: 1.7, color: T.body }}>
+        <Box component="p" sx={{ m: 0, mx: "auto", maxWidth: 700, fontSize: { xs: "1rem", md: "1.12rem" }, lineHeight: 1.7, color: UI.body }}>
           Polished stainless-steel tri-clamp clamps, ferrules and end caps for dairy, food, pharma and biotech lines. A tri-clamp joint is quick to open and close, and leaves a nearly smooth bore with no dead spots, so it cleans easily.
         </Box>
         <Box sx={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 1.25, mt: 3.5 }}>
@@ -119,7 +120,7 @@ function Hero() {
             Get a quote
           </Box>
         </Box>
-        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 1, mt: 2.25, fontSize: "0.85rem", color: T.muted }}>
+        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 1, mt: 2.25, fontSize: "0.85rem", color: UI.muted }}>
           Made by
           <Box component="img" src={SAN_BRAND_LOGO} alt={SAN_BRAND} sx={{ height: 18, width: "auto", mixBlendMode: "multiply" }} />
         </Box>
@@ -136,14 +137,14 @@ function Hero() {
               textAlign: "center",
               textDecoration: "none",
               animation: `wordIn .6s cubic-bezier(.2,.8,.2,1) ${300 + i * 80}ms both`,
-              ...(c.href && { "&:hover .ph": { transform: "translateY(-6px)", boxShadow: T.shadowHover, borderColor: "#BFD6F2" }, "&:hover .nm": { color: T.greenDark } }),
+              ...(c.href && { "&:hover .ph": { transform: "translateY(-6px)", boxShadow: T.shadowHover, borderColor: "#BFD6F2" }, "&:hover .nm": { color: UI.action } }),
             }}
           >
-            <Box className="ph" sx={{ mx: "auto", width: { xs: 120, md: 150 }, height: { xs: 120, md: 150 }, borderRadius: "50%", bgcolor: "#fff", border: "1px solid #DCE6F2", boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden", transition: "all .25s" }}>
+            <Box className="ph" sx={{ mx: "auto", width: { xs: 120, md: 150 }, height: { xs: 120, md: 150 }, borderRadius: "50%", bgcolor: UI.white, border: "1px solid #DCE6F2", boxShadow: UI.shadow, display: "grid", placeItems: "center", overflow: "hidden", transition: "all .25s" }}>
               <Box component="img" src={c.img} alt={c.title} loading="eager" sx={c.cover ? { width: "100%", height: "100%", objectFit: "cover" } : { width: "74%", height: "74%", objectFit: "contain", mixBlendMode: "multiply" }} />
             </Box>
-            <Box className="nm" sx={{ mt: 1.5, fontSize: "0.95rem", fontWeight: 700, color: T.ink, lineHeight: 1.25, transition: "color .2s" }}>{c.title}</Box>
-            <Box sx={{ mt: 0.25, fontSize: "0.78rem", color: T.muted, lineHeight: 1.4 }}>
+            <Box className="nm" sx={{ mt: 1.5, fontSize: "0.95rem", fontWeight: 700, color: UI.ink, lineHeight: 1.25, transition: "color .2s" }}>{c.title}</Box>
+            <Box sx={{ mt: 0.25, fontSize: "0.78rem", color: UI.muted, lineHeight: 1.4 }}>
               {c.products.length} products
               <Box component="span" sx={{ display: { xs: "block", md: "inline" } }}>
                 <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}> · </Box>
@@ -163,12 +164,12 @@ function Stats() {
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.5, md: 2 } }}>
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 90}>
-            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2, md: 3 }, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, borderTop: `4px solid ${[L.lime, L.sky, L.sun, "rgba(183,166,240,0.6)"][i]}` }}>
-              <Box sx={{ fontSize: { xs: "1.2rem", sm: "1.5rem", md: "2.1rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>
+            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2, md: 3 }, borderRadius: "20px", bgcolor: UI.white, border: `1px solid ${UI.border}`, boxShadow: UI.shadow, borderTop: `4px solid ${[L.lime, L.sky, L.sun, "rgba(183,166,240,0.6)"][i]}` }}>
+              <Box sx={{ fontSize: { xs: "1.2rem", sm: "1.5rem", md: "2.1rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: UI.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>
                 {s.value}
-                {s.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.75, color: T.greenDark }}>{s.unit}</Box>}
+                {s.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.75, color: UI.action }}>{s.unit}</Box>}
               </Box>
-              <Box component="p" sx={{ m: 0, mt: 0.75, fontSize: "0.85rem", color: T.body, lineHeight: 1.4 }}>{s.label}</Box>
+              <Box component="p" sx={{ m: 0, mt: 0.75, fontSize: "0.85rem", color: UI.body, lineHeight: 1.4 }}>{s.label}</Box>
             </Box>
           </Reveal>
         ))}
@@ -188,11 +189,11 @@ function Finder() {
     borderRadius: 999,
     fontSize: "0.84rem",
     fontWeight: on ? 700 : 600,
-    border: `1px solid ${on ? T.greenDark : T.border}`,
-    bgcolor: on ? T.greenDark : "#fff",
-    color: on ? "#fff" : T.ink,
+    border: `1px solid ${on ? UI.action : UI.border}`,
+    bgcolor: on ? UI.action : "#fff",
+    color: on ? "#fff" : UI.ink,
     transition: "all .15s",
-    "&:hover": { borderColor: T.greenDark },
+    "&:hover": { borderColor: UI.action },
   });
   return (
     <Box component="section" id="finder" aria-labelledby="h2-finder" sx={{ py: { xs: 7, md: 10 }, scrollMarginTop: 140 }}>
@@ -205,7 +206,7 @@ function Finder() {
         <Reveal from="right">
           <Box sx={{ p: "2px", borderRadius: "26px", background: "linear-gradient(120deg, #9BE38A, #A9DCF7, #FFE08A, #C9B9F2, #9BE38A)", backgroundSize: "300% 300%", animation: "bgShift 8s ease infinite", boxShadow: "0 30px 70px -20px rgba(46,139,30,0.25)" }}>
             <Box sx={{ bgcolor: "rgba(255,255,255,0.98)", borderRadius: "24px", p: { xs: 2.5, md: 3.5 } }}>
-              <Box sx={{ fontSize: "0.85rem", fontWeight: 700, color: T.ink, mb: 1 }}>What do you need to do?</Box>
+              <Box sx={{ fontSize: "0.85rem", fontWeight: 700, color: UI.ink, mb: 1 }}>What do you need to do?</Box>
               <Box role="group" aria-label="Job" sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mb: 2.5 }}>
                 {JOBS.map((d, i) => (
                   <Box key={d.label} component="button" type="button" aria-pressed={i === job} onClick={() => setJob(i)} sx={chip(i === job)}>
@@ -213,9 +214,9 @@ function Finder() {
                   </Box>
                 ))}
               </Box>
-              <Box aria-live="polite" sx={{ borderTop: `1px solid ${T.border}`, pt: 2 }}>
-                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.muted, mb: 1.25 }}>You’ll need</Box>
-                <Box sx={{ fontSize: "0.95rem", fontWeight: 700, color: T.ink, lineHeight: 1.5, mb: 1.5 }}>{j.parts}</Box>
+              <Box aria-live="polite" sx={{ borderTop: `1px solid ${UI.border}`, pt: 2 }}>
+                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: UI.muted, mb: 1.25 }}>You’ll need</Box>
+                <Box sx={{ fontSize: "0.95rem", fontWeight: 700, color: UI.ink, lineHeight: 1.5, mb: 1.5 }}>{j.parts}</Box>
                 <Box sx={{ display: "grid", gap: 1 }}>
                   {j.picks.map((k) => {
                     const c = CAT[k];
@@ -223,14 +224,14 @@ function Finder() {
                       <MaybeLink
                         key={k}
                         href={c.href}
-                        sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1, pr: 1.5, borderRadius: "14px", border: `1px solid ${T.border}`, textDecoration: "none", bgcolor: "#fff", ...(c.href && { transition: "all .15s", "&:hover": { borderColor: "#BFE5B3", bgcolor: T.greenSoft } }) }}
+                        sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1, pr: 1.5, borderRadius: "14px", border: `1px solid ${UI.border}`, textDecoration: "none", bgcolor: UI.white, ...(c.href && { transition: "all .15s", "&:hover": { borderColor: UI.tintBorder, bgcolor: UI.tintStrong } }) }}
                       >
-                        <Box sx={{ flexShrink: 0, width: 56, height: 56, borderRadius: "12px", bgcolor: T.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
+                        <Box sx={{ flexShrink: 0, width: 56, height: 56, borderRadius: "12px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                           <Box component="img" src={c.img} alt={c.title} sx={c.cover ? { width: "100%", height: "100%", objectFit: "cover" } : { width: "80%", height: "80%", objectFit: "contain", mixBlendMode: "multiply" }} />
                         </Box>
                         <Box sx={{ flex: 1, minWidth: 0 }}>
-                          <Box sx={{ fontWeight: 800, color: T.ink, fontSize: "0.95rem" }}>{c.title}</Box>
-                          <Box sx={{ fontSize: "0.8rem", color: T.body }}>{c.does}</Box>
+                          <Box sx={{ fontWeight: 800, color: UI.ink, fontSize: "0.95rem" }}>{c.title}</Box>
+                          <Box sx={{ fontSize: "0.8rem", color: UI.body }}>{c.does}</Box>
                         </Box>
                       </MaybeLink>
                     );
@@ -247,14 +248,14 @@ function Finder() {
 
 function Categories() {
   return (
-    <Box component="section" id="types" aria-labelledby="h2-types" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface, scrollMarginTop: 140 }}>
+    <Box component="section" id="types" aria-labelledby="h2-types" sx={{ py: { xs: 7, md: 10 }, bgcolor: UI.surface, scrollMarginTop: 140 }}>
       <Box sx={wrap}>
         <Box sx={{ textAlign: "center", mb: { xs: 4, md: 5 } }}>
           <Kicker>Categories</Kicker>
           <H2 id="h2-types">Every sanitary fitting we supply</H2>
           <Lead center>Two categories from {SAN_BRAND}, all in polished stainless steel with a 3.1 certificate.</Lead>
         </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: { xs: 1.5, md: 2.5 }, maxWidth: 960, mx: "auto" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: { xs: 1.5, md: 2.5 } }}>
           {CATEGORIES.map((c, i) => (
             <Reveal key={c.key} delay={i * 80}>
               <MaybeLink
@@ -265,8 +266,8 @@ function Categories() {
                   height: "100%",
                   boxSizing: "border-box",
                   borderRadius: "22px",
-                  bgcolor: "#fff",
-                  border: `1px solid ${T.border}`,
+                  bgcolor: UI.white,
+                  border: `1px solid ${UI.border}`,
                   overflow: "hidden",
                   textDecoration: "none",
                   color: "inherit",
@@ -275,22 +276,22 @@ function Categories() {
               >
                 <Box sx={{ position: "relative", height: { xs: 180, md: 220 }, bgcolor: "#EEF3F8", display: "grid", placeItems: "center", overflow: "hidden" }}>
                   <Box component="img" src={c.img} alt={c.title} loading="lazy" sx={c.cover ? { width: "100%", height: "100%", objectFit: "cover" } : { maxWidth: "62%", maxHeight: "80%", objectFit: "contain", mixBlendMode: "multiply" }} />
-                  <Box sx={{ position: "absolute", top: 12, left: 12, display: "inline-flex", alignItems: "center", px: 1, py: 0.5, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}` }}>
+                  <Box sx={{ position: "absolute", top: 12, left: 12, display: "inline-flex", alignItems: "center", px: 1, py: 0.5, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
                     <Box component="img" src={SAN_BRAND_LOGO} alt={SAN_BRAND} sx={{ height: 13, width: "auto", mixBlendMode: "multiply" }} />
                   </Box>
                 </Box>
                 <Box sx={{ p: { xs: 2, md: 2.75 }, display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Box component="h3" sx={{ m: 0, mb: 0.75, fontSize: { xs: "1.1rem", md: "1.25rem" }, fontWeight: 800, color: T.ink, letterSpacing: "-0.01em" }}>{c.title}</Box>
-                  <Box component="p" sx={{ m: 0, mb: 1.75, fontSize: "0.92rem", lineHeight: 1.55, color: T.body }}>{c.text}</Box>
+                  <Box component="h3" sx={{ m: 0, mb: 0.75, fontSize: { xs: "1.1rem", md: "1.25rem" }, fontWeight: 800, color: UI.ink, letterSpacing: "-0.01em" }}>{c.title}</Box>
+                  <Box component="p" sx={{ m: 0, mb: 1.75, fontSize: "0.92rem", lineHeight: 1.55, color: UI.body }}>{c.text}</Box>
                   <Box component="ul" sx={{ m: 0, mb: 2, p: 0, listStyle: "none", display: "flex", flexWrap: "wrap", gap: 0.75, flex: 1, alignContent: "flex-start" }}>
                     {c.products.map((p) => (
-                      <Box component="li" key={p} sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.surface, border: `1px solid ${T.border}`, fontSize: "0.8rem", fontWeight: 600, color: T.ink }}>{p}</Box>
+                      <Box component="li" key={p} sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: UI.surface, border: `1px solid ${UI.border}`, fontSize: "0.8rem", fontWeight: 600, color: UI.ink }}>{p}</Box>
                     ))}
                   </Box>
                   <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-                    <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.78rem", fontWeight: 700 }}>{c.pressure}</Box>
+                    <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: UI.tintStrong, color: UI.action, fontSize: "0.78rem", fontWeight: 700 }}>{c.pressure}</Box>
                     {c.href && (
-                      <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink }}>
+                      <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${UI.border}`, fontSize: "0.82rem", fontWeight: 700, color: UI.ink }}>
                         View range <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
                       </Box>
                     )}
@@ -351,9 +352,9 @@ function JointDiagram() {
           <path d="M140 104 H172 L194 84 H204 V176 H194 L172 156 H140 Z" fill="url(#tcSteel)" stroke="#5C6B7A" strokeWidth="2" />
           <rect x="20" y="118" width="184" height="24" fill="#fff" stroke="none" />
           <path d="M140 100 V112 M140 148 V160" stroke="#C08A2E" strokeWidth="3" />
-          <text x="34" y="96" style={{ fontWeight: 700, fill: T.muted, fontFamily: "inherit" }}>Tube</text>
+          <text x="34" y="96" style={{ fontWeight: 700, fill: UI.muted, fontFamily: "inherit" }}>Tube</text>
           <text className="sm" x="100" y="186" style={{ fontWeight: 700, fill: "#A06F1E", fontFamily: "inherit" }}>weld</text>
-          <text x="70" y="52" style={{ fontWeight: 800, fill: T.ink, fontFamily: "inherit" }}>Ferrule</text>
+          <text x="70" y="52" style={{ fontWeight: 800, fill: UI.ink, fontFamily: "inherit" }}>Ferrule</text>
           <path d="M120 58 L176 96" stroke="#8E9CAB" strokeDasharray="3 3" />
         </g>
         {/* right: tube + ferrule */}
@@ -365,18 +366,18 @@ function JointDiagram() {
         </g>
         <rect x="204" y="86" width="12" height="88" rx="3" fill="#2F3A45" />
         <rect x="204" y="118" width="12" height="24" fill="#fff" />
-        <text x="290" y="216" style={{ fontWeight: 700, fill: T.body, fontFamily: "inherit" }}>Gasket</text>
+        <text x="290" y="216" style={{ fontWeight: 700, fill: UI.body, fontFamily: "inherit" }}>Gasket</text>
         <path d="M286 211 L218 168" stroke="#B9C4CE" strokeDasharray="3 3" />
         <g className="ct">
-          <path d="M180 82 L194 64 H226 L240 82 V90 H232 L222 78 H198 L188 90 H180 Z" fill={T.greenDark} />
-          <text x="250" y="70" style={{ fontWeight: 700, fill: T.greenDark, fontFamily: "inherit" }}>Clamp</text>
+          <path d="M180 82 L194 64 H226 L240 82 V90 H232 L222 78 H198 L188 90 H180 Z" fill={UI.action} />
+          <text x="250" y="70" style={{ fontWeight: 700, fill: UI.action, fontFamily: "inherit" }}>Clamp</text>
         </g>
         <g className="cb">
-          <path d="M180 178 L194 196 H226 L240 178 V170 H232 L222 182 H198 L188 170 H180 Z" fill={T.greenDark} />
+          <path d="M180 178 L194 196 H226 L240 178 V170 H232 L222 182 H198 L188 170 H180 Z" fill={UI.action} />
         </g>
         <g className="ok">
           <path d="M34 130 H386" stroke={T.green} strokeWidth="6" strokeLinecap="round" strokeDasharray="10 8" />
-          <text x="24" y="246" style={{ fontWeight: 800, fill: T.greenDark, fontFamily: "inherit" }}>Sealed: smooth bore, no threads</text>
+          <text x="24" y="246" style={{ fontWeight: 800, fill: UI.action, fontFamily: "inherit" }}>Sealed: smooth bore, no threads</text>
         </g>
       </Box>
       <Box role="group" aria-label="Show the joint" sx={{ mt: 1.5, display: "flex", justifyContent: "center", gap: 1 }}>
@@ -389,7 +390,7 @@ function JointDiagram() {
               type="button"
               aria-pressed={active}
               onClick={() => setClosed(v)}
-              sx={{ cursor: "pointer", fontFamily: "inherit", px: 2, py: 0.75, borderRadius: 999, fontSize: "0.85rem", fontWeight: 700, border: `1px solid ${active ? T.green : T.border}`, bgcolor: active ? T.greenSoft : "#fff", color: active ? T.greenDark : T.body }}
+              sx={{ cursor: "pointer", fontFamily: "inherit", px: 2, py: 0.75, borderRadius: 999, fontSize: "0.85rem", fontWeight: 700, border: `1px solid ${active ? T.green : UI.border}`, bgcolor: active ? UI.tintStrong : "#fff", color: active ? UI.action : UI.body }}
             >
               {label}
             </Box>
@@ -413,16 +414,16 @@ function HowItWorks() {
               ["A gasket", "sits between the two ferrule faces."],
               ["The clamp", "closes round both flanges and squeezes them onto the gasket."],
             ].map(([b, t]) => (
-              <Box component="li" key={b} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start", counterIncrement: "s", "&::before": { content: "counter(s)", flexShrink: 0, width: 30, height: 30, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", fontSize: "0.9rem" } }}>
-                <Box sx={{ color: T.body, lineHeight: 1.6, pt: 0.4 }}>
-                  <b style={{ color: T.ink }}>{b}</b> {t}
+              <Box component="li" key={b} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start", counterIncrement: "s", "&::before": { content: "counter(s)", flexShrink: 0, width: 30, height: 30, borderRadius: "50%", bgcolor: UI.tintStrong, color: UI.action, fontWeight: 800, display: "grid", placeItems: "center", fontSize: "0.9rem" } }}>
+                <Box sx={{ color: UI.body, lineHeight: 1.6, pt: 0.4 }}>
+                  <b style={{ color: UI.ink }}>{b}</b> {t}
                 </Box>
               </Box>
             ))}
           </Box>
         </Box>
         <Reveal from="right">
-          <Box sx={{ p: { xs: 1.25, md: 3 }, pb: { xs: 2, md: 3 }, borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
+          <Box sx={{ p: { xs: 1.25, md: 3 }, pb: { xs: 2, md: 3 }, borderRadius: "28px", bgcolor: UI.white, border: `1px solid ${UI.border}`, boxShadow: UI.shadow }}>
             <JointDiagram />
           </Box>
         </Reveal>
@@ -457,15 +458,15 @@ function Quality() {
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "0.9fr 1.1fr" }, gap: { xs: 2, md: 3 }, alignItems: "stretch" }}>
           {/* With every order: a short checklist */}
           <Reveal>
-            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2.5, md: 3.5 }, borderRadius: "24px", bgcolor: T.greenSoft, border: "1px solid #D5EFCB" }}>
-              <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.greenDark, mb: 2 }}>With every order</Box>
+            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2.5, md: 3.5 }, borderRadius: "24px", bgcolor: UI.tintStrong, border: "1px solid #D5EFCB" }}>
+              <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: UI.action, mb: 2 }}>With every order</Box>
               <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gap: 2.25 }}>
                 {WITH_ORDER.map((it) => (
                   <Box component="li" key={it.title} sx={{ display: "flex", gap: 1.75, alignItems: "center" }}>
-                    <Box sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: "50%", bgcolor: "#fff", color: T.greenDark, display: "grid", placeItems: "center", boxShadow: "0 2px 8px rgba(14,27,18,0.06)", "& svg": { fontSize: 22 } }}>{it.icon}</Box>
+                    <Box sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: "50%", bgcolor: UI.white, color: UI.action, display: "grid", placeItems: "center", boxShadow: "0 2px 8px rgba(14,27,18,0.06)", "& svg": { fontSize: 22 } }}>{it.icon}</Box>
                     <Box>
-                      <Box sx={{ fontWeight: 800, color: T.ink, fontSize: "1rem", lineHeight: 1.3 }}>{it.title}</Box>
-                      <Box sx={{ fontSize: "0.88rem", color: T.body, lineHeight: 1.4 }}>{it.text}</Box>
+                      <Box sx={{ fontWeight: 800, color: UI.ink, fontSize: "1rem", lineHeight: 1.3 }}>{it.title}</Box>
+                      <Box sx={{ fontSize: "0.88rem", color: UI.body, lineHeight: 1.4 }}>{it.text}</Box>
                     </Box>
                   </Box>
                 ))}
@@ -474,24 +475,24 @@ function Quality() {
           </Reveal>
           {/* Finish & hygiene: three figures and the finishes */}
           <Reveal delay={120}>
-            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2.5, md: 3.5 }, borderRadius: "24px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "flex", flexDirection: "column" }}>
-              <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.greenDark, mb: 2 }}>Finish & hygiene</Box>
+            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2.5, md: 3.5 }, borderRadius: "24px", bgcolor: UI.white, border: `1px solid ${UI.border}`, boxShadow: UI.shadow, display: "flex", flexDirection: "column" }}>
+              <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: UI.action, mb: 2 }}>Finish & hygiene</Box>
               <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: { xs: 2, sm: 0 }, flex: 1 }}>
                 {FIGURES.map((f, i) => (
-                  <Box key={f.label} sx={{ px: { sm: 2.5 }, pl: { sm: i === 0 ? 0 : 2.5 }, borderLeft: { sm: i === 0 ? "none" : `1px solid ${T.border}` } }}>
-                    <Box sx={{ fontSize: { xs: "1.8rem", md: "2.1rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>
+                  <Box key={f.label} sx={{ px: { sm: 2.5 }, pl: { sm: i === 0 ? 0 : 2.5 }, borderLeft: { sm: i === 0 ? "none" : `1px solid ${UI.border}` } }}>
+                    <Box sx={{ fontSize: { xs: "1.8rem", md: "2.1rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: UI.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>
                       {f.value}
-                      {f.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.5, color: T.greenDark }}>{f.unit}</Box>}
+                      {f.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.5, color: UI.action }}>{f.unit}</Box>}
                     </Box>
-                    <Box sx={{ mt: 0.75, fontSize: "0.86rem", color: T.body, lineHeight: 1.45 }}>{f.label}</Box>
+                    <Box sx={{ mt: 0.75, fontSize: "0.86rem", color: UI.body, lineHeight: 1.45 }}>{f.label}</Box>
                   </Box>
                 ))}
               </Box>
-              <Box sx={{ mt: 3, pt: 2.5, borderTop: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: "0.85rem", fontWeight: 700, color: T.ink, mb: 1.25 }}>Surface finishes</Box>
+              <Box sx={{ mt: 3, pt: 2.5, borderTop: `1px solid ${UI.border}` }}>
+                <Box sx={{ fontSize: "0.85rem", fontWeight: 700, color: UI.ink, mb: 1.25 }}>Surface finishes</Box>
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
                   {FINISHES.map((f) => (
-                    <Box key={f} component="span" sx={{ px: 1.5, py: 0.6, borderRadius: 999, bgcolor: "#EAF4FF", color: "#2F5E9E", fontSize: "0.85rem", fontWeight: 700 }}>{f}</Box>
+                    <Box key={f} component="span" sx={{ px: 1.5, py: 0.6, borderRadius: 999, bgcolor: "${PASTELS[1].tint}", color: "#2F5E9E", fontSize: "0.85rem", fontWeight: 700 }}>{f}</Box>
                   ))}
                 </Box>
               </Box>
@@ -516,11 +517,11 @@ function Uses() {
     <Box component="section" aria-labelledby="h2-uses" sx={{ pb: { xs: 7, md: 10 } }}>
       <Box sx={wrap}>
         <Box sx={{ p: { xs: 3, md: 4 }, borderRadius: "24px", background: "linear-gradient(120deg, #EAF4FF 0%, #F1FAEE 100%)", border: "1px solid #DCE6F5" }}>
-          <Box component="h2" id="h2-uses" sx={{ m: 0, mb: 2, fontSize: { xs: "1.3rem", md: "1.55rem" }, fontWeight: 800, color: T.ink, letterSpacing: "-0.02em" }}>Where they’re used</Box>
+          <Box component="h2" id="h2-uses" sx={{ m: 0, mb: 2, fontSize: { xs: "1.3rem", md: "1.55rem" }, fontWeight: 800, color: UI.ink, letterSpacing: "-0.02em" }}>Where they’re used</Box>
           <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none", display: "flex", flexWrap: "wrap", gap: 1 }}>
             {USES.map(([u, href]) => (
               <Box component="li" key={u}>
-                <Box component={Link} href={href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, fontSize: "0.88rem", fontWeight: 600, color: T.body, textDecoration: "none", transition: "all .15s", "&:hover": { borderColor: T.greenDark, color: T.greenDark, bgcolor: T.greenSoft }, "&:hover svg": { transform: "translateX(2px)" } }}>
+                <Box component={Link} href={href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}`, fontSize: "0.88rem", fontWeight: 600, color: UI.body, textDecoration: "none", transition: "all .15s", "&:hover": { borderColor: UI.action, color: UI.action, bgcolor: UI.tintStrong }, "&:hover svg": { transform: "translateX(2px)" } }}>
                   {u} <ArrowForwardRoundedIcon sx={{ fontSize: 15, opacity: 0.6, transition: "transform .15s" }} />
                 </Box>
               </Box>
@@ -533,23 +534,18 @@ function Uses() {
 }
 
 function Faq() {
-  return (
-    <Box component="section" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <FAQ items={FAQS} title="Sanitary fitting questions" />
-      </Box>
-    </Box>
-  );
+  // Site-wide FAQ block: header width, an icon per question, FAQPage JSON-LD
+  return <FaqSection title="Sanitary fitting questions" items={FAQS.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} />;
 }
 
 function Cta() {
   return (
     <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 } }}>
       <Box sx={wrap}>
-        <Box sx={{ p: { xs: 3.5, md: 6 }, borderRadius: "28px", background: `linear-gradient(120deg, ${L.mint} 0%, #EAF4FF 55%, #FFF7DD 100%)`, border: `1px solid ${T.border}`, display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 3 }}>
+        <Box sx={{ p: { xs: 3.5, md: 6 }, borderRadius: "28px", background: `linear-gradient(120deg, ${L.mint} 0%, ${PASTELS[1].tint} 55%, ${PASTELS[2].tint} 100%)`, border: `1px solid ${UI.border}`, display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 3 }}>
           <Box>
-            <Box component="h2" id="h2-cta" sx={{ m: 0, mb: 1, fontSize: { xs: "1.6rem", md: "2.2rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink }}>Need sanitary fittings?</Box>
-            <Box component="p" sx={{ m: 0, maxWidth: 620, lineHeight: 1.7, color: T.body }}>
+            <Box component="h2" id="h2-cta" sx={{ m: 0, mb: 1, fontSize: { xs: "1.6rem", md: "2.2rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: UI.ink }}>Need sanitary fittings?</Box>
+            <Box component="p" sx={{ m: 0, maxWidth: 620, lineHeight: 1.7, color: UI.body }}>
               Send us the tube size, material, finish and quantities, and we’ll quote with the 3.1 certificate included.
             </Box>
           </Box>
@@ -564,8 +560,7 @@ function Cta() {
 
 export default function SanitaryView() {
   return (
-    <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
+    <MotionRoot sx={{ ...textReset, bgcolor: UI.white }}>
       <Hero />
       <Stats />
       <Finder />

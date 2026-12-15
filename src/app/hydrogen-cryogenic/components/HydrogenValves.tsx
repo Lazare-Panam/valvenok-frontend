@@ -22,7 +22,9 @@ import LocalGasStationOutlinedIcon from "@mui/icons-material/LocalGasStationOutl
 import CableOutlinedIcon from "@mui/icons-material/CableOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, Words, Reveal, gradientText, L, useInView } from "@/src/app/Common/LightMotion";
+import { MotionRoot, Words, Reveal, L, useInView } from "@/src/app/Common/LightMotion";
+import { FaqSection } from "@/src/components/ui";
+import { actionText as gradientText } from "./look";
 import { groupSite } from "@/src/app/Common/group";
 import { GROUPS, wrap, Kicker, H2, Lead, pillBtn, RangeCard, BRAND_LOGO } from "./HydrogenHub";
 
@@ -72,11 +74,6 @@ const FAQ = [
   { q: "Do you supply certificates?", a: "Yes. Ask for the approval or material certificate you need when you request a quote. Certification varies by model." },
 ];
 
-const SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
 
 function Hero() {
   const panam = groupSite("Panam Valves");
@@ -113,7 +110,7 @@ function Hero() {
       </Box>
 
       {/* Product strip: every valve type, one tap to its page */}
-      <Box sx={{ position: "relative", mt: { xs: 4.5, md: 6 }, maxWidth: 1240, mx: "auto", px: { xs: 0, md: 4 } }}>
+      <Box sx={{ position: "relative", mt: { xs: 4.5, md: 6 }, maxWidth: 1536, mx: "auto", px: { xs: 0, md: 4 } }}>
         <Box
           sx={{
             display: "flex",
@@ -217,7 +214,7 @@ function Finder() {
                     key={r.key}
                     component={Link}
                     href={r.href}
-                    sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1, pr: 1.5, borderRadius: "14px", border: `1px solid ${T.border}`, textDecoration: "none", bgcolor: "#fff", transition: "all .15s", "&:hover": { borderColor: "#BFE5B3", bgcolor: T.greenSoft }, "&:hover .arr": { bgcolor: T.green, color: T.greenDeep } }}
+                    sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1, pr: 1.5, borderRadius: "14px", border: `1px solid ${T.border}`, textDecoration: "none", bgcolor: "#fff", transition: "all .15s", "&:hover": { borderColor: "#BFE5B3", bgcolor: T.greenSoft }, "&:hover .arr": { bgcolor: T.green, color: "#fff" } }}
                   >
                     <Box sx={{ flexShrink: 0, width: 56, height: 56, borderRadius: "12px", bgcolor: T.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                       {IMG_OF(r.href) && <Box component="img" src={IMG_OF(r.href)} alt={r.type} sx={{ width: "80%", height: "80%", objectFit: "contain", mixBlendMode: "multiply" }} />}
@@ -334,7 +331,7 @@ function Compare() {
                 textDecoration: "none",
                 transition: "background-color .15s",
                 "&:hover": { bgcolor: T.greenSoft },
-                "&:hover .ic": { bgcolor: T.green, color: T.greenDeep },
+                "&:hover .ic": { bgcolor: T.green, color: "#fff" },
                 "&:hover .ttl": { color: T.greenDark },
               }}
             >
@@ -400,42 +397,7 @@ function CompleteLine() {
 
 function Faq() {
   return (
-    <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">Hydrogen valve questions</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {FAQ.map((f, i) => (
-            <Box
-              component="details"
-              key={f.q}
-              open={i === 0}
-              sx={{
-                borderRadius: "16px",
-                bgcolor: "#fff",
-                border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}
-            >
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(FAQ_ICONS[i % FAQ_ICONS.length], { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+    <FaqSection id="faq" title="Hydrogen valve questions" items={FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} />
   );
 }
 
@@ -467,7 +429,6 @@ function Cta() {
 export default function HydrogenValves() {
   return (
     <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       <Hero />
       <Stats />
       <Finder />

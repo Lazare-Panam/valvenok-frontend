@@ -24,8 +24,11 @@ import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
 import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded';
 import { T, textReset } from '@/src/app/Landing/modern/tokens';
 import { PASTELS } from '@/src/app/Common/LightMotion';
-import { wrap, Kicker, H2, Lead, pillBtn } from '@/src/app/hydrogen-cryogenic/components/HydrogenHub';
+import { Kicker, H2, Lead } from '@/src/app/hydrogen-cryogenic/components/HydrogenHub';
+import { wrap, pillBtn } from '@/src/app/Common/pageKit';
 
+import { FaqSection } from "@/src/components/ui";
+import { DataTable } from '@/src/components/ui';
 const JOSCAR_LOGO = 'https://pblol2.blob.core.windows.net/valvenok-images/joscar-registered.png';
 const BVAA_LOGO = 'https://pblol2.blob.core.windows.net/valvenok-images/certfiicates/bvaa-logo.png';
 
@@ -222,56 +225,15 @@ export default function QualityPage() {
             <Box component="p" sx={{ m: 0, mb: 2.5, fontSize: '1rem', lineHeight: 1.75, color: T.body }}>
               The main body, trim and seal materials across our product lines, and where they are typically used.
             </Box>
-            <Box component="table" sx={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, borderRadius: '18px', overflow: 'hidden', border: `1px solid ${T.border}`, fontSize: '0.95rem' }}>
-              <Box component="thead">
-                <Box component="tr" sx={{ bgcolor: T.greenSoft }}>
-                  {['Material grade', 'Typical application'].map((h) => (
-                    <Box component="th" key={h} scope="col" sx={{ textAlign: 'left', px: 2, py: 1.4, fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase !important', color: T.greenDark }}>{h}</Box>
-                  ))}
-                </Box>
-              </Box>
-              <Box component="tbody">
-                {MATERIALS.map((m, i) => (
-                  <Box component="tr" key={m.grade} sx={{ bgcolor: i % 2 ? T.surface : '#fff' }}>
-                    <Box component="th" scope="row" sx={{ textAlign: 'left', px: 2, py: 1.5, fontWeight: 800, color: T.ink, borderTop: `1px solid ${T.border}`, whiteSpace: { sm: 'nowrap' } }}>{m.grade}</Box>
-                    <Box component="td" sx={{ px: 2, py: 1.5, color: T.body, borderTop: `1px solid ${T.border}` }}>{m.use}</Box>
-                  </Box>
-                ))}
-              </Box>
-            </Box>
+            <DataTable caption="Material grades in our range"
+              columns={[{ key: 'grade', label: 'Material Grade', nowrap: true }, { key: 'use', label: 'Typical Application' }]}
+              rows={MATERIALS.map((m) => ({ id: m.grade, grade: m.grade, use: m.use }))} />
           </Box>
         </Box>
       </Box>
 
       {/* ── FAQ ── */}
-      <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-        <Box sx={{ ...wrap, maxWidth: 900 }}>
-          <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <Kicker>FAQ</Kicker>
-            <H2 id="h2-faq">Quality Questions</H2>
-          </Box>
-          <Box sx={{ display: 'grid', gap: 1.25 }}>
-            {FAQS.map(({ q, a, icon: Icon }, i) => (
-              <Box component="details" key={q} open={i === 0}
-                sx={{
-                  borderRadius: '16px', bgcolor: '#fff', border: `1px solid ${T.border}`,
-                  '& summary': { listStyle: 'none', cursor: 'pointer', px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 },
-                  '& summary::-webkit-details-marker': { display: 'none' },
-                  '& summary::after': { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: '50%', bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: 'grid', placeItems: 'center', lineHeight: '28px', textAlign: 'center' },
-                  '&[open] summary::after': { content: '"–"' },
-                }}>
-                <Box component="summary">
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
-                    <Box sx={{ ...iconBox(T.greenSoft, T.greenDark), width: 40, height: 40, borderRadius: '12px' }}><Icon sx={{ fontSize: 21 }} /></Box>
-                    <Box component="h3" sx={{ m: 0, font: 'inherit' }}>{q}</Box>
-                  </Box>
-                </Box>
-                <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: '78px' }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{a}</Box>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Box>
+      <FaqSection id="faq" title={"Quality Questions"} items={FAQS} bg="surface" schema={false} />
 
       {/* ── CTA ── */}
       <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 } }}>

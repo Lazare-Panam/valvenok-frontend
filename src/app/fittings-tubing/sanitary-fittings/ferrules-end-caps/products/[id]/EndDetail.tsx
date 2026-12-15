@@ -16,6 +16,9 @@ import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
+import { UI } from "@/src/theme/brand";
+import { SpecTable } from "@/src/components/ui";
+import { W } from "@/src/app/fittings-tubing/_kit/look";
 import { SAN_BRAND, SAN_BRAND_LOGO } from "../../../data";
 import { CLAMP_BASE } from "../../../tri-clamp-clamps/clamps";
 import { ENDS, ENDS_BASE, END_KINDS, END_SERIES, END_COMMON, MATERIALS, FINISHES, endHref, clampHref, kindSlug, kindPlural, sizeIndex, type EndPart } from "../../ends";
@@ -30,12 +33,12 @@ const btn = (primary: boolean) =>
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 3, py: 1.4, borderRadius: 999, fontWeight: 700, fontSize: "0.95rem",
     textDecoration: "none", cursor: "pointer", fontFamily: "inherit", transition: "all .2s",
     ...(primary
-      ? { border: 0, bgcolor: T.green, color: T.greenDeep, "&:hover": { bgcolor: "#55C93E" } }
-      : { bgcolor: "#fff", color: T.ink, border: `1px solid ${T.border}`, "&:hover": { borderColor: T.greenDark, color: T.greenDark } }),
+      ? { border: 0, bgcolor: T.green, color: UI.white, "&:hover": { bgcolor: T.greenHover } }
+      : { bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, "&:hover": { borderColor: UI.action, color: UI.action } }),
   }) as const;
 const option = (on: boolean) => ({
   cursor: "pointer", fontFamily: "inherit", px: 1.5, py: 0.7, borderRadius: "10px", fontSize: "0.85rem", fontWeight: on ? 800 : 600, textDecoration: "none",
-  border: `1.5px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark },
+  border: `1.5px solid ${on ? UI.action : UI.border}`, bgcolor: on ? UI.tintStrong : "#fff", color: on ? UI.action : UI.ink, transition: "all .15s", "&:hover": { borderColor: UI.action },
 });
 const plainName = (e: EndPart) =>
   e.slug === "ferrule"
@@ -50,11 +53,11 @@ function Picker({ e }: { e: EndPart }) {
   const sameKind = ENDS.filter((x) => x.kind === e.kind);
   const sizes = Array.from(new Set(sameKind.map((x) => x.size))).sort((a, b) => sizeIndex(a) - sizeIndex(b));
   const tubes = sameKind.filter((x) => x.size === e.size).sort((a, b) => parseFloat(a.tubeOd!) - parseFloat(b.tubeOd!) || parseFloat(a.length!) - parseFloat(b.length!));
-  const label = { fontSize: "0.78rem", fontWeight: 700, color: T.muted, mb: 0.75 };
+  const label = { fontSize: "0.78rem", fontWeight: 700, color: UI.muted, mb: 0.75 };
   return (
     <Box sx={{ display: "grid", gap: 2 }}>
       <Box>
-        <Box sx={label}>Product: <Box component="span" sx={{ color: T.ink }}>{e.kind}</Box></Box>
+        <Box sx={label}>Product: <Box component="span" sx={{ color: UI.ink }}>{e.kind}</Box></Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
           {END_KINDS.map((k) => {
             const target = pickFirst(ENDS.filter((x) => x.kind === k && x.size === e.size)) ?? ENDS.find((x) => x.kind === k)!;
@@ -67,7 +70,7 @@ function Picker({ e }: { e: EndPart }) {
         </Box>
       </Box>
       <Box>
-        <Box sx={label}>Clamp size: <Box component="span" sx={{ color: T.ink }}>{e.size}</Box></Box>
+        <Box sx={label}>Clamp size: <Box component="span" sx={{ color: UI.ink }}>{e.size}</Box></Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
           {sizes.map((s) => {
             const target = s === e.size ? e : pickFirst(sameKind.filter((x) => x.size === s));
@@ -81,7 +84,7 @@ function Picker({ e }: { e: EndPart }) {
       </Box>
       {e.slug === "ferrule" && tubes.length > 1 && (
         <Box>
-          <Box sx={label}>Tube at this flange: <Box component="span" sx={{ color: T.ink }}>{e.tubeOd} × {e.tubeId} mm, L {e.length}</Box></Box>
+          <Box sx={label}>Tube at this flange: <Box component="span" sx={{ color: UI.ink }}>{e.tubeOd} × {e.tubeId} mm, L {e.length}</Box></Box>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
             {tubes.map((x) => (
               <Box key={x.id} component={Link} href={endHref(x)} aria-current={x.id === e.id ? "page" : undefined} sx={option(x.id === e.id)}>
@@ -146,33 +149,33 @@ export default function EndDetail({ id }: { id: string }) {
   const imgSx = (w: string) => (cover ? { width: "100%", height: "100%", objectFit: "cover" } : { width: w, height: w, objectFit: "contain" });
 
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff" }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white }}>
 
       {/* Top: photo + key facts */}
-      <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)", pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
-          <Box component={Link} href={`${ENDS_BASE}/products?type=${kindSlug(e.kind)}`} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+      <Box component="section" sx={{ background: "linear-gradient(180deg, #F6FAF5 0%, ${UI.white} 100%)", pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
+        <Box sx={{ ...W }}>
+          <Box component={Link} href={`${ENDS_BASE}/products?type=${kindSlug(e.kind)}`} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> All {kindPlural(e.kind)}
           </Box>
 
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 6 }, alignItems: "start" }}>
             {/* photo */}
             <Box sx={{ position: { md: "sticky" }, top: { md: 150 } }}>
-              <Box sx={{ position: "relative", aspectRatio: "1 / 1", borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
+              <Box sx={{ position: "relative", aspectRatio: "1 / 1", borderRadius: "28px", bgcolor: UI.white, border: `1px solid ${UI.border}`, boxShadow: UI.shadow, display: "grid", placeItems: "center", overflow: "hidden" }}>
                 <Box component="img" src={e.img} alt={`${SAN_BRAND} ${e.kind.toLowerCase()}`} sx={{ ...imgSx("72%"), mixBlendMode: "multiply" }} />
                 <Box sx={{ position: "absolute", top: 14, left: 14, px: 1.25, py: 0.7, borderRadius: 999, bgcolor: "rgba(255,255,255,0.92)", display: "inline-flex" }}>
                   <Box component="img" src={SAN_BRAND_LOGO} alt={SAN_BRAND} sx={{ height: 18, width: "auto", mixBlendMode: "multiply" }} />
                 </Box>
-                <Box sx={{ position: "absolute", top: 16, right: 16, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.8rem", fontWeight: 800 }}>{isFerrule ? `Tube ${e.tubeOd} mm` : `${e.clampA} mm`}</Box>
+                <Box sx={{ position: "absolute", top: 16, right: 16, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: UI.tintStrong, color: UI.action, fontSize: "0.8rem", fontWeight: 800 }}>{isFerrule ? `Tube ${e.tubeOd} mm` : `${e.clampA} mm`}</Box>
               </Box>
-              <Box sx={{ mt: 1, fontSize: "0.78rem", color: T.muted, textAlign: "center" }}>Photo shows the product type; size as listed.</Box>
+              <Box sx={{ mt: 1, fontSize: "0.78rem", color: UI.muted, textAlign: "center" }}>Photo shows the product type; size as listed.</Box>
               <Box sx={{ mt: 1.25, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1 }}>
                 {[
                   { icon: <ShieldOutlinedIcon />, t: "316L / 304 stainless" },
                   { icon: <VerifiedOutlinedIcon />, t: "3.1 certificate" },
                   { icon: <SupportAgentOutlinedIcon />, t: "UK support" },
                 ].map((x) => (
-                  <Box key={x.t} sx={{ display: "flex", alignItems: "center", gap: 0.75, p: 1.25, borderRadius: "14px", bgcolor: T.surface, fontSize: "0.78rem", fontWeight: 700, color: T.ink, "& svg": { fontSize: 18, color: T.greenDark } }}>
+                  <Box key={x.t} sx={{ display: "flex", alignItems: "center", gap: 0.75, p: 1.25, borderRadius: "14px", bgcolor: UI.surface, fontSize: "0.78rem", fontWeight: 700, color: UI.ink, "& svg": { fontSize: 18, color: UI.action } }}>
                     {x.icon}{x.t}
                   </Box>
                 ))}
@@ -182,26 +185,26 @@ export default function EndDetail({ id }: { id: string }) {
             {/* facts + picker + actions */}
             <Box>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", mb: 1.5 }}>
-                <Box component="span" sx={{ px: 1.25, py: 0.4, borderRadius: 999, bgcolor: T.surface, border: `1px solid ${T.border}`, fontSize: "0.78rem", fontWeight: 700, color: T.ink }}>{e.kind}</Box>
-                <Box component="span" sx={{ fontSize: "0.82rem", fontWeight: 600, color: T.muted }}>Sanitary fittings · {SAN_BRAND}</Box>
+                <Box component="span" sx={{ px: 1.25, py: 0.4, borderRadius: 999, bgcolor: UI.surface, border: `1px solid ${UI.border}`, fontSize: "0.78rem", fontWeight: 700, color: UI.ink }}>{e.kind}</Box>
+                <Box component="span" sx={{ fontSize: "0.82rem", fontWeight: 600, color: UI.muted }}>Sanitary fittings · {SAN_BRAND}</Box>
               </Box>
-              <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, color: T.ink, fontFamily: `${mono} !important`, wordBreak: "break-word" }}>
+              <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05, color: UI.ink, fontFamily: `${mono} !important`, wordBreak: "break-word" }}>
                 {e.partNumber}
               </Box>
-              <Box component="p" sx={{ m: 0, mt: 1.25, fontSize: "1.05rem", lineHeight: 1.6, color: T.body }}>{plainName(e)}.</Box>
+              <Box component="p" sx={{ m: 0, mt: 1.25, fontSize: "1.05rem", lineHeight: 1.6, color: UI.body }}>{plainName(e)}.</Box>
 
               {/* order code: what goes on the purchase order */}
-              <Box sx={{ mt: 2.5, p: { xs: 1.75, md: 2 }, borderRadius: "18px", border: `1.5px solid ${T.greenDark}`, bgcolor: T.greenSoft }}>
+              <Box sx={{ mt: 2.5, p: { xs: 1.75, md: 2 }, borderRadius: "18px", border: `1.5px solid ${UI.action}`, bgcolor: UI.tintStrong }}>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, flexWrap: "wrap" }}>
                   <Box sx={{ minWidth: 0 }}>
-                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase !important", color: T.greenDark }}>Order code</Box>
-                    <Box sx={{ mt: 0.25, fontFamily: `${mono} !important`, fontWeight: 800, fontSize: { xs: "1.1rem", md: "1.3rem" }, color: T.ink, wordBreak: "break-all" }}>
+                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase !important", color: UI.action }}>Order code</Box>
+                    <Box sx={{ mt: 0.25, fontFamily: `${mono} !important`, fontWeight: 800, fontSize: { xs: "1.1rem", md: "1.3rem" }, color: UI.ink, wordBreak: "break-all" }}>
                       {e.partNumber}
-                      <Box component="span" sx={{ color: T.greenDark }}>.MX.FX</Box>
+                      <Box component="span" sx={{ color: UI.action }}>.MX.FX</Box>
                     </Box>
                   </Box>
                   <Box component="button" type="button" onClick={() => { navigator.clipboard?.writeText(e.orderCode); setCopied(true); setTimeout(() => setCopied(false), 1500); }} aria-label="Copy order code"
-                    sx={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, border: `1px solid ${T.greenDark}`, bgcolor: "#fff", fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, color: T.greenDark }}>
+                    sx={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.75, borderRadius: 999, border: `1px solid ${UI.action}`, bgcolor: UI.white, fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, color: UI.action }}>
                     {copied ? <CheckRoundedIcon sx={{ fontSize: 15 }} /> : <ContentCopyRoundedIcon sx={{ fontSize: 14 }} />} {copied ? "Copied" : "Copy order code"}
                   </Box>
                 </Box>
@@ -211,16 +214,16 @@ export default function EndDetail({ id }: { id: string }) {
                     ["FX", "Finish", FINISHES, fin, setFin],
                   ] as const).map(([tag, label, opts, v, set]) => (
                     <Box key={label}>
-                      <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.body, mb: 0.75 }}>
-                        <Box component="span" sx={{ fontFamily: mono, color: T.greenDark, fontWeight: 800 }}>{tag}</Box> · {label}
-                        {label === "Finish" && <Box component="span" sx={{ color: T.muted, fontWeight: 600 }}> (electropolishing on request)</Box>}
+                      <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: UI.body, mb: 0.75 }}>
+                        <Box component="span" sx={{ fontFamily: mono, color: UI.action, fontWeight: 800 }}>{tag}</Box> · {label}
+                        {label === "Finish" && <Box component="span" sx={{ color: UI.muted, fontWeight: 600 }}> (electropolishing on request)</Box>}
                       </Box>
                       <Box role="group" aria-label={label} sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
                         {opts.map((o) => {
                           const on = v === o;
                           return (
                             <Box key={o} component="button" type="button" aria-pressed={on} onClick={() => set(on ? null : o)}
-                              sx={{ cursor: "pointer", fontFamily: "inherit", px: 1.4, py: 0.6, borderRadius: "10px", fontSize: "0.84rem", fontWeight: on ? 800 : 600, border: `1.5px solid ${on ? T.greenDark : "#CFE6C8"}`, bgcolor: on ? T.greenDark : "#fff", color: on ? "#fff" : T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark } }}>
+                              sx={{ cursor: "pointer", fontFamily: "inherit", px: 1.4, py: 0.6, borderRadius: "10px", fontSize: "0.84rem", fontWeight: on ? 800 : 600, border: `1.5px solid ${on ? UI.action : "#CFE6C8"}`, bgcolor: on ? UI.action : "#fff", color: on ? "#fff" : UI.ink, transition: "all .15s", "&:hover": { borderColor: UI.action } }}>
                               {o}
                             </Box>
                           );
@@ -228,7 +231,7 @@ export default function EndDetail({ id }: { id: string }) {
                       </Box>
                     </Box>
                   ))}
-                  <Box sx={{ fontSize: "0.82rem", color: T.body, lineHeight: 1.5 }}>
+                  <Box sx={{ fontSize: "0.82rem", color: UI.body, lineHeight: 1.5 }}>
                     {mat && fin
                       ? <>Your order: <b>{e.partNumber}</b> in <b>{mat}</b>, <b>{fin}</b>. We’ll confirm the full code on your quote.</>
                       : <>Pick the material and finish and they’ll be sent with your quote request.</>}
@@ -242,16 +245,16 @@ export default function EndDetail({ id }: { id: string }) {
                   ? [["Tube OD × ID", `${e.tubeOd} × ${e.tubeId} mm`], ["Length L", `${e.length} mm`], ["Flange A", `${e.a} mm`], ["Line size", e.short]]
                   : [["Clamp size A", `${e.a} mm`], ["Line size", e.short], e.slug === "sight" ? ["Glass d1", `${e.glass} mm`] : ["Thickness T", `${e.t} mm`], ["Max. pressure", e.pressure]]
                 ).map(([k, v]) => (
-                  <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
-                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase !important", color: T.muted }}>{k}</Box>
-                    <Box sx={{ mt: 0.25, fontSize: "0.92rem", fontWeight: 800, color: T.ink, lineHeight: 1.3 }}>{v}</Box>
+                  <Box key={k} sx={{ p: 1.5, borderRadius: "14px", bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
+                    <Box sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase !important", color: UI.muted }}>{k}</Box>
+                    <Box sx={{ mt: 0.25, fontSize: "0.92rem", fontWeight: 800, color: UI.ink, lineHeight: 1.3 }}>{v}</Box>
                   </Box>
                 ))}
               </Box>
 
               {/* picker */}
-              <Box sx={{ mt: 3, p: { xs: 2, md: 2.5 }, borderRadius: "20px", bgcolor: T.surface, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: "0.95rem", fontWeight: 800, color: T.ink, mb: 1.5 }}>Choose another product or size</Box>
+              <Box sx={{ mt: 3, p: { xs: 2, md: 2.5 }, borderRadius: "20px", bgcolor: UI.surface, border: `1px solid ${UI.border}` }}>
+                <Box sx={{ fontSize: "0.95rem", fontWeight: 800, color: UI.ink, mb: 1.5 }}>Choose another product or size</Box>
                 <Picker e={e} />
               </Box>
 
@@ -264,7 +267,7 @@ export default function EndDetail({ id }: { id: string }) {
                   Ask on WhatsApp
                 </Box>
               </Box>
-              <Box sx={{ mt: 1.5, fontSize: "0.85rem", color: T.body }}>Price and lead time confirmed on your quote.</Box>
+              <Box sx={{ mt: 1.5, fontSize: "0.85rem", color: UI.body }}>Price and lead time confirmed on your quote.</Box>
             </Box>
           </Box>
         </Box>
@@ -272,21 +275,21 @@ export default function EndDetail({ id }: { id: string }) {
 
       {/* Complete the joint */}
       <Box component="section" aria-labelledby="h2-joint" sx={{ pt: 2, pb: { xs: 5, md: 6 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
-          <Box component="h2" id="h2-joint" sx={{ m: 0, mb: 0.75, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Fits the same {e.clampA} mm flange</Box>
-          <Box component="p" sx={{ m: 0, mb: 2, color: T.body, lineHeight: 1.6 }}>Add a gasket for each joint. Everything below fits this part.</Box>
+        <Box sx={{ ...W }}>
+          <Box component="h2" id="h2-joint" sx={{ m: 0, mb: 0.75, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: UI.ink }}>Fits the same {e.clampA} mm flange</Box>
+          <Box component="p" sx={{ m: 0, mb: 2, color: UI.body, lineHeight: 1.6 }}>Add a gasket for each joint. Everything below fits this part.</Box>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: `repeat(${Math.min(joint.length, 4)}, 1fr)` }, gap: 1.25 }}>
             {joint.map((x) => (
-              <Box key={x.k} component={Link} href={x.href} sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1.5, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", bgcolor: T.greenSoft } }}>
-                <Box sx={{ flexShrink: 0, width: 56, height: 56, borderRadius: "12px", bgcolor: T.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
+              <Box key={x.k} component={Link} href={x.href} sx={{ display: "flex", alignItems: "center", gap: 1.5, p: 1.5, borderRadius: "18px", bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, bgcolor: UI.tintStrong } }}>
+                <Box sx={{ flexShrink: 0, width: 56, height: 56, borderRadius: "12px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                   <Box component="img" src={x.img} alt={`${x.k} ${x.code}`} loading="lazy" sx={{ width: "82%", height: "82%", objectFit: "contain", mixBlendMode: "multiply" }} />
                 </Box>
                 <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Box sx={{ fontSize: "0.78rem", color: T.body }}>{x.k}</Box>
-                  <Box sx={{ fontFamily: mono, fontWeight: 800, fontSize: "0.9rem", color: T.ink }}>{x.code}</Box>
-                  <Box sx={{ fontSize: "0.76rem", color: T.muted }}>{x.note}</Box>
+                  <Box sx={{ fontSize: "0.78rem", color: UI.body }}>{x.k}</Box>
+                  <Box sx={{ fontFamily: mono, fontWeight: 800, fontSize: "0.9rem", color: UI.ink }}>{x.code}</Box>
+                  <Box sx={{ fontSize: "0.76rem", color: UI.muted }}>{x.note}</Box>
                 </Box>
-                <ArrowForwardRoundedIcon sx={{ fontSize: 17, color: T.muted }} />
+                <ArrowForwardRoundedIcon sx={{ fontSize: 17, color: UI.muted }} />
               </Box>
             ))}
           </Box>
@@ -295,33 +298,20 @@ export default function EndDetail({ id }: { id: string }) {
 
       {/* Specifications */}
       <Box component="section" aria-labelledby="h2-spec" sx={{ pb: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
-          <Box component="h2" id="h2-spec" sx={{ m: 0, mb: 2, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Specifications</Box>
-          <Box component="dl" sx={{
-            m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, borderRadius: "18px", border: `1px solid ${T.border}`, overflow: "hidden", bgcolor: "#fff",
-            "& > div": { display: "grid", gridTemplateColumns: { xs: "140px 1fr", sm: "200px 1fr" }, borderTop: `1px solid ${T.border}` },
-            "& > div:nth-of-type(1), & > div:nth-of-type(2)": { borderTop: { md: 0 } },
-            "& > div:nth-of-type(1)": { borderTop: 0 },
-            "& > div:nth-of-type(odd)": { borderRight: { md: `1px solid ${T.border}` }, bgcolor: { xs: "#FAFCFA", md: "transparent" } },
-            "& > div:nth-of-type(4n+1), & > div:nth-of-type(4n+2)": { bgcolor: { md: "#FAFCFA" } },
-            "& dt": { px: 2.25, py: 1.5, fontSize: "0.85rem", fontWeight: 600, color: T.body },
-            "& dd": { m: 0, px: 2.25, py: 1.5, fontSize: "0.92rem", fontWeight: 700, color: T.ink },
-          }}>
-            {specs.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </Box>
+        <Box sx={{ ...W }}>
+          <Box component="h2" id="h2-spec" sx={{ m: 0, mb: 2, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: UI.ink }}>Specifications</Box>
+          <SpecTable caption="Specifications" columns={specs.length > 6 ? 2 : 1} rows={specs.map(([k, v]) => [<span key="k">{k}</span>, <span key="v">{v}</span>])} />
 
           <Box sx={{ mt: 2.5, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
             {[
-              { k: "Ferrule, blind cover or sight glass?", t: "Compare the three", d: "What each one does at the end of a line, and a finder that lists every part for one joint.", cta: "Ferrules & end caps guide", href: ENDS_BASE, ext: false, bg: "linear-gradient(135deg, #EEF9EA 0%, #EAF4FF 100%)" },
-              { k: "Complete the joint", t: "Tri-clamp clamps", d: "Single pin or double-bolted, in every size that fits these flanges.", cta: "Tri-clamp clamps", href: CLAMP_BASE, ext: false, bg: "linear-gradient(135deg, #FFF7E6 0%, #FFFDF5 100%)" },
-              { k: "Need help?", t: "Talk to our team", d: "Send your tube size, material and finish and we’ll confirm the right part, or call +44 7368 137917.", cta: "Ask on WhatsApp", href: WA(e.partNumber), ext: true, bg: "linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)" },
+              { k: "Ferrule, blind cover or sight glass?", t: "Compare the three", d: "What each one does at the end of a line, and a finder that lists every part for one joint.", cta: "Ferrules & end caps guide", href: ENDS_BASE, ext: false, bg: "linear-gradient(135deg, ${UI.tintStrong} 0%, ${PASTELS[1].tint} 100%)" },
+              { k: "Complete the joint", t: "Tri-clamp clamps", d: "Single pin or double-bolted, in every size that fits these flanges.", cta: "Tri-clamp clamps", href: CLAMP_BASE, ext: false, bg: "linear-gradient(135deg, ${PASTELS[2].tint} 0%, #FFFDF5 100%)" },
+              { k: "Need help?", t: "Talk to our team", d: "Send your tube size, material and finish and we’ll confirm the right part, or call +44 7368 137917.", cta: "Ask on WhatsApp", href: WA(e.partNumber), ext: true, bg: "linear-gradient(135deg, ${PASTELS[3].tint} 0%, #EAF4FF 100%)" },
             ].map((x) => (
-              <Box key={x.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: "22px", background: x.bg, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.greenDark, mb: 1 }}>{x.k}</Box>
-                <Box sx={{ fontSize: "1.08rem", fontWeight: 800, color: T.ink, mb: 0.75 }}>{x.t}</Box>
-                <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: "0.9rem", lineHeight: 1.6, color: T.body }}>{x.d}</Box>
+              <Box key={x.k} sx={{ display: "flex", flexDirection: "column", p: 3, borderRadius: "22px", background: x.bg, border: `1px solid ${UI.border}` }}>
+                <Box sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: UI.action, mb: 1 }}>{x.k}</Box>
+                <Box sx={{ fontSize: "1.08rem", fontWeight: 800, color: UI.ink, mb: 0.75 }}>{x.t}</Box>
+                <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: "0.9rem", lineHeight: 1.6, color: UI.body }}>{x.d}</Box>
                 <Box component={x.ext ? "a" : Link} href={x.href} {...(x.ext ? { target: "_blank", rel: "noopener" } : {})} sx={{ ...btn(false), alignSelf: "flex-start", py: 1 }}>
                   {x.cta} <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
                 </Box>
@@ -333,22 +323,22 @@ export default function EndDetail({ id }: { id: string }) {
 
       {/* Related */}
       {related.length > 0 && (
-        <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-          <Box sx={{ maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: UI.surface }}>
+          <Box sx={{ ...W }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 1, mb: 2.5 }}>
-              <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: T.ink }}>Nearby sizes</Box>
-              <Box component={Link} href={`${ENDS_BASE}/products?type=${kindSlug(e.kind)}`} sx={{ fontSize: "0.9rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+              <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: "1.5rem", md: "1.9rem" }, fontWeight: 800, letterSpacing: "-0.025em", color: UI.ink }}>Nearby sizes</Box>
+              <Box component={Link} href={`${ENDS_BASE}/products?type=${kindSlug(e.kind)}`} sx={{ fontSize: "0.9rem", fontWeight: 700, color: UI.action, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
                 All {sameKind.length} {kindPlural(e.kind)} <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
               </Box>
             </Box>
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.25, md: 2 } }}>
               {related.map((r) => (
-                <Box key={r.id} component={Link} href={endHref(r)} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
-                  <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: "#F2F5F8", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                <Box key={r.id} component={Link} href={endHref(r)} sx={{ display: "block", p: 1.5, borderRadius: "20px", bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
+                  <Box sx={{ aspectRatio: "4 / 3", borderRadius: "14px", bgcolor: UI.surface, display: "grid", placeItems: "center", overflow: "hidden" }}>
                     <Box component="img" src={r.img} alt={`${r.kind} ${r.id}`} loading="lazy" sx={{ ...(cover ? { width: "100%", height: "100%", objectFit: "cover" } : { width: "70%", height: "75%", objectFit: "contain" }), mixBlendMode: "multiply" }} />
                   </Box>
-                  <Box sx={{ mt: 1.25, fontFamily: mono, fontWeight: 700, fontSize: "0.86rem", color: T.ink, wordBreak: "break-all" }}>{r.partNumber}</Box>
-                  <Box sx={{ mt: 0.25, fontSize: "0.8rem", color: T.body }}>{r.dims}</Box>
+                  <Box sx={{ mt: 1.25, fontFamily: mono, fontWeight: 700, fontSize: "0.86rem", color: UI.ink, wordBreak: "break-all" }}>{r.partNumber}</Box>
+                  <Box sx={{ mt: 0.25, fontSize: "0.8rem", color: UI.body }}>{r.dims}</Box>
                 </Box>
               ))}
             </Box>

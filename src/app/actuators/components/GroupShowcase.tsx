@@ -9,7 +9,7 @@ import { Box } from "@mui/material";
 import NorthEastRoundedIcon from "@mui/icons-material/NorthEastRounded";
 import { T } from "@/src/app/Landing/modern/tokens";
 import { Reveal } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 import { showcaseFor, type ShowcaseCategory } from "@/src/app/Common/showcase";
 
 export default function GroupShowcase({ category, what }: { category: ShowcaseCategory; what: string }) {
@@ -30,7 +30,7 @@ export default function GroupShowcase({ category, what }: { category: ShowcaseCa
           {items.map((s, i) => (
             <Reveal key={s.href + s.code} delay={(i % 5) * 60}>
               <Box component="a" href={s.href} target="_blank" rel="noopener"
-                sx={{ display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box", borderRadius: { xs: "16px", sm: "20px" }, bgcolor: "#fff", border: `1px solid ${T.border}`, overflow: "hidden", textDecoration: "none", color: "inherit", transition: "transform .25s, box-shadow .25s, border-color .25s", "&:hover": { transform: "translateY(-4px)", boxShadow: T.shadowHover, borderColor: "#CFEBC6" }, "&:hover .go": { bgcolor: T.green, color: T.greenDeep } }}>
+                sx={{ display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box", borderRadius: { xs: "16px", sm: "20px" }, bgcolor: "#fff", border: `1px solid ${T.border}`, overflow: "hidden", textDecoration: "none", color: "inherit", transition: "transform .25s, box-shadow .25s, border-color .25s", "&:hover": { transform: "translateY(-4px)", boxShadow: T.shadowHover, borderColor: "#CFEBC6" }, "&:hover .go": { bgcolor: T.green, color: "#fff" } }}>
                 <Box sx={{ position: "relative", height: { xs: 110, sm: 150 }, bgcolor: "#F5F8F5", display: "grid", placeItems: "center", overflow: "hidden" }}>
                   <Box component="img" src={s.img} alt={`${s.brandInfo.name} ${s.code} series`} loading="lazy" sx={{ maxHeight: "82%", maxWidth: "80%", objectFit: "contain", mixBlendMode: "multiply" }} />
                   <Box sx={{ position: "absolute", top: 10, left: 10, height: 26, px: 1, borderRadius: 999, bgcolor: "#fff", boxShadow: "0 1px 4px rgba(14,27,18,0.08)", display: "flex", alignItems: "center", overflow: "hidden" }}>

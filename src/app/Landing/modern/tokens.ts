@@ -6,7 +6,12 @@ export const T = {
   ink: "#18212B",
   body: "#3A4552",
   muted: "#5F6A77",
-  green: "#61D649",
+  // Site theme (15 Dec 2026): "green" is the action colour for buttons, links and active states (deep, so
+  // white text reads); "accent" is the bright logo green for small highlights and dark bands only.
+  // Was green "#61D649". Keep in step with UI in src/theme/brand.ts.
+  green: "#2A7D1B",
+  greenHover: "#22691F",
+  accent: "#61D649",
   greenDark: "#2E8B1E",
   greenDeep: "#123D17",
   greenSoft: "#EEF9EA",

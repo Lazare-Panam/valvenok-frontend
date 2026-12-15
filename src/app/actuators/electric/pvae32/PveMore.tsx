@@ -11,7 +11,7 @@ import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepart
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import { PVED_CC_SHEET, PVE_EX_SHEET } from "./pveData";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 
 const CARDS = [
   {
@@ -41,7 +41,7 @@ export default function PveMore() {
           {CARDS.map(({ icon: Icon, model, title, text, points, sheet }) => (
             <Box key={model} sx={{ p: 3, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column", gap: 1.5 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                <Box component="span" sx={{ width: 42, height: 42, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}><Icon /></Box>
+                <Box component="span" sx={{ width: 42, height: 42, borderRadius: "12px", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center" }}><Icon /></Box>
                 <Box>
                   <Box sx={{ fontSize: "1.15rem", fontWeight: 800, color: T.ink }}>{model}</Box>
                   <Box sx={{ fontSize: "0.8rem", fontWeight: 700, color: T.muted }}>{title}</Box>
@@ -56,10 +56,10 @@ export default function PveMore() {
                 ))}
               </Box>
               <Box sx={{ mt: "auto", display: "flex", flexWrap: "wrap", gap: 2.5 }}>
-                <Box component={Link} href={`/actuators/electric/pvae32/products/${model}`} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+                <Box component={Link} href={`/actuators/electric/pvae32/products/${model}`} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.green, fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
                   See {model} <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
                 </Box>
-                <Box component="a" href={sheet} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+                <Box component="a" href={sheet} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.green, fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
                   <FileDownloadOutlinedIcon sx={{ fontSize: 17 }} /> {model} data sheet (PDF)
                 </Box>
               </Box>

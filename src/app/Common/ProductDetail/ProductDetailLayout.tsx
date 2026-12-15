@@ -8,8 +8,9 @@ import Grid from '@mui/material/Grid'
 import { alpha } from '@mui/material/styles'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
+import { UI } from "@/src/theme/brand";
 
-const GREEN = '#61D649'
+const GREEN = UI.action // site theme (15 Dec 2026), was #61D649
 const GREEN_DARK = '#2d8a1e'
 
 export interface DetailSpec {
@@ -62,7 +63,7 @@ export default function ProductDetailLayout({
   heading, eyebrow, thumbnail, description, specs, benefits = [],
   primaryLabel, onPrimary, secondaryLabel, onSecondary,
   backHref, backLabel, similar = [], similarHeading = 'Similar Products',
-  accent = GREEN, accentHover = '#50c23a', children,
+  accent = GREEN, accentHover = UI.actionHover, children,
 }: ProductDetailLayoutProps) {
   const router = useRouter()
 

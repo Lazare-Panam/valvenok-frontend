@@ -11,7 +11,7 @@ import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import WavesOutlinedIcon from "@mui/icons-material/WavesOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
 import LimitSwitchBox from "@/src/app/actuators/pneumatic/_series/LimitSwitchBox";
 import { ITS_MODELS, ITS_IMAGE, ITS_CATALOG, SWITCH_OPTIONS, CABLE_ENTRIES, SWITCHES, BRACKETS } from "./itsData";
@@ -31,7 +31,7 @@ const RUNGS: Rung[] = ITS_MODELS.map((m, i) => ({
 }));
 
 const card = { p: 2.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}` } as const;
-const chip = (on: boolean) => ({ display: "inline-block", px: 1, py: 0.2, borderRadius: 999, fontSize: "0.7rem", fontWeight: 700, whiteSpace: "nowrap", bgcolor: on ? T.greenSoft : T.surface, color: on ? T.greenDark : T.body, border: `1px solid ${on ? "#BFE3B4" : T.border}` }) as const;
+const chip = (on: boolean) => ({ display: "inline-block", px: 1, py: 0.2, borderRadius: 999, fontSize: "0.7rem", fontWeight: 700, whiteSpace: "nowrap", bgcolor: on ? T.greenSoft : T.surface, color: on ? T.green : T.body, border: `1px solid ${on ? "#BFE3B4" : T.border}` }) as const;
 
 // Switches and sensors (p.5–6), the model number legend (p.8) and brackets (p.7)
 function Options() {
@@ -41,7 +41,7 @@ function Options() {
       <Box component="ul" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gap: 0.75 }}>
         {rows.map((r) => (
           <Box component="li" key={r.code + r.text} sx={{ display: "flex", alignItems: "baseline", gap: 1, fontSize: "0.86rem", color: T.ink }}>
-            <Box component="span" sx={{ flexShrink: 0, minWidth: 26, fontWeight: 800, color: T.greenDark, fontFamily: "ui-monospace, Menlo, monospace" }}>{r.code}</Box>
+            <Box component="span" sx={{ flexShrink: 0, minWidth: 26, fontWeight: 800, color: T.green, fontFamily: "ui-monospace, Menlo, monospace" }}>{r.code}</Box>
             <Box component="span" sx={{ flex: 1 }}>{r.text}</Box>
             {!r.all && <Box component="span" sx={chip(false)}>400 / 500</Box>}
           </Box>

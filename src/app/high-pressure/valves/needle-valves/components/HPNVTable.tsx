@@ -12,6 +12,8 @@ import { HPNVActiveFilters } from './HPNVActiveFilters'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
 import { T } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
+import { tableWrap, tableLook, smallBtn } from '@/src/app/hydrogen-cryogenic/components/look'
 
 const LOGO: Record<string, string> = {
   Panam: 'https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png',
@@ -73,11 +75,8 @@ const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 const selectSx = { appearance: 'none', WebkitAppearance: 'none', backgroundImage: CHEVRON, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', backgroundSize: '12px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, color: T.ink, outline: 0 } as const
 
 const pill = { display: 'inline-block', px: 1.1, py: 0.35, borderRadius: 999, fontSize: '0.76rem', fontWeight: 700, whiteSpace: 'nowrap' } as const
-const quoteBtn = {
-  cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 0.5, px: 1.6, py: 0.75, borderRadius: 999,
-  border: 0, bgcolor: T.green, color: T.greenDeep, fontSize: '0.8rem', fontWeight: 700, whiteSpace: 'nowrap', transition: 'background-color .15s',
-  '&:hover': { bgcolor: '#55C93E' },
-} as const
+// Site theme buttons (deep green, white text), shared with the other HP tables
+const quoteBtn = smallBtn
 
 function Details({ row, onQuote, c }: { row: HPNeedleValveDTO; onQuote: () => void; c: HPValveTableConfig }) {
   const specs: [string, string][] = [
@@ -85,7 +84,7 @@ function Details({ row, onQuote, c }: { row: HPNeedleValveDTO; onQuote: () => vo
     ['Size', row.connectionSize], ['Connection', row.connectionType], [c.labels.configurations, row.configuration],
   ]
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '140px 1fr' }, gap: 2.5, p: { xs: 2, md: 2.5 }, bgcolor: '#FAFCFA', borderRadius: '14px', border: `1px solid ${T.border}` }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '140px 1fr' }, gap: 2.5, p: { xs: 2, md: 2.5 }, bgcolor: UI.surface, borderRadius: `${UI.radiusSm}px`, border: `1px solid ${UI.border}` }}>
       <Box sx={{ width: 140, height: 140, borderRadius: '12px', bgcolor: '#fff', border: `1px solid ${T.border}`, display: 'grid', placeItems: 'center', overflow: 'hidden' }}>
         <Box component="img" src={row.imageUrl} alt={row.partNumber} sx={{ width: '82%', height: '82%', objectFit: 'contain' }} />
       </Box>
@@ -99,7 +98,7 @@ function Details({ row, onQuote, c }: { row: HPNeedleValveDTO; onQuote: () => vo
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
           <Box component="button" type="button" onClick={onQuote} sx={quoteBtn}>Request quote</Box>
           {c.detail !== false && (
-            <Box component={Link} href={`${c.base}/${row.id}`} sx={{ ...quoteBtn, bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}`, '&:hover': { borderColor: T.greenDark, color: T.greenDark } }}>
+            <Box component={Link} href={`${c.base}/${row.id}`} sx={{ ...quoteBtn, bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, '&:hover': { borderColor: UI.action, color: UI.action, bgcolor: UI.white } }}>
               Full product page <ArrowForwardRoundedIcon sx={{ fontSize: 15 }} />
             </Box>
           )}
@@ -152,7 +151,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0,1fr)', lg: '280px minmax(0,1fr)' }, gap: 2.5, alignItems: 'start', fontFamily: T.font }}>
       {/* filters */}
-      <Box sx={{ display: { xs: 'none', lg: 'block' }, position: 'sticky', top: 140, maxHeight: 'calc(100vh - 160px)', overflowY: 'auto', borderRadius: '20px', bgcolor: '#fff', border: `1px solid ${T.border}` }}>
+      <Box sx={{ display: { xs: 'none', lg: 'block' }, position: 'sticky', top: 140, maxHeight: 'calc(100vh - 160px)', overflowY: 'auto', borderRadius: `${UI.radius}px`, bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
         {sidebar}
       </Box>
       <Drawer anchor="bottom" open={drawer} onClose={() => setDrawer(false)} PaperProps={{ sx: { borderRadius: '20px 20px 0 0', maxHeight: '85vh' } }}>
@@ -170,7 +169,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
       <Box sx={{ minWidth: 0 }}>
         {/* toolbar */}
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.25, mb: 1.5 }}>
-          <Box sx={{ flex: '1 1 260px', display: 'flex', alignItems: 'center', gap: 1, px: 1.75, height: 46, borderRadius: 999, bgcolor: '#fff', border: `1px solid ${T.border}`, '&:focus-within': { borderColor: T.greenDark, boxShadow: '0 0 0 4px rgba(97,214,73,0.18)' } }}>
+          <Box sx={{ flex: '1 1 260px', display: 'flex', alignItems: 'center', gap: 1, px: 1.75, height: 46, borderRadius: 999, bgcolor: '#fff', border: `1px solid ${T.border}`, '&:focus-within': { borderColor: UI.action, boxShadow: `0 0 0 4px ${UI.tint}` } }}>
             <SearchRoundedIcon sx={{ fontSize: 20, color: T.muted }} />
             <Box component="input" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setQ(e.target.value); setPage(0) }} placeholder="Search part number, series, connection…" aria-label="Search models" sx={{ flex: 1, minWidth: 0, border: 0, outline: 0, fontFamily: 'inherit', fontSize: '0.92rem', color: T.ink, bgcolor: 'transparent' }} />
           </Box>
@@ -192,8 +191,8 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
         </Box>
 
         {/* desktop table */}
-        <Box sx={{ display: { xs: 'none', md: 'block' }, borderRadius: '20px', bgcolor: '#fff', border: `1px solid ${T.border}`, overflow: 'hidden' }}>
-          <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem', '& th': { textAlign: 'left', px: 2, py: 1.5, bgcolor: '#FAFCFA', borderBottom: `1px solid ${T.border}`, fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: T.muted, whiteSpace: 'nowrap' }, '& td': { px: 2, py: 1.25, borderBottom: `1px solid ${T.border}`, color: T.body, verticalAlign: 'middle' } }}>
+        <Box sx={{ ...tableWrap, display: { xs: 'none', md: 'block' } }}>
+          <Box component="table" sx={tableLook}>
             <thead>
               <tr>
                 <th>Model</th>
@@ -213,7 +212,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                 const isOpen = open === r.id
                 return (
                   <Fragment key={r.id}>
-                    <Box component="tr" onClick={() => setOpen(isOpen ? null : r.id)} sx={{ cursor: 'pointer', bgcolor: isOpen ? T.greenSoft : 'transparent', transition: 'background-color .15s', '&:hover': { bgcolor: isOpen ? T.greenSoft : '#F7FBF6' } }}>
+                    <Box component="tr" onClick={() => setOpen(isOpen ? null : r.id)} sx={{ cursor: 'pointer', '& > td': isOpen ? { bgcolor: UI.tint } : {} }}>
                       <td>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                           <Box component="span" aria-label={isOpen ? 'Hide details' : 'Show details'} sx={{ flexShrink: 0, display: 'grid', placeItems: 'center', width: 28, height: 28, borderRadius: '50%', border: `1px solid ${isOpen ? T.greenDark : T.border}`, bgcolor: isOpen ? T.greenSoft : '#fff', color: isOpen ? T.greenDark : T.ink, transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }}>
@@ -223,7 +222,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                             <Box component="img" src={r.imageUrl} alt={alt(r)} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                           </Box>
                           <Box>
-                            <Box {...(c.detail !== false ? { component: Link, href: detailHref(r), onClick: (e: React.MouseEvent) => e.stopPropagation() } : { component: 'span' })} sx={{ fontFamily: nameFont, fontWeight: 700, fontSize: '0.84rem', color: T.ink, textDecoration: 'none', '&:hover': { color: T.greenDark, textDecoration: 'underline' } }}>
+                            <Box {...(c.detail !== false ? { component: Link, href: detailHref(r), onClick: (e: React.MouseEvent) => e.stopPropagation() } : { component: 'span' })} sx={{ fontFamily: nameFont, fontWeight: 700, fontSize: '0.84rem', color: UI.ink, textDecoration: 'none', '&:hover': { color: UI.action, textDecoration: 'underline' } }}>
                               {r.partNumber}
                             </Box>
                             <Box component="img" src={LOGO[r.brand]} alt={r.brand} sx={{ display: 'block', mt: 0.4, height: r.brand === 'Panam' ? 20 : 13, maxWidth: 64, objectFit: 'contain' }} />
@@ -241,9 +240,9 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                     </Box>
                     {isOpen && (
                       <tr>
-                        <td colSpan={cols} style={{ padding: 12, background: '#fff' }}>
+                        <Box component="td" colSpan={cols} sx={{ p: '12px !important', bgcolor: `${UI.white} !important` }}>
                           <Details row={r} c={c} onQuote={() => setQuote(toRFQ(r, c))} />
-                        </td>
+                        </Box>
                       </tr>
                     )}
                   </Fragment>
@@ -256,7 +255,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
         {/* phone cards */}
         <Box sx={{ display: { xs: 'grid', md: 'none' }, gap: 1.25 }}>
           {shown.map(r => (
-            <Box key={r.id} sx={{ p: 1.75, borderRadius: '18px', bgcolor: '#fff', border: `1px solid ${T.border}` }}>
+            <Box key={r.id} sx={{ p: 1.75, borderRadius: `${UI.radius}px`, bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
               <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
                 <Box sx={{ flexShrink: 0, width: 56, height: 56, borderRadius: '12px', bgcolor: T.surface, display: 'grid', placeItems: 'center', overflow: 'hidden' }}>
                   <Box component="img" src={r.imageUrl} alt={alt(r)} loading="lazy" sx={{ width: '80%', height: '80%', objectFit: 'contain', mixBlendMode: 'multiply' }} />
@@ -274,7 +273,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
                 ))}
               </Box>
               <Box sx={{ mt: 1.5, display: 'grid', gridTemplateColumns: c.detail !== false ? '1fr 1fr' : '1fr', gap: 1 }}>
-                {c.detail !== false && <Box component={Link} href={detailHref(r)} sx={{ ...quoteBtn, justifyContent: 'center', bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}` }}>Details</Box>}
+                {c.detail !== false && <Box component={Link} href={detailHref(r)} sx={{ ...quoteBtn, justifyContent: 'center', bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, '&:hover': { borderColor: UI.action, color: UI.action, bgcolor: UI.white } }}>Details</Box>}
                 <Box component="button" type="button" onClick={() => setQuote(toRFQ(r, c))} sx={{ ...quoteBtn, justifyContent: 'center' }}>Request quote</Box>
               </Box>
             </Box>
@@ -297,7 +296,7 @@ export default function HPNVTable({ models, filters, setFilters, availableCounts
             const nums = Array.from({ length: Math.min(3, pages) }, (_, k) => start + k)
             const btn = (on: boolean, disabled = false) => ({
               cursor: disabled ? 'default' : 'pointer', width: 38, height: 38, borderRadius: '50%', fontFamily: 'inherit', fontWeight: 700, fontSize: '0.88rem',
-              display: 'grid', placeItems: 'center', border: `1px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenDark : '#fff', color: on ? '#fff' : T.ink,
+              display: 'grid', placeItems: 'center', border: `1px solid ${on ? UI.action : UI.border}`, bgcolor: on ? UI.action : UI.white, color: on ? UI.white : UI.ink,
               opacity: disabled ? 0.35 : 1, transition: 'border-color .15s', '&:hover': disabled || on ? {} : { borderColor: T.greenDark },
             })
             return (

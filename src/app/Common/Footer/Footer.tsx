@@ -23,9 +23,9 @@ import NextLink from "next/link";
 import { GROUP_SITES } from "../group";
 import { usePathname } from "next/navigation";
 import { isTealPage } from "@/src/theme/tealPages";
-import { AQUA, BRAND, LOGO_DEEP_GRADIENT } from "@/src/theme/brand";
+import { AQUA, BRAND, LOGO_DEEP_GRADIENT, UI } from "@/src/theme/brand";
 
-const BRAND_GREEN = "#61D649";
+const BRAND_GREEN = UI.accent; // bright accent on the dark footer band (site theme, 15 Dec 2026)
 
 // The homepage is on the new teal palette (23 Nov 2026); other pages keep the
 // green footer until they move over. Teal colours come from src/theme/brand.ts.

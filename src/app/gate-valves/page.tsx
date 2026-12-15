@@ -7,7 +7,6 @@ import {
   Typography,
   Stack,
   Paper,
-  Divider,
   Chip,
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
@@ -15,6 +14,17 @@ import TuneIcon from "@mui/icons-material/Tune";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import Link from "next/link";
+import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined";
+import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
+import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
+import HubOutlinedIcon from "@mui/icons-material/HubOutlined";
+import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import { FaqSection } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
+
+// One icon per FAQ question (site rule), in question order
+const FAQ_ICONS = [HelpOutlineOutlinedIcon, TuneOutlinedIcon, PublicOutlinedIcon, HubOutlinedIcon, ScienceOutlinedIcon, VerifiedOutlinedIcon];
 
 const DISPLAY_FONT = '"Barlow Condensed"';
 
@@ -196,7 +206,7 @@ export default function GateValvesPage() {
       />
       {/* ── HERO ── */}
       <Box sx={{ bgcolor: "primary.main", color: "white", pt: 15, pb: 10 }}>
-        <Container maxWidth="md">
+        <Container maxWidth="xl" sx={{ px: UI.containerPx }}>
           <Typography
             variant="overline"
             sx={{
@@ -223,7 +233,7 @@ export default function GateValvesPage() {
           </Typography>
           <Typography
             variant="h5"
-            sx={{ mt: 2, opacity: 0.85, fontStyle: "italic" }}
+            sx={{ mt: 2, maxWidth: 760, opacity: 0.85, fontStyle: "italic" }}
           >
             Gate valves and brass gate valves for industrial and instrumentation
             projects — with engineering support and full documentation,
@@ -258,7 +268,7 @@ export default function GateValvesPage() {
         </Container>
       </Box>
 
-      <Container maxWidth="md" sx={{ mt: -5 }}>
+      <Container maxWidth="xl" sx={{ px: UI.containerPx, mt: -5 }}>
         {/* ── KEY TAKEAWAYS ── */}
         <Paper
           elevation={10}
@@ -307,9 +317,10 @@ export default function GateValvesPage() {
         <Box
           sx={{
             "& p": {
+              maxWidth: 860,
               mb: 3,
               lineHeight: 1.8,
-              color: "#000000",
+              color: UI.ink,
               fontSize: "1.1rem",
             },
           }}
@@ -503,7 +514,7 @@ export default function GateValvesPage() {
             {recommendationItems.map((item) => (
               <Typography
                 key={item}
-                sx={{ mb: 1, color: "#000", fontSize: "1.1rem" }}
+                sx={{ mb: 1, color: UI.ink, fontSize: "1.1rem" }}
               >
                 • {item}
               </Typography>
@@ -576,7 +587,7 @@ export default function GateValvesPage() {
             {integrationItems.map((item) => (
               <Typography
                 key={item}
-                sx={{ mb: 1, color: "#000", fontSize: "1.1rem" }}
+                sx={{ mb: 1, color: UI.ink, fontSize: "1.1rem" }}
               >
                 • {item}
               </Typography>
@@ -648,47 +659,14 @@ export default function GateValvesPage() {
             the UK and globally from this base.
           </Typography>
 
-          <Divider sx={{ my: 6 }} />
+        </Box>
+      </Container>
 
-          {/* ── FAQ ── */}
-          <Typography
-            variant="h1"
-            component="h2"
-            sx={{
-              fontFamily: DISPLAY_FONT,
-              fontWeight: 800,
-              mb: 4,
-              textTransform: "uppercase",
-              color: "text.primary",
-            }}
-          >
-            FAQs About Gate Valves &amp; Brass Gate Valves
-          </Typography>
-          <Stack spacing={4} sx={{ mb: 6 }}>
-            {faqs.map((item) => (
-              <Box key={item.q}>
-                <Typography
-                  component="h3"
-                  sx={{
-                    fontFamily: DISPLAY_FONT,
-                    fontWeight: 800,
-                    fontSize: "1rem",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
-                    mb: 0.75,
-                  }}
-                >
-                  {item.q}
-                </Typography>
-                <Typography sx={{ color: "text.secondary", lineHeight: 1.8 }}>
-                  {item.a}
-                </Typography>
-              </Box>
-            ))}
-          </Stack>
+      {/* ── FAQ ── site-wide FaqSection; the FAQPage JSON-LD is the page's faqSchema above */}
+      <FaqSection title="Frequently Asked Questions" schema={false} items={faqs.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} />
 
-          <Divider sx={{ my: 6 }} />
-
+      <Container maxWidth="xl" sx={{ px: UI.containerPx, pb: 8 }}>
+        <Box>
           {/* ── CTA ── */}
           <Box
             sx={{

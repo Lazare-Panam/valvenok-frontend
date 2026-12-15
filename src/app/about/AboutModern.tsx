@@ -51,7 +51,7 @@ const G = {
   dot: withAlpha(T.greenDark, 0.14), // dot grid
 } as const;
 /** Fresh green → sky gradient for the block behind the hero photo. */
-const FRESH_LIGHT = `linear-gradient(135deg, ${T.green} 0%, ${G.sky} 100%)`;
+const FRESH_LIGHT = `linear-gradient(135deg, ${T.accent} 0%, ${G.sky} 100%)`;
 /** Pastel pair for item i (mint, sky, sun, lilac, aqua — the Brands page set). */
 const pastel = (i: number) => PASTELS[i % PASTELS.length];
 const TINTS = PASTELS.map((p) => p.tint);
@@ -586,7 +586,7 @@ function Values() {
                 <Eyebrow dark>What We Stand For</Eyebrow>
                 <Typography component="h2" sx={{ mt: 2, fontWeight: 800, fontSize: { xs: "2.4rem", md: "3.4rem" }, letterSpacing: "-0.04em", lineHeight: 1, color: BRAND.white }}>
                   Our{" "}
-                  <Box component="span" sx={{ color: T.green }}>
+                  <Box component="span" sx={{ color: T.accent }}>
                     values
                   </Box>
                 </Typography>

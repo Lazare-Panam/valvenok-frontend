@@ -54,7 +54,7 @@ export default function FailSafe() {
         <text className="air" x="40" y="154" style={lbl}>Air in</text>
         {/* piston + stem + plug */}
         <g className="mv">
-          <rect x="146" y="140" width="128" height="18" rx="4" fill={T.greenDark} />
+          <rect x="146" y="140" width="128" height="18" rx="4" fill={T.green} />
           <rect x="203" y="158" width="14" height="118" rx="3" fill="#9AA9B6" />
           <path d="M194 276 H226 L219 292 H201 Z" fill="#5C6B7A" />
         </g>
@@ -69,7 +69,7 @@ export default function FailSafe() {
         {/* state badges */}
         <g className="open">
           <rect x="300" y="206" width="104" height="28" rx="14" fill={T.greenSoft} stroke={T.green} />
-          <text x="352" y="224" textAnchor="middle" style={{ ...lbl, fill: T.greenDark }}>Air on: open</text>
+          <text x="352" y="224" textAnchor="middle" style={{ ...lbl, fill: T.green }}>Air on: open</text>
         </g>
         <g className="lost">
           <rect x="296" y="206" width="112" height="28" rx="14" fill="#FDECEA" stroke="#E2554F" />

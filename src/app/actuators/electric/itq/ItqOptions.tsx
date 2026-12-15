@@ -15,7 +15,7 @@ import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepart
 import WaterOutlinedIcon from "@mui/icons-material/WaterOutlined";
 import RotateRightOutlinedIcon from "@mui/icons-material/RotateRightOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 
 const OPTIONS: { icon: SvgIconComponent; name: string; code: string; text: string; fits: string }[] = [
   { icon: ToggleOnOutlinedIcon, name: "Local controls", code: "LP4 · LM4 · ICM1–3", text: "Open / close and local / stop / remote selectors with status lamps. ICM2 and ICM3 add an LCD display; ICM3 is IP68 with a separate terminal compartment.", fits: "LP4, LM4: all sizes · ICM: ITQ 0160–9000" },
@@ -41,7 +41,7 @@ export default function ItqOptions() {
           {OPTIONS.map(({ icon: Icon, name, code, text, fits }) => (
             <Box key={name} sx={{ p: 2.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column", gap: 1.25 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
-                <Box component="span" sx={{ width: 36, height: 36, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center", flexShrink: 0 }}>
+                <Box component="span" sx={{ width: 36, height: 36, borderRadius: "12px", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center", flexShrink: 0 }}>
                   <Icon sx={{ fontSize: 20 }} />
                 </Box>
                 <Box>
@@ -50,7 +50,7 @@ export default function ItqOptions() {
                 </Box>
               </Box>
               <Box sx={{ fontSize: "0.86rem", color: T.body, lineHeight: 1.55, flex: 1 }}>{text}</Box>
-              <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.greenDark }}>{fits}</Box>
+              <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.green }}>{fits}</Box>
             </Box>
           ))}
         </Box>

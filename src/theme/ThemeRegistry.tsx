@@ -4,7 +4,7 @@ import * as React from "react";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import { BRAND } from "./brand";
+import { BRAND, UI } from "./brand";
 
 // Readable text (15 Dec 2026): customers found the green-grey body text hard to read.
 // Body copy uses Geist (already loaded in layout.tsx, as on the homepage) in neutral
@@ -15,10 +15,11 @@ const HEADING_FONT = "var(--font-body), sans-serif";
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#61D649",
-      // Deep green (6:1 on white) so green labels/links and button hovers read clearly. Was #4a9a3a.
-      dark: "#256F18",
-      light: "#c8e8c0",
+      // Site theme (15 Dec 2026): buttons and links use the deep action green, so white button text
+      // reads clearly; the bright logo green (UI.accent) is only for small highlights. Was main #61D649.
+      main: UI.action,
+      dark: UI.actionHover,
+      light: UI.tintBorder,
       contrastText: "#fff",
     },
     background: {
@@ -71,10 +72,53 @@ const theme = createTheme({
       },
     },
     MuiButton: {
+      defaultProps: { disableElevation: true },
       styleOverrides: {
         root: {
           textTransform: "capitalize",
+          borderRadius: 999,
+          fontWeight: 700,
         },
+        containedPrimary: {
+          backgroundColor: UI.action,
+          color: UI.white,
+          "&:hover": { backgroundColor: UI.actionHover },
+        },
+        outlinedPrimary: {
+          borderColor: UI.action,
+          color: UI.action,
+          "&:hover": { borderColor: UI.actionHover, backgroundColor: UI.tint },
+        },
+      },
+    },
+    // One table design site-wide (same look as src/components/ui/DataTable)
+    MuiTableContainer: {
+      styleOverrides: {
+        root: { border: `1px solid ${UI.border}`, borderRadius: UI.radius, backgroundColor: UI.white, boxShadow: "none" },
+      },
+    },
+    MuiTableHead: {
+      styleOverrides: {
+        root: {
+          "& .MuiTableCell-head": {
+            backgroundColor: UI.tableHead,
+            color: UI.ink,
+            fontWeight: 700,
+            fontSize: "0.8125rem",
+            whiteSpace: "nowrap",
+            borderBottom: `1px solid ${UI.border}`,
+          },
+        },
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        root: { borderBottom: `1px solid ${UI.divider}`, color: UI.body, fontSize: "0.875rem", padding: "12px 16px" },
+      },
+    },
+    MuiTableRow: {
+      styleOverrides: {
+        root: { "&.MuiTableRow-hover:hover": { backgroundColor: UI.tint } },
       },
     },
   },

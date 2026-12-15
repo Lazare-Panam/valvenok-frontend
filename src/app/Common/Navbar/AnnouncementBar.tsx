@@ -7,7 +7,7 @@ import { keyframes } from "@mui/system";
 import CampaignRoundedIcon from "@mui/icons-material/CampaignRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import { withAlpha } from "@/src/theme/brand";
+import { SCALE, UI, withAlpha } from "@/src/theme/brand";
 
 // Site-wide scrolling announcement strip above the header, on every page
 // (9 Dec 2026: MARS stock). Same green gradient as the topic band on /news.
@@ -25,9 +25,10 @@ const ANNOUNCEMENT: { id: string; tag: string; logo?: { src: string; alt: string
   linkText: "Read the news",
 };
 
-const GREEN = "#61D649";
-const GREEN_DARK = "#2E8B1E";
-const GREEN_DEEP = "#123D17";
+// Dark green band: the bright accent is allowed here (site theme, 15 Dec 2026)
+const GREEN = UI.accent;
+const GREEN_DARK = SCALE[600];
+const GREEN_DEEP = UI.dark;
 const KEY = "vk-announcement-closed";
 
 /** Small stack of cardboard boxes (2 + 1), drawn inline so it stays crisp at any size. */

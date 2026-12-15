@@ -8,7 +8,7 @@
 import * as React from "react";
 import { Box } from "@mui/material";
 import { T } from "../Landing/modern/tokens";
-import { AQUA, SCALE, withAlpha } from "@/src/theme/brand";
+import { AQUA, SCALE, UI, withAlpha } from "@/src/theme/brand";
 
 export const L = {
   mint: "#EAF8E4",
@@ -50,7 +50,9 @@ export const KF = {
 } as const;
 
 export const gradientText = {
-  background: `linear-gradient(90deg, ${T.greenDark}, #4CC23A, #7FD9A8, ${T.greenDark})`,
+  // Site theme (15 Dec 2026): highlighted heading words stay in the deep action greens (no bright or mint
+  // sweep, which was hard to read on white). Was ${T.greenDark}, #4CC23A, #7FD9A8.
+  background: `linear-gradient(90deg, ${UI.actionHover}, ${UI.action}, ${SCALE[550]}, ${UI.action}, ${UI.actionHover})`,
   backgroundSize: "200% auto",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",

@@ -12,7 +12,7 @@ import PanToolOutlinedIcon from "@mui/icons-material/PanToolOutlined";
 import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import WaterOutlinedIcon from "@mui/icons-material/WaterOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
 import LinearCutaway from "@/src/app/actuators/pneumatic/_series/LinearCutaway";
 import { HLDA_MODELS, HLDA_IMAGE, HLDA_CATALOG, PRESSURES, PSI } from "./hldaData";

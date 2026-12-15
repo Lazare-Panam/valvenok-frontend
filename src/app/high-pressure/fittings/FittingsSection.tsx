@@ -11,6 +11,8 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { T } from "@/src/app/Landing/modern/tokens";
 import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { SpecTable } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
 import SectionPage, { type SectionConfig, type SectionType } from "./_shared/SectionPage";
 
 const P = "/high-pressure/fittings/products";
@@ -32,19 +34,15 @@ function Extras({ specs }: { specs: [string, string][] }) {
         <Lead>Listed with the Hiflux UK fittings: the parts that go with cone & thread fittings on a high pressure line.</Lead>
         <Box sx={{ mt: 3, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }, gap: 2 }}>
           {EXTRAS.map((x) => (
-            <Box key={x.title} component={Link} href={x.href} sx={{ display: "flex", flexDirection: "column", p: 2.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
+            <Box key={x.title} component={Link} href={x.href} sx={{ display: "flex", flexDirection: "column", p: 2.5, borderRadius: `${UI.radius}px`, bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, transform: "translateY(-3px)", boxShadow: T.shadowHover } }}>
               <Box sx={{ fontSize: "1rem", fontWeight: 800, color: T.ink, mb: 0.75 }}>{x.title}</Box>
               <Box component="p" sx={{ m: 0, flex: 1, fontSize: "0.88rem", lineHeight: 1.6, color: T.body }}>{x.body}</Box>
-              <Box sx={{ mt: 1.5, display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.85rem", fontWeight: 700, color: T.greenDark }}>View models <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} /></Box>
+              <Box sx={{ mt: 1.5, display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.85rem", fontWeight: 700, color: UI.action }}>View models <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} /></Box>
             </Box>
           ))}
         </Box>
         <Box component="h3" sx={{ mt: 5, mb: 1.5, fontSize: "1.2rem", fontWeight: 800, color: T.ink }}>Range at a glance</Box>
-        <Box sx={{ borderRadius: "18px", border: `1px solid ${T.border}`, overflow: "hidden", bgcolor: "#fff" }}>
-          <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", "& th, & td": { textAlign: "left", px: 2.25, py: 1.4, borderTop: `1px solid ${T.border}`, fontSize: "0.92rem" }, "& tr:first-of-type th, & tr:first-of-type td": { borderTop: 0 }, "& th": { width: { xs: "40%", sm: 240 }, fontWeight: 600, color: T.body }, "& td": { fontWeight: 700, color: T.ink } }}>
-            <tbody>{specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
-          </Box>
-        </Box>
+        <SpecTable caption="Range at a glance" rows={specs} />
       </Box>
     </Box>
   );

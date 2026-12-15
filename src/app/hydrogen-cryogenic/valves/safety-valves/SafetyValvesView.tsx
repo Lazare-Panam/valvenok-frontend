@@ -23,7 +23,10 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import { titleCase } from "@/src/app/Common/titleCase";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
+import { MotionRoot, LightBackdrop, Words, Reveal, L } from "@/src/app/Common/LightMotion";
+import { FaqSection } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
+import { actionText as gradientText, tableWrap, tableLook } from "@/src/app/hydrogen-cryogenic/components/look";
 import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
 import { RAW, bar, n, SAFETY_PRODUCTS } from "./items";
 
@@ -222,13 +225,13 @@ function Explainer({ id, kicker, title, img, tint, children, points, flip }: { i
 function Compare() {
   return (
     <Box component="section" aria-labelledby="h2-compare" sx={{ py: { xs: 7, md: 10 } }}>
-      <Box sx={{ ...wrap, maxWidth: 1000 }}>
+      <Box sx={wrap}>
         <Box sx={{ mb: 3 }}>
           <Kicker>Choosing</Kicker>
           <H2 id="h2-compare">Relief Valve or Rupture Disc?</H2>
         </Box>
-        <Box sx={{ overflowX: "auto", borderRadius: "18px", border: `1px solid ${T.border}` }}>
-          <Box component="table" sx={{ width: "100%", minWidth: 620, borderCollapse: "collapse", fontSize: "0.92rem", "& th, & td": { textAlign: "left", px: 2.25, py: 1.5, borderBottom: `1px solid ${T.border}`, verticalAlign: "top" }, "& thead th": { bgcolor: T.greenSoft, color: T.greenDeep, fontWeight: 800 }, "& tr:last-of-type td, & tr:last-of-type th": { borderBottom: 0 }, "& tbody th": { fontWeight: 700, color: T.ink, bgcolor: "#fff" }, "& td": { color: T.body } }}>
+        <Box sx={tableWrap}>
+          <Box component="table" sx={{ ...tableLook, minWidth: 620, "& td": { ...tableLook["& td"], verticalAlign: "top" }, "& tbody th": { textAlign: "left", px: 2, py: 1.4, fontWeight: 700, color: UI.ink, borderTop: `1px solid ${UI.divider}`, bgcolor: UI.white, verticalAlign: "top" }, "& tbody tr:first-of-type th": { borderTop: 0 } }}>
             <thead><tr><th scope="col" /><th scope="col">Relief valve</th><th scope="col">Rupture disc</th></tr></thead>
             <tbody>
               {COMPARE.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}
@@ -322,38 +325,8 @@ function Quote() {
 }
 
 function Faq() {
-  return (
-    <Box component="section" id="faq" aria-labelledby="h2-faq" sx={{ scrollMarginTop: 190, py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">High Pressure Safety Valve FAQs</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {FAQ.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    <f.icon sx={{ fontSize: 21 }} />
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
+  // FAQPage JSON-LD stays in the page's @graph (SCHEMA), so the shared block doesn't add a second one
+  return <FaqSection id="faq" title="High Pressure Safety Valve FAQs" items={FAQ} schema={false} />;
 }
 
 function Cta() {

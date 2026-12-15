@@ -84,8 +84,8 @@ export default function EnquiryModal({ open, onClose, lines: given, onSent }: { 
         </Box>
 
         <Box component="button" type="submit" disabled={isPending || !items.length}
-          sx={{ mt: 2.5, width: '100%', height: 50, border: 0, borderRadius: 999, bgcolor: T.green, color: T.greenDeep, font: 'inherit', fontWeight: 700, fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, cursor: 'pointer', '&:hover': { bgcolor: '#55C93E' }, '&:disabled': { opacity: 0.6, cursor: 'default' } }}>
-          {isPending ? <CircularProgress size={20} sx={{ color: T.greenDeep }} /> : <>Send enquiry <SendRoundedIcon sx={{ fontSize: 18 }} /></>}
+          sx={{ mt: 2.5, width: '100%', height: 50, border: 0, borderRadius: 999, bgcolor: T.green, color: "#fff", font: 'inherit', fontWeight: 700, fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, cursor: 'pointer', '&:hover': { bgcolor: '#55C93E' }, '&:disabled': { opacity: 0.6, cursor: 'default' } }}>
+          {isPending ? <CircularProgress size={20} sx={{ color: "#fff" }} /> : <>Send enquiry <SendRoundedIcon sx={{ fontSize: 18 }} /></>}
         </Box>
         <Box sx={{ mt: 1.25, fontSize: '0.76rem', color: T.muted, textAlign: 'center' }}>No payment is taken. Prices shown are a guide until we confirm them.</Box>
       </Box>

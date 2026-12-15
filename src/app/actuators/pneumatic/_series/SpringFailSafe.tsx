@@ -71,7 +71,7 @@ export default function SpringFailSafe({ motorTime = "21 s", springTime = "1.8 s
         <g className="pOn">
           <rect x="20" y="10" width="112" height="28" rx="14" fill={T.greenSoft} stroke="#BFE3B4" />
           <circle cx="38" cy="24" r="5" fill={T.green} />
-          <text x="50" y="29" style={{ ...lbl, fontSize: 13, fill: T.greenDark }}>Power on</text>
+          <text x="50" y="29" style={{ ...lbl, fontSize: 13, fill: T.green }}>Power on</text>
         </g>
         <g className="pOff">
           <rect x="20" y="10" width="124" height="28" rx="14" fill="#FDECEA" stroke="#F3B9B3" />
@@ -111,7 +111,7 @@ export default function SpringFailSafe({ motorTime = "21 s", springTime = "1.8 s
           <rect x="164" y="245" width="52" height="10" rx="5" fill={T.ink} />
           <circle cx="190" cy="250" r="5" fill="#fff" />
         </g>
-        <text className="lShut" x="146" y="255" textAnchor="end" style={{ ...lbl, fill: T.greenDark }}>Safe position</text>
+        <text className="lShut" x="146" y="255" textAnchor="end" style={{ ...lbl, fill: T.green }}>Safe position</text>
         <text className="lOpen" x="146" y="255" textAnchor="end" style={lbl}>Open</text>
 
         {/* captions */}

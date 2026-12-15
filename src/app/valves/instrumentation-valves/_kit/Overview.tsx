@@ -5,6 +5,7 @@
 // FAQ → call to action. Content comes from a plain config.
 
 import Link from "next/link";
+import { UI } from "@/src/theme/brand";
 import { Box } from "@mui/material";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { GroupSiteLinks, groupSitesIn } from "@/src/app/Common/GroupVisitLinks";
@@ -16,7 +17,7 @@ const TINTS = ["#EAF8E4", "#E3F3FF", "#FFF4D6", "#F1EBFF", "#E2F6F3"];
 
 export default function Overview({ c }: { c: OverviewConfig }) {
   return (
-    <Box sx={{ ...textReset, bgcolor: "#fff" }}>
+    <Box sx={{ ...textReset, bgcolor: UI.white }}>
       {/* Hero */}
       <Box component="section" sx={{ background: "linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)", borderBottom: `1px solid ${T.border}` }}>
         <Box sx={{ ...wrap, py: { xs: 5, md: 8 }, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "minmax(0,1.15fr) minmax(0,1fr)" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
@@ -26,7 +27,7 @@ export default function Overview({ c }: { c: OverviewConfig }) {
             <Box component="p" sx={{ m: 0, mt: 2, maxWidth: 620, fontSize: { xs: "1.02rem", md: "1.12rem" }, lineHeight: 1.7, color: T.body }}>{c.lead}</Box>
             <Box sx={{ mt: 2.5, display: "flex", flexWrap: "wrap", gap: 0.75 }}>
               {c.chips.map((t) => (
-                <Box key={t} component="span" sx={{ px: 1.4, py: 0.5, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink }}>{t}</Box>
+                <Box key={t} component="span" sx={{ px: 1.4, py: 0.5, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink }}>{t}</Box>
               ))}
             </Box>
             <Box sx={{ mt: 3, display: "flex", flexWrap: "wrap", gap: 1.25 }}>
@@ -35,7 +36,7 @@ export default function Overview({ c }: { c: OverviewConfig }) {
             </Box>
             <GroupSiteLinks variant="inline" sites={groupSitesIn("Panam")} />
           </Box>
-          <Box sx={{ position: "relative", aspectRatio: "4 / 3", borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, overflow: "hidden", display: "grid", placeItems: "center" }}>
+          <Box sx={{ position: "relative", aspectRatio: "4 / 3", borderRadius: "28px", bgcolor: UI.white, border: `1px solid ${T.border}`, boxShadow: T.shadow, overflow: "hidden", display: "grid", placeItems: "center" }}>
             <Box component="img" src={c.image} alt={c.imageAlt} sx={{ width: "82%", height: "82%", objectFit: "contain" }} />
           </Box>
         </Box>
@@ -49,10 +50,10 @@ export default function Overview({ c }: { c: OverviewConfig }) {
           <Lead>{c.cardsLead}</Lead>
           <Box sx={{ mt: 4, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: c.cards.length === 4 ? "repeat(4, 1fr)" : "repeat(3, 1fr)" }, gap: 2 }}>
             {c.cards.map((card, i) => (
-              <Box key={card.href} component={Link} href={card.href} sx={{ display: "flex", flexDirection: "column", borderRadius: "22px", border: `1px solid ${T.border}`, bgcolor: "#fff", overflow: "hidden", textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: T.greenDark, boxShadow: T.shadowHover, transform: "translateY(-2px)" } }}>
+              <Box key={card.href} component={Link} href={card.href} sx={{ display: "flex", flexDirection: "column", borderRadius: "22px", border: `1px solid ${T.border}`, bgcolor: UI.white, overflow: "hidden", textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: T.greenDark, boxShadow: T.shadowHover, transform: "translateY(-2px)" } }}>
                 <Box sx={{ position: "relative", aspectRatio: "16 / 11", bgcolor: TINTS[i % TINTS.length], display: "grid", placeItems: "center" }}>
                   <Box component="img" src={card.img} alt={card.title} loading="lazy" sx={{ width: "70%", height: "78%", objectFit: "contain", mixBlendMode: "multiply" }} />
-                  <Box component="span" sx={{ position: "absolute", top: 12, left: 12, px: 1.25, py: 0.4, borderRadius: 999, bgcolor: "#fff", fontSize: "0.76rem", fontWeight: 800, color: T.ink }}>{card.tag}</Box>
+                  <Box component="span" sx={{ position: "absolute", top: 12, left: 12, px: 1.25, py: 0.4, borderRadius: 999, bgcolor: UI.white, fontSize: "0.76rem", fontWeight: 800, color: T.ink }}>{card.tag}</Box>
                 </Box>
                 <Box sx={{ p: 2.25, display: "flex", flexDirection: "column", flex: 1 }}>
                   <Box component="h3" sx={{ m: 0, fontSize: "1.12rem", fontWeight: 800, color: T.ink }}>{card.title}</Box>

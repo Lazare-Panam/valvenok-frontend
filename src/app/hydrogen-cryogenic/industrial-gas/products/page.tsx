@@ -1,6 +1,7 @@
 // /hydrogen-cryogenic/industrial-gas/products — the full Youngdo industrial gas model list
 // (75 rows, all in the server HTML). The parent page is the selection guide.
-import { Box, Container, Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
+import { PageContainer } from "@/src/components/ui";
 import { BRAND } from '@/src/theme/brand'
 import RangeCopy from '@/src/app/Common/RangeCopy/RangeCopy'
 import IGTable from '../IGTable'
@@ -36,7 +37,7 @@ export default function IndustrialGasProductsPage() {
     <Box sx={{ bgcolor: BRAND.surface, minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Box sx={{ py: 5, borderBottom: `1px solid ${BRAND.border}`, bgcolor: BRAND.white }}>
-        <Container maxWidth="xl">
+        <PageContainer>
           <Typography variant="overline" sx={{ color: BRAND.main, fontWeight: 700, letterSpacing: 2 }}>Youngdo · 75 Models</Typography>
           <Typography variant="h1" fontWeight={800} mb={1} sx={{ color: BRAND.ink }}>Youngdo Industrial Gas Cylinder Valves</Typography>
           <Typography variant="body1" sx={{ maxWidth: 860, color: BRAND.body, mb: 2 }}>
@@ -51,11 +52,11 @@ export default function IndustrialGasProductsPage() {
             the YHT-3950NK1 and YHV-28J tube trailer valves. For 230 bar cylinders, NH-02BBN(III) is the only cylinder valve
             listed high enough; no model is listed for 300 bar cylinders. Ask us if you need one.
           </Typography>
-        </Container>
+        </PageContainer>
       </Box>
-      <Container maxWidth="xl" sx={{ py: 4 }}>
+      <PageContainer sx={{ py: 4 }}>
         <IGTable />
-      </Container>
+      </PageContainer>
       <RangeCopy path="/hydrogen-cryogenic/industrial-gas/products" />
     </Box>
   )

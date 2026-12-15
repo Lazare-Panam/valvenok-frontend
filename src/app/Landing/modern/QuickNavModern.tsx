@@ -9,8 +9,9 @@ import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { CARD, CARD_HOVER, T, textReset } from "./homeTokens";
-import { PASTEL, pastelPair, PILL } from "@/src/theme/brand";
+import { PASTEL, pastelPair } from "@/src/theme/brand";
 
+import { ACTION } from "./HomeButtons";
 // Each card opens its category page (not a deep sub-page).
 const QUICK_LINKS = [
   { name: "Valves", sub: "Ball, butterfly, check & more", href: "/valves", icon: TuneOutlinedIcon },
@@ -64,7 +65,7 @@ export default function QuickNavModern() {
               "& .qn-arrow": { transition: "all .25s ease" },
               "&:hover": CARD_HOVER,
               "&:hover::after": { transform: "scaleX(1)" },
-              "&:hover .qn-arrow": { background: PILL.green, color: PILL.greenDeep, borderColor: PILL.green, transform: "translateX(2px)" },
+              "&:hover .qn-arrow": { background: ACTION.green, color: ACTION.ink, borderColor: ACTION.green, transform: "translateX(2px)" },
             }}
           >
             <Box

@@ -151,12 +151,12 @@ export default function DealAccordion({ deal }: { deal: Deal }) {
           <TableContainer>
             <Table size="small">
               <TableHead>
-                <TableRow sx={{ bgcolor: 'background.default' }}>
+                <TableRow>{/* header look comes from the site table theme */}
                   {['Product', 'Description', 'Qty', 'Unit Price', 'Line Total'].map((h, i) => (
                     <TableCell
                       key={i}
                       align={i >= 2 ? 'right' : 'left'}
-                      sx={{ fontWeight: 900, textTransform: 'uppercase', fontSize: '0.7rem', letterSpacing: 1 }}
+                      
                     >
                       {h}
                     </TableCell>

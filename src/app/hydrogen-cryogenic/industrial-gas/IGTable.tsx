@@ -11,19 +11,13 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
-import { BRAND } from '@/src/theme/brand'
+import { BRAND, UI } from '@/src/theme/brand'
 import { IG_VALVES, IGValve, igType, inletFamily, hasUkEuStandard, igMarket, igCertLabel } from './igData'
 import { withBar } from './units'
 
-const headerSx = {
-  bgcolor: BRAND.surface,
-  borderBottom: `2px solid ${BRAND.border}`,
-  color: BRAND.ink,
-  fontWeight: 700, fontSize: '0.72rem',
-  textTransform: 'uppercase' as const,
-  letterSpacing: '0.05em',
-}
-const cellSx = { py: 1, fontSize: '0.82rem', color: BRAND.body }
+// Header and cells take the site table look from the MUI theme (same as DataTable)
+const headerSx = { whiteSpace: 'nowrap' as const }
+const cellSx = { color: BRAND.body }
 
 function IGVRow({ row }: { row: IGValve }) {
   const [open, setOpen] = useState(false)
@@ -132,7 +126,7 @@ function ChipFilter({ label, options, value, onChange, count }: {
       {[null, ...options].map(o => (
         <Chip key={o ?? 'all'} size="small" clickable onClick={() => onChange(o)}
           label={o ? `${o} (${count(o)})` : 'All'}
-          sx={{ fontWeight: 700, bgcolor: value === o ? BRAND.main : BRAND.tint, color: value === o ? BRAND.white : BRAND.ink }} />
+          sx={{ fontWeight: 700, bgcolor: value === o ? UI.action : UI.tint, color: value === o ? UI.white : UI.ink, '&:hover': { bgcolor: value === o ? UI.actionHover : UI.tintStrong } }} />
       ))}
     </Stack>
   )
@@ -158,7 +152,7 @@ export default function IGTable() {
         />
       </Stack>
       <Typography variant="caption" fontWeight={700} sx={{ display: 'block', mb: 1, color: BRAND.muted }}>{`${rows.length} of ${IG_VALVES.length} models`}</Typography>
-      <Box sx={{ border: `1px solid ${BRAND.border}`, borderRadius: '8px', overflow: 'hidden', bgcolor: BRAND.white }}>
+      <Box>
         <TableContainer>
           <Table size="small">
             <TableHead>

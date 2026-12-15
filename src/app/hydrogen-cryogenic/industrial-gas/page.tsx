@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { PageContainer } from "@/src/components/ui";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
 import Chip from "@mui/material/Chip";
@@ -14,7 +14,7 @@ import TrustStrip from "@/src/app/Common/Products_Page/TrustStrip";
 import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import { ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
 import { alpha } from "@mui/material/styles";
-import { BRAND } from "@/src/theme/brand";
+import { BRAND, UI } from "@/src/theme/brand";
 
 const YOUNGDO_LOGO =
   "https://pblol2.blob.core.windows.net/valvenok-images/brands/youngdo-logo.png";
@@ -120,14 +120,14 @@ export default function IndustrialGasValvesPage() {
           pb: { xs: 6, md: 8 },
         }}
       >
-        <Container maxWidth="lg">
+        <PageContainer>
           <Grid container spacing={6} alignItems="center">
             <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 sx={{
                   borderRadius: 3,
                   overflow: "hidden",
-                  bgcolor: "#f0f4ef",
+                  bgcolor: UI.surface,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -154,7 +154,7 @@ export default function IndustrialGasValvesPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   bgcolor: "#fff",
-                  border: "1px solid #E5EBE6",
+                  border: `1px solid ${UI.border}`,
                   px: 2,
                   py: 1,
                   mb: 3,
@@ -260,8 +260,7 @@ export default function IndustrialGasValvesPage() {
                   fullWidth
                   href="/hydrogen-cryogenic/industrial-gas/products"
                   sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
@@ -283,8 +282,7 @@ export default function IndustrialGasValvesPage() {
                   startIcon={<ContactSupportIcon />}
                   onClick={() => setModalOpen(true)}
                   sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
@@ -297,13 +295,13 @@ export default function IndustrialGasValvesPage() {
               </Box>
             </Grid>
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
             Range at a Glance
           </Typography>
@@ -331,13 +329,13 @@ export default function IndustrialGasValvesPage() {
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
             How to Choose an Industrial Gas Valve
           </Typography>
@@ -389,7 +387,7 @@ export default function IndustrialGasValvesPage() {
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <TrustStrip points={TRUST_POINTS} />

@@ -44,7 +44,6 @@ export default function TrackOrderPage() {
       eyebrow="Order status"
       title="Track Your Valvenok Order"
       intro="Search by order reference or email address to view status and line items."
-      maxWidth={960}
       aside={
         <Box sx={{ width: 56, height: 56, borderRadius: '16px', bgcolor: 'background.paper', border: '1px solid', borderColor: 'divider', display: { xs: 'none', md: 'flex' }, alignItems: 'center', justifyContent: 'center' }}>
           <LocalShippingIcon sx={{ color: 'primary.dark', fontSize: 28 }} />

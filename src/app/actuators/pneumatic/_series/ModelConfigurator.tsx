@@ -10,6 +10,7 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import { T } from "@/src/app/Landing/modern/tokens";
+import { UI } from "@/src/theme/brand";
 import { KeepUnits } from "@/src/app/Common/KeepUnits";
 import type { Configurator } from "./modelTypes";
 
@@ -41,7 +42,7 @@ export default function ModelConfigurator({ cfg, onQuote }: { cfg: Configurator;
             {chosen.map((o, i) => <Box key={i} component="span" sx={{ color: i % 2 ? "#9BEA7E" : "#F4C95D" }}>{o.code}</Box>)}
           </Box>
           <Box component="button" type="button" onClick={copy} aria-label="Copy model number"
-            sx={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: "10px", border: `1px solid ${T.border}`, bgcolor: "#fff", color: copied ? T.greenDark : T.body, cursor: "pointer", "&:hover": { borderColor: T.greenDark } }}>
+            sx={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: "10px", border: `1px solid ${T.border}`, bgcolor: "#fff", color: copied ? T.green : T.body, cursor: "pointer", "&:hover": { borderColor: T.green } }}>
             {copied ? <CheckRoundedIcon sx={{ fontSize: 18 }} /> : <ContentCopyRoundedIcon sx={{ fontSize: 17 }} />}
           </Box>
         </Box>
@@ -54,7 +55,7 @@ export default function ModelConfigurator({ cfg, onQuote }: { cfg: Configurator;
           return (
             <Box key={s.label} role="radiogroup" aria-label={s.label}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-                <Box sx={{ width: 22, height: 22, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.75rem", fontWeight: 800, display: "grid", placeItems: "center" }}>{si + 1}</Box>
+                <Box sx={{ width: 22, height: 22, borderRadius: "50%", bgcolor: T.greenSoft, color: T.green, fontSize: "0.75rem", fontWeight: 800, display: "grid", placeItems: "center" }}>{si + 1}</Box>
                 <Box sx={{ fontSize: "0.95rem", fontWeight: 800, color: T.ink }}>{s.label}</Box>
               </Box>
               {groups.map((g) => (
@@ -66,7 +67,7 @@ export default function ModelConfigurator({ cfg, onQuote }: { cfg: Configurator;
                         onClick={() => setSel((p) => p.map((v, k) => (k === si ? oi : v)))}
                         sx={{
                           display: "inline-flex", alignItems: "center", gap: 0.75, px: 1.4, py: 0.75, borderRadius: "10px", cursor: "pointer", font: "inherit", fontSize: "0.86rem", fontWeight: 600,
-                          border: `1.5px solid ${sel[si] === oi ? T.greenDark : T.border}`, bgcolor: sel[si] === oi ? T.greenSoft : "#fff", color: T.ink, transition: "all .15s", "&:hover": { borderColor: T.greenDark },
+                          border: `1.5px solid ${sel[si] === oi ? T.green : T.border}`, bgcolor: sel[si] === oi ? T.greenSoft : "#fff", color: T.ink, transition: "all .15s", "&:hover": { borderColor: T.green },
                         }}>
                         <Box component="span" className="nocap" sx={{ fontFamily: mono, fontWeight: 800, color: sel[si] === oi ? T.greenDeep : T.muted, textTransform: "none !important" }}>{o.code}</Box>
                         <KeepUnits text={o.text} />
@@ -81,18 +82,18 @@ export default function ModelConfigurator({ cfg, onQuote }: { cfg: Configurator;
       </Box>
 
       {/* summary + quote */}
-      <Box sx={{ px: { xs: 2, md: 2.5 }, py: 2, borderTop: `1px solid ${T.border}`, bgcolor: "#FAFCFA", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
+      <Box sx={{ px: { xs: 2, md: 2.5 }, py: 2, borderTop: `1px solid ${T.border}`, bgcolor: UI.surface, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
         <Box sx={{ fontSize: "0.88rem", color: T.body, lineHeight: 1.5 }}>
           <Box component="span" className="nocap" sx={{ fontFamily: mono, fontWeight: 800, color: T.ink, textTransform: "none !important" }}>{code}</Box>
           {": "}
           {picks.map(([, v]) => v).join(", ")}
         </Box>
         <Box component="button" type="button" onClick={() => onQuote(code, picks)}
-          sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, px: 2.5, py: 1.1, borderRadius: 999, border: 0, cursor: "pointer", font: "inherit", fontWeight: 700, fontSize: "0.92rem", bgcolor: T.green, color: T.greenDeep, "&:hover": { bgcolor: "#55C93E" } }}>
+          sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, px: 2.5, py: 1.1, borderRadius: 999, border: 0, cursor: "pointer", font: "inherit", fontWeight: 700, fontSize: "0.92rem", bgcolor: T.green, color: "#fff", "&:hover": { bgcolor: T.greenHover } }}>
           Quote for <Box component="span" className="nocap" sx={{ fontFamily: mono, textTransform: "none !important" }}>{code}</Box> <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
         </Box>
       </Box>
-      {cfg.note && <Box component="p" sx={{ m: 0, px: { xs: 2, md: 2.5 }, pb: 2, bgcolor: "#FAFCFA", fontSize: "0.82rem", color: T.muted, lineHeight: 1.55 }}>{cfg.note}</Box>}
+      {cfg.note && <Box component="p" sx={{ m: 0, px: { xs: 2, md: 2.5 }, pb: 2, bgcolor: UI.surface, fontSize: "0.82rem", color: T.muted, lineHeight: 1.55 }}>{cfg.note}</Box>}
     </Box>
   );
 }

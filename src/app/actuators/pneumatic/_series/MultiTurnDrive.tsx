@@ -99,7 +99,7 @@ export default function MultiTurnDrive() {
           <rect x="188" y="230" width="44" height="72" rx="6" fill="#5C6B7A" />
         </g>
         <text className="lShut" x="210" y="354" textAnchor="middle" style={{ ...lbl, fill: "#C2413B" }}>Gate down: shut</text>
-        <text className="lOpen" x="210" y="354" textAnchor="middle" style={{ ...lbl, fill: T.greenDark }}>Gate lifted: open</text>
+        <text className="lOpen" x="210" y="354" textAnchor="middle" style={{ ...lbl, fill: T.green }}>Gate lifted: open</text>
       </Box>
       <Box sx={{ mt: 1.5, display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 2, fontSize: "0.8rem", fontWeight: 600, color: T.body }}>
         <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}>

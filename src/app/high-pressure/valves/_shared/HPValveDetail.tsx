@@ -21,6 +21,8 @@ import { type HPNeedleValveDTO } from '../needle-valves/hooks/hpNeedleValveData'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
+import { SpecTable } from '@/src/components/ui'
 
 const LOGO: Record<string, string> = {
   Panam: 'https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png',
@@ -49,8 +51,8 @@ const btn = (primary: boolean) => ({
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 1, px: 3, py: 1.4, borderRadius: 999, fontWeight: 700, fontSize: '0.95rem',
   textDecoration: 'none', cursor: 'pointer', fontFamily: 'inherit', transition: 'all .2s',
   ...(primary
-    ? { border: 0, bgcolor: T.green, color: T.greenDeep, '&:hover': { bgcolor: '#55C93E' } }
-    : { bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}`, '&:hover': { borderColor: T.greenDark, color: T.greenDark } }),
+    ? { border: 0, bgcolor: UI.action, color: UI.white, '&:hover': { bgcolor: UI.actionHover } }
+    : { bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, '&:hover': { borderColor: UI.action, color: UI.action } }),
 }) as const
 
 // "HP2 series" for real series codes, the bare value for types such as "Normal Closed"
@@ -95,7 +97,7 @@ export default function HPValveDetail({ cfg }: { cfg: HPValveDetailConfig }) {
 
       {/* Top: photo + key facts */}
       <Box component="section" sx={{ background: `linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)`, pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
-        <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 2, md: 4 } }}>
+        <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
           <Box component={Link} href={`${BASE}/products?series=${encodeURIComponent(v.series)}`} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 2.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> All {seriesName(cfg, v)} models
           </Box>
@@ -179,25 +181,12 @@ export default function HPValveDetail({ cfg }: { cfg: HPValveDetailConfig }) {
 
       {/* Specifications: full width, two columns of rows, then three help cards */}
       <Box component="section" aria-labelledby="h2-spec" sx={{ pt: { xs: 2, md: 2 }, pb: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 2, md: 4 } }}>
+        <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 1, mb: 2 }}>
             <Box component="h2" id="h2-spec" sx={{ m: 0, fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 800, letterSpacing: '-0.025em', color: T.ink }}>Specifications</Box>
             <Box component="p" sx={{ m: 0, fontSize: '0.9rem', color: T.body }}>{v.description}</Box>
           </Box>
-          <Box component="dl" sx={{
-            m: 0, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, borderRadius: '18px', border: `1px solid ${T.border}`, overflow: 'hidden', bgcolor: '#fff',
-            '& > div': { display: 'grid', gridTemplateColumns: { xs: '140px 1fr', sm: '200px 1fr' }, borderTop: `1px solid ${T.border}` },
-            '& > div:nth-of-type(1), & > div:nth-of-type(2)': { borderTop: { md: 0 } },
-            '& > div:nth-of-type(1)': { borderTop: 0 },
-            '& > div:nth-of-type(odd)': { borderRight: { md: `1px solid ${T.border}` }, bgcolor: { xs: '#FAFCFA', md: 'transparent' } },
-            '& > div:nth-of-type(4n+1), & > div:nth-of-type(4n+2)': { bgcolor: { md: '#FAFCFA' } },
-            '& dt': { px: 2.25, py: 1.5, fontSize: '0.85rem', fontWeight: 600, color: T.body },
-            '& dd': { m: 0, px: 2.25, py: 1.5, fontSize: '0.92rem', fontWeight: 700, color: T.ink },
-          }}>
-            {specs.map(([k, val]) => (
-              <div key={k}><dt>{k}</dt><dd>{val}</dd></div>
-            ))}
-          </Box>
+          <SpecTable caption={`${v.partNumber} specifications`} columns={2} rows={specs} />
 
           <Box sx={{ mt: 2.5, display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}>
             {[
@@ -206,7 +195,7 @@ export default function HPValveDetail({ cfg }: { cfg: HPValveDetailConfig }) {
               { k: 'Need help?', t: 'Talk to our team', d: 'Send your pressure, media and connection and we’ll confirm the right model, or call +44 7368 137917.', cta: 'Ask on WhatsApp', href: WA(cfg.noun, BASE, v.partNumber), ext: true, bg: 'linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)' },
             ].map(c => (
               <Box key={c.k} sx={{ display: 'flex', flexDirection: 'column', p: 3, borderRadius: '22px', background: c.bg, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase !important', color: T.greenDark, mb: 1 }}>{c.k}</Box>
+                <Box sx={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase !important', color: UI.action, mb: 1 }}>{c.k}</Box>
                 <Box sx={{ fontSize: '1.08rem', fontWeight: 800, color: T.ink, mb: 0.75 }}>{c.t}</Box>
                 <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: '0.9rem', lineHeight: 1.6, color: T.body }}>{c.d}</Box>
                 <Box component={c.ext ? 'a' : Link} href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener' } : {})} sx={{ ...btn(false), alignSelf: 'flex-start', py: 1 }}>
@@ -221,7 +210,7 @@ export default function HPValveDetail({ cfg }: { cfg: HPValveDetailConfig }) {
       {/* Related */}
       {related.length > 0 && (
         <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-          <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 2, md: 4 } }}>
+          <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 1, mb: 2.5 }}>
               <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 800, letterSpacing: '-0.025em', color: T.ink }}>More {seriesName(cfg, v)} models</Box>
               <Box component={Link} href={`${BASE}/products?series=${encodeURIComponent(v.series)}`} sx={{ fontSize: '0.9rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>

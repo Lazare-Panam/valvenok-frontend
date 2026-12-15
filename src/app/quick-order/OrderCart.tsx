@@ -85,7 +85,7 @@ export default function OrderCart() {
               </Box>
               <Box sx={{ fontSize: '0.76rem', color: T.muted, mb: 2 }}>We confirm price, stock and lead time in our reply</Box>
               <Box component="button" type="button" onClick={() => setOpen(true)}
-                sx={{ width: '100%', border: 0, font: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.75, height: 48, borderRadius: 999, bgcolor: T.green, color: T.greenDeep, fontWeight: 700, fontSize: '0.95rem', '&:hover': { bgcolor: '#55C93E' } }}>
+                sx={{ width: '100%', border: 0, font: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.75, height: 48, borderRadius: 999, bgcolor: T.green, color: "#fff", fontWeight: 700, fontSize: '0.95rem', '&:hover': { bgcolor: '#55C93E' } }}>
                 Send enquiry <ArrowForwardRoundedIcon sx={{ fontSize: 19 }} />
               </Box>
             </Box>

@@ -1,4 +1,5 @@
 'use client'
+import { UI } from '@/src/theme/brand'
 import { useState } from 'react'
 import {
   Box, Stack, Typography, Button, Chip, Table, TableBody, TableCell,
@@ -10,7 +11,8 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
 
-const BRAND_GREEN = '#61D649'
+// Site theme (15 Dec 2026): deep action green for buttons, not the bright logo green
+const BRAND_GREEN = UI.action
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
 const IMAGE = 'https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/foot-pedal.webp'
 
@@ -100,7 +102,7 @@ function FootPedalRow({ v }: { v: FootPedalDTO }) {
         <TableCell sx={{ py: 1, fontSize: '0.82rem', fontFamily: PRIMARY_FONT }}>{v.feature}</TableCell>
         <TableCell sx={{ py: 1 }}>
           <Button size="small" variant="contained" onClick={e => { e.stopPropagation(); openQuote() }}
-            sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: '#50c23a', boxShadow: 'none' } }}>
+            sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: UI.actionHover, boxShadow: 'none' } }}>
             Request Quote
           </Button>
         </TableCell>
@@ -126,7 +128,7 @@ function FootPedalRow({ v }: { v: FootPedalDTO }) {
                       <Spec label="Feature"     value={v.feature} />
                     </Stack>
                     <Button variant="contained" onClick={openQuote}
-                      sx={{ textTransform: 'capitalize', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_GREEN, color: '#fff', '&:hover': { bgcolor: '#50c23a' }, fontFamily: PRIMARY_FONT }}>
+                      sx={{ textTransform: 'capitalize', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_GREEN, color: '#fff', '&:hover': { bgcolor: UI.actionHover }, fontFamily: PRIMARY_FONT }}>
                       Request Quote
                     </Button>
                   </Box>

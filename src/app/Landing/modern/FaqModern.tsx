@@ -16,8 +16,9 @@ import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import { FAQS } from "../FAQSection";
 import { CHIP, T, textReset } from "./homeTokens";
 import SectionHeader from "./HomeSectionHeader";
-import { BRAND, withAlpha, PILL } from "@/src/theme/brand";
+import { BRAND, withAlpha } from "@/src/theme/brand";
 
+import { ACTION } from "./HomeButtons";
 // One icon per question, in the same order as FAQS.
 const ICONS = [
   LocalShippingOutlinedIcon,
@@ -102,13 +103,13 @@ export default function FaqModern() {
                 gap: 1,
                 py: 1.4,
                 borderRadius: "12px",
-                background: PILL.green,
-                color: PILL.greenDeep,
+                background: ACTION.green,
+                color: ACTION.ink,
                 fontWeight: 600,
                 fontSize: "0.95rem",
                 textDecoration: "none",
                 transition: "background .2s",
-                "&:hover": { background: PILL.greenHover },
+                "&:hover": { background: ACTION.hover },
                 "& svg": { transition: "transform .2s" },
                 "&:hover svg": { transform: "translateX(3px)" },
               }}
@@ -177,8 +178,8 @@ export default function FaqModern() {
                       borderRadius: "50%",
                       display: "grid",
                       placeItems: "center",
-                      background: isOpen ? PILL.green : T.surface,
-                      color: isOpen ? PILL.greenDeep : T.brandDark,
+                      background: isOpen ? ACTION.green : T.surface,
+                      color: isOpen ? ACTION.ink : T.brandDark,
                       transition: "all .2s",
                       transform: isOpen ? "rotate(45deg)" : "none",
                     }}

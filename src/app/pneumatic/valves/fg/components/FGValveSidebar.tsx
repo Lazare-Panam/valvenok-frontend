@@ -1,3 +1,4 @@
+import { UI } from '@/src/theme/brand'
 import {
   Box, Stack, Typography, Chip, Divider, Skeleton,
   Accordion, AccordionSummary, AccordionDetails,
@@ -6,7 +7,8 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { FGValveProduct, FGValveFilterParams, FGValveFilterOptions } from '../hooks/fgValveData'
 
-const BRAND_GREEN = '#61D649'
+// Site theme (15 Dec 2026): deep action green for buttons, not the bright logo green
+const BRAND_GREEN = UI.action
 
 const PORT_SIZE_LABELS: Record<string, string> = {
   'M5': 'M5', '06': 'BSP 1/8"', '08': 'BSP 1/4"',

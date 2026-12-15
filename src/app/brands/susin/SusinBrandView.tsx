@@ -20,7 +20,8 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import HandshakeOutlinedIcon from "@mui/icons-material/HandshakeOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 import { SUSIN_CATALOG } from "@/src/app/Common/susinCatalogs";
 import { SERIES as PNEUMATIC } from "@/src/app/actuators/pneumatic/PneumaticActuatorsView";
 import { SERIES as ELECTRIC } from "@/src/app/actuators/electric/ElectricActuatorsView";
@@ -28,6 +29,7 @@ import { SERIES as HYDRAULIC } from "@/src/app/actuators/hydraulic/HydraulicActu
 import { SERIES as MECHANICAL } from "@/src/app/actuators/mechanical/MechanicalActuatorsView";
 import { SERIES as ACCESSORIES } from "@/src/app/actuators/accessories/AccessoriesView";
 
+import { FaqSection } from "@/src/components/ui";
 const LOGO = "https://pblol2.blob.core.windows.net/valvenok-images/logo/susin-logo.webp";
 
 type Card = { key: string; code: string; name: string; kind: string; brand: string; text: string; tag: string; img: string; href: string };
@@ -313,36 +315,7 @@ function Catalogues() {
 
 function Faq() {
   return (
-    <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 } }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">Susin I-Tork Questions</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {FAQ.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(FAQ_ICONS[i % FAQ_ICONS.length], { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+    <FaqSection id="faq" title={"Susin I-Tork Questions"} items={FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} bg="white" schema={false} />
   );
 }
 

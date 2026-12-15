@@ -12,7 +12,7 @@ import SettingsInputComponentOutlinedIcon from "@mui/icons-material/SettingsInpu
 import BatteryChargingFullOutlinedIcon from "@mui/icons-material/BatteryChargingFullOutlined";
 import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepartmentOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
 
 const OPTIONS: { icon: SvgIconComponent; name: string; code: string; text: string; fits: string }[] = [
   { icon: TuneOutlinedIcon, name: "Modulating control", code: "RPC", text: "Positions the valve from a 4–20 mA, 0–10, 2–10, 1–5 or 0–5 VDC signal. Can be fitted on site.", fits: "All models" },
@@ -36,7 +36,7 @@ export default function IqlOptions() {
           {OPTIONS.map(({ icon: Icon, name, code, text, fits }) => (
             <Box key={name} sx={{ p: 2.5, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column", gap: 1.25 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
-                <Box component="span" sx={{ width: 36, height: 36, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center", flexShrink: 0 }}>
+                <Box component="span" sx={{ width: 36, height: 36, borderRadius: "12px", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center", flexShrink: 0 }}>
                   <Icon sx={{ fontSize: 20 }} />
                 </Box>
                 <Box>
@@ -45,7 +45,7 @@ export default function IqlOptions() {
                 </Box>
               </Box>
               <Box sx={{ fontSize: "0.86rem", color: T.body, lineHeight: 1.55, flex: 1 }}>{text}</Box>
-              <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.greenDark }}>{fits}</Box>
+              <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.green }}>{fits}</Box>
             </Box>
           ))}
         </Box>

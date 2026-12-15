@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { PageContainer } from "@/src/components/ui";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
 import Chip from "@mui/material/Chip";
@@ -13,7 +13,7 @@ import ContactSupportIcon from "@mui/icons-material/ContactSupport";
 import TrustStrip from "@/src/app/Common/Products_Page/TrustStrip";
 import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import { ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
-import { BRAND } from "@/src/theme/brand";
+import { BRAND, UI } from "@/src/theme/brand";
 import LPGTable from "./LPGTable";
 
 const YOUNGDO_LOGO =
@@ -164,14 +164,14 @@ export default function LPGValvesPage() {
           pb: { xs: 6, md: 8 },
         }}
       >
-        <Container maxWidth="lg">
+        <PageContainer>
           <Grid container spacing={6} alignItems="center">
             <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 sx={{
                   borderRadius: 3,
                   overflow: "hidden",
-                  bgcolor: "#f0f4ef",
+                  bgcolor: UI.surface,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -198,7 +198,7 @@ export default function LPGValvesPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   bgcolor: "#fff",
-                  border: "1px solid #E5EBE6",
+                  border: `1px solid ${UI.border}`,
                   px: 2,
                   py: 1,
                   mb: 3,
@@ -304,8 +304,7 @@ export default function LPGValvesPage() {
                   fullWidth
                   href="/hydrogen-cryogenic/lpg/products"
                   sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
@@ -327,8 +326,7 @@ export default function LPGValvesPage() {
                   startIcon={<ContactSupportIcon />}
                   onClick={() => setModalOpen(true)}
                   sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     py: 1.75,
                     fontSize: "1rem",
                     boxShadow: "none",
@@ -341,13 +339,13 @@ export default function LPGValvesPage() {
               </Box>
             </Grid>
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 6, color: BRAND.ink }}>
             Technical Specifications
           </Typography>
@@ -375,13 +373,13 @@ export default function LPGValvesPage() {
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 6, color: BRAND.ink }}>
             Key Features
           </Typography>
@@ -433,13 +431,13 @@ export default function LPGValvesPage() {
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: "#fff" }}>
-        <Container maxWidth="lg">
+        <PageContainer>
           <Typography variant="h2" sx={{ fontSize: { xs: "1.6rem", md: "2rem" }, fontWeight: 800, mb: 1, color: BRAND.ink }}>
             Choosing an LPG Valve
           </Typography>
@@ -456,13 +454,13 @@ export default function LPGValvesPage() {
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </PageContainer>
       </Box>
 
       <Divider />
 
       <Box id="models" sx={{ py: { xs: 8, md: 10 }, bgcolor: "background.default" }}>
-        <Container maxWidth="xl">
+        <PageContainer>
           <Typography variant="h2" sx={{ fontSize: { xs: "1.6rem", md: "2rem" }, fontWeight: 800, mb: 1, color: BRAND.ink }}>
             All 20 Youngdo LPG Models
           </Typography>
@@ -470,7 +468,7 @@ export default function LPGValvesPage() {
             Pressures in bar, with the catalogue figure in brackets. Click a row for full specifications.
           </Typography>
           <LPGTable />
-        </Container>
+        </PageContainer>
       </Box>
 
       <TrustStrip points={TRUST_POINTS} />

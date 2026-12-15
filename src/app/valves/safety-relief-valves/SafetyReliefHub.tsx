@@ -23,7 +23,10 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { titleCase } from "@/src/app/Common/titleCase";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/valves/_theme";
+import { UI } from "@/src/theme/brand";
+import { DataTable, FaqSection } from "@/src/components/ui";
 
 const PAGE = "https://www.valvenok.com/valves/safety-relief-valves";
 const HIFLUX_SAFETY = "/hydrogen-cryogenic/valves/safety-valves"; // selection guide
@@ -239,7 +242,7 @@ function Hero() {
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: { xs: 1, md: 1.5 } }}>
           {RANGES.slice(0, 4).map((r) => (
             <Box key={r.key} component={Link} href={r.href}
-              sx={{ textDecoration: "none", bgcolor: "#fff", borderRadius: { xs: "16px", md: "22px" }, border: `1px solid ${T.border}`, boxShadow: T.shadow, p: { xs: 1, md: 1.5 }, transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-4px)" } }}>
+              sx={{ textDecoration: "none", bgcolor: UI.white, borderRadius: { xs: "16px", md: "22px" }, border: `1px solid ${T.border}`, boxShadow: T.shadow, p: { xs: 1, md: 1.5 }, transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, boxShadow: T.shadowHover, transform: "translateY(-4px)" } }}>
               <Box sx={{ height: { xs: 90, md: 130 }, borderRadius: "14px", bgcolor: r.tint, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
                 <Box component="img" src={r.img} alt={r.title} loading="eager" sx={{ ...photo, display: "block", height: { xs: 70, md: 104 }, width: "auto", maxWidth: "80%" }} />
               </Box>
@@ -259,7 +262,7 @@ function Stats() {
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: { xs: 1.5, md: 2 } }}>
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 90}>
-            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2, md: 3 }, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, borderTop: `4px solid ${[L.lime, L.sky, L.sun, "rgba(183,166,240,0.6)"][i]}` }}>
+            <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2, md: 3 }, borderRadius: "20px", bgcolor: UI.white, border: `1px solid ${T.border}`, boxShadow: T.shadow, borderTop: `4px solid ${[L.lime, L.sky, L.sun, "rgba(183,166,240,0.6)"][i]}` }}>
               <Box sx={{ fontSize: { xs: "1.3rem", md: "2rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink, lineHeight: 1.1 }}>
                 {s.value}
                 <Box component="span" sx={{ fontSize: "0.5em", ml: 0.75, color: T.greenDark }}>{s.unit}</Box>
@@ -279,7 +282,7 @@ function LiftCurve() {
   const x0 = 60, x1 = 400, y0 = 220, y1 = 30;
   const set = 220;
   return (
-    <Box component="figure" sx={{ m: 0, p: { xs: 2, md: 3 }, borderRadius: "24px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
+    <Box component="figure" sx={{ m: 0, p: { xs: 2, md: 3 }, borderRadius: "24px", bgcolor: UI.white, border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
       <Box component="svg" viewBox="0 0 430 270" role="img" aria-label="Lift against pressure: a safety valve jumps to full lift at set pressure; a relief valve opens gradually" sx={{ width: "100%", height: "auto", display: "block" }}>
         <line x1={x0} y1={y0} x2={x1} y2={y0} stroke="#9AA9A0" strokeWidth="1.5" />
         <line x1={x0} y1={y0} x2={x0} y2={y1 - 10} stroke="#9AA9A0" strokeWidth="1.5" />
@@ -326,10 +329,10 @@ function Difference() {
 
 function RangeCard({ r }: { r: Range }) {
   return (
-    <Box sx={{ height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", borderRadius: "22px", bgcolor: "#fff", border: `1px solid ${T.border}`, overflow: "hidden" }}>
+    <Box sx={{ height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", borderRadius: "22px", bgcolor: UI.white, border: `1px solid ${T.border}`, overflow: "hidden" }}>
       <Box sx={{ height: { xs: 160, sm: 200 }, bgcolor: r.tint, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden" }}>
         <Box component="img" src={r.img} alt={r.title} loading="lazy" sx={{ ...photo, display: "block", height: { xs: 120, sm: 150 }, width: "auto", maxWidth: "70%" }} />
-        <Box component="span" sx={{ position: "absolute", top: 12, left: 12, px: 1.25, py: 0.4, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, fontSize: "0.75rem", fontWeight: 700, color: T.ink }}>{r.brand}</Box>
+        <Box component="span" sx={{ position: "absolute", top: 12, left: 12, px: 1.25, py: 0.4, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${T.border}`, fontSize: "0.75rem", fontWeight: 700, color: T.ink }}>{r.brand}</Box>
       </Box>
       <Box sx={{ p: { xs: 2, sm: 2.75 }, display: "flex", flexDirection: "column", flex: 1 }}>
         <Box component="h3" sx={{ m: 0, mb: 1, fontSize: { xs: "1.1rem", sm: "1.25rem" }, lineHeight: 1.25, fontWeight: 800, color: T.ink }}>{titleCase(r.title)}</Box>
@@ -345,7 +348,7 @@ function RangeCard({ r }: { r: Range }) {
         )}
         <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
           <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.78rem", fontWeight: 700 }}>{r.tag}</Box>
-          <Box component={Link} href={r.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink, textDecoration: "none", "&:hover": { bgcolor: T.green, color: T.greenDeep, borderColor: T.green } }}>
+          <Box component={Link} href={r.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink, textDecoration: "none", "&:hover": { bgcolor: T.green, color: UI.white, borderColor: T.green } }}>
             {r.cta} <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
           </Box>
         </Box>
@@ -383,16 +386,12 @@ function Compare() {
           <Kicker>At a glance</Kicker>
           <H2 id="h2-compare">Compare the Ranges</H2>
         </Box>
-        <Box sx={{ overflowX: "auto", borderRadius: "18px", border: `1px solid ${T.border}` }}>
-          <Box component="table" sx={{ width: "100%", minWidth: 760, borderCollapse: "collapse", fontSize: "0.9rem", "& th, & td": { textAlign: "left", px: 2, py: 1.5, borderBottom: `1px solid ${T.border}`, verticalAlign: "top" }, "& th": { bgcolor: T.greenSoft, color: T.greenDeep, fontWeight: 800 }, "& tr:last-of-type td": { borderBottom: 0 }, "& td:first-of-type": { fontWeight: 700, color: T.ink }, "& td": { color: T.body } }}>
-            <thead>
-              <tr>{COMPARE.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {COMPARE.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}
-            </tbody>
-          </Box>
-        </Box>
+        <DataTable
+          caption="Safety and relief valve ranges compared"
+          columns={COMPARE.head.map((h, i) => ({ key: `c${i}`, label: h }))}
+          rows={COMPARE.rows.map((r) => ({ id: r[0], ...Object.fromEntries(r.map((c, i) => [`c${i}`, c])) }))}
+          minWidth={760}
+        />
       </Box>
     </Box>
   );
@@ -409,7 +408,7 @@ function Choose() {
         </Box>
         <Box component="ol" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2 }}>
           {STEPS.map(([k, v], i) => (
-            <Box component="li" key={k} sx={{ display: "flex", gap: 2, p: 2.5, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
+            <Box component="li" key={k} sx={{ display: "flex", gap: 2, p: 2.5, borderRadius: "18px", bgcolor: UI.white, border: `1px solid ${T.border}` }}>
               <Box sx={{ flexShrink: 0, width: 36, height: 36, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center" }}>{i + 1}</Box>
               <Box>
                 <Box component="h3" sx={{ m: 0, mb: 0.5, fontSize: "1rem", fontWeight: 800, color: T.ink }}>{titleCase(k)}</Box>
@@ -435,7 +434,7 @@ function Standards() {
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(3, 1fr)" }, gap: 2 }}>
           {STANDARDS.map(([code, what], i) => (
             <Reveal key={code} delay={(i % 3) * 70}>
-              <Box sx={{ height: "100%", boxSizing: "border-box", p: 2.5, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
+              <Box sx={{ height: "100%", boxSizing: "border-box", p: 2.5, borderRadius: "18px", bgcolor: UI.white, border: `1px solid ${T.border}` }}>
                 <Box component="h3" sx={{ m: 0, mb: 1, fontSize: "1.2rem", fontWeight: 800, letterSpacing: "-0.02em", ...gradientText }}>{code}</Box>
                 <Box component="p" sx={{ m: 0, fontSize: "0.9rem", lineHeight: 1.55, color: T.body }}>{what}</Box>
               </Box>
@@ -458,13 +457,13 @@ function Brands() {
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }, gap: 2.5 }}>
           {BRANDS.map((b, i) => (
             <Reveal key={b.name} delay={i * 90}>
-              <Box sx={{ height: "100%", boxSizing: "border-box", p: 3, borderRadius: "22px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "flex", flexDirection: "column" }}>
+              <Box sx={{ height: "100%", boxSizing: "border-box", p: 3, borderRadius: "22px", bgcolor: UI.white, border: `1px solid ${T.border}`, display: "flex", flexDirection: "column" }}>
                 <Box sx={{ height: 52, display: "flex", alignItems: "center", mb: 2 }}>
                   <Box component="img" src={b.logo} alt={`${b.name} logo`} sx={{ height: 44, maxWidth: 150, objectFit: "contain", display: "block" }} />
                 </Box>
                 <Box component="p" sx={{ m: 0, mb: 2, fontSize: "0.93rem", lineHeight: 1.6, color: T.body, flex: 1 }}>{b.text}</Box>
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                  <Box component={Link} href={b.href} sx={{ px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, border: "1px solid #CFEBC6", color: T.greenDark, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none" }}>View range</Box>
+                  <Box component={Link} href={b.href} sx={{ px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, border: `1px solid ${UI.tintBorder}`, color: T.greenDark, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none" }}>View range</Box>
                   {b.site && (
                     <Box component="a" href={b.site} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, color: T.ink, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none" }}>
                       Visit website <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
@@ -481,45 +480,15 @@ function Brands() {
 }
 
 function Faq() {
-  return (
-    <Box component="section" id="faq" aria-labelledby="h2-faq" sx={{ scrollMarginTop: 190, py: { xs: 7, md: 10 } }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">Safety and Relief Valve FAQs</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {FAQ.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(FAQ_ICONS[i % FAQ_ICONS.length], { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
+  // FAQPage JSON-LD is part of the page's @graph SCHEMA, so the block doesn't emit its own
+  return <FaqSection title="Safety and Relief Valve FAQs" bg="white" schema={false} items={FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} />;
 }
 
 function Cta() {
   return (
     <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
       <Box sx={wrap}>
-        <Box sx={{ p: { xs: 3.5, md: 6 }, borderRadius: "28px", background: `linear-gradient(120deg, ${L.mint} 0%, #EAF4FF 55%, #FFF7DD 100%)`, border: `1px solid ${T.border}`, display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 3 }}>
+        <Box sx={{ p: { xs: 3.5, md: 6 }, borderRadius: "28px", background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 70%)`, border: `1px solid ${T.border}`, display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 3 }}>
           <Box>
             <Box component="h2" id="h2-cta" sx={{ m: 0, mb: 1, fontSize: { xs: "1.6rem", md: "2.2rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink }}>Request a Quote</Box>
             <Box component="p" sx={{ m: 0, maxWidth: 620, lineHeight: 1.7, color: T.body }}>
@@ -539,7 +508,7 @@ function Cta() {
 
 export default function SafetyReliefHub() {
   return (
-    <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
+    <MotionRoot sx={{ ...textReset, bgcolor: UI.white }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       <Hero />
       <Stats />

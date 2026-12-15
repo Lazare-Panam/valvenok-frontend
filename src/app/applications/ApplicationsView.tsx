@@ -10,7 +10,8 @@ import { Box } from "@mui/material";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 import { APPS, type App } from "./data";
 
 function Hero() {
@@ -51,7 +52,7 @@ function Hero() {
                 animation: `wordIn .6s cubic-bezier(.2,.8,.2,1) ${300 + i * 50}ms both`,
                 transition: "all .2s",
                 "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-3px)", boxShadow: T.shadowHover },
-                "&:hover .ic": { bgcolor: T.green, color: T.greenDeep },
+                "&:hover .ic": { bgcolor: T.green, color: "#fff" },
               }}
             >
               <Box className="ic" sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: "14px", bgcolor: a.tint, color: T.greenDark, display: "grid", placeItems: "center", transition: "all .2s", "& svg": { fontSize: 23 } }}>

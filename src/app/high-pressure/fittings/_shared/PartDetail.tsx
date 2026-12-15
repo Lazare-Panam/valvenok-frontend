@@ -6,7 +6,7 @@
 // (high-pressure/valves/_shared/HPValveDetail.tsx), but every value comes in as a prop
 // from a server page, so the big data files stay out of the browser bundle.
 
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { Box } from '@mui/material'
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
@@ -20,6 +20,8 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
+import { SpecTable } from '@/src/components/ui'
 
 const LOGO: Record<string, [src: string, h: number]> = {
   Panam: ['https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png', 32],
@@ -71,8 +73,8 @@ const btn = (primary: boolean) => ({
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 1, px: 3, py: 1.4, borderRadius: 999, fontWeight: 700, fontSize: '0.95rem',
   textDecoration: 'none', cursor: 'pointer', fontFamily: 'inherit', transition: 'all .2s',
   ...(primary
-    ? { border: 0, bgcolor: T.green, color: T.greenDeep, '&:hover': { bgcolor: '#55C93E' } }
-    : { bgcolor: '#fff', color: T.ink, border: `1px solid ${T.border}`, '&:hover': { borderColor: T.greenDark, color: T.greenDark } }),
+    ? { border: 0, bgcolor: UI.action, color: UI.white, '&:hover': { bgcolor: UI.actionHover } }
+    : { bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, '&:hover': { borderColor: UI.action, color: UI.action } }),
 }) as const
 
 export default function PartDetail(p: PartDetailProps) {
@@ -92,7 +94,7 @@ export default function PartDetail(p: PartDetailProps) {
     <Box sx={{ ...textReset, bgcolor: '#fff' }}>
       {/* Top: photo + key facts */}
       <Box component="section" sx={{ background: 'linear-gradient(180deg, #F6FAF5 0%, #FFFFFF 100%)', pt: { xs: 3, md: 5 }, pb: { xs: 4, md: 5 } }}>
-        <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 2, md: 4 } }}>
+        <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
           <Box component={Link} href={p.back.href} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 2.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
             <ArrowBackRoundedIcon sx={{ fontSize: 17 }} /> {p.back.label}
           </Box>
@@ -164,21 +166,12 @@ export default function PartDetail(p: PartDetailProps) {
 
       {/* Specifications: a real table, in the server HTML */}
       <Box component="section" aria-labelledby="h2-spec" sx={{ pt: 2, pb: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 2, md: 4 } }}>
+        <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 1, mb: 2 }}>
             <Box component="h2" id="h2-spec" sx={{ m: 0, fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 800, letterSpacing: '-0.025em', color: T.ink }}>Specifications</Box>
             {p.specNote && <Box component="p" sx={{ m: 0, fontSize: '0.9rem', color: T.body }}><Units s={p.specNote} /></Box>}
           </Box>
-          <Box sx={{ borderRadius: '18px', border: `1px solid ${T.border}`, overflow: 'hidden', bgcolor: '#fff' }}>
-            <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', '& th, & td': { textAlign: 'left', px: 2.25, py: 1.5, borderTop: `1px solid ${T.border}`, verticalAlign: 'top' }, '& tr:first-of-type th, & tr:first-of-type td': { borderTop: 0 }, '& tr:nth-of-type(odd)': { bgcolor: '#FAFCFA' }, '& th': { width: { xs: '42%', sm: 260 }, fontSize: '0.85rem', fontWeight: 600, color: T.body }, '& td': { fontSize: '0.92rem', fontWeight: 700, color: T.ink } }}>
-              <caption style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{p.partNumber} specifications</caption>
-              <tbody>
-                {p.specs.map(([k, val]) => (
-                  <tr key={k}><th scope="row"><Units s={k} /></th><td><Units s={val} /></td></tr>
-                ))}
-              </tbody>
-            </Box>
-          </Box>
+          <SpecTable caption={`${p.partNumber} specifications`} rows={p.specs.map(([k, val]) => [<Units key={k} s={k} />, <Units key={`${k}-v`} s={val} />] as [ReactNode, ReactNode])} />
 
           <Box sx={{ mt: 2.5, display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}>
             {[
@@ -187,7 +180,7 @@ export default function PartDetail(p: PartDetailProps) {
               { k: 'Need help?', t: 'Talk to our team', d: 'Send your pressure, media and connections and we’ll confirm the right part, or call +44 7368 137917.', cta: 'Ask on WhatsApp', href: wa, ext: true, bg: 'linear-gradient(135deg, #F3EEFF 0%, #EAF4FF 100%)' },
             ].map(c => (
               <Box key={c.k} sx={{ display: 'flex', flexDirection: 'column', p: 3, borderRadius: '22px', background: c.bg, border: `1px solid ${T.border}` }}>
-                <Box sx={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase !important', color: T.greenDark, mb: 1 }}>{c.k}</Box>
+                <Box sx={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase !important', color: UI.action, mb: 1 }}>{c.k}</Box>
                 <Box sx={{ fontSize: '1.08rem', fontWeight: 800, color: T.ink, mb: 0.75 }}>{c.t}</Box>
                 <Box component="p" sx={{ m: 0, mb: 2, flex: 1, fontSize: '0.9rem', lineHeight: 1.6, color: T.body }}><Units s={c.d} /></Box>
                 <Box component={c.ext ? 'a' : Link} href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener' } : {})} sx={{ ...btn(false), alignSelf: 'flex-start', py: 1 }}>
@@ -201,7 +194,7 @@ export default function PartDetail(p: PartDetailProps) {
 
       {p.related.length > 0 && (
         <Box component="section" aria-labelledby="h2-rel" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface }}>
-          <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 2, md: 4 } }}>
+          <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 1, mb: 2.5 }}>
               <Box component="h2" id="h2-rel" sx={{ m: 0, fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 800, letterSpacing: '-0.025em', color: T.ink }}>{p.relatedTitle}</Box>
               {p.relatedAll && (

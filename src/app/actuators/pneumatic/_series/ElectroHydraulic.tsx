@@ -62,7 +62,7 @@ export default function ElectroHydraulic({ pressure = "max 8 bar" }: { pressure?
             role="tab"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            sx={{ cursor: "pointer", font: "inherit", fontSize: "0.82rem", fontWeight: 700, px: 1.75, py: 0.75, borderRadius: 999, border: `1px solid ${mode === m ? T.greenDark : T.border}`, bgcolor: mode === m ? T.greenSoft : "#fff", color: mode === m ? T.greenDark : T.body }}
+            sx={{ cursor: "pointer", font: "inherit", fontSize: "0.82rem", fontWeight: 700, px: 1.75, py: 0.75, borderRadius: 999, border: `1px solid ${mode === m ? T.green : T.border}`, bgcolor: mode === m ? T.greenSoft : "#fff", color: mode === m ? T.green : T.body }}
           >
             {m === "da" ? "Double acting" : "Spring return"}
           </Box>

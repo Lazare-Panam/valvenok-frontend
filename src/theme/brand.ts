@@ -137,6 +137,41 @@ export const BRAND = {
 
 export type BrandColor = keyof typeof BRAND;
 
+/** Site theme (15 Dec 2026). How the green is used everywhere:
+ *  - action: buttons, links, active tabs, icons on white. Deep green so white button text and green
+ *    link text both read clearly (5.2:1 on white).
+ *  - accent: the bright logo green, only as small highlights: dots, chart bars, progress lines, and
+ *    text or icons on dark green bands. Never a button fill, never text on white.
+ *  - tint / tintStrong: pale green for chips, icon tiles, selected rows, soft panels.
+ *  - Text is neutral charcoal; tables, cards and sections share one border, radius and width. */
+export const UI = {
+  action: SCALE[650],
+  actionHover: SCALE[750],
+  accent: SCALE[350],
+  tint: SCALE[50],
+  tintStrong: SCALE[75],
+  tintBorder: SCALE[150],
+  dark: SCALE[900],
+  ink: X.ink,
+  body: X.body,
+  muted: X.muted,
+  subtle: X.subtle,
+  border: X.border,
+  divider: X.divider,
+  surface: X.surface,
+  white: "#FFFFFF",
+  /** Table header row */
+  tableHead: "#F3F6F2",
+  radius: 16,
+  radiusSm: 12,
+  shadow: "0 1px 2px rgba(24,33,43,0.04), 0 8px 24px rgba(24,33,43,0.06)",
+  /** One content width for every section, the same as the header (MUI Container "xl" = 1536px). */
+  containerMax: "xl" as const,
+  containerPx: { xs: 2, md: 4 },
+  sectionPy: { xs: 7, md: 10 },
+};
+
+
 /** Bright aqua accents (homepage, 23 Nov 2026). Backgrounds, glows, underlines and
  *  dots only — too light for text on white (contrast under 2:1). */
 export const AQUA = {

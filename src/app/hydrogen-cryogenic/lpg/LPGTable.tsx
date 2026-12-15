@@ -11,19 +11,13 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
-import { BRAND, withAlpha } from '@/src/theme/brand'
+import { BRAND, UI, withAlpha } from '@/src/theme/brand'
 import { LPG_VALVES, LPGValve, lpgMarket, certLabel } from './lpgData'
 import { withBar } from '../industrial-gas/units'
 
-const headerSx = {
-  bgcolor: BRAND.surface,
-  borderBottom: `2px solid ${BRAND.border}`,
-  color: BRAND.ink,
-  fontWeight: 700, fontSize: '0.72rem',
-  textTransform: 'uppercase' as const,
-  letterSpacing: '0.05em',
-}
-const cellSx = { py: 1, fontSize: '0.82rem', color: BRAND.body }
+// Header and cells take the site table look from the MUI theme (same as DataTable)
+const headerSx = { whiteSpace: 'nowrap' as const }
+const cellSx = { color: BRAND.body }
 
 function LPGRow({ row }: { row: LPGValve }) {
   const [open, setOpen] = useState(false)
@@ -134,10 +128,10 @@ export default function LPGTable() {
         {[null, ...CATEGORIES].map(c => (
           <Chip key={c ?? 'all'} clickable onClick={() => setCat(c)}
             label={`${c ?? 'All'} (${c ? LPG_VALVES.filter(v => v.category === c).length : LPG_VALVES.length})`}
-            sx={{ fontWeight: 700, bgcolor: cat === c ? BRAND.main : BRAND.tint, color: cat === c ? BRAND.white : BRAND.ink }} />
+            sx={{ fontWeight: 700, bgcolor: cat === c ? UI.action : UI.tint, color: cat === c ? UI.white : UI.ink, '&:hover': { bgcolor: cat === c ? UI.actionHover : UI.tintStrong } }} />
         ))}
       </Stack>
-      <Box sx={{ border: `1px solid ${BRAND.border}`, borderRadius: '8px', overflow: 'hidden', bgcolor: BRAND.white }}>
+      <Box>
         <TableContainer>
           <Table size="small">
             <TableHead>

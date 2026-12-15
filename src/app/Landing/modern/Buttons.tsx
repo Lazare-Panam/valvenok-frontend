@@ -10,9 +10,9 @@ type Variant = "primary" | "secondary" | "ghostDark" | "light";
 const styles: Record<Variant, object> = {
   primary: {
     bgcolor: T.green,
-    color: T.greenDeep,
+    color: "#fff",
     border: `1px solid ${T.green}`,
-    "&:hover": { bgcolor: "#55C93E" },
+    "&:hover": { bgcolor: T.greenHover },
   },
   secondary: {
     bgcolor: "#fff",

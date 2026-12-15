@@ -18,7 +18,8 @@ import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
 import ListAltRoundedIcon from "@mui/icons-material/ListAltRounded";
 import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { Kicker } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, pillBtn } from "@/src/app/Common/pageKit";
 
 export type PolicySection = {
   title: string;
@@ -136,7 +137,7 @@ export default function PolicyPage(p: PolicyPageProps) {
       {/* ── HERO ── */}
       <Box component="section" sx={{ position: "relative", overflow: "hidden", background: "linear-gradient(180deg, #F3FAF1 0%, #FFFFFF 100%)", pt: { xs: 5, md: 7 }, pb: { xs: 4, md: 6 }, borderBottom: `1px solid ${T.border}` }}>
         <Box aria-hidden sx={{ position: "absolute", right: "-8%", top: "-40%", width: 620, height: 620, borderRadius: "50%", background: "radial-gradient(circle, rgba(97,214,73,0.13), transparent 65%)" }} />
-        <Box sx={{ ...wrap, position: "relative", maxWidth: 1100 }}>
+        <Box sx={{ ...wrap, position: "relative" }}>
           <Kicker>{p.kicker}</Kicker>
           <Box component="h1" sx={{ m: 0, fontSize: { xs: "2.3rem", md: "3.4rem" }, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.04, color: T.ink }}>{p.title}</Box>
           {p.intro && <Box component="p" sx={{ m: 0, mt: 2, maxWidth: 720, fontSize: { xs: "1rem", md: "1.1rem" }, lineHeight: 1.7, color: T.body }}>{p.intro}</Box>}
@@ -154,7 +155,8 @@ export default function PolicyPage(p: PolicyPageProps) {
       </Box>
 
       {/* ── BODY ── */}
-      <Box sx={{ ...wrap, maxWidth: 1100, py: { xs: 4, md: 7 }, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "260px minmax(0,1fr)" }, gap: { xs: 3, md: 6 }, alignItems: "start" }}>
+      {/* Header width (site theme, 15 Dec 2026); the text column keeps a readable line length */}
+      <Box sx={{ ...wrap, py: { xs: 4, md: 7 }, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "280px minmax(0,1fr)", lg: "300px minmax(0,900px)" }, gap: { xs: 3, md: 6 }, alignItems: "start" }}>
         {/* Table of contents: sticky on desktop, collapsible on phones */}
         <Box component="nav" aria-label="On this page" sx={{ position: { md: "sticky" }, top: { md: 140 } }}>
           <Box sx={{ display: { xs: "none", md: "block" } }}>
@@ -196,7 +198,7 @@ export default function PolicyPage(p: PolicyPageProps) {
 
       {/* ── RELATED + CTA ── */}
       <Box component="section" aria-labelledby="h2-related" sx={{ py: { xs: 6, md: 8 }, bgcolor: T.surface, borderTop: `1px solid ${T.border}` }}>
-        <Box sx={{ ...wrap, maxWidth: 1100, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 5 }, alignItems: "center" }}>
+        <Box sx={{ ...wrap, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 3, md: 5 }, alignItems: "center" }}>
           <Box>
             <Box component="h2" id="h2-related" sx={{ m: 0, mb: 2, fontSize: "1.3rem", fontWeight: 800, color: T.ink }}>Other Policies</Box>
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>

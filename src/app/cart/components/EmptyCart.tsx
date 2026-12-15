@@ -67,14 +67,14 @@ export default function EmptyCartView() {
 
         <Button
           variant="contained"
-          fullWidth
           onClick={() => router.push("/products")}
           endIcon={<ArrowForwardIcon />}
+          // Site theme (15 Dec 2026): action green with white text, sized to its label (was full width, bright green)
           sx={{
-            bgcolor: "primary.main",
             borderRadius: 999,
             fontWeight: 700,
-            py: 1.5,
+            px: 4,
+            py: 1.4,
             fontSize: "1rem",
             boxShadow: "none",
           }}

@@ -105,7 +105,7 @@ export default function DanfossValveComponentsPage() {
           pb: { xs: 6, md: 8 },
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth="xl" sx={{ px: { xs: 2, md: 4 } }}>
           <Grid container spacing={6} alignItems="center">
             {/* Image */}
             <Grid size={{ xs: 12, md: 6 }}>
@@ -258,7 +258,7 @@ export default function DanfossValveComponentsPage() {
 
       {/* ── Specs ── */}
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
-        <Container maxWidth="lg">
+        <Container maxWidth="xl" sx={{ px: { xs: 2, md: 4 } }}>
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
             Product Information
           </Typography>
@@ -293,7 +293,7 @@ export default function DanfossValveComponentsPage() {
 
       {/* ── Features ── */}
       <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
-        <Container maxWidth="lg">
+        <Container maxWidth="xl" sx={{ px: { xs: 2, md: 4 } }}>
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
             Key Features
           </Typography>

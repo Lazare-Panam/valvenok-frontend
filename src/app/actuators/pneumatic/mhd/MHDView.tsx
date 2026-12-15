@@ -16,8 +16,9 @@ import AirOutlinedIcon from "@mui/icons-material/AirOutlined";
 import ExtensionOutlinedIcon from "@mui/icons-material/ExtensionOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { MotionRoot, Words, Reveal, L } from "@/src/app/Common/LightMotion";
+import { wrap, Kicker, H2, Lead, pillBtn, accentWords } from "@/src/app/actuators/components/theme";
+import { FaqSection } from "@/src/components/ui";
 import { SUSIN_CATALOG } from "@/src/app/Common/susinCatalogs";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import YokeCutaway from "../_series/YokeCutaway";
@@ -76,7 +77,7 @@ function Hero() {
           </Box>
           <Box component="h1" sx={{ m: 0, mb: 2.5, fontSize: { xs: "2.4rem", sm: "3rem", md: "3.8rem" }, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.04, color: T.ink }}>
             <Words text="MHD Micro" />
-            <Words text="Scotch Yoke" start={200} sx={gradientText} />
+            <Words text="Scotch Yoke" start={200} sx={accentWords} />
           </Box>
           <Lead>
             The compact member of the Susin I-Tork scotch yoke family, for on/off and control of double offset butterfly valves. Symmetric or canted yoke, double acting or spring return: {TOTAL} models from {MHD_TORQUE_RANGE}.
@@ -96,17 +97,17 @@ function Hero() {
             <Box component={Link} href="/contact" sx={{ ...pillBtn(false), justifyContent: "center" }}>Get a quote</Box>
           </Box>
           <Box sx={{ display: "flex", flexWrap: "wrap", columnGap: 2.5, rowGap: 0.75, mt: 2, fontSize: "0.85rem" }}>
-            <Box component={Link} href="/brands/susin" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+            <Box component={Link} href="/brands/susin" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.green, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               About Susin I-Tork <ArrowForwardRoundedIcon sx={{ fontSize: 14 }} />
             </Box>
-            <Box component="a" href={SUSIN_CATALOG.MHD} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+            <Box component="a" href={SUSIN_CATALOG.MHD} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.green, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               <DownloadRoundedIcon sx={{ fontSize: 16 }} /> Download catalogue (PDF)
             </Box>
           </Box>
         </Box>
         <Reveal from="right">
           <Box sx={{ p: { xs: 2, md: 3 }, borderRadius: "28px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow }}>
-            <Box sx={{ mb: 1, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.greenDark }}>How a scotch yoke works</Box>
+            <Box sx={{ mb: 1, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.green }}>How a scotch yoke works</Box>
             <YokeCutaway travel="Output shaft turns 90° (85–95°)" />
           </Box>
         </Reveal>
@@ -150,7 +151,7 @@ function ConfigLadder() {
                   sx={{
                     display: "grid", gridTemplateColumns: { xs: "72px 1fr 32px", md: "96px 1.3fr 1.4fr 1fr 40px" }, gap: { xs: 1.5, md: 3 }, alignItems: "center", p: { xs: 1.5, md: 2 },
                     borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s",
-                    "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-2px)" }, "&:hover .arr": { bgcolor: T.green, color: T.greenDeep, borderColor: T.green },
+                    "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-2px)" }, "&:hover .arr": { bgcolor: T.green, color: "#fff", borderColor: T.green },
                   }}>
                   <Box sx={{ width: { xs: 72, md: 96 }, height: { xs: 72, md: 96 }, borderRadius: "16px", bgcolor: c.yoke === "IS" ? "#EAF4FF" : "#FFF7DD", display: "grid", placeItems: "center", overflow: "hidden" }}>
                     <Box component="img" src={MHD_IMAGE} alt={`MHD ${c.name}`} sx={{ width: "86%", height: "86%", objectFit: "contain", mixBlendMode: "multiply" }} />
@@ -228,7 +229,7 @@ function Exploded() {
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
               {PARTS.map((g) => (
                 <Box key={g.group} sx={{ p: 2, borderRadius: "16px", bgcolor: "#fff", border: "1px solid #DCE6F5" }}>
-                  <Box sx={{ mb: 1, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.greenDark }}>{g.group}</Box>
+                  <Box sx={{ mb: 1, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.green }}>{g.group}</Box>
                   <Box component="ol" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gap: 0.6 }}>
                     {g.items.map(([n, name, mat]) => (
                       <Box component="li" key={n} sx={{ display: "grid", gridTemplateColumns: "28px 1fr auto", alignItems: "center", gap: 1, fontSize: "0.84rem" }}>
@@ -250,38 +251,8 @@ function Exploded() {
 }
 
 function Faq() {
-  return (
-    <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">MHD Actuator Questions</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {FAQ.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(FAQ_ICONS[i % FAQ_ICONS.length], { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
+  // Site-wide FAQ block (header width, icon per question); the page's own FAQPage JSON-LD stays above
+  return <FaqSection title="MHD Actuator Questions" items={FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} schema={false} />;
 }
 
 function Cta() {

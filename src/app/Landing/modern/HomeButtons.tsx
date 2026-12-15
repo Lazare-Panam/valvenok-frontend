@@ -5,17 +5,21 @@ import { Box } from "@mui/material";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { T } from "./homeTokens";
 import { useDarkZone } from "./PastelZone";
-import { BRAND, withAlpha, PILL } from "@/src/theme/brand";
+import { BRAND, withAlpha, PILL, UI } from "@/src/theme/brand";
 
 type Variant = "primary" | "glow" | "secondary" | "ghostDark" | "light";
 
 /** The hero's button (23 Nov 2026): light logo gradient, logo-navy text. Used for every
  *  button that sits directly on a dark band or photo. */
 // 24 Nov 2026: back to the original flat bright-green pill everywhere
+// 15 Dec 2026 site theme: the bright pill stays only on dark bands/photos (GLOW_PILL); on light
+// backgrounds buttons, active tabs and arrow chips use the deep action green with white text.
 export const GLOW_PILL = PILL.solid;
+export const ACTION = { green: UI.action, hover: UI.actionHover, ink: UI.white } as const;
+export const ACTION_PILL = { background: UI.action, color: UI.white, border: `1px solid ${UI.action}`, boxShadow: "none", "&:hover": { background: UI.actionHover } } as const;
 
 const styles: Record<Variant, object> = {
-  primary: PILL.solid,
+  primary: ACTION_PILL,
   // On dark backgrounds (hero): bright aqua gradient with dark text
   // On dark photos (hero): light version of the logo gradient, logo-navy text
   glow: GLOW_PILL,

@@ -1,4 +1,5 @@
 'use client'
+import { UI } from '@/src/theme/brand'
 import { useState, useMemo } from 'react'
 import { Box, Typography } from '@mui/material'
 import { alpha } from '@mui/material/styles'
@@ -11,7 +12,8 @@ import { FGValveSidebar } from './components/FGValveSidebar'
 import { FGValveActiveFilters } from './components/FGValveActiveFilters'
 import FGValveTable from './components/FGValveTable'
 
-const BRAND_GREEN = '#61D649'
+// Site theme (15 Dec 2026): deep action green for buttons, not the bright logo green
+const BRAND_GREEN = UI.action
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
 
 const EMPTY_FILTERS: FGValveFilterParams = {

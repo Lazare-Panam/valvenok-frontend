@@ -22,7 +22,13 @@ import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, useInView, L } from "@/src/app/Common/LightMotion";
+import { MotionRoot, LightBackdrop, Words, Reveal, useInView, L } from "@/src/app/Common/LightMotion";
+import { UI } from "@/src/theme/brand";
+import { FaqSection } from "@/src/components/ui";
+import { wrap as WRAP, actionText } from "./look";
+
+// Green words in headings use the deep action green (site theme 15 Dec 2026; was the bright gradientText)
+const gradientText = actionText;
 import { groupSite } from "@/src/app/Common/group";
 
 export const IMG = {
@@ -204,12 +210,6 @@ export const HUB_FAQ = [
   { q: "Do you supply certificates with the order?", a: "Yes. Ask for the relevant approval certificate or material certificate when you request a quote." },
 ];
 
-const SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: HUB_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
-
 export const BRAND_LOGO: Record<string, string> = {
   Panam: "https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png",
   Hiflux: "https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png",
@@ -287,9 +287,9 @@ function SectionNav() {
   return (
     // Floating capsule rather than a third full-width bar, so it reads as "this page" not more site menu
     <Box component="nav" aria-label="On this page" sx={{ position: "sticky", top: { xs: 84, md: 135 }, zIndex: 150, mt: { xs: 4, md: 6 }, px: { xs: 1.5, md: 4 }, pointerEvents: "none" }}>
-      <Box sx={{ position: "relative", maxWidth: 1180, mx: "auto", display: "flex", alignItems: "center", gap: 1, pl: { xs: 0.75, md: 1 }, pr: 0.75, py: 0.6, borderRadius: 999, bgcolor: "rgba(255,255,255,0.82)", backdropFilter: "saturate(1.6) blur(14px)", border: "1px solid rgba(207,235,198,0.9)", boxShadow: "0 10px 30px -12px rgba(14,27,18,0.22)", overflow: "hidden", pointerEvents: "auto" }}>
+      <Box sx={{ position: "relative", maxWidth: 1472, mx: "auto", display: "flex", alignItems: "center", gap: 1, pl: { xs: 0.75, md: 1 }, pr: 0.75, py: 0.6, borderRadius: 999, bgcolor: "rgba(255,255,255,0.82)", backdropFilter: "saturate(1.6) blur(14px)", border: "1px solid rgba(207,235,198,0.9)", boxShadow: "0 10px 30px -12px rgba(14,27,18,0.22)", overflow: "hidden", pointerEvents: "auto" }}>
         <Box sx={{ display: { xs: "none", md: "inline-flex" }, alignItems: "center", gap: 1, flexShrink: 0, pl: 0.5, pr: 1.75, mr: 0.5, borderRight: `1px solid ${T.border}` }}>
-          <Box sx={{ width: 30, height: 30, borderRadius: "50%", background: `linear-gradient(135deg, ${T.green}, #9BEA7E)`, color: T.greenDeep, display: "grid", placeItems: "center", fontSize: "0.72rem", fontWeight: 800 }}>
+          <Box sx={{ width: 30, height: 30, borderRadius: "50%", background: `linear-gradient(135deg, ${UI.accent}, #9BEA7E)`, color: T.greenDeep, display: "grid", placeItems: "center", fontSize: "0.72rem", fontWeight: 800 }}>
             H₂
           </Box>
           <Box component="span" sx={{ fontSize: "0.86rem", fontWeight: 800, color: T.ink, whiteSpace: "nowrap" }}>Hydrogen &amp; High Pressure</Box>
@@ -311,7 +311,7 @@ function SectionNav() {
             );
           })}
         </Box>
-        <Box aria-hidden sx={{ position: "absolute", left: 0, bottom: 0, height: 2, width: `${progress * 100}%`, background: `linear-gradient(90deg, ${T.green}, #9BEA7E)`, transition: "width .1s linear" }} />
+        <Box aria-hidden sx={{ position: "absolute", left: 0, bottom: 0, height: 2, width: `${progress * 100}%`, background: `linear-gradient(90deg, ${UI.accent}, #9BEA7E)`, transition: "width .1s linear" }} />
       </Box>
     </Box>
   );
@@ -319,12 +319,13 @@ function SectionNav() {
 
 /* ───────────────────────── building blocks ───────────────────────── */
 
-export const wrap = { maxWidth: 1240, mx: "auto", px: { xs: 2, md: 4 } } as const;
+/** Content width = the header's (1536px, side padding 16/32px), site theme 15 Dec 2026. Was maxWidth 1240. */
+export const wrap = WRAP;
 
 export function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <Box component="p" sx={{ m: 0, mb: 1.25, display: "inline-flex", alignItems: "center", gap: 1, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: T.greenDark }}>
-      <Box component="span" sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: T.green }} />
+    <Box component="p" sx={{ m: 0, mb: 1.25, display: "inline-flex", alignItems: "center", gap: 1, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase !important", color: UI.action }}>
+      <Box component="span" sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: UI.accent }} />
       {children}
     </Box>
   );
@@ -361,8 +362,8 @@ export const pillBtn = (primary: boolean) =>
     "& svg": { transition: "transform .2s" },
     "&:hover svg": { transform: "translateX(3px)" },
     ...(primary
-      ? { bgcolor: T.green, color: T.greenDeep, "&:hover": { bgcolor: "#55C93E" } }
-      : { bgcolor: "#fff", color: T.ink, border: `1px solid ${T.border}`, "&:hover": { borderColor: T.greenDark, color: T.greenDark } }),
+      ? { bgcolor: UI.action, color: UI.white, "&:hover": { bgcolor: UI.actionHover } }
+      : { bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, "&:hover": { borderColor: UI.action, color: UI.action } }),
   }) as const;
 
 /* ───────────────────────── sections ───────────────────────── */
@@ -599,12 +600,12 @@ function ConeThreadDiagram() {
 
         {/* 4 · metal-to-metal seal lines */}
         <g style={dim("seal")}>
-          <path className="seal" d="M491 140 L505 152 M491 180 L505 168" stroke={T.green} strokeWidth="5" strokeLinecap="round" filter="url(#hhGlow)" />
+          <path className="seal" d="M491 140 L505 152 M491 180 L505 168" stroke={UI.accent} strokeWidth="5" strokeLinecap="round" filter="url(#hhGlow)" />
         </g>
 
         {/* gas under pressure, once sealed */}
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <circle key={i} className="gas" cx="0" cy="160" r="4" fill={T.green} filter="url(#hhGlow)" style={{ animationDelay: `${1.9 + i * 0.6}s` }} />
+          <circle key={i} className="gas" cx="0" cy="160" r="4" fill={UI.accent} filter="url(#hhGlow)" style={{ animationDelay: `${1.9 + i * 0.6}s` }} />
         ))}
 
         {/* numbered callouts */}
@@ -891,7 +892,7 @@ export function RangeCard({ r, tint }: { r: Range; tint: string }) {
         color: "inherit",
         transition: "transform .25s, box-shadow .25s, border-color .25s",
         "&:hover": { transform: "translateY(-4px)", boxShadow: T.shadowHover, borderColor: "#CFEBC6" },
-        "&:hover .go": { bgcolor: T.green, color: T.greenDeep },
+        "&:hover .go": { bgcolor: T.green, color: "#fff" },
         "&:hover .go svg": { transform: "translateX(2px)" },
         "&:hover img": { transform: r.cover ? "scale(1.05)" : "scale(1.06)" },
       }}
@@ -1198,42 +1199,8 @@ function Brands() {
 
 function Faq() {
   return (
-    <Box component="section" id="faq" aria-labelledby="h2-faq" sx={{ scrollMarginTop: 190, py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">Hydrogen and high-pressure questions</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {HUB_FAQ.map((f, i) => (
-            <Box
-              component="details"
-              key={f.q}
-              open={i === 0}
-              sx={{
-                borderRadius: "16px",
-                bgcolor: "#fff",
-                border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}
-            >
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(FAQ_ICONS[i % FAQ_ICONS.length], { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+    <FaqSection id="faq" title="Hydrogen and high-pressure questions"
+      items={HUB_FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} />
   );
 }
 
@@ -1265,7 +1232,6 @@ function Cta() {
 export default function HydrogenHub() {
   return (
     <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       <Hero />
       <Stats />
       <SectionNav />

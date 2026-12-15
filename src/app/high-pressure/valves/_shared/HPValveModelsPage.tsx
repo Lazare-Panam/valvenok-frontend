@@ -16,6 +16,7 @@ import {
 import HPNVTable, { type HPValveTableConfig } from '../needle-valves/components/HPNVTable'
 import PartNumberIndex from '@/src/app/Common/PartNumberIndex'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
 
 const SITES: Record<string, [logo: string, url: string]> = {
   Panam: ['https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png', 'https://www.panamvalve.com/'],
@@ -57,10 +58,10 @@ function TitleIntroView({ title, intro }: { title: string; intro: string }) {
 function Header({ data, title, intro, overview, seriesParam, bySeries }: HPValveModelsProps) {
   const brands = Array.from(new Set(data.map(v => v.brand))).filter(b => SITES[b])
   return (
-    <Box sx={{ background: `linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
+    <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
+      <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
         <Box>
-          <Box component={Link} href={overview.href} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+          <Box component={Link} href={overview.href} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: UI.action, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
             <ArrowBackIcon sx={{ fontSize: 17 }} /> {overview.label}
           </Box>
           {bySeries ? (
@@ -71,7 +72,7 @@ function Header({ data, title, intro, overview, seriesParam, bySeries }: HPValve
         </Box>
         <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
           {brands.map(n => (
-            <Box key={n} component="a" href={SITES[n][1]} target="_blank" rel="noopener" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.75, py: 1, borderRadius: 999, bgcolor: '#fff', border: `1px solid ${T.border}`, textDecoration: 'none', color: T.ink, fontSize: '0.82rem', fontWeight: 700, '&:hover': { borderColor: T.greenDark } }}>
+            <Box key={n} component="a" href={SITES[n][1]} target="_blank" rel="noopener" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.75, py: 1, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: 'none', color: UI.ink, fontSize: '0.82rem', fontWeight: 700, '&:hover': { borderColor: UI.action } }}>
               <Box component="img" src={SITES[n][0]} alt={n} sx={{ height: n === 'Panam' ? 22 : 14, maxWidth: 80, objectFit: 'contain' }} />
               website <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
             </Box>
@@ -100,7 +101,7 @@ function Models({ data, table, initialBrand, initialSeries }: { data: HPNeedleVa
   }), [data, filters])
   const activeCount = Object.values(filters).reduce((acc, v) => acc + v.length, 0)
   return (
-    <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+    <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
       <HPNVTable models={models} data={data} config={table} filters={filters} setFilters={setFilters} availableCounts={availableCounts} activeCount={activeCount} />
     </Box>
   )
@@ -115,12 +116,12 @@ function WithParams({ data, table, seriesParam = 'series' }: { data: HPNeedleVal
 export default function HPValveModelsPage(props: HPValveModelsProps) {
   const { data, table, seriesParam } = props
   return (
-    <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
       <Header {...props} />
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams data={data} table={table} seriesParam={seriesParam} />
       </Suspense>
-      {table.detail !== false && <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 } }}>
+      {table.detail !== false && <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
         <PartNumberIndex links={data.map(v => ({ href: `${table.base}/${v.id}`, label: v.partNumber }))} />
       </Box>}
     </Box>

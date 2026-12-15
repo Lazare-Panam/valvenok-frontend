@@ -134,7 +134,7 @@ export default function SavedCartPage() {
             >
               <Table>
                 <TableHead>
-                  <TableRow sx={{ bgcolor: 'background.default' }}>
+                  <TableRow>
                     {['', 'Product Code', 'Description', 'Qty', 'Unit Price', 'Line Total', ''].map((h, i) => (
                       <TableCell
                         key={i}

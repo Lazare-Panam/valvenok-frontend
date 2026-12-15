@@ -12,7 +12,9 @@ import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import PartNumberIndex from '@/src/app/Common/PartNumberIndex'
 import { groupSite } from '@/src/app/Common/group'
-import { T, textReset } from '@/src/app/Landing/modern/tokens'
+import { textReset } from '@/src/app/Landing/modern/tokens'
+import { UI } from '@/src/theme/brand'
+import { W } from '@/src/app/fittings-tubing/_kit/look'
 import { TUBING_DATA } from '../components/data'
 import TubingModelTable, { EMPTY_TUBE_FILTERS, tubeHref, type TubeFilters } from '../components/TubingModelTable'
 
@@ -26,30 +28,30 @@ const MATERIAL_COUNT = new Set(TUBING_DATA.map(t => t.material)).size
 function Header() {
   const sites = [groupSite('Panam Valves'), groupSite('Hiflux UK')]
   return (
-    <Box sx={{ background: 'linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)', borderBottom: `1px solid ${T.border}` }}>
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
+    <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, ${UI.white} 100%)`, borderBottom: `1px solid ${UI.border}` }}>
+      <Box sx={{ ...W, py: { xs: 4, md: 5.5 }, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: { md: 'flex-end' }, gap: 3 }}>
         <Box>
-          <Box component={Link} href="/fittings-tubing/tubing" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+          <Box component={Link} href="/fittings-tubing/tubing" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: UI.action, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
             <ArrowBackIcon sx={{ fontSize: 17 }} /> Tubing overview
           </Box>
-          <Box component="h1" sx={{ m: 0, fontSize: { xs: '2rem', md: '2.7rem' }, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: T.ink }}>
+          <Box component="h1" sx={{ m: 0, fontSize: { xs: '2rem', md: '2.7rem' }, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: UI.ink }}>
             Seamless tubing models
           </Box>
-          <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 700, fontSize: '1rem', lineHeight: 1.6, color: T.body }}>
+          <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 700, fontSize: '1rem', lineHeight: 1.6, color: UI.body }}>
             {TUBING_DATA.length} seamless tubes from Panam and Hiflux in {MATERIAL_COUNT} materials: SS 316, Monel, copper, duplex and super duplex, Inconel 625 and 825, 6Mo and Hastelloy, in standard and high pressure ratings, imperial and metric sizes. Filter by material, outer diameter or wall, then open a part for its full specification or a quote.
           </Box>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: 0.75, mt: 1.75, fontSize: '0.85rem' }}>
             {sites.map(s => (
-              <Box key={s.url} component="a" href={s.url} target="_blank" rel="noopener" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, color: T.greenDark, fontWeight: 600, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+              <Box key={s.url} component="a" href={s.url} target="_blank" rel="noopener" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, color: UI.action, fontWeight: 600, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
                 {s.name} website <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
               </Box>
             ))}
-            <Box component={Link} href="/high-pressure/tubing/tube-supports" sx={{ color: T.greenDark, fontWeight: 600, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+            <Box component={Link} href="/high-pressure/tubing/tube-supports" sx={{ color: UI.action, fontWeight: 600, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
               Hiflux tube supports
             </Box>
           </Box>
         </Box>
-        <Box sx={{ alignSelf: { xs: 'flex-start', md: 'auto' }, display: 'inline-flex', alignItems: 'center', gap: 2, px: 2, py: 1.1, borderRadius: 999, bgcolor: '#fff', border: `1px solid ${T.border}` }}>
+        <Box sx={{ alignSelf: { xs: 'flex-start', md: 'auto' }, display: 'inline-flex', alignItems: 'center', gap: 2, px: 2, py: 1.1, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
           {LOGOS.map(l => <Box key={l.name} component="img" src={l.src} alt={l.name} sx={{ height: l.h, width: 'auto', mixBlendMode: 'multiply' }} />)}
         </Box>
       </Box>
@@ -75,7 +77,7 @@ function Products({ sp }: { sp: URLSearchParams }) {
   }
   const [filters, setFilters] = useState<TubeFilters>(fromUrl)
   return (
-    <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+    <Box sx={{ ...W, pt: { xs: 3, md: 4 } }}>
       <TubingModelTable data={TUBING_DATA} filters={filters} setFilters={setFilters} />
     </Box>
   )
@@ -88,13 +90,13 @@ function WithParams() {
 
 export default function TubingModelsPage() {
   return (
-    <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
       <Header />
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams />
       </Suspense>
       {/* Outside Suspense so every part link is in the pre-built HTML */}
-      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 } }}>
+      <Box sx={W}>
         <PartNumberIndex links={TUBING_DATA.map(t => ({ href: tubeHref(t), label: t.partNumber }))} />
       </Box>
     </Box>

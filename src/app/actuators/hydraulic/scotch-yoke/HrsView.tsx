@@ -11,7 +11,8 @@ import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import { T } from "@/src/app/Landing/modern/tokens";
-import { wrap, Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead } from "@/src/app/actuators/components/theme";
+import { DataTable } from "@/src/components/ui";
 import SeriesView, { type SeriesDef, type Rung } from "@/src/app/actuators/pneumatic/_series/SeriesView";
 import HydraulicScotchYoke from "@/src/app/actuators/pneumatic/_series/HydraulicScotchYoke";
 import { HRS_DA, HRS_SR, SR_SIZES, HRS_IMAGE, HRS_CATALOG } from "./hrsData";
@@ -66,19 +67,17 @@ function TorqueGuide() {
         </Box>
         <Box sx={{ p: { xs: 2, md: 3 }, borderRadius: "20px", bgcolor: T.surface, border: `1px solid ${T.border}` }}>
           <Box sx={{ fontSize: "0.95rem", fontWeight: 800, color: T.ink, mb: 1.5 }}>Example: {ex.model}, spring {ex.spring}, Nm</Box>
-          <Box sx={{ overflowX: "auto" }}>
-            <Box component="table" sx={{ width: "100%", minWidth: 480, borderCollapse: "collapse", fontSize: "0.88rem", "& th, & td": { textAlign: "right", px: 1.5, py: 1, borderBottom: `1px solid ${T.border}` }, "& th:first-of-type, & td:first-of-type": { textAlign: "left" }, "& th": { fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.05em", color: T.muted } }}>
-              <thead>
-                <tr><th scope="col">Torque</th><th scope="col">Start</th><th scope="col">Run</th><th scope="col">End</th></tr>
-              </thead>
-              <tbody>
-                <tr><td style={{ fontWeight: 700 }}>Spring</td>{ex.springT.map((v, k) => <td key={k} style={{ fontWeight: 700 }}>{nm(v)}</td>)}</tr>
-                {([100, 130, 160] as const).map((p) => (
-                  <tr key={p}><td>Oil at {p} bar</td>{(ex.oil[p] ?? [null, null, null]).map((v, k) => <td key={k}>{v == null ? "Not listed" : nm(v)}</td>)}</tr>
-                ))}
-              </tbody>
-            </Box>
-          </Box>
+          <DataTable minWidth={480}
+            columns={[{ key: "t", label: "Torque" }, { key: "s", label: "Start", align: "right" }, { key: "r", label: "Run", align: "right" }, { key: "e", label: "End", align: "right" }]}
+            rows={[
+              { id: "spring", t: "Spring", s: nm(ex.springT[0]), r: nm(ex.springT[1]), e: nm(ex.springT[2]) },
+              ...([100, 130, 160] as const).map((p) => {
+                const v = ex.oil[p] ?? [null, null, null];
+                const f = (x: number | null | undefined) => (x == null ? "Not listed" : nm(x));
+                return { id: String(p), t: `Oil at ${p} bar`, s: f(v[0]), r: f(v[1]), e: f(v[2]) };
+              }),
+            ]}
+          />
           <Box sx={{ mt: 1.5, fontSize: "0.84rem", color: T.body, lineHeight: 1.55 }}>
             Fitted fail close, this actuator closes the valve with {nm(ex.springT[0])} Nm at the start of the spring stroke, and at 160 bar the oil opens it with {nm(ex.oil[160]![0])} Nm at the start.
           </Box>

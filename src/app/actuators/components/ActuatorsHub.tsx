@@ -29,9 +29,11 @@ import SwapVertRoundedIcon from "@mui/icons-material/SwapVertRounded";
 import SyncAltRoundedIcon from "@mui/icons-material/SyncAltRounded";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, useInView, L } from "@/src/app/Common/LightMotion";
+import { MotionRoot, LightBackdrop, Words, Reveal, useInView, L } from "@/src/app/Common/LightMotion";
 import { groupSite } from "@/src/app/Common/group";
-import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { wrap, Kicker, H2, Lead, pillBtn, accentWords , tableWrap, tableLook } from "@/src/app/actuators/components/theme";
+import { UI } from "@/src/theme/brand";
+import { FaqSection } from "@/src/components/ui";
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import BatteryChargingFullOutlinedIcon from "@mui/icons-material/BatteryChargingFullOutlined";
 import { SERIES as PNEUMATIC_SERIES } from "@/src/app/actuators/pneumatic/PneumaticActuatorsView";
@@ -267,7 +269,7 @@ function SectionNav() {
             const on = x.id === active;
             return (
               <Box key={x.id} data-id={x.id} component="a" href={`#${x.id}`} aria-current={on ? "true" : undefined}
-                sx={{ flexShrink: 0, px: 1.5, py: 0.7, borderRadius: 999, fontSize: "0.82rem", fontWeight: on ? 700 : 500, color: on ? "#fff" : T.body, bgcolor: on ? T.greenDark : "transparent", textDecoration: "none", transition: "all .2s", "&:hover": { color: on ? "#fff" : T.greenDark, bgcolor: on ? T.greenDark : T.greenSoft } }}>
+                sx={{ flexShrink: 0, px: 1.5, py: 0.7, borderRadius: 999, fontSize: "0.82rem", fontWeight: on ? 700 : 500, color: on ? "#fff" : T.body, bgcolor: on ? T.green : "transparent", textDecoration: "none", transition: "all .2s", "&:hover": { color: on ? "#fff" : T.green, bgcolor: on ? T.green : T.greenSoft } }}>
                 {x.label}
               </Box>
             );
@@ -294,20 +296,20 @@ function Hero() {
                 <Box sx={{ width: 38, height: 38, borderRadius: "10px", bgcolor: "#fff", border: "1px solid #E3EEDF", display: "grid", placeItems: "center", overflow: "hidden" }}>
                   <Box component="img" src={brand.logo} alt="" sx={{ display: "block", width: 34, height: 34, objectFit: "contain" }} />
                 </Box>
-                <Box component="span" sx={{ fontSize: "0.8rem", fontWeight: 700, color: T.greenDark, whiteSpace: "nowrap" }}>By {brand.name}</Box>
+                <Box component="span" sx={{ fontSize: "0.8rem", fontWeight: 700, color: T.green, whiteSpace: "nowrap" }}>By {brand.name}</Box>
               </Box>
             ))}
           </Box>
           <Box component="h1" sx={{ m: 0, mb: 2.5, fontSize: { xs: "2.4rem", sm: "3rem", md: "3.9rem" }, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.04, color: T.ink }}>
             <Words text="Valve" />
-            <Words text="Actuators" start={250} sx={gradientText} />
+            <Words text="Actuators" start={250} sx={accentWords} />
           </Box>
           <Lead>
             Pneumatic, electric, hydraulic and manual actuators to open, close and position your valves, plus limit switch boxes to report where they are. Most of our range is rotary (quarter-turn) actuators for ball, butterfly and plug valves, with linear cylinders for push-pull duty, so you can automate the valve, add the switch box and size the whole package from one UK supplier.
           </Lead>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: { xs: 0.75, md: 1 }, mt: { xs: 2.5, md: 3 } }}>
             {["#quarter-turn", "#spring-return", "#ISO5211", "#multi-turn", "#fail-safe", "#limit-switches"].map((t) => (
-              <Box key={t} component="span" sx={{ flexShrink: 0, px: { xs: 1.1, md: 1.5 }, py: 0.4, borderRadius: 999, fontSize: { xs: "0.74rem", md: "0.8rem" }, fontWeight: 600, color: T.greenDark, bgcolor: "rgba(255,255,255,0.75)", border: "1px solid #D6EDCE" }}>{t}</Box>
+              <Box key={t} component="span" sx={{ flexShrink: 0, px: { xs: 1.1, md: 1.5 }, py: 0.4, borderRadius: 999, fontSize: { xs: "0.74rem", md: "0.8rem" }, fontWeight: 600, color: T.green, bgcolor: "rgba(255,255,255,0.75)", border: "1px solid #D6EDCE" }}>{t}</Box>
             ))}
           </Box>
           <Box sx={{ display: { xs: "grid", sm: "flex" }, gridTemplateColumns: "1.25fr 1fr", flexWrap: "wrap", gap: 1, mt: { xs: 3, md: 4 } }}>
@@ -323,7 +325,7 @@ function Hero() {
             <Box component="span" sx={{ fontSize: "0.8rem", fontWeight: 600, color: T.muted, mr: 0.25 }}>Also from</Box>
             {brandsFor("actuators").filter((b) => b.external).map(({ brand, href }) => (
               <Box key={brand.slug} component="a" href={href} target="_blank" rel="noopener" aria-label={`${brand.name} website`}
-                sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, pl: 0.75, pr: 1.25, py: 0.6, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: "0 1px 3px rgba(14,27,18,0.06)", textDecoration: "none", transition: "all .15s", "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-1px)" }, "&:hover svg": { color: T.greenDark } }}>
+                sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, pl: 0.75, pr: 1.25, py: 0.6, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: "0 1px 3px rgba(14,27,18,0.06)", textDecoration: "none", transition: "all .15s", "&:hover": { borderColor: "#BFE5B3", transform: "translateY(-1px)" }, "&:hover svg": { color: T.green } }}>
                 <Box sx={{ width: 64, height: 26, display: "grid", placeItems: "center", overflow: "hidden" }}>
                   <Box component="img" src={brand.logo} alt={brand.name} sx={{ display: "block", maxWidth: 56, maxHeight: 22, objectFit: "contain", transform: brand.logoScale ? `scale(${Math.min(brand.logoScale, 1.8)})` : undefined }} />
                 </Box>
@@ -344,7 +346,7 @@ function Hero() {
                 textDecoration: "none",
                 transition: "border-color .2s, box-shadow .2s, transform .2s",
                 "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-4px)" },
-                "&:hover .tile-go": { color: T.greenDark },
+                "&:hover .tile-go": { color: T.green },
                 bgcolor: t.key === "help" ? T.greenSoft : "#fff",
                 borderRadius: { xs: "16px", md: "22px" },
                 border: `1px solid ${t.key === "help" ? "#CFEBC6" : T.border}`,
@@ -360,7 +362,7 @@ function Hero() {
                 {t.img ? (
                   <Box component="img" src={t.img} alt={t.label} loading="eager" sx={{ ...photo, width: "78%", height: "78%" }} />
                 ) : (
-                  <HelpOutlineRoundedIcon sx={{ fontSize: { xs: 26, md: 48 }, color: T.greenDark }} />
+                  <HelpOutlineRoundedIcon sx={{ fontSize: { xs: 26, md: 48 }, color: T.green }} />
                 )}
               </Box>
               <Box sx={{ mt: { xs: 0, md: 1.25 }, textAlign: { xs: "left", md: "center" }, minWidth: 0 }}>
@@ -386,7 +388,7 @@ function Stats() {
             <Box sx={{ height: "100%", boxSizing: "border-box", p: { xs: 2, md: 3 }, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, boxShadow: T.shadow, borderTop: `4px solid ${[L.lime, L.sky, L.sun, "rgba(183,166,240,0.6)"][i]}` }}>
               <Box sx={{ fontSize: { xs: "1.5rem", md: "2.2rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>
                 {s.value}
-                {s.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.75, color: T.greenDark }}>{s.unit}</Box>}
+                {s.unit && <Box component="span" sx={{ fontSize: "0.5em", ml: 0.75, color: T.green }}>{s.unit}</Box>}
               </Box>
               {s.unit === "brands" ? (
                 // Brand logos instead of names (display only, not links)
@@ -447,14 +449,14 @@ function ActuatorDiagram() {
         </defs>
         {/* actuator body with two pistons */}
         <rect x="90" y="40" width="240" height="70" rx="16" fill="url(#acBody)" stroke="#7C8B9A" strokeWidth="2" />
-        <rect x="104" y="58" width="22" height="34" rx="4" className="pl" fill={T.greenDark} />
-        <rect x="294" y="58" width="22" height="34" rx="4" className="pr" fill={T.greenDark} />
+        <rect x="104" y="58" width="22" height="34" rx="4" className="pl" fill={T.green} />
+        <rect x="294" y="58" width="22" height="34" rx="4" className="pr" fill={T.green} />
         <circle cx="210" cy="75" r="20" fill="#fff" stroke="#7C8B9A" strokeWidth="2" />
         <path d="M200 75 h20 M210 65 v20" stroke="#7C8B9A" strokeWidth="3" />
         <text x="210" y="28" textAnchor="middle" style={{ ...lbl, fill: T.ink, fontWeight: 800 }}>Actuator</text>
         <text x="350" y="70" style={{ ...lbl, fontSize: 13 }}>Air or</text>
         <text x="350" y="86" style={{ ...lbl, fontSize: 13 }}>power in</text>
-        <path d="M340 75 h-8" stroke={T.greenDark} strokeWidth="3" />
+        <path d="M340 75 h-8" stroke={T.green} strokeWidth="3" />
         {/* ISO 5211 mounting flange + stem */}
         <rect x="170" y="112" width="80" height="12" rx="3" fill="#C9D3DC" stroke="#7C8B9A" strokeWidth="2" />
         <rect x="204" y="124" width="12" height="44" fill="#9AA9B6" stroke="#5C6B7A" strokeWidth="1.5" />
@@ -468,7 +470,7 @@ function ActuatorDiagram() {
         <circle cx="210" cy="240" r="56" fill="#EEF2F5" stroke="#5C6B7A" strokeWidth="2.5" />
         <circle cx="210" cy="240" r="40" fill="#fff" stroke="#9AA9B6" strokeWidth="2" />
         {/* disc (seen from above: a bar across the bore) */}
-        <rect className="disc" x="204" y="202" width="12" height="76" rx="6" fill={T.greenDark} />
+        <rect className="disc" x="204" y="202" width="12" height="76" rx="6" fill={T.green} />
         <rect x="204" y="168" width="12" height="32" fill="#9AA9B6" stroke="#5C6B7A" strokeWidth="1.5" />
         <path className="flow" d="M30 240 H160 M260 240 H392" stroke={T.green} strokeWidth="6" strokeLinecap="round" strokeDasharray="10 8" />
         <text x="210" y="320" textAnchor="middle" style={lbl}>Valve: closed ↔ open in a quarter turn</text>
@@ -478,7 +480,7 @@ function ActuatorDiagram() {
           const active = open === v;
           return (
             <Box key={label} component="button" type="button" aria-pressed={active} onClick={() => setOpen(v)}
-              sx={{ cursor: "pointer", fontFamily: "inherit", px: 2, py: 0.75, borderRadius: 999, fontSize: "0.85rem", fontWeight: 700, border: `1px solid ${active ? T.green : T.border}`, bgcolor: active ? T.greenSoft : "#fff", color: active ? T.greenDark : T.body }}>
+              sx={{ cursor: "pointer", fontFamily: "inherit", px: 2, py: 0.75, borderRadius: 999, fontSize: "0.85rem", fontWeight: 700, border: `1px solid ${active ? T.green : T.border}`, bgcolor: active ? T.greenSoft : "#fff", color: active ? T.green : T.body }}>
               {label}
             </Box>
           );
@@ -500,7 +502,7 @@ function Intro() {
         <Reveal from="right">
           <Kicker>How it works</Kicker>
           <H2 id="h2-intro">
-            <Box component="span" sx={gradientText}>A Quarter Turn,</Box> on Command
+            <Box component="span" sx={accentWords}>A Quarter Turn,</Box> on Command
           </H2>
           <Lead>
             An actuator replaces the hand on the valve. It mounts on the valve’s top flange and turns the stem: a quarter turn for ball, butterfly and plug valves, many turns for gate and globe valves. Air, electricity or hydraulic power drives it; a spring can return it to a safe position if the supply fails. Valvenok supplies <Box component="strong" sx={{ color: T.ink }}>pneumatic, electric, hydraulic and manual actuators</Box>, plus the limit switches that report their position.
@@ -530,7 +532,7 @@ function Showcase() {
           <Box sx={{ display: "flex", flexDirection: { xs: "row", sm: "column" }, gap: { xs: 1, sm: 0.25 }, flexWrap: "wrap" }}>
             {CATS.map((x, k) => (
               <Box key={x.key} component="button" role="tab" aria-selected={k === i} onClick={() => setI(k)} onMouseEnter={() => setI(k)} onFocus={() => setI(k)}
-                sx={{ textAlign: "left", cursor: "pointer", border: 0, bgcolor: { xs: k === i ? "#fff" : "transparent", sm: "transparent" }, borderRadius: 999, px: { xs: 1.5, sm: 0 }, py: { xs: 0.75, sm: 0.6 }, fontFamily: "inherit", fontSize: { xs: "0.9rem", md: "1.1rem" }, fontWeight: k === i ? 700 : 500, color: k === i ? T.greenDark : T.body, transition: "color .2s", "&:hover": { color: T.greenDark } }}>
+                sx={{ textAlign: "left", cursor: "pointer", border: 0, bgcolor: { xs: k === i ? "#fff" : "transparent", sm: "transparent" }, borderRadius: 999, px: { xs: 1.5, sm: 0 }, py: { xs: 0.75, sm: 0.6 }, fontFamily: "inherit", fontSize: { xs: "0.9rem", md: "1.1rem" }, fontWeight: k === i ? 700 : 500, color: k === i ? T.green : T.body, transition: "color .2s", "&:hover": { color: T.green } }}>
                 {x.title}
               </Box>
             ))}
@@ -543,9 +545,9 @@ function Showcase() {
           <Box sx={{ animation: "wordIn .3s cubic-bezier(.2,.8,.2,1) .05s both" }}>
             <Box component="h2" sx={{ m: 0, mb: 2, fontSize: { xs: "2.4rem", md: "3.6rem" }, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1, color: T.ink }}>{titleCase(s.title)}</Box>
             <Box component="p" sx={{ m: 0, mb: 2, maxWidth: 520, fontSize: { xs: "1rem", md: "1.12rem" }, lineHeight: 1.7, color: T.body }}>{s.text}</Box>
-            <Box component="span" sx={{ display: "inline-block", mb: 3.5, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: "#fff", color: T.greenDark, fontSize: "0.85rem", fontWeight: 700 }}>{s.tag}</Box>
+            <Box component="span" sx={{ display: "inline-block", mb: 3.5, px: 1.5, py: 0.6, borderRadius: 999, bgcolor: "#fff", color: T.green, fontSize: "0.85rem", fontWeight: 700 }}>{s.tag}</Box>
             <Box>
-              <Box component={Link} href={s.href} sx={{ ...pillBtn(false), bgcolor: T.ink, color: "#fff", border: 0, "&:hover": { bgcolor: T.greenDark, color: "#fff" } }}>
+              <Box component={Link} href={s.href} sx={{ ...pillBtn(false), bgcolor: T.ink, color: "#fff", border: 0, "&:hover": { bgcolor: T.green, color: "#fff" } }}>
                 View {s.title.toLowerCase()} <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
               </Box>
             </Box>
@@ -563,7 +565,7 @@ function CatCard({ c }: { c: Cat }) {
         display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box", borderRadius: { xs: "16px", sm: "22px" }, bgcolor: "#fff", border: `1px solid ${T.border}`,
         overflow: "hidden", textDecoration: "none", color: "inherit", transition: "transform .25s, box-shadow .25s, border-color .25s",
         "&:hover": { transform: "translateY(-4px)", boxShadow: T.shadowHover, borderColor: "#CFEBC6" },
-        "&:hover .go": { bgcolor: T.green, color: T.greenDeep }, "&:hover img": { transform: "scale(1.06)" },
+        "&:hover .go": { bgcolor: T.green, color: "#fff" }, "&:hover img": { transform: "scale(1.06)" },
       }}>
       <Box sx={{ height: { xs: 150, sm: 210 }, bgcolor: c.tint, display: "grid", placeItems: "center", overflow: "hidden" }}>
         <Box component="img" src={c.img} alt={c.title} loading="lazy" sx={{ height: { xs: 120, sm: 170 }, width: "auto", maxWidth: "78%", transition: "transform .4s", ...photo }} />
@@ -572,7 +574,7 @@ function CatCard({ c }: { c: Cat }) {
         <Box component="h3" sx={{ m: 0, mb: 0.75, fontSize: { xs: "1.05rem", sm: "1.3rem" }, lineHeight: 1.25, fontWeight: 800, color: T.ink, letterSpacing: "-0.01em" }}>{titleCase(c.title)}</Box>
         <Box component="p" sx={{ m: 0, mb: 2, fontSize: { xs: "0.85rem", sm: "0.92rem" }, lineHeight: 1.55, color: T.body, flex: 1 }}>{c.text}</Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-          <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.78rem", fontWeight: 700, whiteSpace: "nowrap" }}>{c.tag}</Box>
+          <Box component="span" sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: T.greenSoft, color: T.green, fontSize: "0.78rem", fontWeight: 700, whiteSpace: "nowrap" }}>{c.tag}</Box>
           <Box className="go" component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, whiteSpace: "nowrap", px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, fontSize: "0.82rem", fontWeight: 700, color: T.ink, transition: "all .2s" }}>
             View range <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
           </Box>
@@ -642,7 +644,7 @@ function Why() {
             <React.Fragment key={big}>
               {k > 0 && <Box aria-hidden sx={{ display: { xs: "none", md: "block" }, fontSize: "2.4rem", fontWeight: 300, color: T.green, lineHeight: 1 }}>+</Box>}
               <Reveal from="zoom" delay={k * 120}>
-                <Box sx={{ width: { xs: 132, sm: 160, md: 200 }, aspectRatio: "1 / 1", borderRadius: "50%", border: `1.5px solid ${T.ink}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", p: 2, boxSizing: "border-box", bgcolor: "#fff", transition: "all .25s", "&:hover": { bgcolor: T.greenSoft, borderColor: T.greenDark, transform: "translateY(-4px)" } }}>
+                <Box sx={{ width: { xs: 132, sm: 160, md: 200 }, aspectRatio: "1 / 1", borderRadius: "50%", border: `1.5px solid ${T.ink}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", p: 2, boxSizing: "border-box", bgcolor: "#fff", transition: "all .25s", "&:hover": { bgcolor: T.greenSoft, borderColor: T.green, transform: "translateY(-4px)" } }}>
                   <Box sx={{ fontSize: { xs: "1.05rem", md: "1.45rem" }, fontWeight: 800, letterSpacing: "-0.02em", color: T.ink, lineHeight: 1.1 }}>
                     {big}<Box component="span" sx={{ color: T.green }}>.</Box>
                   </Box>
@@ -657,7 +659,7 @@ function Why() {
             {BENEFITS.map((b, k) => (
               <Reveal key={b.title} from="left" delay={k * 100}>
                 <Box component="li" sx={{ display: "flex", gap: 2.5, alignItems: "center" }}>
-                  <Box sx={{ flexShrink: 0, width: 58, height: 58, borderRadius: "50%", bgcolor: T.greenSoft, border: "1px solid #CFEBC6", color: T.greenDark, display: "grid", placeItems: "center", "& svg": { fontSize: 28 } }}>{b.icon}</Box>
+                  <Box sx={{ flexShrink: 0, width: 58, height: 58, borderRadius: "50%", bgcolor: T.greenSoft, border: "1px solid #CFEBC6", color: T.green, display: "grid", placeItems: "center", "& svg": { fontSize: 28 } }}>{b.icon}</Box>
                   <Box>
                     <Box component="h3" sx={{ m: 0, fontSize: { xs: "1.15rem", md: "1.35rem" }, fontWeight: 700, color: T.ink, letterSpacing: "-0.01em" }}>{titleCase(b.title)}</Box>
                     <Box component="p" sx={{ m: 0, mt: 0.25, fontSize: "0.95rem", color: T.body, lineHeight: 1.55 }}>{b.text}</Box>
@@ -694,8 +696,8 @@ function Selector() {
               return (
                 <Box key={w.app} component="button" onClick={() => setI(k)} aria-pressed={on}
                   sx={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: "0.95rem", fontWeight: on ? 700 : 500, px: 2.25, py: 1.5, borderRadius: "14px", border: `1px solid ${on ? "#BFE5B3" : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, display: "flex", alignItems: "center", gap: 1.5, transition: "all .2s", "&:hover": { borderColor: "#BFE5B3" } }}>
-                  <Box component="span" aria-hidden sx={{ flexShrink: 0, width: 18, height: 18, borderRadius: "50%", border: `2px solid ${on ? T.greenDark : "#C5D0C8"}`, display: "grid", placeItems: "center" }}>
-                    <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: T.greenDark, transform: on ? "scale(1)" : "scale(0)", transition: "transform .2s" }} />
+                  <Box component="span" aria-hidden sx={{ flexShrink: 0, width: 18, height: 18, borderRadius: "50%", border: `2px solid ${on ? T.green : "#C5D0C8"}`, display: "grid", placeItems: "center" }}>
+                    <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: T.green, transform: on ? "scale(1)" : "scale(0)", transition: "transform .2s" }} />
                   </Box>
                   <Box component="span" sx={{ flex: 1 }}>{w.app}</Box>
                 </Box>
@@ -720,7 +722,8 @@ function Selector() {
   );
 }
 
-const tableSx = { width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", "& th, & td": { textAlign: "left", px: 2, py: 1.5, borderBottom: `1px solid ${T.border}`, verticalAlign: "top" }, "& thead th": { bgcolor: T.greenSoft, color: T.greenDeep, fontWeight: 800 }, "& tbody th": { fontWeight: 700, color: T.ink }, "& td": { color: T.body, lineHeight: 1.55 }, "& tr:last-of-type th, & tr:last-of-type td": { borderBottom: 0 } } as const;
+// Site table look (src/components/ui/DataTable): row headers styled like the first column
+const tableSx = { ...tableLook, verticalAlign: "top", "& td": { ...tableLook["& td"], verticalAlign: "top" }, "& tbody th": { textAlign: "left", px: 2, py: 1.4, color: UI.ink, fontWeight: 600, fontSize: "0.875rem", bgcolor: "transparent", borderTop: `1px solid ${UI.divider}`, borderBottom: 0, whiteSpace: "normal" }, "& tbody tr:first-of-type th": { borderTop: 0 } } as const;
 
 function Compare() {
   return (
@@ -731,14 +734,14 @@ function Compare() {
           <H2 id="h2-compare">Pneumatic vs Electric vs Hydraulic vs Manual</H2>
           <Lead>Start from what is available at the valve and what it must do when the supply is lost. Torque figures are the ranges we list.</Lead>
         </Box>
-        <Box sx={{ overflowX: "auto", borderRadius: "20px", border: `1px solid ${T.border}`, bgcolor: "#fff", boxShadow: T.shadow }}>
+        <Box sx={tableWrap}>
           <Box component="table" sx={{ ...tableSx, minWidth: 820 }}>
             <thead>
               <tr>
                 {COMPARE.head.map((h, k) => (
                   <th key={k} scope="col">
                     {k === 0 ? <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Compare</Box> : (
-                      <Box component={Link} href={CATS.find((c) => c.key === COMPARE.keys[k - 1])!.href} sx={{ color: T.greenDeep, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>{h}</Box>
+                      <Box component={Link} href={CATS.find((c) => c.key === COMPARE.keys[k - 1])!.href} sx={{ color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>{h}</Box>
                     )}
                   </th>
                 ))}
@@ -773,7 +776,7 @@ function RangeTable() {
           <H2 id="h2-range">Every Actuator Series at a Glance</H2>
           <Lead>Output, mounting and fail-safe options for each Susin I-Tork series. Open a series for its models, dimensions and a quote.</Lead>
         </Box>
-        <Box sx={{ overflowX: "auto", borderRadius: "20px", border: `1px solid ${T.border}`, bgcolor: "#fff", boxShadow: T.shadow }}>
+        <Box sx={tableWrap}>
           <Box component="table" sx={{ ...tableSx, minWidth: 760 }}>
             <thead>
               <tr>
@@ -783,14 +786,14 @@ function RangeTable() {
             {RANGE_GROUPS.map((g) => (
               <tbody key={g.label}>
                 <tr>
-                  <th colSpan={5} scope="colgroup" style={{ background: T.surface, fontSize: "0.78rem", letterSpacing: "0.08em", textTransform: "uppercase", color: T.muted }}>{g.label}</th>
+                  <Box component="th" colSpan={5} scope="colgroup" sx={{ bgcolor: `${UI.surface} !important`, color: `${UI.muted} !important`, fontSize: "0.75rem !important", letterSpacing: "0.08em", textTransform: "uppercase !important" }}>{g.label}</Box>
                 </tr>
                 {g.list.map((s) => {
                   const m = RANGE_META[s.href];
                   return (
                     <tr key={s.key}>
                       <th scope="row">
-                        <Box component={Link} href={s.href} sx={{ color: T.greenDark, fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { textDecoration: "underline" } }}>{s.code}</Box>
+                        <Box component={Link} href={s.href} sx={{ color: T.green, fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { textDecoration: "underline" } }}>{s.code}</Box>
                       </th>
                       <td>{s.kind}</td>
                       <td style={{ whiteSpace: "nowrap", fontWeight: 700, color: T.ink }}>{s.tag}</td>
@@ -830,7 +833,7 @@ function Specifying() {
         <Box component="ol" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2 }}>
           {CHECKS.map(([k, v], i) => (
             <Box component="li" key={k} sx={{ display: "flex", gap: 2, p: 2.5, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
-              <Box sx={{ flexShrink: 0, width: 36, height: 36, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center" }}>{i + 1}</Box>
+              <Box sx={{ flexShrink: 0, width: 36, height: 36, borderRadius: "50%", bgcolor: T.greenSoft, color: T.green, fontWeight: 800, display: "grid", placeItems: "center" }}>{i + 1}</Box>
               <Box>
                 <Box component="h3" sx={{ m: 0, mb: 0.5, fontSize: "1rem", fontWeight: 800, color: T.ink }}>{titleCase(k)}</Box>
                 <Box component="p" sx={{ m: 0, color: T.body, lineHeight: 1.65, fontSize: "0.93rem" }}>{v}</Box>
@@ -861,7 +864,7 @@ function Standards() {
           {STANDARDS.map(([code, what, where], i) => (
             <Reveal key={code} delay={(i % 3) * 70}>
               <Box sx={{ height: "100%", boxSizing: "border-box", p: 2.5, borderRadius: "18px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>
-                <Box component="h3" sx={{ m: 0, mb: 1, fontSize: "1.35rem", fontWeight: 800, letterSpacing: "-0.02em", ...gradientText }}>{titleCase(code)}</Box>
+                <Box component="h3" sx={{ m: 0, mb: 1, fontSize: "1.35rem", fontWeight: 800, letterSpacing: "-0.02em", ...accentWords }}>{titleCase(code)}</Box>
                 <Box component="p" sx={{ m: 0, mb: 1.5, fontSize: "0.9rem", lineHeight: 1.55, color: T.body }}>{what}</Box>
                 <Box component="p" sx={{ m: 0, fontSize: "0.78rem", fontWeight: 700, color: T.muted }}>Where: {where}</Box>
               </Box>
@@ -898,10 +901,10 @@ function Brands() {
                 <Box component="p" sx={{ m: 0, mb: 2, fontSize: "0.93rem", lineHeight: 1.6, color: T.body, flex: 1 }}>{b.text}</Box>
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
                   {b.links.map((l) => (
-                    <Box key={l.href} component={Link} href={l.href} sx={{ px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, border: "1px solid #CFEBC6", color: T.greenDark, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none", "&:hover": { bgcolor: "#DDF3D6" } }}>{l.label}</Box>
+                    <Box key={l.href} component={Link} href={l.href} sx={{ px: 1.5, py: 0.6, borderRadius: 999, bgcolor: T.greenSoft, border: "1px solid #CFEBC6", color: T.green, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none", "&:hover": { bgcolor: "#DDF3D6" } }}>{l.label}</Box>
                   ))}
                   {b.site && (
-                    <Box component="a" href={b.site.url} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, color: T.ink, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none", "&:hover": { borderColor: T.greenDark, color: T.greenDark } }}>
+                    <Box component="a" href={b.site.url} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.5, py: 0.6, borderRadius: 999, border: `1px solid ${T.border}`, color: T.ink, fontSize: "0.82rem", fontWeight: 700, textDecoration: "none", "&:hover": { borderColor: T.green, color: T.green } }}>
                       Visit {b.site.name} website <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
                     </Box>
                   )}
@@ -935,8 +938,8 @@ function RotaryLinear() {
           </Box>
         </Reveal>
         <Reveal from="right">
-          <Box sx={{ overflowX: "auto", borderRadius: "20px", border: `1px solid ${T.border}`, bgcolor: "#fff", boxShadow: T.shadow }}>
-            <Box component="table" sx={{ width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: "0.92rem", "& th, & td": { textAlign: "left", px: 2.25, py: 1.6, borderBottom: `1px solid ${T.border}`, verticalAlign: "top" }, "& thead th": { bgcolor: T.greenSoft, color: T.greenDeep, fontWeight: 800 }, "& tbody th": { fontWeight: 700, color: T.ink, whiteSpace: "nowrap" }, "& td": { color: T.body, lineHeight: 1.55 }, "& tr:last-of-type th, & tr:last-of-type td": { borderBottom: 0 } }}>
+          <Box sx={tableWrap}>
+            <Box component="table" sx={{ ...tableSx, minWidth: 520 }}>
               <thead>
                 <tr>{ROTARY.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr>
               </thead>
@@ -964,12 +967,12 @@ function Guides() {
           {GUIDES.map((g, i) => (
             <Reveal key={g.href} delay={i * 80}>
               <Box component={Link} href={g.href} sx={{ height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 1.25, p: 2.75, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: "#BFE5B3", boxShadow: T.shadowHover, transform: "translateY(-4px)" } }}>
-                <Box sx={{ width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
+                <Box sx={{ width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.green, display: "grid", placeItems: "center" }}>
                   <MenuBookOutlinedIcon sx={{ fontSize: 21 }} />
                 </Box>
                 <Box component="h3" sx={{ m: 0, fontSize: "1.05rem", fontWeight: 800, color: T.ink, lineHeight: 1.3 }}>{titleCase(g.title)}</Box>
                 <Box component="p" sx={{ m: 0, fontSize: "0.9rem", color: T.body, lineHeight: 1.55, flex: 1 }}>{g.text}</Box>
-                <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.85rem", fontWeight: 700, color: T.greenDark }}>
+                <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.85rem", fontWeight: 700, color: T.green }}>
                   Read guide <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
                 </Box>
               </Box>
@@ -982,38 +985,8 @@ function Guides() {
 }
 
 function Faq() {
-  return (
-    <Box component="section" id="faq" aria-labelledby="h2-faq" sx={{ scrollMarginTop: 190, py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">Actuator Questions</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {HUB_FAQ.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0}
-              sx={{
-                borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-                "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-                "& summary::-webkit-details-marker": { display: "none" },
-                "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-                "&[open] summary::after": { content: '"–"' },
-              }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(FAQ_ICONS[i % FAQ_ICONS.length], { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
+  // Site-wide FAQ block (header width, icon per question); the page's own FAQPage JSON-LD stays above
+  return <FaqSection title="Actuator Questions" items={HUB_FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} schema={false} />;
 }
 
 function Cta() {

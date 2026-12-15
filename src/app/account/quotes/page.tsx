@@ -12,6 +12,7 @@ import DashboardLayout from '../components/Sidebar';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '@/src/store/useUserStore';
 import { fetchDealsApi, Deal } from '@/src/api/dealsApi';
+import { UI } from '@/src/theme/brand';
 
 // ── Stage order ───────────────────────────────────────────────────────────────
 const PIPELINE_STAGES = [
@@ -55,7 +56,7 @@ function PipelineTracker({ currentStage }: { currentStage: string }) {
               <Typography variant="caption" sx={{
                 mt: 0.75,
                 fontWeight: isCurrent ? 800 : isCompleted ? 700 : 500,
-                color: isCompleted ? '#61D649' : isCurrent ? '#18212B' : '#9e9e9e',
+                color: isCompleted ? UI.action : isCurrent ? '#18212B' : '#9e9e9e',
                 fontSize: '0.65rem',
                 textTransform: 'uppercase',
                 letterSpacing: 0.5,

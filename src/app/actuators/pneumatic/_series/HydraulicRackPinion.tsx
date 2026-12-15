@@ -56,7 +56,7 @@ export default function HydraulicRackPinion({ pressure = "80 – 160 bar" }: { p
       <Box role="tablist" aria-label="Actuator type" sx={{ display: "flex", gap: 1, mb: 1.5, justifyContent: "center" }}>
         {(["da", "sr"] as Mode[]).map((m) => (
           <Box key={m} component="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
-            sx={{ cursor: "pointer", font: "inherit", fontSize: "0.82rem", fontWeight: 700, px: 1.75, py: 0.75, borderRadius: 999, border: `1px solid ${mode === m ? T.greenDark : T.border}`, bgcolor: mode === m ? T.greenSoft : "#fff", color: mode === m ? T.greenDark : T.body }}>
+            sx={{ cursor: "pointer", font: "inherit", fontSize: "0.82rem", fontWeight: 700, px: 1.75, py: 0.75, borderRadius: 999, border: `1px solid ${mode === m ? T.green : T.border}`, bgcolor: mode === m ? T.greenSoft : "#fff", color: mode === m ? T.green : T.body }}>
             {m === "da" ? "Double acting" : "Spring return"}
           </Box>
         ))}

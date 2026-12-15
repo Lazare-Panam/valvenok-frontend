@@ -14,7 +14,10 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { MotionRoot, Words, Reveal, gradientText, L } from "@/src/app/Common/LightMotion";
+import { MotionRoot, Words, Reveal, L } from "@/src/app/Common/LightMotion";
+import { FaqSection, DataTable } from "@/src/components/ui";
+import { UI } from "@/src/theme/brand";
+import { actionText as gradientText } from "@/src/app/hydrogen-cryogenic/components/look";
 import { wrap, Kicker, H2, Lead, pillBtn, RangeCard } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
 
 export type SectionType = { title: string; brands: string; text: string; pressure: string; href: string; img?: string };
@@ -63,7 +66,7 @@ function Hero({ c }: { c: SectionConfig }) {
           </Box>
         )}
       </Box>
-      <Box sx={{ position: "relative", mt: { xs: 4.5, md: 6 }, maxWidth: 1240, mx: "auto", px: { xs: 0, md: 4 } }}>
+      <Box sx={{ position: "relative", mt: { xs: 4.5, md: 6 }, maxWidth: 1536, mx: "auto", px: { xs: 0, md: 4 } }}>
         <Box sx={{ display: "flex", gap: { xs: 1, md: 1.5 }, justifyContent: { lg: "center" }, overflowX: "auto", px: { xs: 2, md: 0 }, pb: 1, scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
           {c.types.map((r, i) => (
             <Box key={r.href} component={Link} href={r.href} sx={{ flexShrink: 0, width: { xs: 112, md: 128 }, textAlign: "center", textDecoration: "none", animation: `wordIn .6s cubic-bezier(.2,.8,.2,1) ${300 + i * 60}ms both`, "&:hover .ph": { transform: "translateY(-6px)", boxShadow: T.shadowHover }, "&:hover .nm": { color: T.greenDark } }}>
@@ -126,24 +129,20 @@ function Which({ c }: { c: SectionConfig }) {
           <H2 id="h2-which">{c.which.title}</H2>
           <Lead>{c.which.lead}</Lead>
         </Box>
-        <Box sx={{ borderRadius: "20px", border: `1px solid ${T.border}`, bgcolor: "#fff", overflow: "hidden" }}>
-          <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", "& th, & td": { textAlign: "left", px: { xs: 1.75, md: 2.5 }, py: 1.6, borderTop: `1px solid ${T.border}`, verticalAlign: "top", fontSize: "0.93rem" }, "& thead th": { borderTop: 0, bgcolor: "#FAFCFA", fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase !important", color: T.muted, fontWeight: 700 }, "& td:first-of-type": { fontWeight: 700, color: T.ink, width: { md: "38%" } }, "& td": { color: T.body } }}>
-            <thead><tr><th scope="col">If you need to…</th><th scope="col">Use</th><th scope="col" aria-label="Link" /></tr></thead>
-            <tbody>
-              {c.which.rows.map((r) => (
-                <tr key={r.job}>
-                  <td>{nocap(r.job)}</td>
-                  <td>{nocap(r.pick)}</td>
-                  <td style={{ whiteSpace: "nowrap" }}>
-                    <Box component={Link} href={r.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: T.greenDark, fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
-                      View <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
-                    </Box>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </Box>
-        </Box>
+        <DataTable
+          caption={c.which.title}
+          columns={[{ key: "job", label: "If you need to…", width: "38%" }, { key: "pick", label: "Use" }, { key: "go", label: "", align: "right" }]}
+          rows={c.which.rows.map((r) => ({
+            id: r.job,
+            job: nocap(r.job),
+            pick: nocap(r.pick),
+            go: (
+              <Box component={Link} href={r.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, whiteSpace: "nowrap" }}>
+                View <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
+              </Box>
+            ),
+          }))}
+        />
       </Box>
     </Box>
   );
@@ -172,44 +171,7 @@ function Types({ c }: { c: SectionConfig }) {
 
 function Faq({ c }: { c: SectionConfig }) {
   return (
-    <Box component="section" aria-labelledby="h2-faq" sx={{ py: { xs: 7, md: 10 }, bgcolor: T.surface }}>
-      <Box sx={{ ...wrap, maxWidth: 900 }}>
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Kicker>FAQ</Kicker>
-          <H2 id="h2-faq">{c.faq.title}</H2>
-        </Box>
-        <Box sx={{ display: "grid", gap: 1.25 }}>
-          {c.faq.items.map((f, i) => (
-            <Box component="details" key={f.q} open={i === 0} sx={{
-              borderRadius: "16px", bgcolor: "#fff", border: `1px solid ${T.border}`,
-              "& summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, color: T.ink, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 },
-              "& summary::-webkit-details-marker": { display: "none" },
-              "& summary::after": { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: "50%", bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: "grid", placeItems: "center", lineHeight: "28px", textAlign: "center" },
-              "&[open] summary::after": { content: '"–"' },
-            }}>
-              <Box component="summary">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.75 }}>
-                  <Box sx={{ flexShrink: 0, width: 40, height: 40, borderRadius: "12px", bgcolor: T.greenSoft, color: T.greenDark, display: "grid", placeItems: "center" }}>
-                    {React.createElement(f.icon, { sx: { fontSize: 21 } })}
-                  </Box>
-                  <Box component="h3" sx={{ m: 0, font: "inherit" }}>{f.q}</Box>
-                </Box>
-              </Box>
-              <Box component="p" sx={{ m: 0, pl: { xs: 2.5, sm: "78px" }, pr: 2.5, pb: 2.25, color: T.body, lineHeight: 1.7 }}>{nocap(f.a)}</Box>
-            </Box>
-          ))}
-        </Box>
-        {c.guides.length > 0 && (
-          <Box sx={{ mt: 3, display: "flex", flexWrap: "wrap", gap: 1, justifyContent: "center" }}>
-            {c.guides.map((g) => (
-              <Box key={g.href} component={Link} href={g.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, px: 1.75, py: 1, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, color: T.ink, fontSize: "0.88rem", fontWeight: 700, textDecoration: "none", "&:hover": { borderColor: T.greenDark, color: T.greenDark } }}>
-                <MenuBookOutlinedIcon sx={{ fontSize: 18, color: T.greenDark }} /> {g.label}
-              </Box>
-            ))}
-          </Box>
-        )}
-      </Box>
-    </Box>
+    <FaqSection id="faq" title={c.faq.title} items={c.faq.items.map((f) => ({ ...f, a: nocap(f.a), text: f.a }))} />
   );
 }
 
@@ -217,6 +179,16 @@ function Cta({ c }: { c: SectionConfig }) {
   return (
     <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 } }}>
       <Box sx={wrap}>
+        {c.guides.length > 0 && (
+          <Box sx={{ mb: 3, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1 }}>
+            <Box component="span" sx={{ mr: 0.5, fontSize: "0.88rem", fontWeight: 700, color: UI.muted }}>Guides:</Box>
+            {c.guides.map((g) => (
+              <Box key={g.href} component={Link} href={g.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, px: 1.75, py: 1, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}`, color: UI.ink, fontSize: "0.88rem", fontWeight: 700, textDecoration: "none", "&:hover": { borderColor: UI.action, color: UI.action } }}>
+                <MenuBookOutlinedIcon sx={{ fontSize: 18, color: UI.action }} /> {g.label}
+              </Box>
+            ))}
+          </Box>
+        )}
         <Box sx={{ p: { xs: 3.5, md: 6 }, borderRadius: "28px", background: `linear-gradient(120deg, ${L.mint} 0%, #EAF4FF 55%, #FFF7DD 100%)`, border: `1px solid ${T.border}`, display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 3 }}>
           <Box>
             <Box component="h2" id="h2-cta" sx={{ m: 0, mb: 1, fontSize: { xs: "1.6rem", md: "2.2rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: T.ink }}>{c.cta.title}</Box>
@@ -233,14 +205,8 @@ function Cta({ c }: { c: SectionConfig }) {
 }
 
 export default function SectionPage({ config: c }: { config: SectionConfig }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: c.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
   return (
     <MotionRoot sx={{ ...textReset, bgcolor: "#fff" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <Hero c={c} />
       <Stats c={c} />
       <Intro c={c} />

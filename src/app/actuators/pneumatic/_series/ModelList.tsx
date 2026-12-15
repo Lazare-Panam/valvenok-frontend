@@ -19,6 +19,8 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import { type ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
+import { UI } from "@/src/theme/brand";
+import { wrap, tableWrap, tableLook } from "@/src/app/actuators/components/theme";
 
 export type { Cell, Item } from "./modelTypes";
 import type { Cell, Item } from "./modelTypes";
@@ -43,18 +45,18 @@ import { brandOf } from "./brands";
 import { KeepUnits } from "@/src/app/Common/KeepUnits";
 import PartNumberIndex from "@/src/app/Common/PartNumberIndex";
 const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
-const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230E1B12' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`;
+const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2318212B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`;
 const selectSx = { appearance: "none", WebkitAppearance: "none", backgroundImage: CHEVRON, backgroundRepeat: "no-repeat", backgroundPosition: "right 2px center", backgroundSize: "12px", cursor: "pointer", fontFamily: "inherit", fontWeight: 700, color: T.ink, outline: 0 } as const;
 const pill = { display: "inline-block", px: 1.1, py: 0.35, borderRadius: 999, fontSize: "0.76rem", fontWeight: 700, whiteSpace: "nowrap" } as const;
 const quoteBtn = {
   cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 0.5, px: 1.6, py: 0.75, borderRadius: 999,
-  border: 0, bgcolor: T.green, color: T.greenDeep, fontSize: "0.8rem", fontWeight: 700, whiteSpace: "nowrap", transition: "background-color .15s",
-  "&:hover": { bgcolor: "#55C93E" },
+  border: 0, bgcolor: T.green, color: "#fff", fontSize: "0.8rem", fontWeight: 700, whiteSpace: "nowrap", transition: "background-color .15s",
+  "&:hover": { bgcolor: T.greenHover },
 } as const;
 
 const renderCell = (c: Cell) => {
   if (typeof c === "string") return <KeepUnits text={c} />;
-  if (c.pill === "green") return <Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.greenDark }}><KeepUnits text={c.text} /></Box>;
+  if (c.pill === "green") return <Box component="span" sx={{ ...pill, bgcolor: T.greenSoft, color: T.green }}><KeepUnits text={c.text} /></Box>;
   if (c.pill === "grey") return <Box component="span" sx={{ ...pill, bgcolor: T.surface, color: T.ink, border: `1px solid ${T.border}` }}><KeepUnits text={c.text} /></Box>;
   return c.text;
 };
@@ -66,17 +68,17 @@ const thumb = (m: Item, box: number) => (
 
 function Header({ d }: { d: ListDef }) {
   return (
-    <Box sx={{ background: "linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)", borderBottom: `1px solid ${T.border}` }}>
-      <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 }, display: "flex", flexDirection: { xs: "column", md: "row" }, justifyContent: "space-between", alignItems: { md: "flex-start" }, gap: 3 }}>
+    <Box sx={{ background: `linear-gradient(120deg, ${UI.tint} 0%, ${UI.white} 55%, ${UI.white} 100%)`, borderBottom: `1px solid ${T.border}` }}>
+      <Box sx={{ ...wrap, py: { xs: 4, md: 5.5 }, display: "flex", flexDirection: { xs: "column", md: "row" }, justifyContent: "space-between", alignItems: { md: "flex-start" }, gap: 3 }}>
         <Box>
-          <Box component={Link} href={d.back.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: T.greenDark, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+          <Box component={Link} href={d.back.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: T.green, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
             <ArrowBackIcon sx={{ fontSize: 17 }} /> {d.back.label}
           </Box>
           <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: T.ink }}>{titleCase(d.title)}</Box>
           <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 680, fontSize: "1rem", lineHeight: 1.6, color: T.body }}><KeepUnits text={d.intro} /></Box>
         </Box>
         {d.catalog && (
-          <Box component="a" href={d.catalog.href} target="_blank" rel="noopener" sx={{ flexShrink: 0, alignSelf: "flex-start", mt: { md: 5.5 }, display: "inline-flex", alignItems: "center", gap: 1, px: 1.75, py: 1, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", color: T.ink, fontSize: "0.82rem", fontWeight: 700, "&:hover": { borderColor: T.greenDark } }}>
+          <Box component="a" href={d.catalog.href} target="_blank" rel="noopener" sx={{ flexShrink: 0, alignSelf: "flex-start", mt: { md: 5.5 }, display: "inline-flex", alignItems: "center", gap: 1, px: 1.75, py: 1, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, textDecoration: "none", color: T.ink, fontSize: "0.82rem", fontWeight: 700, "&:hover": { borderColor: T.green } }}>
             <Box component="img" src={brandOf(d.items[0]?.rfq.brand).logo} alt={brandOf(d.items[0]?.rfq.brand).name} sx={{ height: 20, width: "auto" }} />
             {d.catalog.label} <DownloadRoundedIcon sx={{ fontSize: 16 }} />
           </Box>
@@ -104,7 +106,7 @@ function FilterGroup({ f, filters, counts, toggle, clear, defaultOpen }: { f: Fa
         sx={{ width: "100%", display: "flex", alignItems: "center", gap: 1, py: 1.5, px: 0, border: 0, bgcolor: "transparent", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}>
         <Box component="span" sx={{ flex: 1, fontSize: "0.86rem", fontWeight: 800, color: T.ink }}>{f.title}</Box>
         {picked.length > 0 && (
-          <Box component="span" sx={{ minWidth: 20, height: 20, px: 0.75, borderRadius: 999, bgcolor: T.greenDark, color: "#fff", fontSize: "0.7rem", fontWeight: 800, display: "inline-grid", placeItems: "center" }}>{picked.length}</Box>
+          <Box component="span" sx={{ minWidth: 20, height: 20, px: 0.75, borderRadius: 999, bgcolor: T.green, color: "#fff", fontSize: "0.7rem", fontWeight: 800, display: "inline-grid", placeItems: "center" }}>{picked.length}</Box>
         )}
         <Box component="span" aria-hidden sx={{ width: 22, height: 22, borderRadius: "50%", bgcolor: T.surface, display: "grid", placeItems: "center", transition: "transform .2s", transform: open ? "rotate(180deg)" : "none", "& svg": { width: 12, height: 12 } }}>
           <svg viewBox="0 0 24 24" fill="none" stroke={T.ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
@@ -120,7 +122,7 @@ function FilterGroup({ f, filters, counts, toggle, clear, defaultOpen }: { f: Fa
                 const off = !on && n === 0;
                 return (
                   <Box key={opt} component="button" type="button" aria-pressed={on} disabled={off} onClick={() => toggle(f.key, opt)} title={`${n} models`}
-                    sx={{ cursor: off ? "default" : "pointer", fontFamily: "inherit", minWidth: 44, px: 1.25, py: 0.7, borderRadius: "10px", fontSize: "0.82rem", fontWeight: 700, border: `1.5px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, opacity: off ? 0.35 : 1, transition: "all .15s", "&:hover": off ? {} : { borderColor: T.greenDark } }}>
+                    sx={{ cursor: off ? "default" : "pointer", fontFamily: "inherit", minWidth: 44, px: 1.25, py: 0.7, borderRadius: "10px", fontSize: "0.82rem", fontWeight: 700, border: `1.5px solid ${on ? T.green : T.border}`, bgcolor: on ? T.greenSoft : "#fff", color: on ? T.greenDeep : T.ink, opacity: off ? 0.35 : 1, transition: "all .15s", "&:hover": off ? {} : { borderColor: T.green } }}>
                     <KeepUnits text={opt} />
                   </Box>
                 );
@@ -135,11 +137,11 @@ function FilterGroup({ f, filters, counts, toggle, clear, defaultOpen }: { f: Fa
                 return (
                   <Box key={opt} component="label" sx={{ display: "flex", alignItems: "center", gap: 1.25, px: 1, py: 0.7, mx: -1, borderRadius: "10px", cursor: off ? "default" : "pointer", opacity: off ? 0.4 : 1, "&:hover": off ? {} : { bgcolor: T.surface } }}>
                     <Box component="input" type="checkbox" checked={on} disabled={off} onChange={() => toggle(f.key, opt)}
-                      sx={{ appearance: "none", m: 0, flexShrink: 0, width: 18, height: 18, borderRadius: "5px", border: `1.5px solid ${on ? T.greenDark : "#C5D0C8"}`, bgcolor: on ? T.greenDark : "#fff", cursor: "inherit", display: "grid", placeItems: "center", transition: "all .15s",
+                      sx={{ appearance: "none", m: 0, flexShrink: 0, width: 18, height: 18, borderRadius: "5px", border: `1.5px solid ${on ? T.green : UI.subtle}`, bgcolor: on ? T.green : "#fff", cursor: "inherit", display: "grid", placeItems: "center", transition: "all .15s",
                         "&::after": { content: '""', width: 9, height: 5, border: "2px solid #fff", borderTop: 0, borderRight: 0, transform: "rotate(-45deg) translate(1px, -1px)", opacity: on ? 1 : 0 },
                         "&:focus-visible": { outline: `2px solid ${T.green}`, outlineOffset: 2 } }} />
                     <Box component="span" sx={{ flex: 1, fontSize: "0.86rem", fontWeight: on ? 700 : 500, color: T.ink, lineHeight: 1.35 }}><KeepUnits text={opt} /></Box>
-                    <Box component="span" sx={{ fontSize: "0.74rem", fontWeight: 700, color: on ? T.greenDark : T.muted, bgcolor: on ? T.greenSoft : T.surface, px: 0.9, py: 0.15, borderRadius: 999 }}>{n}</Box>
+                    <Box component="span" sx={{ fontSize: "0.74rem", fontWeight: 700, color: on ? T.green : T.muted, bgcolor: on ? T.greenSoft : T.surface, px: 0.9, py: 0.15, borderRadius: 999 }}>{n}</Box>
                   </Box>
                 );
               })}
@@ -147,7 +149,7 @@ function FilterGroup({ f, filters, counts, toggle, clear, defaultOpen }: { f: Fa
           )}
           <Box sx={{ display: "flex", gap: 2, mt: 1 }}>
             {f.options.length > LIMIT && (
-              <Box component="button" type="button" onClick={() => setAll(!all)} sx={{ border: 0, bgcolor: "transparent", p: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, color: T.greenDark }}>
+              <Box component="button" type="button" onClick={() => setAll(!all)} sx={{ border: 0, bgcolor: "transparent", p: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, color: T.green }}>
                 {all ? "Show less" : `Show all ${f.options.length}`}
               </Box>
             )}
@@ -173,11 +175,11 @@ function Sidebar({ facets, filters, setFilters, counts, activeCount }: { facets:
     <Box sx={{ width: { xs: "100%", lg: 280 }, boxSizing: "border-box", p: 2.5, fontFamily: T.font }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, fontSize: "1.05rem", fontWeight: 800, color: T.ink }}>
-          <Box component="svg" viewBox="0 0 24 24" sx={{ width: 18, height: 18 }} fill="none" stroke={T.greenDark} strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></Box>
+          <Box component="svg" viewBox="0 0 24 24" sx={{ width: 18, height: 18 }} fill="none" stroke={T.green} strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></Box>
           Filters
         </Box>
         {activeCount > 0 && (
-          <Box component="button" type="button" onClick={() => setFilters({})} sx={{ border: 0, bgcolor: T.greenSoft, borderRadius: 999, px: 1.25, py: 0.4, cursor: "pointer", fontFamily: "inherit", fontSize: "0.78rem", fontWeight: 700, color: T.greenDark }}>
+          <Box component="button" type="button" onClick={() => setFilters({})} sx={{ border: 0, bgcolor: T.greenSoft, borderRadius: 999, px: 1.25, py: 0.4, cursor: "pointer", fontFamily: "inherit", fontSize: "0.78rem", fontWeight: 700, color: T.green }}>
             Clear all ({activeCount})
           </Box>
         )}
@@ -200,7 +202,7 @@ function Details({ m, onQuote, brief }: { m: Item; onQuote: () => void; brief?: 
   const short = Boolean(m.href);
   const specs = short ? briefOf(m, brief) : m.specs;
   return (
-    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "120px minmax(0,1fr)" }, gap: 2.5, p: { xs: 2, md: 2.5 }, bgcolor: "#FAFCFA", borderRadius: "14px", border: `1px solid ${T.border}` }}>
+    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "120px minmax(0,1fr)" }, gap: 2.5, p: { xs: 2, md: 2.5 }, bgcolor: UI.surface, borderRadius: "14px", border: `1px solid ${T.border}` }}>
       <Box sx={{ width: 120, height: 120, borderRadius: "12px", bgcolor: "#fff", border: `1px solid ${T.border}`, display: "grid", placeItems: "center", overflow: "hidden" }}>
         <Box component="img" src={m.image} alt={m.model} sx={{ width: "88%", height: "88%", objectFit: "contain", mixBlendMode: "multiply" }} />
       </Box>
@@ -209,8 +211,8 @@ function Details({ m, onQuote, brief }: { m: Item; onQuote: () => void; brief?: 
           {specs.map(([k, v]) => <div key={k}><dt><KeepUnits text={k} /></dt><dd><KeepUnits text={v} /></dd></div>)}
         </Box>
         {!short && m.table && (
-          <Box sx={{ overflowX: "auto", mb: 2, borderRadius: "12px", border: `1px solid ${T.border}`, bgcolor: "#fff" }}>
-            <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem", "& th, & td": { px: 1.25, py: 0.8, borderBottom: `1px solid ${T.border}`, textAlign: "left", whiteSpace: "nowrap" }, "& th": { fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: T.muted, bgcolor: "#FAFCFA" }, "& td": { color: T.ink }, "& td:first-of-type": { fontWeight: 700 } }}>
+          <Box sx={{ ...tableWrap, mb: 2 }}>
+            <Box component="table" sx={{ ...tableLook, "& td": { ...tableLook["& td"], whiteSpace: "nowrap" } }}>
               <thead><tr>{m.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
               <tbody>{m.table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
             </Box>
@@ -219,7 +221,7 @@ function Details({ m, onQuote, brief }: { m: Item; onQuote: () => void; brief?: 
         {!short && m.note && <Box sx={{ fontSize: "0.8rem", color: T.muted, mb: 1.5 }}>{m.note}</Box>}
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
           {m.href && (
-            <Box component={Link} href={m.href} sx={{ ...quoteBtn, bgcolor: "#fff", color: T.greenDark, border: `1.5px solid ${T.greenDark}`, textDecoration: "none", "&:hover": { bgcolor: T.greenSoft } }}>
+            <Box component={Link} href={m.href} sx={{ ...quoteBtn, bgcolor: "#fff", color: T.green, border: `1.5px solid ${T.green}`, textDecoration: "none", "&:hover": { bgcolor: T.greenSoft } }}>
               See full product details <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
             </Box>
           )}
@@ -274,7 +276,7 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
           const on = label === String(cur);
           return (
             <Box key={String(label)} component="button" type="button" disabled={dis as boolean} aria-current={on ? "page" : undefined} onClick={() => go(n as number)}
-              sx={{ cursor: dis ? "default" : "pointer", fontFamily: "inherit", minWidth: 38, height: 38, px: 1.25, borderRadius: "10px", fontSize: "0.86rem", fontWeight: 700, border: `1px solid ${on ? T.greenDark : T.border}`, bgcolor: on ? T.greenDark : "#fff", color: on ? "#fff" : dis ? T.border : T.ink, "&:hover": dis || on ? {} : { borderColor: T.greenDark } }}>
+              sx={{ cursor: dis ? "default" : "pointer", fontFamily: "inherit", minWidth: 38, height: 38, px: 1.25, borderRadius: "10px", fontSize: "0.86rem", fontWeight: 700, border: `1px solid ${on ? T.green : T.border}`, bgcolor: on ? T.green : "#fff", color: on ? "#fff" : dis ? T.border : T.ink, "&:hover": dis || on ? {} : { borderColor: T.green } }}>
               {label}
             </Box>
           );
@@ -288,7 +290,7 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
   const cols = d.columns.length + 2;
 
   return (
-    <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+    <Box sx={{ ...wrap, pt: { xs: 3, md: 4 } }}>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", lg: "280px minmax(0,1fr)" }, gap: 2.5, alignItems: "start", fontFamily: T.font }}>
         <Box sx={{ display: { xs: "none", lg: "block" }, position: "sticky", top: 140, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}` }}>{sidebar}</Box>
         <Drawer anchor="bottom" open={drawer} onClose={() => setDrawer(false)} PaperProps={{ sx: { borderRadius: "20px 20px 0 0", maxHeight: "85vh" } }}>
@@ -303,7 +305,7 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
 
         <Box sx={{ minWidth: 0 }}>
           <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.25, mb: 1.5 }}>
-            <Box sx={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: 1, px: 1.75, height: 46, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, "&:focus-within": { borderColor: T.greenDark, boxShadow: "0 0 0 4px rgba(97,214,73,0.18)" } }}>
+            <Box sx={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: 1, px: 1.75, height: 46, borderRadius: 999, bgcolor: "#fff", border: `1px solid ${T.border}`, "&:focus-within": { borderColor: T.green, boxShadow: `0 0 0 4px ${UI.tintStrong}` } }}>
               <SearchRoundedIcon sx={{ fontSize: 20, color: T.muted }} />
               <Box component="input" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} placeholder={d.placeholder} aria-label="Search models" sx={{ flex: 1, minWidth: 0, border: 0, outline: 0, fontFamily: "inherit", fontSize: "0.92rem", color: T.ink, bgcolor: "transparent" }} />
             </Box>
@@ -322,7 +324,7 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
             {chips.length > 0 && (
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
                 {chips.map((ch) => (
-                  <Box key={ch.k + ch.v} component="button" type="button" aria-label={`Remove ${ch.v}`} onClick={() => setFilters({ ...filters, [ch.k]: filters[ch.k].filter((x) => x !== ch.v) })} sx={{ cursor: "pointer", fontFamily: T.font, display: "inline-flex", alignItems: "center", gap: 0.5, pl: 1.25, pr: 0.75, py: 0.45, borderRadius: 999, border: "1px solid #CFEBC6", bgcolor: T.greenSoft, color: T.greenDark, fontSize: "0.8rem", fontWeight: 700 }}>
+                  <Box key={ch.k + ch.v} component="button" type="button" aria-label={`Remove ${ch.v}`} onClick={() => setFilters({ ...filters, [ch.k]: filters[ch.k].filter((x) => x !== ch.v) })} sx={{ cursor: "pointer", fontFamily: T.font, display: "inline-flex", alignItems: "center", gap: 0.5, pl: 1.25, pr: 0.75, py: 0.45, borderRadius: 999, border: `1px solid ${UI.tintBorder}`, bgcolor: T.greenSoft, color: T.green, fontSize: "0.8rem", fontWeight: 700 }}>
                     <KeepUnits text={ch.v} /> <CloseRoundedIcon sx={{ fontSize: 15 }} />
                   </Box>
                 ))}
@@ -331,8 +333,8 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
           </Box>
 
           {/* desktop table */}
-          <Box sx={{ display: { xs: "none", md: "block" }, borderRadius: "20px", bgcolor: "#fff", border: `1px solid ${T.border}`, overflowX: "auto" }}>
-            <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88rem", "& th": { textAlign: "left", px: 1.25, py: 1.5, bgcolor: "#FAFCFA", borderBottom: `1px solid ${T.border}`, fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: T.muted, whiteSpace: "nowrap" }, "& td": { px: 1.25, py: 1.25, borderBottom: `1px solid ${T.border}`, color: T.body, verticalAlign: "middle", whiteSpace: "nowrap" }, "& th:first-of-type, & td:first-of-type": { pl: 2 }, "& th:last-of-type, & td:last-of-type": { pr: 2 } }}>
+          <Box sx={{ display: { xs: "none", md: "block" }, ...tableWrap }}>
+            <Box component="table" sx={{ ...tableLook, "& td": { ...tableLook["& td"], verticalAlign: "middle", whiteSpace: "nowrap" }, "& tbody tr:hover td": {} }}>
               <thead>
                 <tr>
                   <th>Model</th>
@@ -346,16 +348,16 @@ function List({ d, initial }: { d: ListDef; initial: Filters }) {
                   const isOpen = open === m.id;
                   return (
                     <Fragment key={m.id}>
-                      <Box component="tr" onClick={() => setOpen(isOpen ? null : m.id)} sx={{ cursor: "pointer", bgcolor: isOpen ? T.greenSoft : "transparent", transition: "background-color .15s", "&:hover": { bgcolor: isOpen ? T.greenSoft : "#F7FBF6" } }}>
+                      <Box component="tr" onClick={() => setOpen(isOpen ? null : m.id)} sx={{ cursor: "pointer", bgcolor: isOpen ? T.greenSoft : "transparent", transition: "background-color .15s", "&:hover": { bgcolor: isOpen ? T.greenSoft : UI.tint } }}>
                         <td>
                           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                            <Box component="span" aria-label={isOpen ? "Hide details" : "Show details"} sx={{ flexShrink: 0, display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: "50%", border: `1px solid ${isOpen ? T.greenDark : T.border}`, bgcolor: isOpen ? T.greenSoft : "#fff", color: isOpen ? T.greenDark : T.ink, transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }}>
+                            <Box component="span" aria-label={isOpen ? "Hide details" : "Show details"} sx={{ flexShrink: 0, display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: "50%", border: `1px solid ${isOpen ? T.green : T.border}`, bgcolor: isOpen ? T.greenSoft : "#fff", color: isOpen ? T.green : T.ink, transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }}>
                               <KeyboardArrowDownRoundedIcon sx={{ fontSize: 18 }} />
                             </Box>
                             {thumb(m, 44)}
                             <Box>
                               {m.href
-                                ? <Box component={Link} href={m.href} onClick={(e: React.MouseEvent) => e.stopPropagation()} sx={{ fontFamily: mono, fontWeight: 700, fontSize: "0.86rem", color: T.ink, textDecoration: "none", "&:hover": { color: T.greenDark, textDecoration: "underline" } }}>{m.model}</Box>
+                                ? <Box component={Link} href={m.href} onClick={(e: React.MouseEvent) => e.stopPropagation()} sx={{ fontFamily: mono, fontWeight: 700, fontSize: "0.86rem", color: T.ink, textDecoration: "none", "&:hover": { color: T.green, textDecoration: "underline" } }}>{m.model}</Box>
                                 : <Box sx={{ fontFamily: mono, fontWeight: 700, fontSize: "0.86rem", color: T.ink }}>{m.model}</Box>}
                               <Box sx={{ fontSize: "0.74rem", color: T.muted }}><KeepUnits text={m.sub} /></Box>
                             </Box>
@@ -425,7 +427,7 @@ function WithParams({ d }: { d: ListDef }) {
 
 export default function ModelList({ def }: { def: ListDef }) {
   return (
-    <Box sx={{ ...textReset, bgcolor: "#F7FAF7", minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
+    <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
       <Header d={def} />
       <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
         <WithParams d={def} />
@@ -433,7 +435,7 @@ export default function ModelList({ def }: { def: ListDef }) {
       {/* More than one page: link every model. Outside Suspense, because the list
           above reads the URL and so is browser-only on a pre-built page. */}
       {def.items.length > 20 && (
-        <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <Box sx={wrap}>
           <PartNumberIndex links={def.items.filter((m) => m.href).map((m) => ({ href: m.href!, label: m.model }))} />
         </Box>
       )}
