@@ -116,7 +116,8 @@ function Ladder({ d }: { d: SeriesDef }) {
   const { tabs, rungs, max, logFrom } = d.ladder;
   const [tab, setTab] = React.useState("All");
   const list = rungs.filter((r) => tab === "All" || r.tab === tab);
-  const pos = (n: number) => (logFrom ? Math.max(0, Math.log(n / logFrom) / Math.log(max / logFrom)) : n / max);
+  // Rounded so server and browser produce the same style (avoids a hydration mismatch)
+  const pos = (n: number) => Math.round((logFrom ? Math.max(0, Math.log(n / logFrom) / Math.log(max / logFrom)) : n / max) * 10000) / 10000;
   const pct = (n: number) => Math.round(pos(n) * 1000) / 10;
   return (
     <Box component="section" id="models" aria-labelledby="h2-models" sx={{ py: { xs: 7, md: 10 }, scrollMarginTop: 140 }}>

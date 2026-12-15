@@ -262,7 +262,8 @@ function Families() {
 
 // Size chart on a log scale, DN25 to DN2600
 const LO = 25, HI = 2600;
-const pos = (n: number) => (Math.log(n / LO) / Math.log(HI / LO)) * 100;
+// Rounded so server and browser produce the same style (Math.log can differ in the last digit → hydration mismatch)
+const pos = (n: number) => Math.round((Math.log(n / LO) / Math.log(HI / LO)) * 10000) / 100;
 const TICKS = [50, 100, 300, 600, 1200, 2600];
 
 function SizeChart() {
