@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description:
       "Stainless steel dielectric tube fittings for electrical isolation, plus precision sealing gaskets for parallel and internal threads. Request a quote.",
     type: "website",
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/dielectric-fittings.jpg"],
   },
 };
 

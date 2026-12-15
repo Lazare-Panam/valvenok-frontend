@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "SS316 male and female weld connectors with a tube socket weld (TSW) end and an NPT threaded end, for joining instrumentation tubing to threaded ports.",
   path: "/fittings-tubing/instrumentation-fittings/weld-fittings/connectors",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/weld-fittings/connector-weld.jpg",
 });
 
 export default function WeldFittingConnectorsLayout({

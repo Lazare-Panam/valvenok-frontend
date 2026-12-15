@@ -2,6 +2,7 @@
 // The 20-model Youngdo LPG table. Rendered on /hydrogen-cryogenic/lpg and /lpg/products.
 // All 20 rows are in the server HTML (no pagination), so crawlers see every model.
 import { useState, useMemo } from 'react'
+import Link from 'next/link'
 import {
   Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
   Collapse, Chip, Typography, Stack, IconButton, Button,
@@ -56,7 +57,7 @@ function LPGRow({ row }: { row: LPGValve }) {
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ ...cellSx, fontWeight: 700, color: BRAND.ink }}>{row.model}</TableCell>
+        <TableCell sx={{ ...cellSx, fontWeight: 700, color: BRAND.ink }}><Link href={`/hydrogen-cryogenic/lpg/products/${row.id}`} onClick={e => e.stopPropagation()} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>{row.model}</Link></TableCell>
         <TableCell sx={{ py: 1 }}>
           <Chip label={row.category} size="small" sx={{ fontSize: '0.65rem', fontWeight: 700, bgcolor: BRAND.tint, color: BRAND.ink }} />
         </TableCell>

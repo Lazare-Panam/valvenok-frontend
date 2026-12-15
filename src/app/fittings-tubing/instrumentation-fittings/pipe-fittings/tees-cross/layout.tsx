@@ -5,7 +5,7 @@ const TITLE = "SS316 Pipe Tees & Cross Fittings | Valvenok";
 const DESCRIPTION =
   "316 stainless steel instrumentation pipe tees and crosses in NPT, ISO and SAE/MS threads for branching process and instrument lines. Filter by size.";
 const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/valvenok-new-logo.jpeg";
+  "https://pblol2.blob.core.windows.net/panam-images/products/pipe-fittings/female-tee-bspp.png";
 
 export const metadata: Metadata = {
   alternates: {

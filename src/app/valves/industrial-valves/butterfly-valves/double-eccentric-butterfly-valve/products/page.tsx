@@ -1,84 +1,23 @@
 'use client'
-import { useMemo, useState } from 'react'
-import { Box, Typography, Chip } from '@mui/material'
-import { useTheme } from '@mui/material/styles'
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
-import { VF9ASidebar, VF9AFilterParams } from './components/VF-9ASidebar'
-import { VF9AActiveFilters } from './components/VF-9AActiveFilters'
-import VF9ATable from './components/VF-9ATable'
-import { VF9A_MODELS } from './components/data'
-import { useCartStore } from '@/src/app/cart/hooks/useCartStore'
 
-const unique = <K extends keyof typeof VF9A_MODELS[number]>(key: K) =>
-  [...new Set(VF9A_MODELS.map(m => String(m[key])))]
+// VF-9A model list ("View all models"), in the shared model-list design. Rows come from ./items.
+import ModelList, { type ListDef } from '../../_bfv/ModelList'
+import { ITEMS } from './items'
 
-export default function VF9APage() {
-  const theme = useTheme()
-  const [filters, setFilters] = useState<VF9AFilterParams>({})
+const DEF: ListDef = {
+  title: "VF-9A Double Eccentric Butterfly Valve Models",
+  intro: `${ITEMS.length} sizes of the Value Valves VF-910A double eccentric wafer butterfly valve, 2" to 12", CF8M body and disc with PTFE seat, with list prices. Open any size for its figures, add it to the basket or request a quote.`,
+  back: { href: '/valves/industrial-valves/butterfly-valves/double-eccentric-butterfly-valve', label: 'VF-9A series overview' },
+  catalog: { href: 'https://pblol2.blob.core.windows.net/valvenok-images/catalogs/value-valves/butterfly-valves/High-Performance__VF-9A.pdf', label: 'catalogue (PDF)' },
+  columns: ['Size','End connection','Rating','Body / seat','Price'],
+  facets: [{ key: 'size', title: 'Size', options: Array.from(new Set(ITEMS.map((i) => i.facets.size))) }],
+  sorts: [{ key: 'model', label: 'Model' }, { key: 'size', label: 'Size' }, { key: 'price', label: 'Price' }],
+  placeholder: 'Search model, e.g. VF-910A-4IN',
+  items: ITEMS,
+  brief: ['Flange','Stem','Yoke'],
+  autoFacets: false,
+}
 
-  const cartItems = useCartStore(state => state.items)
-  const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0)
-  const cartTotal = cartItems.reduce((sum, i) => sum + i.price * i.quantity, 0)
-
-  const filterOptions = {
-    sizeInches: unique('sizeInches').sort((a, b) => parseFloat(a) - parseFloat(b)),
-    endType: unique('endType'),
-    flange: unique('flange'),
-    body: unique('body'),
-    disc: unique('disc'),
-    stem: unique('stem'),
-    seat: unique('seat'),
-    yoke: unique('yoke'),
-    leakageRate: unique('leakageRate'),
-    operator: unique('operator'),
-  }
-
-  const filtered = useMemo(() => VF9A_MODELS.filter(m =>
-    (!filters.sizeInches || filters.sizeInches.includes(m.sizeInches)) &&
-    (!filters.endType || filters.endType.includes(m.endType)) &&
-    (!filters.flange || filters.flange.includes(m.flange)) &&
-    (!filters.body || filters.body.includes(m.body)) &&
-    (!filters.disc || filters.disc.includes(m.disc)) &&
-    (!filters.stem || filters.stem.includes(m.stem)) &&
-    (!filters.seat || filters.seat.includes(m.seat)) &&
-    (!filters.yoke || filters.yoke.includes(m.yoke)) &&
-    (!filters.leakageRate || filters.leakageRate.includes(m.leakageRate)) &&
-    (!filters.operator || filters.operator.includes(m.operator))
-  ), [filters])
-
-  return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
-      <VF9ASidebar filters={filters} setFilters={setFilters} filterOptions={filterOptions} onClear={() => setFilters({})} />
-
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <Box sx={{
-          p: 4, borderBottom: `1px solid ${theme.palette.divider}`, bgcolor: 'background.paper',
-          display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'
-        }}>
-          <Box>
-            <Typography variant="h4" component="h1" fontWeight={800} mb={1} color="text.primary">
-              Double Offset Butterfly Valves — VF-910A
-            </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 700 }}>
-              Wafer end double offset butterfly valves, PN16 flange rating, 16 bar. Body CF8M / Disc CF8M / Stem SS630 / Seat PTFE / Yoke DI. Leakage Rate A, bare shaft operator. Sizes 2" – 12".
-            </Typography>
-          </Box>
-          <Chip
-            icon={<ShoppingCartIcon />}
-            label={`${cartCount} item${cartCount !== 1 ? 's' : ''} · £${cartTotal.toFixed(2)}`}
-            color="primary"
-            sx={{ fontWeight: 700, py: 2.5, px: 1 }}
-          />
-        </Box>
-
-        <Box sx={{ p: { xs: 2, md: 3 }, flex: 1 }}>
-          <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-            {filtered.length} MODELS
-          </Typography>
-          <VF9AActiveFilters filters={filters} setFilters={setFilters} />
-          <VF9ATable models={filtered} />
-        </Box>
-      </Box>
-    </Box>
-  )
+export default function ModelsPage() {
+  return <ModelList def={DEF} />
 }

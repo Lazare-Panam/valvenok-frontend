@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "316 stainless steel pipe fittings: reducing adapters, reducing bushings, hex and hollow hex plugs and pipe caps in NPT, ISO and SAE threads.",
   path: "/fittings-tubing/instrumentation-fittings/pipe-fittings/adapters-plugs",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/products/pipe-fittings/adaptors.jpg",
 });
 
 export default function FittingsTubingInstrumentationFittingsPipeFittingsAdaptersPlugsLayout({

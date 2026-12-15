@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "316 stainless steel 37° flared JIC unions: large hex, swivel and bulkhead unions plus bulkhead lock nuts. Filter by size and request a quote from Valvenok.",
   path: "/fittings-tubing/instrumentation-fittings/jic-fittings/unions-swivel",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/jic/flare/Union.jpg",
 });
 
 export default function UnionsSwivelLayout({

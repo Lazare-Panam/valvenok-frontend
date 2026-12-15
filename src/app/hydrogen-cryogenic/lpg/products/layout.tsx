@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 const TITLE = "Youngdo LPG Cylinder Valve Models: 20 to Compare | Valvenok";
 const DESCRIPTION =
@@ -30,5 +29,6 @@ export default function LPGProductsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}<RangeCopy path="/hydrogen-cryogenic/lpg/products" /></>;
+  // Range copy is rendered by page.tsx, so it stays off the model pages ([id]).
+  return <>{children}</>;
 }

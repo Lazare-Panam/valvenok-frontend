@@ -13,16 +13,16 @@ export default function EmptyState({ term, isError }: Props) {
       sx={{
         p: 8, border: '1.5px solid',
         borderColor: isError ? 'error.light' : 'divider',
-        borderRadius: 0, textAlign: 'center',
+        borderRadius: '18px', textAlign: 'center', bgcolor: 'background.paper',
       }}
     >
       <ReceiptLongIcon sx={{ fontSize: 52, color: isError ? 'error.light' : 'text.disabled', mb: 2 }} />
-      <Typography fontWeight={900} textTransform="uppercase" sx={{ mb: 1 }}>
+      <Typography fontWeight={700} sx={{ mb: 1 }}>
         {isError ? 'Unable to retrieve orders' : 'No orders found'}
       </Typography>
       <Typography color="text.secondary">
         {isError
-          ? <>We couldn't fetch orders for <strong>{term}</strong>. Check the reference and try again.</>
+          ? <>We couldn&apos;t fetch orders for <strong>{term}</strong>. Check the reference and try again.</>
           : <>Nothing matched <strong>{term}</strong>. Double-check and try again.</>
         }
       </Typography>

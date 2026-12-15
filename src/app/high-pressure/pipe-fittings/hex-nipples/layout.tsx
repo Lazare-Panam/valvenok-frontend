@@ -1,39 +1,16 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
+import { pageMetadata } from "@/src/app/Common/seo";
 
-const TITLE = "High Pressure Hex Nipples — SS316 Pipe Fittings | Valvenok";
-const DESCRIPTION =
-  "SS316 high pressure hex nipples across pressure ratings and thread configurations, including thread-changing nipples. Filter by size, then request a quote.";
-const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/valvenok-new-logo.jpeg";
+const IMAGE = "https://pblol2.blob.core.windows.net/panam-images/products/high-pressure-pipe-fittings/hex-nipples.jpg";
+const meta = pageMetadata({
+  title: "High Pressure Hex Nipples, SS 316 Pipe Fittings",
+  description: 'Panam SS 316 high pressure hex nipples: equal, reducing, swivel and thread-changing, NPT, BSPP and 37° JIC, 690 to 1,034 bar (10,000 to 15,000 psi).',
+  path: "/high-pressure/pipe-fittings/hex-nipples",
+  image: IMAGE,
+});
+export const metadata: Metadata = { ...meta, twitter: { card: "summary_large_image", images: [IMAGE] } };
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/high-pressure/pipe-fittings/hex-nipples" },
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    images: [IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [IMAGE],
-  },
-};
-
-export default function PipeNippleLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      {children}
-      <RangeCopy path="/high-pressure/pipe-fittings/hex-nipples" />
-    </>
-  );
+export default function PipeNippleLayout({ children }: { children: React.ReactNode }) {
+  // Range copy is rendered by page.tsx, so it stays off the part pages ([id]).
+  return <>{children}</>;
 }

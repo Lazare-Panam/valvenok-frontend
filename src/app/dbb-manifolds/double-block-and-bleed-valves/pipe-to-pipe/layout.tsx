@@ -1,22 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/src/app/Common/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/dbb-manifolds/double-block-and-bleed-valves/pipe-to-pipe" },
-  title: "DBB Pipe to Pipe Valves",
-  description:
-    "Browse double block and bleed pipe-to-pipe valves — filter by configuration, seal and seat material, bore and inlet size, inlet type, and more.",
-  openGraph: {
-    title: "DBB Pipe to Pipe Valves | Valvenok",
-    description:
-      "Browse double block and bleed pipe-to-pipe valves — filter by configuration, seal/seat material, bore and inlet size, and inlet type.",
-    type: "website",
-  },
-};
+// Title ≤ 60 and description ≤ 160 characters, product photo as the sharing image.
+export const metadata: Metadata = pageMetadata({
+  title: "Pipe to Pipe DBB Valves, Threaded Ends",
+  description: "Panam PDBB pipe to pipe double block & bleed valves in 316 stainless steel with NPT, BSPP or BSPT ends, ball and needle arrangements. Specs and quotes.",
+  path: "/dbb-manifolds/double-block-and-bleed-valves/pipe-to-pipe",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/dbb-pxp.webp",
+});
 
-export default function DBBPipeToPipeLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DbbManifoldsDoubleBlockAndBleedValvesPipeToPipeLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

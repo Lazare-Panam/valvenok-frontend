@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "316 stainless steel 37° flared JIC tube caps, cap assemblies and tube plugs for closing off JIC flare lines. Filter by size and request a quote today.",
   path: "/fittings-tubing/instrumentation-fittings/jic-fittings/plugs",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/jic/flare/tube-plug.jpg",
 });
 
 export default function PlugsCapsNutsLayout({

@@ -107,7 +107,7 @@ export default function DealAccordion({ deal }: { deal: Deal }) {
             label={deal.properties.dealStage}
             size="small"
             sx={{
-              fontWeight: 800, borderRadius: 0, fontSize: '0.7rem',
+              fontWeight: 700, borderRadius: 999, fontSize: '0.7rem',
               textTransform: 'uppercase', ...stageColor(deal.properties.dealStage),
             }}
           />
@@ -171,7 +171,7 @@ export default function DealAccordion({ deal }: { deal: Deal }) {
                         label={item.name}
                         size="small"
                         sx={{
-                          fontFamily: 'monospace', fontWeight: 700, borderRadius: 0,
+                          fontFamily: 'monospace', fontWeight: 700, borderRadius: '6px',
                           bgcolor: 'background.default', border: '1px solid', borderColor: 'divider',
                         }}
                       />

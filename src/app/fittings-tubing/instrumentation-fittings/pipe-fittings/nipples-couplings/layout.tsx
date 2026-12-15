@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description:
       "316 stainless steel hex nipples, long nipples, reducing nipples, couplings and hex couplings for instrumentation piping. Filter by size and thread.",
     type: "website",
+    images: ["https://pblol2.blob.core.windows.net/valvenok-images/products/pipe-fittings/hex-nipples-bspp-x-bspp-png.png"],
   },
 };
 

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description:
       "PSGA swivel gauge adaptors for mounting pressure gauges without twisting the line. Filter by type, inlet and outlet thread, then request a quote.",
     type: "website",
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/swivel-gauge/PSGA-8N-SS%20-%20JPG.jpg"],
   },
 };
 

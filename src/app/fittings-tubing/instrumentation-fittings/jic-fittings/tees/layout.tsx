@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "316 stainless steel 37° flared JIC tees: male and female branch and run tees, union tees, swivel tees and union crosses. Filter by size and get a quote.",
   path: "/fittings-tubing/instrumentation-fittings/jic-fittings/tees",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/jic/flare/male-branch-tees.jpg",
 });
 
 export default function TeesLayout({

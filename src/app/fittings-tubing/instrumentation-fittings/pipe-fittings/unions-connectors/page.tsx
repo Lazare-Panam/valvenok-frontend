@@ -1,14 +1,8 @@
-import View from "../all/View";
-import Prefetched from "@/src/app/Common/ssr/Prefetched";
-import { pipeQueries } from "@/src/app/Common/ssr/listingQueries";
+import { ListRoute } from "@/src/app/fittings-tubing/_kit/routes";
 
-// Server-loads the model table so it is in the HTML search engines read
+// Filtered view of the one pipe fittings model list: only the "unions-connectors" sub-type. Server-rendered from the API (refreshed hourly); each part number opens its own product page.
 export const revalidate = 3600;
 
 export default function Page() {
-  return (
-    <Prefetched queries={pipeQueries(['U', 'BHU', 'SU', 'SC', 'UE'])}>
-      <View defaultFittingTypes={['U', 'BHU', 'SU', 'SC', 'UE']} />
-    </Prefetched>
-  );
+  return <ListRoute fam="pipe" group="unions-connectors" />;
 }

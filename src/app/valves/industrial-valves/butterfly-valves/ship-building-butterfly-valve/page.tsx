@@ -1,447 +1,49 @@
 "use client";
 
-import { useState } from "react";
-import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import Grid from "@mui/material/Grid";
-import Chip from "@mui/material/Chip";
-import Divider from "@mui/material/Divider";
-import Paper from "@mui/material/Paper";
-import Button from "@mui/material/Button";
-import ContactSupportIcon from "@mui/icons-material/ContactSupport";
-import TrustStrip from "../../../../Common/Products_Page/TrustStrip";
-import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
-import { ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
+// Series page in the shared butterfly series design (_bfv/series).
+// Catalogue spec and features: ./content.ts. Models: ./products/items.ts. Metadata: layout.tsx.
+import DirectionsBoatOutlinedIcon from "@mui/icons-material/DirectionsBoatOutlined";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
+import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
+import ButterflySeries, { type SeriesSrc } from "../_bfv/series";
+import { dnRange } from "../_bfv/helpers";
+import { TECH_SPECS, FEATURES } from "./content";
+import { ITEMS, PRODUCTS } from "./products/items";
+import { IMAGE } from "./products/data";
 
-const PRODUCT: ProductForRFQ = {
-  id: "vf-265a-ship-building-butterfly-valve",
-  name: "VF-265A Ship-Building Butterfly Valve",
-  brand: "Value Valves",
-  category: "Butterfly Valves",
-  categoryId: "butterfly-valves",
-  subCategory: "Ship-Building",
-  thumbnail:
-    "https://pblol2.blob.core.windows.net/valvenok-images/products/valves/butterfly-valves/vf-265-ship-building.jpg",
-  description:
-    "Value Valves VF-265A ship-building butterfly valves. Flanged type, 10 bar and 16 bar, DN50–DN600, soft seat, JIS 10K. ABS, LR, BV, DNV, CR and CCS certified.",
-  keySpecs: [
-    { label: "Model", value: "VF-265A" },
-    { label: "Size Range", value: 'DN50–DN600 (2"–24")' },
-    { label: "Pressure", value: "10 bar & 16 bar" },
-    { label: "Temperature", value: "-20°C to +204°C (by seat)" },
+const S: SeriesSrc = {
+  key: "ship-building",
+  kicker: "Value Valves VF-265A",
+  h1: ["VF-265A marine", "butterfly valves"],
+  lead: "Flanged JIS 10K marine butterfly valves, DN50–DN600, in a 10 bar and a 16 bar series. Approved by ABS, LR, BV, DNV, CR Classification Society and CCS.",
+  overview: [
+    "The VF-265A is Value Valves' ship-side butterfly valve. Value Valves reports it has been in service on more than 1,000 ships since 1980. The body is flanged to JIS 10K, flat or raised face, with face to face to JIS F 7480 and ISO 5752, and it is designed to API 609 and ASME B16.34.",
+    "There are two pressure series: the 0 series rated 10 bar and the 6 series rated 16 bar (230 psi), both DN50 to DN600 (2\" to 24\"). Every valve is closure tested at 18 bar (260 psi) and shell tested at 24 bar (340 psi) to ISO 5208. Seats come in NBR, EPDM, neoprene, silicon and FKM, so the temperature depends on the seat, from -20°C to +204°C. Disc and shaft are pin-free below 24\", the top is ISO 5211 for actuators, and a manual hydraulic pump actuator is available. For 26\" to 48\", see the VF-737 flanged centric valve.",
   ],
-  variantInfo: { count: 2, sizeRange: "DN50–DN600" },
+  heroSpecs: [["Sizes", "DN50–DN600"], ["Rating", "10 bar / 16 bar"], ["Flange", "JIS 10K"], ["Design", "API 609"], ["Closure test", "18 bar"], ["Class", "ABS · LR · DNV"]],
+  techSpecs: TECH_SPECS,
+  features: FEATURES,
+  image: IMAGE,
+  imageAlt: "Value Valves VF-265A ship-building butterfly valve",
+  catalog: "https://pblol2.blob.core.windows.net/valvenok-images/catalogs/value-valves/butterfly-valves/Ship-Building_VF-265A.pdf",
+  productsHref: PRODUCTS,
+  items: ITEMS,
+  ladder: {
+    title: "The two VF-265A series",
+    lead: "Both series cover DN50 to DN600 with the same flange and seat options. Pick one for its full figures.",
+    dn: (i) => dnRange(i.rfq.variantInfo?.sizeRange ?? ""), range: (i) => i.rfq.variantInfo?.sizeRange ?? "", side: (i) => i.facets.rating, chips: () => ["JIS 10K", "ISO 5211"],
+  },
+  faq: [
+    { q: "Which class societies approve the VF-265A?", a: "ABS, Lloyd's Register (LR), Bureau Veritas (BV), DNV, CR Classification Society (CR) and China Classification Society (CCS).", icon: VerifiedOutlinedIcon },
+    { q: "10 bar or 16 bar series?", a: "The 0 series is rated 10 bar and the 6 series 16 bar (230 psi). Both are closure tested at 18 bar and shell tested at 24 bar to ISO 5208.", icon: DirectionsBoatOutlinedIcon },
+    { q: "What temperature can it take?", a: "It depends on the seat: NBR -10°C to +90°C, EPDM -20°C to +120°C, neoprene 0°C to +80°C, silicon -20°C to +180°C and FKM -18°C to +204°C.", icon: ThermostatOutlinedIcon },
+    { q: "What about sizes above 24\"?", a: "The VF-265A covers DN50 to DN600 (2\" to 24\"). For 26\" to 48\" (DN650 to DN1200), use the VF-737 flanged centric valve.", icon: StraightenOutlinedIcon },
+  ],
+  cta: { title: "Need a marine butterfly valve?", body: "Send the size, pressure series, seat, class society and operator, and we’ll quote the VF-265A." },
+  guides: [{ label: "Butterfly valve guide", href: "/news/butterfly-valve-guide" }, { label: "Centric butterfly valves (VF-737)", href: "/valves/industrial-valves/butterfly-valves/centric-butterfly-valve" }],
 };
 
-const TECH_SPECS = [
-  { label: "Model", value: "VF-265A" },
-  { label: "End Connection", value: "Flanged type" },
-  { label: "Flange Standard", value: "JIS 10K — flat face or raised face" },
-  {
-    label: "Size Range",
-    value: 'DN50–DN600 (2"–24") · 26"–48" consult VF-737',
-  },
-  { label: "Pressure Rating", value: "10 bar (0 series) & 16 bar (6 series)" },
-  { label: "Seat", value: "Soft Seat — NBR, EPDM, Neoprene, Silicon, FKM" },
-  {
-    label: "Temperature Range",
-    value: "-20°C to +204°C depending on seat — EPDM -20°C to +120°C, FKM up to +204°C",
-  },
-  { label: "Face to Face", value: "JIS F 7480, ISO 5752" },
-  { label: "Design Standard", value: "API 609, ASME B16.34" },
-  { label: "Test Standard", value: "ISO 5208" },
-  { label: "Mounting Flange", value: "ISO 5211" },
-  {
-    label: "Closure Test",
-    value: "18 bar (260 psi) per ISO 5208 — DN50–DN600",
-  },
-  { label: "Shell Test", value: "24 bar (340 psi) per ISO 5208 — DN50–DN600" },
-];
-
-const FEATURES = [
-  {
-    letter: "A",
-    title: "1,000+ Ships Worldwide",
-    body: "The VF-265A ship-side valve has been in service on more than 1,000 ships around the world since 1980 — a proven track record in demanding marine environments.",
-  },
-  {
-    letter: "B",
-    title: "Six Class Society Approvals",
-    body: "Certified by ABS, Lloyd's Register (LR), CR Classification Society (CR), Bureau Veritas (BV), Det Norske Veritas (DNV) and China Classification Society (CCS).",
-  },
-  {
-    letter: "C",
-    title: "Pin-Free Design",
-    body: 'Pin-free connection between disc and shaft below 24" — reduces probability of leakage from seawater corrosion and allows quick maintenance without special tools.',
-  },
-  {
-    letter: "D",
-    title: "Bi-Directional Bubble Tight",
-    body: 'Bi-directional bubble tight shutoff to 16 bar (230 psi) across DN50–DN600 (2"–24").',
-  },
-  {
-    letter: "E",
-    title: "JIS 10K Flange Standard",
-    body: "Valve body designed to JIS 10K with flat face or raised face options — fully compatible with Japanese Industrial Standard shipbuilding piping systems.",
-  },
-  {
-    letter: "F",
-    title: "Splined Shaft Strength",
-    body: "Shaft strength increased by splined shaft without drilling on the shaft for taper pin — superior to conventional taper pin designs in marine corrosive service.",
-  },
-  {
-    letter: "G",
-    title: "Multiple Seat Materials",
-    body: "NBR (-10°C to +90°C), EPDM (-20°C to +120°C), Neoprene (0°C to +80°C), Silicon (-20°C to +180°C) and FKM (-18°C to +204°C) for all shipboard media.",
-  },
-  {
-    letter: "H",
-    title: "ISO 5211 Actuator Mounting",
-    body: "Mounting top designed to ISO 5211 for direct actuator mounting — compatible with hydraulic, pneumatic, electric and manual actuator configurations.",
-  },
-  {
-    letter: "I",
-    title: "Hydraulic Actuator Option",
-    body: "Manual hydraulic pump actuator available — stable output pressure, less operating torque than traditional worm gearbox, no electric power required.",
-  },
-  {
-    letter: "J",
-    title: "Alloy Steel Options",
-    body: "Aluminium, copper alloy, duplex stainless steel body and disc available on request for specialist naval and offshore applications.",
-  },
-  {
-    letter: "K",
-    title: "High Test Pressures",
-    body: "Closure test to 18 bar and shell test to 24 bar per ISO 5208 — meeting the most demanding shipbuilding pressure test requirements.",
-  },
-  {
-    letter: "L",
-    title: "Large Bore Available",
-    body: 'Sizes 26"–48" (650mm–1200mm) available — refer to VF-737 flanged type for large bore shipbuilding butterfly valve requirements.',
-  },
-];
-
-const TRUST_POINTS = [
-  { value: "1,000+ Ships", label: "Proven Track Record" },
-  { value: "ABS · LR · DNV", label: "Class Societies" },
-  { value: "16 bar", label: "Max Pressure" },
-  { value: "JIS 10K", label: "Flange Standard" },
-  { value: "Pin-Free", label: "Disc-Shaft Design" },
-];
-
-const TAGS = [
-  "ABS",
-  "LR",
-  "BV",
-  "DNV",
-  "CR",
-  "CCS",
-  "JIS 10K",
-  "Soft Seat",
-  "ISO 5211",
-  "Shipbuilding",
-];
-
 export default function ShipBuildingButterflyValvePage() {
-  const [modalOpen, setModalOpen] = useState(false);
-
-  return (
-    <>
-      <Box
-        sx={{
-          bgcolor: "background.default",
-          pt: { xs: 6, md: 10 },
-          pb: { xs: 6, md: 8 },
-        }}
-      >
-        <Container maxWidth="lg">
-          <Grid container spacing={6} alignItems="center">
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box
-                sx={{
-                  borderRadius: 3,
-                  overflow: "hidden",
-                  bgcolor: "#f0f4ef",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  aspectRatio: "4/3",
-                }}
-              >
-                <Box
-                  component="img"
-                  src="https://pblol2.blob.core.windows.net/valvenok-images/products/valves/butterfly-valves/vf-265-ship-building.jpg"
-                  alt="VF-265A Ship-Building Butterfly Valve"
-                  sx={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
-                    p: 3,
-                  }}
-                />
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box sx={{ mb: 2 }}>
-                <Box
-                  component="img"
-                  src="https://pblol2.blob.core.windows.net/valvenok-images/products/valves/butterfly-valves/logo.svg"
-                  alt="Value Valves"
-                  sx={{ height: 32, objectFit: "contain" }}
-                />
-              </Box>
-              <Typography
-                variant="overline"
-                sx={{
-                  color: "primary.dark",
-                  fontWeight: 700,
-                  letterSpacing: 2,
-                }}
-              >
-                Butterfly Valves / Ship-Building
-              </Typography>
-              <Typography
-                variant="h1"
-                sx={{ fontWeight: 800, mt: 1, mb: 1, lineHeight: 1.2 }}
-              >
-                VF-265A Marine Butterfly Valves
-              </Typography>
-              <Typography
-                variant="h6"
-                sx={{ color: "text.secondary", fontWeight: 400, mb: 3 }}
-              >
-                Ship-Building Butterfly Valves — 2" To 24"
-              </Typography>
-              <Typography
-                variant="body1"
-                sx={{ color: "text.secondary", mb: 3, lineHeight: 1.8 }}
-              >
-                Value Valves VF-265A ship-building butterfly valves, in
-                service on over 1,000 ships worldwide since 1980. Flanged JIS
-                10K, 10 bar and 16 bar, DN50–DN600, certified by ABS, LR, BV,
-                DNV, CR and CCS for demanding marine and naval
-                applications.
-              </Typography>
-
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 4 }}>
-                {TAGS.map((t) => (
-                  <Chip
-                    key={t}
-                    label={t}
-                    size="small"
-                    sx={{
-                      bgcolor: "primary.light",
-                      color: "primary.dark",
-                      fontWeight: 600,
-                      fontSize: "0.7rem",
-                    }}
-                  />
-                ))}
-              </Box>
-
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 2,
-                  mb: 4,
-                }}
-              >
-                {[
-                  { label: "Size Range", value: "DN50–DN600" },
-                  { label: "Pressure", value: "10 bar & 16 bar" },
-                  { label: "Flange", value: "JIS 10K" },
-                  { label: "Temperature", value: "-20°C to +204°C (by seat)" },
-                ].map(({ label, value }) => (
-                  <Box key={label}>
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        color: "text.secondary",
-                        textTransform: "uppercase",
-                        letterSpacing: 1,
-                      }}
-                    >
-                      {label}
-                    </Typography>
-                    <Typography variant="body1" sx={{ fontWeight: 700 }}>
-                      {value}
-                    </Typography>
-                  </Box>
-                ))}
-              </Box>
-
-              <Box sx={{ display: "flex", gap: 2 }}>
-                <Button
-                  variant="outlined"
-                  size="large"
-                  fullWidth
-                  href="/valves/industrial-valves/butterfly-valves/ship-building-butterfly-valve/products"
-                  sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
-                    py: 1.75,
-                    fontSize: "1rem",
-                    boxShadow: "none",
-                    borderColor: "#18212B",
-                    color: "#18212B",
-                    "&:hover": {
-                      borderColor: "primary.main",
-                      color: "primary.main",
-                      boxShadow: "none",
-                    },
-                  }}
-                >
-                  View Products
-                </Button>
-                <Button
-                  variant="contained"
-                  size="large"
-                  fullWidth
-                  startIcon={<ContactSupportIcon />}
-                  onClick={() => setModalOpen(true)}
-                  sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
-                    py: 1.75,
-                    fontSize: "1rem",
-                    boxShadow: "none",
-                    bgcolor: "#18212B",
-                    "&:hover": { bgcolor: "primary.main", boxShadow: "none" },
-                  }}
-                >
-                  Request a Quote / Lead Time
-                </Button>
-                <Button
-                  variant="outlined"
-                  size="large"
-                  fullWidth
-                  href="https://pblol2.blob.core.windows.net/valvenok-images/catalogs/value-valves/butterfly-valves/Ship-Building_VF-265A.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{
-                    borderRadius: 0,
-                    fontWeight: 800,
-                    py: 1.75,
-                    fontSize: "1rem",
-                    boxShadow: "none",
-                    borderColor: "#18212B",
-                    color: "#18212B",
-                    "&:hover": {
-                      borderColor: "primary.main",
-                      color: "primary.main",
-                      boxShadow: "none",
-                    },
-                  }}
-                >
-                  Download Catalog
-                </Button>
-              </Box>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-
-      <Divider />
-
-      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
-        <Container maxWidth="lg">
-          <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
-            Technical Specifications
-          </Typography>
-          <Grid container spacing={2}>
-            {TECH_SPECS.map(({ label, value }) => (
-              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={label}>
-                <Paper
-                  variant="outlined"
-                  sx={{ p: 3, borderRadius: 2, height: "100%" }}
-                >
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      color: "text.secondary",
-                      textTransform: "uppercase",
-                      letterSpacing: 1.5,
-                    }}
-                  >
-                    {label}
-                  </Typography>
-                  <Typography variant="body1" sx={{ fontWeight: 700, mt: 0.5 }}>
-                    {value}
-                  </Typography>
-                </Paper>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </Box>
-
-      <Divider />
-
-      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
-        <Container maxWidth="lg">
-          <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>
-            Key Features
-          </Typography>
-          <Grid container spacing={3}>
-            {FEATURES.map(({ letter, title, body }) => (
-              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={letter}>
-                <Paper
-                  variant="outlined"
-                  sx={{
-                    p: 3,
-                    borderRadius: 2,
-                    height: "100%",
-                    display: "flex",
-                    gap: 2,
-                  }}
-                >
-                  <Box
-                    sx={{
-                      flexShrink: 0,
-                      width: 36,
-                      height: 36,
-                      borderRadius: "50%",
-                      bgcolor: "primary.main",
-                      color: "#fff",
-                      fontWeight: 700,
-                      fontSize: "0.85rem",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    {letter}
-                  </Box>
-                  <Box>
-                    <Typography
-                      variant="body2"
-                      sx={{ fontWeight: 700, mb: 0.5 }}
-                    >
-                      {title}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{ color: "text.secondary", lineHeight: 1.6 }}
-                    >
-                      {body}
-                    </Typography>
-                  </Box>
-                </Paper>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </Box>
-
-      <TrustStrip points={TRUST_POINTS} />
-      <RFQModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        product={PRODUCT}
-      />
-    </>
-  );
+  return <ButterflySeries s={S} />;
 }

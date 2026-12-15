@@ -2,6 +2,7 @@
 // (75 rows, all in the server HTML). The parent page is the selection guide.
 import { Box, Container, Typography } from '@mui/material'
 import { BRAND } from '@/src/theme/brand'
+import RangeCopy from '@/src/app/Common/RangeCopy/RangeCopy'
 import IGTable from '../IGTable'
 import { IG_VALVES, igType } from '../igData'
 import { withBar } from '../units'
@@ -55,6 +56,7 @@ export default function IndustrialGasProductsPage() {
       <Container maxWidth="xl" sx={{ py: 4 }}>
         <IGTable />
       </Container>
+      <RangeCopy path="/hydrogen-cryogenic/industrial-gas/products" />
     </Box>
   )
 }

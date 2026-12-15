@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const TITLE = "Bellows Sealed Gate Valves | Valvenok";
 const DESCRIPTION =
-  "DIN/ANSI bellows sealed gate valves, auto-welded, zero stem leakage, double seal design.";
+  "DIN and ANSI bellows sealed gate valves: an auto-welded metal bellows with packing backup stops stem leakage on hazardous media. View models and get a quote.";
 const IMAGE =
   "https://pblol2.blob.core.windows.net/valvenok-images/products/sealed-valves/ansi-standard-bellows-sealed-gate-valve.jpg";
 

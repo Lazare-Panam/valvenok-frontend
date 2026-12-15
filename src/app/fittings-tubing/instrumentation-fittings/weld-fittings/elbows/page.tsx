@@ -1,18 +1,8 @@
-import View from "../all/View";
-import Prefetched from "@/src/app/Common/ssr/Prefetched";
-import { weldQueries } from "@/src/app/Common/ssr/listingQueries";
+import { ListRoute } from "@/src/app/fittings-tubing/_kit/routes";
 
-// Server-loads the model table so it is in the HTML search engines read
+// Filtered view of the one weld fittings model list: only the "elbows" sub-type. Server-rendered from the API (refreshed hourly); each part number opens its own product page.
 export const revalidate = 3600;
 
 export default function Page() {
-  return (
-    <Prefetched queries={weldQueries(['ME', 'FE'])}>
-      <View
-      defaultFittingTypes={['ME', 'FE']}
-      heading="Weld Elbows"
-      intro="SS316 male and female elbows with a tube socket weld (TSW) end and an NPT threaded end, for permanent changes of direction in instrumentation tubing."
-    />
-    </Prefetched>
-  );
+  return <ListRoute fam="weld" group="elbows" />;
 }

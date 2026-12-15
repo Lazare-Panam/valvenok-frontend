@@ -7,6 +7,7 @@ const IMAGE =
   "https://pblol2.blob.core.windows.net/valvenok-images/products/sealed-valves/din-standard-bellows-sealed-globe-valve-plus.jpg";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/valves/sealed-valves" },
   title: { absolute: TITLE },
   description: DESCRIPTION,
   openGraph: {

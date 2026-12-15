@@ -36,10 +36,11 @@ export default function CartFooter({
       <Box
         sx={{
           p: 4,
+          mt: 2,
           border: "1px solid",
           borderColor: "divider",
-          borderTop: "none",
-          bgcolor: "#f9f9f9",
+          borderRadius: "18px",
+          bgcolor: "background.paper",
         }}
       >
         <Stack
@@ -52,20 +53,17 @@ export default function CartFooter({
           <Typography
             variant="h6"
             sx={{
-              fontWeight: 900,
-              textTransform: "uppercase",
+              fontWeight: 700,
               color: "text.secondary",
-              fontFamily: '"Barlow Condensed"',
             }}
           >
             Guide Total (ex VAT):
           </Typography>
           <Typography
-            variant="h1"
+            variant="h3"
             sx={{
               fontWeight: 900,
               color: "text.primary",
-              fontFamily: '"Barlow Condensed"',
             }}
           >
             £
@@ -73,20 +71,18 @@ export default function CartFooter({
           </Typography>
         </Stack>
 
-        <Stack direction="row" justifyContent="flex-end" spacing={2}>
+        <Stack direction={{ xs: "column", sm: "row" }} justifyContent="flex-end" spacing={2}>
           <Button
             variant="outlined"
             size="large"
             onClick={() => setIsModalOpen(true)}
             disabled={items.length === 0}
             sx={{
-              borderRadius: 0,
-              fontWeight: 900,
-              textTransform: "uppercase",
-              px: 6,
-              py: 2,
-              fontSize: "1.1rem",
-              letterSpacing: 1,
+              borderRadius: 999,
+              fontWeight: 700,
+              px: 4,
+              py: 1.5,
+              fontSize: "1rem",
             }}
           >
             Send enquiry
@@ -98,13 +94,11 @@ export default function CartFooter({
             disabled={isSaving}
             sx={{
               bgcolor: "primary.main",
-              borderRadius: 0,
-              fontWeight: 900,
-              textTransform: "uppercase",
-              px: 6,
-              py: 2,
-              fontSize: "1.1rem",
-              letterSpacing: 1,
+              borderRadius: 999,
+              fontWeight: 700,
+              px: 4,
+              py: 1.5,
+              fontSize: "1rem",
               boxShadow: "none",
               "&:hover": { bgcolor: "primary.dark", boxShadow: "none" },
             }}

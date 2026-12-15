@@ -32,6 +32,12 @@ import { T, textReset } from "@/src/app/Landing/modern/tokens";
 import { MotionRoot, LightBackdrop, Words, Reveal, gradientText, useInView, L } from "@/src/app/Common/LightMotion";
 import { groupSite } from "@/src/app/Common/group";
 import { wrap, Kicker, H2, Lead, pillBtn } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
+import BatteryChargingFullOutlinedIcon from "@mui/icons-material/BatteryChargingFullOutlined";
+import { SERIES as PNEUMATIC_SERIES } from "@/src/app/actuators/pneumatic/PneumaticActuatorsView";
+import { SERIES as ELECTRIC_SERIES } from "@/src/app/actuators/electric/ElectricActuatorsView";
+import { SERIES as HYDRAULIC_SERIES } from "@/src/app/actuators/hydraulic/HydraulicActuatorsView";
+import { SERIES as MECHANICAL_SERIES } from "@/src/app/actuators/mechanical/MechanicalActuatorsView";
 
 const P = "https://pblol2.blob.core.windows.net/valvenok-images/products/actuators";
 
@@ -106,7 +112,54 @@ const STANDARDS = [
   ["IP rating", "Protection against dust and water, e.g. IP67 (temporary immersion), IP68 (continuous).", "Varies by model"],
 ];
 
-const FAQ_ICONS = [CompareArrowsOutlinedIcon, SettingsInputComponentOutlinedIcon, ShieldOutlinedIcon, BoltOutlinedIcon, SensorsOutlinedIcon, BuildOutlinedIcon, RotateRightRoundedIcon, SwapVertRoundedIcon, SyncAltRoundedIcon];
+// Selection guide (added 15 Dec 2026 for the audit): the four ways to power a valve,
+// side by side. Torque figures are the TORQUE ranges above; options from the series pages.
+const COMPARE = {
+  head: ["", "Pneumatic", "Electric", "Hydraulic", "Manual (gearbox)"],
+  keys: ["pneumatic", "electric", "hydraulic", "mechanical"],
+  rows: [
+    ["Power at the valve", "Compressed air", "Electricity and a control signal", "Hydraulic oil; electro-hydraulic units need only electricity", "None: turned by hand"],
+    ["Torque on Valvenok", "10 – 120,867 Nm", "25 – 9,000 Nm quarter-turn; 177 – 2,942 Nm multi-turn", "35 – 112,595 Nm", "60 – 32,000 Nm"],
+    ["Fail-safe option", "Spring return: fail-close or fail-open", "Spring return (QS) or battery backup (ITQ, IQL)", "Spring to close or spring to open", "Stays where it is"],
+    ["Control", "On/off; modulating with a positioner", "On/off and modulating", "On/off and modulating, by model", "By hand"],
+    ["Best for", "Plant air on site, fast cycling, fail-safe on quarter-turn valves", "Sites without air, remote valves, gate and globe valves (multi-turn)", "Very high torque or a compact unit with only power at a remote valve", "Valves operated rarely, or an override on an actuator"],
+  ],
+};
+
+// Range table: every Susin I-Tork actuator series, from each type page's SERIES list.
+// Mounting and fail-safe come from the series pages.
+type RangeMeta = { mount: string; failsafe: string };
+const RANGE_META: Record<string, RangeMeta> = {
+  "/actuators/pneumatic/mhd": { mount: "ISO 5211", failsafe: "Spring return or double acting" },
+  "/actuators/pneumatic/pds": { mount: "ISO 5211", failsafe: "Spring return or double acting" },
+  "/actuators/pneumatic/hd": { mount: "ISO 5211", failsafe: "Spring return or double acting" },
+  "/actuators/pneumatic/plds": { mount: "Linear", failsafe: "Spring return (PLS) or double acting (PLD)" },
+  "/actuators/pneumatic/mplds": { mount: "Linear", failsafe: "Spring return or double acting" },
+  "/actuators/electric/itq-micro": { mount: "ISO 5211", failsafe: "Stays put on power loss" },
+  "/actuators/electric/qs": { mount: "ISO 5211", failsafe: "Spring return" },
+  "/actuators/electric/itm": { mount: "ISO 5210", failsafe: "Stays put on power loss" },
+  "/actuators/electric/itq": { mount: "ISO 5211", failsafe: "Battery backup (BP option)" },
+  "/actuators/electric/itl": { mount: "Linear", failsafe: "Stays put on power loss" },
+  "/actuators/electric/iql": { mount: "Linear", failsafe: "Battery backup (BP option)" },
+  "/actuators/hydraulic/pa": { mount: "ISO 5211", failsafe: "Spring return or double acting" },
+  "/actuators/hydraulic/lp-scotch-yoke": { mount: "ISO 5211", failsafe: "Spring return or double acting" },
+  "/actuators/hydraulic/panda": { mount: "ISO 5211", failsafe: "Spring return or double acting" },
+  "/actuators/hydraulic/pa-hx": { mount: "ISO 5211", failsafe: "Spring to close, spring to open or double acting" },
+  "/actuators/hydraulic/scotch-yoke": { mount: "ISO 5211", failsafe: "Spring return or double acting" },
+  "/actuators/hydraulic/hlda": { mount: "Linear", failsafe: "Double acting" },
+  "/actuators/mechanical/mab": { mount: "ISO 5210", failsafe: "Manual" },
+  "/actuators/mechanical/itg": { mount: "ISO 5211", failsafe: "Manual override" },
+  "/actuators/mechanical/maw": { mount: "ISO 5211", failsafe: "Manual" },
+};
+type SeriesRow = { key: string; code: string; name: string; kind: string; brand: string; tag: string; href: string };
+const RANGE_GROUPS = [
+  { label: "Pneumatic", list: PNEUMATIC_SERIES as SeriesRow[] },
+  { label: "Electric", list: ELECTRIC_SERIES as SeriesRow[] },
+  { label: "Hydraulic", list: HYDRAULIC_SERIES as SeriesRow[] },
+  { label: "Mechanical", list: MECHANICAL_SERIES as SeriesRow[] },
+].map((g) => ({ ...g, list: g.list.filter((s) => s.brand === "Susin" && RANGE_META[s.href]) }));
+
+const FAQ_ICONS = [CompareArrowsOutlinedIcon, SettingsInputComponentOutlinedIcon, ShieldOutlinedIcon, BoltOutlinedIcon, SensorsOutlinedIcon, BuildOutlinedIcon, RotateRightRoundedIcon, SwapVertRoundedIcon, SyncAltRoundedIcon, StraightenOutlinedIcon, BatteryChargingFullOutlinedIcon];
 
 const HUB_FAQ = [
   { q: "Pneumatic or electric actuator?", a: "Pneumatic actuators are fast, simple and economical where plant air is available, and spring return gives a fail-safe position. Electric actuators need only power and a signal, and suit sites without air." },
@@ -118,6 +171,8 @@ const HUB_FAQ = [
   { q: "What is a rotary actuator?", a: "A rotary actuator turns a valve stem rather than pushing it. Quarter-turn rotary actuators rotate 90° to open or close ball, butterfly and plug valves; multi-turn versions drive gate and globe valves." },
   { q: "What is the difference between a rotary and a linear actuator?", a: "A rotary actuator produces turning force (torque) to rotate a valve stem; a linear actuator produces straight-line force (thrust) to push or pull. The valve type decides which you need." },
   { q: "What is the difference between scotch yoke and rack and pinion actuators?", a: "Scotch yoke actuators give peak torque at the ends of the stroke, where valves need it most, and reach much higher torques. Rack and pinion actuators give near-constant torque in a compact body and are usually more economical on small valves." },
+  { q: "Which actuators mount to ISO 5211?", a: "All our quarter-turn ranges: the MHD, PDS and HD pneumatic scotch yoke actuators, the ITQ, ITQ Micro and QS electric actuators, the hydraulic quarter-turn ranges and the MAW and ITG gear operators. Multi-turn ITM electric actuators and MAB bevel gearboxes use ISO 5210. The range table above lists each series." },
+  { q: "What fail-safe options are there?", a: "Spring return on pneumatic and hydraulic actuators (fail-close or fail-open), spring return on the QS electric actuator, and a battery backup (BP option) on the ITQ and IQL electric actuators that moves the valve to a set position on power loss. Double acting and standard electric actuators stay where they are." },
 ];
 
 // Rotary vs linear comparison (Section D of the 30 Nov 2026 content gaps doc)
@@ -159,9 +214,11 @@ const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "families", label: "Families" },
   { id: "categories", label: "All categories" },
+  { id: "compare", label: "Compare types" },
   { id: "rotary-linear", label: "Rotary or linear" },
   { id: "why", label: "Why Valvenok" },
   { id: "selector", label: "Find your actuator" },
+  { id: "range", label: "Range table" },
   { id: "specifying", label: "Specifying" },
   { id: "standards", label: "Standards" },
   { id: "brands", label: "Brands" },
@@ -663,6 +720,104 @@ function Selector() {
   );
 }
 
+const tableSx = { width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", "& th, & td": { textAlign: "left", px: 2, py: 1.5, borderBottom: `1px solid ${T.border}`, verticalAlign: "top" }, "& thead th": { bgcolor: T.greenSoft, color: T.greenDeep, fontWeight: 800 }, "& tbody th": { fontWeight: 700, color: T.ink }, "& td": { color: T.body, lineHeight: 1.55 }, "& tr:last-of-type th, & tr:last-of-type td": { borderBottom: 0 } } as const;
+
+function Compare() {
+  return (
+    <Box component="section" id="compare" aria-labelledby="h2-compare" sx={{ scrollMarginTop: 190, py: { xs: 8, md: 11 }, bgcolor: T.surface }}>
+      <Box sx={wrap}>
+        <Box sx={{ mb: 4 }}>
+          <Kicker>Selection guide</Kicker>
+          <H2 id="h2-compare">Pneumatic vs Electric vs Hydraulic vs Manual</H2>
+          <Lead>Start from what is available at the valve and what it must do when the supply is lost. Torque figures are the ranges we list.</Lead>
+        </Box>
+        <Box sx={{ overflowX: "auto", borderRadius: "20px", border: `1px solid ${T.border}`, bgcolor: "#fff", boxShadow: T.shadow }}>
+          <Box component="table" sx={{ ...tableSx, minWidth: 820 }}>
+            <thead>
+              <tr>
+                {COMPARE.head.map((h, k) => (
+                  <th key={k} scope="col">
+                    {k === 0 ? <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Compare</Box> : (
+                      <Box component={Link} href={CATS.find((c) => c.key === COMPARE.keys[k - 1])!.href} sx={{ color: T.greenDeep, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>{h}</Box>
+                    )}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE.rows.map(([k, ...cells]) => (
+                <tr key={k}>
+                  <th scope="row" style={{ whiteSpace: "nowrap" }}>{k}</th>
+                  {cells.map((c, j) => <td key={j}>{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </Box>
+        </Box>
+        <Box sx={{ mt: 3, display: "flex", flexWrap: "wrap", gap: 1.25 }}>
+          <Box component={Link} href="/news/how-to-choose-a-valve-actuator" sx={{ ...pillBtn(false), py: 1.1 }}>
+            Read: how to choose a valve actuator <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+function RangeTable() {
+  return (
+    <Box component="section" id="range" aria-labelledby="h2-range" sx={{ scrollMarginTop: 190, py: { xs: 8, md: 11 } }}>
+      <Box sx={wrap}>
+        <Box sx={{ mb: 4 }}>
+          <Kicker>Range table</Kicker>
+          <H2 id="h2-range">Every Actuator Series at a Glance</H2>
+          <Lead>Output, mounting and fail-safe options for each Susin I-Tork series. Open a series for its models, dimensions and a quote.</Lead>
+        </Box>
+        <Box sx={{ overflowX: "auto", borderRadius: "20px", border: `1px solid ${T.border}`, bgcolor: "#fff", boxShadow: T.shadow }}>
+          <Box component="table" sx={{ ...tableSx, minWidth: 760 }}>
+            <thead>
+              <tr>
+                {["Series", "Type", "Output", "Mounting", "Fail-safe / action"].map((h) => <th key={h} scope="col">{h}</th>)}
+              </tr>
+            </thead>
+            {RANGE_GROUPS.map((g) => (
+              <tbody key={g.label}>
+                <tr>
+                  <th colSpan={5} scope="colgroup" style={{ background: T.surface, fontSize: "0.78rem", letterSpacing: "0.08em", textTransform: "uppercase", color: T.muted }}>{g.label}</th>
+                </tr>
+                {g.list.map((s) => {
+                  const m = RANGE_META[s.href];
+                  return (
+                    <tr key={s.key}>
+                      <th scope="row">
+                        <Box component={Link} href={s.href} sx={{ color: T.greenDark, fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap", "&:hover": { textDecoration: "underline" } }}>{s.code}</Box>
+                      </th>
+                      <td>{s.kind}</td>
+                      <td style={{ whiteSpace: "nowrap", fontWeight: 700, color: T.ink }}>{s.tag}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>{m.mount}</td>
+                      <td>{m.failsafe}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            ))}
+          </Box>
+        </Box>
+        <Box sx={{ mt: 3, p: { xs: 2.25, md: 2.75 }, borderRadius: "20px", bgcolor: T.greenSoft, border: "1px solid #CFEBC6", display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 2 }}>
+          <Box>
+            <Box sx={{ fontWeight: 800, color: T.ink, fontSize: "1.05rem" }}>Not sure which size?</Box>
+            <Box component="p" sx={{ m: 0, mt: 0.5, color: T.body, lineHeight: 1.6 }}>Size on the valve’s break-out torque plus a safety factor, at the lowest supply pressure or voltage. The sizing guide walks through it with a calculator.</Box>
+          </Box>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.25, flexShrink: 0 }}>
+            <Box component={Link} href="/news/valve-actuator-sizing-torque-guide" sx={pillBtn(true)}>Sizing guide <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} /></Box>
+            <Box component={Link} href="/contact" sx={pillBtn(false)}>Ask us to size it</Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
 function Specifying() {
   return (
     <Box component="section" id="specifying" aria-labelledby="h2-spec" sx={{ py: { xs: 8, md: 11 }, scrollMarginTop: 190 }}>
@@ -894,9 +1049,11 @@ export default function ActuatorsHub() {
       <Intro />
       <Showcase />
       <Categories />
+      <Compare />
       <RotaryLinear />
       <Why />
       <Selector />
+      <RangeTable />
       <Specifying />
       <Standards />
       <Brands />

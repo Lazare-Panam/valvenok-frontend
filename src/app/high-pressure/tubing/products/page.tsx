@@ -1,103 +1,75 @@
 'use client'
-import { Suspense, useState, useMemo } from 'react'
-import PartNumberIndex from "@/src/app/Common/PartNumberIndex"
+
+// High pressure tubing models (Hydrogen & High Pressure › Tubing): the high pressure rows of the
+// shared tubing data in the shared tubing model table (same as /fittings-tubing/tubing/products,
+// filtered to high pressure tube). Each part number opens its own page ([id]).
+import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { Box, Typography, Button } from '@mui/material'
-import { alpha, useTheme } from '@mui/material/styles'
+import { Box } from '@mui/material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
+import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded'
+import PartNumberIndex from '@/src/app/Common/PartNumberIndex'
+import { T, textReset } from '@/src/app/Landing/modern/tokens'
 import { TUBING_DATA } from '@/src/app/fittings-tubing/tubing/components/data'
-import {
-  TUBING_DESCRIPTION,
-  type TubingFilters, type AvailableCountsTubing,
-  EMPTY_TUBING_FILTERS, applyFilters, countBy,
-} from '@/src/app/fittings-tubing/tubing/components/types'
-import { TubingActiveFilters } from '@/src/app/fittings-tubing/tubing/components/TubingActiveFilters'
-import TubingTable from '@/src/app/fittings-tubing/tubing/components/TubingTable'
-import { GroupSiteLinks, groupSitesIn } from '@/src/app/Common/GroupVisitLinks'
+import TubingModelTable, { EMPTY_TUBE_FILTERS, tubeHref, type TubeFilters } from '@/src/app/fittings-tubing/tubing/components/TubingModelTable'
 
-// Brands that actually exist in the data — used to validate the ?brand= query param.
-const KNOWN_BRANDS = Array.from(new Set(TUBING_DATA.map(t => t.brand)))
+const HP = TUBING_DATA.filter(t => t.productType === 'High Pressure Tubing')
+const SITES = [{ name: 'Panam Valves', url: 'https://www.panamvalve.com/' }, { name: 'Hiflux UK', url: 'https://www.hiflux.uk.com/' }]
 
-// Static heading, also used as the Suspense fallback so it is server-rendered
-// (useSearchParams below makes everything inside Suspense client-only).
-function PageHeader() {
-  const theme = useTheme()
+function Header() {
   return (
-    <Box sx={{ p: 4, borderBottom: `1px solid ${theme.palette.divider}`, bgcolor: 'background.paper' }}>
-      <Button component={Link} href="/high-pressure/tubing" startIcon={<ArrowBackIcon />}
-        sx={{ mb: 1, fontWeight: 700, color: 'text.secondary', textTransform: 'capitalize' }}>
-        Tubing overview
-      </Button>
-      <Typography variant="h1" fontWeight={800} mb={1} color="text.primary" sx={{ fontSize: '1.8rem' }}>
-        {TUBING_DESCRIPTION.title} — Products
-      </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 760 }}>
-        Panam and Hiflux high pressure stainless steel tubing and tube supports, up to 150,000 psi. Choose by OD, wall and rating for hydrogen lines. UK stock.
-      </Typography>
-      <GroupSiteLinks variant="inline" sites={groupSitesIn("Panam & Hiflux")} />
-    </Box>
-  )
-}
-
-function HighPressureTubingProducts() {
-  const theme = useTheme()
-  const searchParams = useSearchParams()
-
-  // Pre-apply a brand filter when arriving from a brand card (?brand=Panam).
-  const initialBrand = searchParams.get('brand')
-  const [filters, setFilters] = useState<TubingFilters>(() => ({
-    ...EMPTY_TUBING_FILTERS,
-    brands: initialBrand && KNOWN_BRANDS.includes(initialBrand) ? [initialBrand] : [],
-  }))
-
-  const models = useMemo(() => applyFilters(TUBING_DATA, filters, ''), [filters])
-
-  const availableCounts = useMemo<AvailableCountsTubing>(() => ({
-    brands:          countBy(applyFilters(TUBING_DATA, filters, 'brands'),          c => c.brand),
-    productTypes:    countBy(applyFilters(TUBING_DATA, filters, 'productTypes'),    c => c.productType),
-    materials:       countBy(applyFilters(TUBING_DATA, filters, 'materials'),       c => c.material),
-    units:           countBy(applyFilters(TUBING_DATA, filters, 'units'),           c => c.unit),
-    outerDiameters:  countBy(applyFilters(TUBING_DATA, filters, 'outerDiameters'),  c => c.outerDiameter),
-    wallThicknesses: countBy(applyFilters(TUBING_DATA, filters, 'wallThicknesses'), c => c.wallThickness),
-  }), [filters])
-
-  const activeCount = Object.values(filters).reduce((acc, v) => acc + v.length, 0)
-
-  return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
-      <PageHeader />
-
-      <Box sx={{ p: { xs: 2, md: 3 }, flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <TubingActiveFilters filters={filters} setFilters={setFilters} />
-        <Typography variant="caption" fontWeight={700} color="text.disabled" sx={{ display: 'block', mb: 2 }}>
-          {`${models.length} CONFIGURATIONS`}
-        </Typography>
-        <Box sx={{ flex: 1, minHeight: 0 }}>
-          <TubingTable
-            models={models}
-            filters={filters}
-            setFilters={setFilters}
-            availableCounts={availableCounts}
-            activeCount={activeCount}
-            detailBase="/high-pressure/tubing/products"
-          />
+    <Box sx={{ background: 'linear-gradient(120deg, #EEF9EA 0%, #FFFFFF 55%, #EEF5FF 100%)', borderBottom: `1px solid ${T.border}` }}>
+      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 } }}>
+        <Box component={Link} href="/high-pressure/tubing" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+          <ArrowBackIcon sx={{ fontSize: 17 }} /> High pressure tubing overview
+        </Box>
+        <Box component="h1" sx={{ m: 0, fontSize: { xs: '2rem', md: '2.7rem' }, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: T.ink }}>
+          High pressure tubing models
+        </Box>
+        <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 720, fontSize: '1rem', lineHeight: 1.6, color: T.body }}>
+          {HP.length} seamless high pressure tubes: Panam in 12 materials up to 828 <span className="nocap">bar</span> (12,000 <span className="nocap">psi</span>) and Hiflux STS 316 cold-formed tube up to 10,342 <span className="nocap">bar</span> (150,000 <span className="nocap">psi</span>). Filter by brand, material, outer diameter or wall, then open a part for its full specification or a quote.
+        </Box>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: 0.75, mt: 1.75, fontSize: '0.85rem' }}>
+          {SITES.map(s => (
+            <Box key={s.url} component="a" href={s.url} target="_blank" rel="noopener" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, color: T.greenDark, fontWeight: 600, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+              {s.name} website <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
+            </Box>
+          ))}
+          <Box component={Link} href="/fittings-tubing/tubing/products" sx={{ color: T.greenDark, fontWeight: 600, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>Standard tubing</Box>
+          <Box component={Link} href="/high-pressure/tubing/tube-supports" sx={{ color: T.greenDark, fontWeight: 600, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>Hiflux tube supports</Box>
         </Box>
       </Box>
     </Box>
   )
 }
 
-export default function HighPressureTubingProductsPage() {
+// ?brand=Panam|Hiflux opens the table already filtered
+function Products({ brand }: { brand: string | null }) {
+  const b = HP.find(t => t.brand.toLowerCase() === (brand ?? '').toLowerCase())?.brand
+  const [filters, setFilters] = useState<TubeFilters>({ ...EMPTY_TUBE_FILTERS, brands: b ? [b] : [] })
   return (
-    <>
-      <Suspense fallback={<PageHeader />}>
-        <HighPressureTubingProducts />
+    <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
+      <TubingModelTable data={HP} filters={filters} setFilters={setFilters} />
+    </Box>
+  )
+}
+
+function WithParams() {
+  const brand = useSearchParams().get('brand')
+  return <Products key={brand ?? ''} brand={brand} />
+}
+
+export default function HighPressureTubingModels() {
+  return (
+    <Box sx={{ ...textReset, bgcolor: '#F7FAF7', minHeight: '100vh', pb: { xs: 6, md: 10 } }}>
+      <Header />
+      <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
+        <WithParams />
       </Suspense>
-      {/* Outside Suspense: the list reads the URL, so it is browser-only on a pre-built page; this keeps every model link in the HTML */}
-      <Box sx={{ bgcolor: '#f8f9fa', px: { xs: 2, md: 3 }, pb: 3 }}>
-        <PartNumberIndex links={TUBING_DATA.map(m => ({ href: `/high-pressure/tubing/products/${m.id}`, label: m.partNumber ?? m.id }))} />
+      <Box sx={{ maxWidth: 1400, mx: 'auto', px: { xs: 2, md: 4 } }}>
+        <PartNumberIndex links={HP.map(t => ({ href: tubeHref(t), label: t.partNumber }))} />
       </Box>
-    </>
+    </Box>
   )
 }

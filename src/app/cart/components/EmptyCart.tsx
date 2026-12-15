@@ -4,12 +4,13 @@ import { Box, Typography, Button, Container } from "@mui/material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useRouter } from "next/navigation";
+import { T, textReset } from "@/src/app/Landing/modern/tokens";
 
 export default function EmptyCartView() {
   const router = useRouter();
 
   return (
-    <Container maxWidth="sm">
+    <Container maxWidth="sm" sx={textReset}>
       <Box
         sx={{
           py: 15,
@@ -23,13 +24,15 @@ export default function EmptyCartView() {
           sx={{
             width: 120,
             height: 120,
-            bgcolor: "background.default",
+            bgcolor: "background.paper",
+            borderRadius: "28px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             mb: 4,
-            border: "3px solid",
-            borderColor: "primary.main",
+            border: "1px solid",
+            borderColor: "divider",
+            boxShadow: T.shadow,
           }}
         >
           <ShoppingCartOutlinedIcon
@@ -40,10 +43,10 @@ export default function EmptyCartView() {
         <Typography
           variant="h1"
           sx={{
-            fontWeight: 900,
+            fontWeight: 800,
             mb: 2,
-            textTransform: "uppercase",
-            fontFamily: '"Barlow Condensed"',
+            fontSize: { xs: "2rem", md: "2.6rem" },
+            letterSpacing: "-0.02em",
           }}
         >
           Cart is Empty
@@ -69,11 +72,11 @@ export default function EmptyCartView() {
           endIcon={<ArrowForwardIcon />}
           sx={{
             bgcolor: "primary.main",
-            borderRadius: 0,
-            fontWeight: 900,
-            py: 2,
-            fontSize: "1.1rem",
-            fontFamily: '"Barlow Condensed"',
+            borderRadius: 999,
+            fontWeight: 700,
+            py: 1.5,
+            fontSize: "1rem",
+            boxShadow: "none",
           }}
         >
           Explore Catalog

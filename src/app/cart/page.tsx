@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Box, Container, Typography, Stack, Button } from "@mui/material";
+import { Box, Stack, Button } from "@mui/material";
 import { useRouter } from "next/navigation";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -19,6 +19,7 @@ import CartHeader from "./components/CartHeader";
 import CartItem from "./components/CartItem";
 import CartFooter from "./components/CartFooter";
 import EmptyCartView from "./components/EmptyCart";
+import ShopHero, { shopCard, pillBtn } from "./components/ShopHero";
 
 export default function CartPage() {
   const router = useRouter();
@@ -71,67 +72,47 @@ export default function CartPage() {
   }
 
   return (
-    <Container maxWidth="xl" sx={{ py: 6 }}>
-      
-      {/* ── TOP NAV ── */}
-      <Stack direction="row" justifyContent="space-between" alignItems="flex-end" sx={{ mb: 4 }}>
-        <Box>
-          <Button 
-            variant="text"
-            startIcon={<ArrowBackIcon />} 
+    <ShopHero
+      eyebrow="Your enquiry"
+      title="Procurement List"
+      intro="Check quantities, then send the list as an enquiry. We confirm price, stock and lead time in our reply. Prices shown are a guide, ex VAT."
+      aside={
+        <Stack direction="row" spacing={1.5} alignItems="center">
+          <Button
+            variant="outlined"
+            startIcon={<ArrowBackIcon />}
             onClick={() => router.push('/categories')}
-            sx={{ 
-              fontWeight: 800, 
-              mb: 1, 
-              color: 'text.secondary', 
-              '&:hover': { color: 'primary.main' } 
-            }}
+            sx={{ ...pillBtn, bgcolor: 'background.paper' }}
           >
             Return to Catalog
           </Button>
-          <Typography variant="h2" sx={{ 
-            fontWeight: 900, 
-            textTransform: "uppercase", 
-            letterSpacing: -1, 
-            fontFamily: '"Barlow Condensed"' 
-          }}>
-            Procurement List
-          </Typography>
-        </Box>
-        <Typography sx={{ 
-          fontWeight: 800, 
-          color: 'text.primary', 
-          textTransform: 'uppercase', 
-          borderBottom: '2px solid', 
-          borderColor: 'primary.main', 
-          pb: 0.5 
-        }}>
-          {items.length} Items Selected
-        </Typography>
-      </Stack>
-
+          <Box sx={{ px: 2, py: 1, borderRadius: 999, bgcolor: 'background.paper', border: '1px solid', borderColor: 'divider', fontWeight: 700, color: 'text.primary', whiteSpace: 'nowrap' }}>
+            {items.length} Items Selected
+          </Box>
+        </Stack>
+      }
+    >
       {/* ── CART TABLE ── */}
-      <Box sx={{ border: '1px solid', borderColor: 'divider' }}>
+      <Box sx={shopCard}>
         <CartHeader />
         <Box>
           {items.map(item => (
-            <CartItem 
-              key={item.id} 
-              item={item} 
-              onUpdateQuantity={updateQuantity} 
+            <CartItem
+              key={item.id}
+              item={item}
+              onUpdateQuantity={updateQuantity}
               onRemove={removeItem}
-              // Removed onUpdateNotes prop
             />
           ))}
         </Box>
       </Box>
-      
+
       {/* ── SUMMARY & SUBMIT ── */}
-      <CartFooter 
+      <CartFooter
         onSave={handleAction}
-        isSaving={isPending} 
+        isSaving={isPending}
         saveLabel={isAuthenticated ? "Save Cart" : "Login to Save Cart"}
       />
-    </Container>
+    </ShopHero>
   );
 }

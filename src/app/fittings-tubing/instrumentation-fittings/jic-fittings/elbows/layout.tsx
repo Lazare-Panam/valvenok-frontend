@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "316 stainless steel 37° flared JIC elbows: adjustable male, 45° male, female and union elbows in NPT, BSPT, BSPP, SAE/MS and metric threads.",
   path: "/fittings-tubing/instrumentation-fittings/jic-fittings/elbows",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/jic/flare/male-elbow.jpg",
 });
 
 export default function ElbowsLayout({

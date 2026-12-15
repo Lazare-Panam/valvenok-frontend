@@ -7,11 +7,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/high-pressure/fittings" },
   title: { absolute: "High Pressure Cone & Thread Fittings | Valvenok" },
   description:
-    "Panam and Hiflux cone and thread fittings: adapters, connectors, elbows, tees, crosses, nipples, unions and plugs in SS316 from 10,000 to 150,000 psi.",
+    "Panam and Hiflux cone & thread fittings, 690 to 10,342 bar (10,000 to 150,000 psi): connectors, adapters, elbows, tees, crosses, nipples, unions and plugs.",
   twitter: { card: "summary_large_image", images: [IMAGE] },
   openGraph: {
     title: "High Pressure Cone & Thread Fittings | Valvenok",
-    description: "Panam and Hiflux cone and thread fittings: adapters, connectors, elbows, tees, crosses, nipples, unions and plugs in SS316 from 10,000 to 150,000 psi.",
+    description: "Panam and Hiflux cone & thread fittings, 690 to 10,342 bar (10,000 to 150,000 psi): connectors, adapters, elbows, tees, crosses, nipples, unions and plugs.",
     url: "/high-pressure/fittings",
     siteName: "Valvenok",
     type: "website",

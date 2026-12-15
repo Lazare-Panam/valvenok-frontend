@@ -1,10 +1,11 @@
 'use client';
 
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
+// Redesigned 15 Dec 2026 on the shared policy template (Common/PolicyPage):
+// same text as before, with a table of contents.
+
+import { Box } from '@mui/material';
+import PolicyPage from '@/src/app/Common/PolicyPage/PolicyPage';
+import { T } from '@/src/app/Landing/modern/tokens';
 
 const COMPANY = 'Valvenok Limited';
 const EMAIL = 'sales@valvenok.com';
@@ -85,287 +86,51 @@ You can delete all cookies at any time through your browser settings.`,
   },
 ];
 
-export default function CookiePolicy() {
+function CookieTable() {
   return (
-    <Box sx={{ bgcolor: 'background.default', minHeight: '100vh' }}>
-
-      {/* Header */}
-      <Box
-        sx={{
-          bgcolor: 'text.primary',
-          py: { xs: 6, md: 8 },
-          borderBottom: '3px solid',
-          borderColor: 'primary.main',
-        }}
-      >
-        <Container maxWidth="lg">
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              color: 'primary.dark',
-              mb: 1.5,
-            }}
-          >
-            Legal
-          </Typography>
-          <Typography
-            component="h1"
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontWeight: 900,
-              fontSize: { xs: '2.4rem', md: '3.5rem' },
-              lineHeight: 1.0,
-              textTransform: 'uppercase',
-              color: '#ffffff',
-              mb: 2,
-            }}
-          >
-            Cookie Policy
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: (t) => alpha(t.palette.common.white, 0.45),
-            }}
-          >
-            {`Effective Date: ${EFFECTIVE_DATE}`}
-          </Typography>
-        </Container>
-      </Box>
-
-      <Container maxWidth="md" sx={{ py: { xs: 6, md: 10 } }}>
-
-        {/* Intro */}
-        <Box
-          sx={{
-            p: 3,
-            mb: 6,
-            border: '1px solid',
-            borderColor: 'primary.main',
-            borderLeft: '4px solid',
-            borderLeftColor: 'primary.main',
-            bgcolor: (t) => alpha(t.palette.primary.main, 0.05),
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              color: 'primary.dark',
-              mb: 0.5,
-            }}
-          >
-            About This Policy
-          </Typography>
-          <Typography sx={{ color: 'text.secondary', fontSize: '14px', lineHeight: 1.7 }}>
-            {`This Cookie Policy explains how Valvenok Limited uses cookies and similar tracking technologies on our website. By continuing to use our site, you consent to the use of strictly necessary cookies. You can manage your preferences for all other cookies at any time.`}
-          </Typography>
+    <Box sx={{ overflowX: 'auto', borderRadius: '18px', border: `1px solid ${T.border}` }}>
+      <Box component="table" sx={{ width: '100%', minWidth: 560, borderCollapse: 'collapse', fontSize: '0.95rem' }}>
+        <Box component="thead">
+          <Box component="tr" sx={{ bgcolor: T.greenSoft }}>
+            {['Type', 'Purpose', 'Optional'].map((h) => (
+              <Box component="th" key={h} scope="col" sx={{ textAlign: 'left', px: 2, py: 1.4, fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase !important', color: T.greenDark }}>{h}</Box>
+            ))}
+          </Box>
         </Box>
-
-        {/* Cookie types table */}
-        <Box sx={{ mb: 8 }}>
-          <Typography
-            component="h2"
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontWeight: 800,
-              fontSize: '1.2rem',
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-              color: 'text.primary',
-              mb: 3,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 2,
-              '&::after': {
-                content: '""',
-                flex: 1,
-                height: '1px',
-                bgcolor: 'divider',
-              },
-            }}
-          >
-            Cookie Types We Use
-          </Typography>
-
-          <Box sx={{ border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
-            {/* Table header */}
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: '180px 1fr 100px',
-                px: 3,
-                py: 1.5,
-                bgcolor: 'text.primary',
-                gap: 2,
-              }}
-            >
-              {['Type', 'Purpose', 'Optional'].map((h) => (
-                <Typography
-                  key={h}
-                  sx={{
-                    fontFamily: '"Barlow Condensed", sans-serif',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    letterSpacing: '0.12em',
-                    textTransform: 'uppercase',
-                    color: (t) => alpha(t.palette.common.white, 0.5),
-                  }}
-                >
-                  {h}
-                </Typography>
-              ))}
-            </Box>
-
-            {COOKIE_TYPES.map((cookie, i) => (
-              <Box
-                key={i}
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: '180px 1fr 100px',
-                  px: 3,
-                  py: 2.5,
-                  gap: 2,
-                  alignItems: 'start',
-                  bgcolor: i % 2 === 0 ? 'background.default' : (t) => alpha(t.palette.primary.main, 0.03),
-                  borderBottom: i < COOKIE_TYPES.length - 1 ? '1px solid' : 'none',
-                  borderColor: 'divider',
-                  transition: 'background 0.15s',
-                  '&:hover': { bgcolor: (t) => alpha(t.palette.primary.main, 0.07) },
-                }}
-              >
-                <Box>
-                  <Typography
-                    sx={{
-                      fontFamily: '"Barlow Condensed", sans-serif',
-                      fontSize: '13px',
-                      fontWeight: 800,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
-                      color: 'primary.dark',
-                      mb: 0.5,
-                    }}
-                  >
-                    {cookie.type}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: '"Barlow Condensed", sans-serif',
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      color: 'text.secondary',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    {`e.g. ${cookie.examples}`}
-                  </Typography>
-                </Box>
-                <Typography sx={{ color: 'text.secondary', fontSize: '14px', lineHeight: 1.7 }}>
-                  {cookie.description}
-                </Typography>
-                <Box
-                  sx={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    px: 1.5,
-                    py: 0.5,
-                    bgcolor: cookie.canOptOut
-                      ? (t) => alpha(t.palette.primary.main, 0.1)
-                      : (t) => alpha(t.palette.text.primary, 0.08),
-                    border: '1px solid',
-                    borderColor: cookie.canOptOut ? 'primary.main' : 'divider',
-                    alignSelf: 'start',
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: '"Barlow Condensed", sans-serif',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.06em',
-                      color: cookie.canOptOut ? 'primary.main' : 'text.secondary',
-                    }}
-                  >
-                    {cookie.canOptOut ? 'Yes' : 'Required'}
-                  </Typography>
+        <Box component="tbody">
+          {COOKIE_TYPES.map((c, i) => (
+            <Box component="tr" key={c.type} sx={{ bgcolor: i % 2 ? T.surface : '#fff', verticalAlign: 'top' }}>
+              <Box component="th" scope="row" sx={{ textAlign: 'left', px: 2, py: 1.75, fontWeight: 800, color: T.ink, borderTop: `1px solid ${T.border}`, whiteSpace: { sm: 'nowrap' } }}>{c.type}</Box>
+              <Box component="td" sx={{ px: 2, py: 1.75, color: T.body, lineHeight: 1.65, borderTop: `1px solid ${T.border}` }}>
+                {c.description}
+                <Box component="span" sx={{ display: 'block', mt: 0.75, fontSize: '0.85rem', color: T.muted }}>{`e.g. ${c.examples}`}</Box>
+              </Box>
+              <Box component="td" sx={{ px: 2, py: 1.75, borderTop: `1px solid ${T.border}` }}>
+                <Box component="span" sx={{ display: 'inline-block', px: 1.25, py: 0.35, borderRadius: 999, fontSize: '0.8rem', fontWeight: 700, bgcolor: c.canOptOut ? T.greenSoft : T.surface, color: c.canOptOut ? T.greenDark : T.muted, border: `1px solid ${c.canOptOut ? '#D6EDCE' : T.border}` }}>
+                  {c.canOptOut ? 'Yes' : 'Required'}
                 </Box>
               </Box>
-            ))}
-          </Box>
+            </Box>
+          ))}
         </Box>
-
-        {/* Remaining sections */}
-        {SECTIONS.map((section, i) => (
-          <Box key={i} sx={{ mb: 5 }}>
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: '"Barlow Condensed", sans-serif',
-                fontWeight: 800,
-                fontSize: '1.2rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                color: 'text.primary',
-                mb: 2,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 2,
-                '&::after': {
-                  content: '""',
-                  flex: 1,
-                  height: '1px',
-                  bgcolor: 'divider',
-                },
-              }}
-            >
-              {section.title}
-            </Typography>
-            {section.content.split('\n\n').map((para, j) => (
-              <Typography
-                key={j}
-                sx={{
-                  color: 'text.secondary',
-                  fontSize: '15px',
-                  lineHeight: 1.8,
-                  mb: 1.5,
-                  whiteSpace: 'pre-line',
-                }}
-              >
-                {para}
-              </Typography>
-            ))}
-          </Box>
-        ))}
-
-        <Divider sx={{ my: 6 }} />
-
-        <Typography
-          sx={{
-            fontFamily: '"Barlow Condensed", sans-serif',
-            fontSize: '12px',
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'text.secondary',
-            textAlign: 'center',
-          }}
-        >
-          {`© ${new Date().getFullYear()} ${COMPANY} · All Rights Reserved · Registered in England & Wales`}
-        </Typography>
-      </Container>
+      </Box>
     </Box>
+  );
+}
+
+export default function CookiePolicy() {
+  return (
+    <PolicyPage
+      kicker="Legal"
+      title="Cookie Policy"
+      effective={EFFECTIVE_DATE}
+      current="/cookies"
+      notice={{
+        title: 'About This Policy',
+        text: `This Cookie Policy explains how Valvenok Limited uses cookies and similar tracking technologies on our website. By continuing to use our site, you consent to the use of strictly necessary cookies. You can manage your preferences for all other cookies at any time.`,
+      }}
+      sections={[{ title: 'Cookie Types We Use', children: <CookieTable /> }, ...SECTIONS]}
+      footnote={`© ${new Date().getFullYear()} ${COMPANY} · All Rights Reserved · Registered in England & Wales`}
+    />
   );
 }

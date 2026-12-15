@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description:
       "Stainless steel port connectors and reducing port connectors for direct tube-to-port connections, in imperial and metric tube OD. Request a quote.",
     type: "website",
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/port-connector.jpg"],
   },
 };
 

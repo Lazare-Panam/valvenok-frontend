@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Tube Fitting Adapters — Male & Female, SS316 | Valvenok",
     description: "Stainless steel male and female tube adapter fittings in imperial and metric tube OD, with NPT, BSPT, BSPP, RP, RG and SAE/MS thread types.",
     type: 'website',
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/male_adaptor.jpg"],
   },
 }
 

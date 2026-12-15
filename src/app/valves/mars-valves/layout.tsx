@@ -4,7 +4,7 @@ const TITLE = "Mars Ball Valves: Series, Ports & End Connections | Valvenok";
 const DESCRIPTION =
   "Browse Mars stainless steel ball valves by series, port type and end connection, including 1-piece, 2-piece, 3-piece and flanged designs. Request a quote.";
 const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/valvenok-new-logo.jpeg";
+  "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/series90D.jpg";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/valves/mars-valves" },

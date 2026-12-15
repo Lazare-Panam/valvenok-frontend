@@ -1,31 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/src/app/Common/seo";
 
-const TITLE = "Valve Manifolds | Valvenok";
-const DESCRIPTION =
-  "2, 3 and 5-valve manifolds, ANSI 150-2500, NACE MR-0175 sour gas option.";
-const IMAGE =
-  "https://pblol2.blob.core.windows.net/panam-images/products/valve-manifolds/5VM/5VM_Cover.jpg";
+// Title ≤ 60 and description ≤ 160 characters, product photo as the sharing image.
+export const metadata: Metadata = pageMetadata({
+  title: "Instrument Manifolds: 2, 3 and 5-Valve",
+  description: "Panam 2, 3 and 5-valve instrument manifolds for gauges and DP transmitters, 414 or 689 bar (6,000 or 10,000 psi), with pipe, flange and direct mounting.",
+  path: "/dbb-manifolds/manifolds",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/5vm-cover.webp",
+});
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/dbb-manifolds/manifolds" },
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    images: [IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [IMAGE],
-  },
-};
-
-export default function ManifoldsIndexLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DbbManifoldsManifoldsLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

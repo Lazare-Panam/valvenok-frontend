@@ -1,25 +1,15 @@
 import type { Metadata } from "next";
+import { metaWithImage } from "../_shared/partNames";
 
-// The listing must canonicalise to itself (not the /high-pressure/fittings
-// landing page it would otherwise inherit from the parent layout).
-export const metadata: Metadata = {
-  alternates: { canonical: "/high-pressure/fittings/products" },
-  title: { absolute: "High Pressure Fittings Catalogue — Panam & Hiflux | Valvenok" },
+// The listing canonicalises to itself (not the /high-pressure/fittings section page).
+export const metadata: Metadata = metaWithImage({
+  title: "High Pressure Fittings Catalogue, Panam & Hiflux",
   description:
-    "High pressure and hydrogen fittings in 316 stainless, up to 150,000 psi. Panam and Hiflux elbows, tees, unions and adapters, 1/8\" to 1\". UK stock.",
-  openGraph: {
-    title: "High Pressure Fittings Catalogue — Panam & Hiflux | Valvenok",
-    description: "High pressure and hydrogen fittings in 316 stainless, up to 150,000 psi. Panam and Hiflux elbows, tees, unions and adapters, 1/8\" to 1\". UK stock.",
-    url: "/high-pressure/fittings/products",
-    siteName: "Valvenok",
-    type: "website",
-  },
-};
+    "All Panam and Hiflux cone & thread fittings in 316 stainless, 690 to 10,342 bar (10,000 to 150,000 psi), 1/8\" to 1\". Every part has its own page.",
+  path: "/high-pressure/fittings/products",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/high-pressure-fittings/hp-adaptor.jpg",
+});
 
-export default function HighPressureFittingsProductsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function HighPressureFittingsProductsLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

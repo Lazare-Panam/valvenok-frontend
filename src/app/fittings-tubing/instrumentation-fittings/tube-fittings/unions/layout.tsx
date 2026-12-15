@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Tube Unions, Union Elbows & Union Tees — SS316 | Valvenok",
     description: "Stainless steel unions, reducing unions, bulkhead unions, union elbows, union tees and union crosses in imperial and metric tube OD. Request a quote.",
     type: 'website',
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/union-cross.png"],
   },
 }
 

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/src/app/Common/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Multi-Jet Cold Water Meter, 15–50mm",
+  title: "Water Meters: Multijet & Woltman, 15–400mm",
   description:
-    "ISO 4064 multi-jet cold water meter with brass body and threaded ends, 15mm to 50mm, rated to 1.6 MPa Class B. The 15mm size is ISI marked.",
+    "Multijet and Woltman water meters to ISO 4064 Class B, 15 to 400 mm, for cold, hot and superhot water up to 130 °C. Specs and a quote from Valvenok.",
   path: "/instrumentation/water-meter",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/products/water-meter/w-cold.webp",
 });
 
 export default function InstrumentationWaterMeterLayout({

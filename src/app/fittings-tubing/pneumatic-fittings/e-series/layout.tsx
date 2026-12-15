@@ -4,8 +4,9 @@ import { pageMetadata } from "@/src/app/Common/seo";
 export const metadata: Metadata = pageMetadata({
   title: "E-Series Push-In Pneumatic Fittings, 4–16mm",
   description:
-    "E-Series push-in fittings for 4mm to 16mm tube: connectors, elbows, tees, Y-fittings, banjos, flow controls and hand valves with BSP and M5 threads. Prices in GBP.",
+    "SPAC E-series push-in fittings for 4 to 16 mm tube: connectors, elbows, tees, Y-pieces, banjos, flow controls and hand valves, BSP and M5. Prices in GBP.",
   path: "/fittings-tubing/pneumatic-fittings/e-series",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/e-series.webp",
 });
 
 export default function FittingsTubingPneumaticFittingsESeriesLayout({

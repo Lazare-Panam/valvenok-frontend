@@ -1,39 +1,16 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
+import { pageMetadata } from "@/src/app/Common/seo";
 
-const TITLE = "High Pressure Pipe Adapters, SS316 NPT & BSPP | Valvenok";
-const DESCRIPTION =
-  "SS316 high pressure pipe size adapters, NPT to NPT and BSPP to BSPP, rated 10,000 to 15,000 psi. For thread-changing parts see our hex nipples.";
-const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/valvenok-new-logo.jpeg";
+const IMAGE = "https://pblol2.blob.core.windows.net/panam-images/products/high-pressure-pipe-fittings/adapters.jpg";
+const meta = pageMetadata({
+  title: "High Pressure Pipe Adapters, SS 316 NPT & BSPP",
+  description: 'Panam SS 316 high pressure size adapters, NPT to NPT and BSPP to BSPP, 690 to 1,034 bar (10,000 to 15,000 psi), 1/8" to 1". Every part has its own page.',
+  path: "/high-pressure/pipe-fittings/adapters",
+  image: IMAGE,
+});
+export const metadata: Metadata = { ...meta, twitter: { card: "summary_large_image", images: [IMAGE] } };
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/high-pressure/pipe-fittings/adapters" },
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    images: [IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [IMAGE],
-  },
-};
-
-export default function PipeAdapterLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      {children}
-      <RangeCopy path="/high-pressure/pipe-fittings/adapters" />
-    </>
-  );
+export default function PipeAdapterLayout({ children }: { children: React.ReactNode }) {
+  // Range copy is rendered by page.tsx, so it stays off the part pages ([id]).
+  return <>{children}</>;
 }

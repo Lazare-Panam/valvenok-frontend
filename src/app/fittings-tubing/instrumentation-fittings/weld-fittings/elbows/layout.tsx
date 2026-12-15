@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "SS316 male and female weld elbows with a tube socket weld (TSW) end and an NPT threaded end, for permanent changes of direction in instrumentation tubing.",
   path: "/fittings-tubing/instrumentation-fittings/weld-fittings/elbows",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/weld-fittings/elbow-weld.jpg",
 });
 
 export default function WeldFittingElbowsLayout({

@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     description:
       "Compare 4 Pietro Fiorentini gas pressure regulators. Dival 160 AP, Staflux 187 and ATF 15 are hydrogen ready. Request a quote from Valvenok.",
     type: "website",
+    url: "/instrumentation/gas-pressure-regulator/products",
+    images: [{ url: "https://pblol2.blob.core.windows.net/valvenok-images/products/gas-regulator/staflux-187.jpg", alt: "Pietro Fiorentini Staflux 187 gas pressure regulator" }],
   },
 };
 

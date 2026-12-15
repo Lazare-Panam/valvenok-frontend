@@ -2,6 +2,7 @@
 // (/hydrogen-cryogenic/lpg) is the selection guide and shows the same table.
 import { Box, Container, Typography } from '@mui/material'
 import { BRAND } from '@/src/theme/brand'
+import RangeCopy from '@/src/app/Common/RangeCopy/RangeCopy'
 import LPGTable from '../LPGTable'
 import { LPG_VALVES } from '../lpgData'
 import { withBar } from '../../industrial-gas/units'
@@ -48,6 +49,7 @@ export default function LPGProductsPage() {
       <Container maxWidth="xl" sx={{ py: 4 }}>
         <LPGTable />
       </Container>
+      <RangeCopy path="/hydrogen-cryogenic/lpg/products" />
     </Box>
   )
 }

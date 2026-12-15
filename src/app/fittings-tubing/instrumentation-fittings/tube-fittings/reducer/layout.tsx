@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Tube Fitting Reducers & Bulkhead Reducers — SS316 | Valvenok",
     description: "Stainless steel tube reducers, bulkhead reducers and reducer elbows in imperial, metric and mixed metric-imperial sizes. Filter by size and get a quote.",
     type: 'website',
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/reducer.jpg"],
   },
 }
 

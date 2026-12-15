@@ -24,8 +24,8 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
         p: 3,
         borderBottom: '1px solid',
         borderColor: 'divider',
-        bgcolor: 'white',
-        '&:hover': { bgcolor: 'rgba(0,0,0,0.01)' },
+        bgcolor: 'background.paper',
+        '&:last-of-type': { borderBottom: 'none' },
       }}
     >
       <Grid container spacing={3} alignItems="center">
@@ -41,8 +41,8 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
                 height: 110,
                 border: '1px solid',
                 borderColor: 'divider',
-                bgcolor: '#f5f5f5',
-                borderRadius: 0,
+                bgcolor: 'background.default',
+                borderRadius: '12px',
               }}
             />
             <Box sx={{ flex: 1 }}>
@@ -50,8 +50,8 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
                 variant="caption" 
                 sx={{ 
                   color: 'primary.dark', 
-                  fontWeight: 900, 
-                  letterSpacing: 1,
+                  fontWeight: 700, 
+                  letterSpacing: 0.3,
                   display: 'block',
                   mb: 0.5 
                 }}
@@ -92,11 +92,11 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
         {/* ── QUANTITY ── */}
         <Grid size={{ xs: 8, md: 3 }}>
           <Stack direction="row" alignItems="center" justifyContent={{ xs: 'flex-start', md: 'center' }} spacing={1}>
-            <Box sx={{ display: 'flex', alignItems: 'center', border: '2px solid', borderColor: 'divider' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', border: '1px solid', borderColor: 'divider', borderRadius: 999, overflow: 'hidden' }}>
               <IconButton
                 size="small"
                 onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-                sx={{ borderRadius: 0, p: 1 }}
+                sx={{ borderRadius: 999, p: 1 }}
               >
                 <RemoveIcon fontSize="small" />
               </IconButton>
@@ -126,7 +126,7 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
               <IconButton
                 size="small"
                 onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-                sx={{ borderRadius: 0, p: 1 }}
+                sx={{ borderRadius: 999, p: 1 }}
               >
                 <AddIcon fontSize="small" />
               </IconButton>
@@ -144,7 +144,7 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: Props) {
             <Typography variant="caption" sx={{ display: { md: 'none' }, fontWeight: 900, color: 'text.secondary' }}>
               SUBTOTAL
             </Typography>
-            <Typography sx={{ fontWeight: 900, color: 'text.primary', fontSize: '1.2rem', fontFamily: '"Barlow Condensed"' }}>
+            <Typography sx={{ fontWeight: 900, color: 'text.primary', fontSize: '1.2rem' }}>
               £{subtotal.toFixed(2)}
             </Typography>
           </Box>

@@ -1,83 +1,23 @@
 'use client'
-import { useMemo, useState } from 'react'
-import { Box, Typography, Chip } from '@mui/material'
-import { useTheme } from '@mui/material/styles'
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
-import { VF7Sidebar, VF7FilterParams } from './components/VF-7Sidebar'
 
-import { VF7ActiveFilters } from './components/VF-7ActiveFilters'
-import VF7Table from './components/VF-7Table'
-import { VF7_MODELS } from './components/data'
-import { useCartStore } from '@/src/app/cart/hooks/useCartStore'
+// VF-7 model list ("View all models"), in the shared model-list design. Rows come from ./items.
+import ModelList, { type ListDef } from '../../_bfv/ModelList'
+import { ITEMS } from './items'
 
-const unique = <K extends keyof typeof VF7_MODELS[number]>(key: K) =>
-  [...new Set(VF7_MODELS.map(m => String(m[key])))]
+const DEF: ListDef = {
+  title: "VF-7 Centric Butterfly Valve Models",
+  intro: `${ITEMS.length} sizes of the Value Valves VF-730A centric wafer butterfly valve, 2" to 24", with list prices. Filter by size, open any size for its materials and figures, add it to the basket or request a quote.`,
+  back: { href: '/valves/industrial-valves/butterfly-valves/centric-butterfly-valve', label: 'VF-7 series overview' },
+  catalog: { href: 'https://pblol2.blob.core.windows.net/valvenok-images/catalogs/value-valves/butterfly-valves/VF-7_A.pdf', label: 'catalogue (PDF)' },
+  columns: ['Size','End connection','Rating','Body / disc / seat','Price'],
+  facets: [{ key: 'size', title: 'Size', options: Array.from(new Set(ITEMS.map((i) => i.facets.size))) }],
+  sorts: [{ key: 'model', label: 'Model' }, { key: 'size', label: 'Size' }, { key: 'price', label: 'Price' }],
+  placeholder: 'Search model, e.g. VF-730A-4IN',
+  items: ITEMS,
+  brief: ['Flange','Stem','Leakage rate'],
+  autoFacets: false,
+}
 
-export default function VF7Page() {
-  const theme = useTheme()
-  const [filters, setFilters] = useState<VF7FilterParams>({})
-
-  const cartItems = useCartStore(state => state.items)
-  const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0)
-  const cartTotal = cartItems.reduce((sum, i) => sum + i.price * i.quantity, 0)
-
-  const filterOptions = {
-    sizeInches: unique('sizeInches').sort((a, b) => parseFloat(a) - parseFloat(b)),
-    endType: unique('endType'),
-    flange: unique('flange'),
-    body: unique('body'),
-    disc: unique('disc'),
-    stem: unique('stem'),
-    seat: unique('seat'),
-    leakageRate: unique('leakageRate'),
-    operator: unique('operator'),
-  }
-
-  const filtered = useMemo(() => VF7_MODELS.filter(m =>
-    (!filters.sizeInches || filters.sizeInches.includes(m.sizeInches)) &&
-    (!filters.endType || filters.endType.includes(m.endType)) &&
-    (!filters.flange || filters.flange.includes(m.flange)) &&
-    (!filters.body || filters.body.includes(m.body)) &&
-    (!filters.disc || filters.disc.includes(m.disc)) &&
-    (!filters.stem || filters.stem.includes(m.stem)) &&
-    (!filters.seat || filters.seat.includes(m.seat)) &&
-    (!filters.leakageRate || filters.leakageRate.includes(m.leakageRate)) &&
-    (!filters.operator || filters.operator.includes(m.operator))
-  ), [filters])
-
-  return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
-      <VF7Sidebar filters={filters} setFilters={setFilters} filterOptions={filterOptions} onClear={() => setFilters({})} />
-
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <Box sx={{
-          p: 4, borderBottom: `1px solid ${theme.palette.divider}`, bgcolor: 'background.paper',
-          display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'
-        }}>
-          <Box>
-            <Typography variant="h4" component="h1" fontWeight={800} mb={1} color="text.primary">
-              Concentric Butterfly Valves — VF-730A
-            </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 700 }}>
-              Wafer end butterfly valves, PN10/PN16 flange rating, 16 bar. Body CI / Disc CF8M / Stem SS410 / Seat EPDM. Leakage Rate A, bare shaft operator. Sizes 2" – 12".
-            </Typography>
-          </Box>
-          <Chip
-            icon={<ShoppingCartIcon />}
-            label={`${cartCount} item${cartCount !== 1 ? 's' : ''} · £${cartTotal.toFixed(2)}`}
-            color="primary"
-            sx={{ fontWeight: 700, py: 2.5, px: 1 }}
-          />
-        </Box>
-
-        <Box sx={{ p: { xs: 2, md: 3 }, flex: 1 }}>
-          <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-            {filtered.length} MODELS
-          </Typography>
-          <VF7ActiveFilters filters={filters} setFilters={setFilters} />
-          <VF7Table models={filtered} />
-        </Box>
-      </Box>
-    </Box>
-  )
+export default function ModelsPage() {
+  return <ModelList def={DEF} />
 }

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Tube Fitting Accessories — Ferrules, Nuts & Plugs | Valvenok",
     description: "Stainless steel tube plugs, tube caps, nuts, front and back ferrules and pipe inserts for instrumentation tube fittings, in imperial and metric tube OD.",
     type: 'website',
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/tube_plug.jpg"],
   },
 }
 

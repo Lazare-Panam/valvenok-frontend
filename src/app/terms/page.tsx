@@ -1,10 +1,9 @@
 'use client';
 
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
+// Redesigned 15 Dec 2026 on the shared policy template (Common/PolicyPage):
+// same text as before, with a table of contents.
+
+import PolicyPage from '@/src/app/Common/PolicyPage/PolicyPage';
 
 const COMPANY = 'Valvenok Limited';
 const ADDRESS = 'Ground Floor, St Edburgs Hall, Priory Road, Bicester, OX26 6BL, United Kingdom';
@@ -83,6 +82,7 @@ We comply with the UK General Data Protection Regulation (UK GDPR) and the Data 
     content: `These Terms are governed by and construed in accordance with the laws of England and Wales. Any disputes arising from these Terms or your use of our website shall be subject to the exclusive jurisdiction of the courts of England and Wales.`,
   },
   {
+    address: true,
     title: '12. Contact Us',
     content: `If you have any questions about these Terms, please contact us at:
 
@@ -94,153 +94,17 @@ Email: ${EMAIL}`,
 
 export default function TermsAndConditions() {
   return (
-    <Box sx={{ bgcolor: 'background.default', minHeight: '100vh' }}>
-
-      {/* Page Header */}
-      <Box
-        sx={{
-          bgcolor: 'text.primary',
-          py: { xs: 6, md: 8 },
-          borderBottom: '3px solid',
-          borderColor: 'primary.main',
-        }}
-      >
-        <Container maxWidth="lg">
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              color: 'primary.dark',
-              mb: 1.5,
-            }}
-          >
-            Legal
-          </Typography>
-          <Typography
-            component="h1"
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontWeight: 900,
-              fontSize: { xs: '2.4rem', md: '3.5rem' },
-              lineHeight: 1.0,
-              textTransform: 'uppercase',
-              color: '#ffffff',
-              mb: 2,
-            }}
-          >
-            Terms &amp; Conditions
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: (t) => alpha(t.palette.common.white, 0.45),
-            }}
-          >
-            Effective Date: {EFFECTIVE_DATE}
-          </Typography>
-        </Container>
-      </Box>
-
-      {/* Content */}
-      <Container maxWidth="md" sx={{ py: { xs: 6, md: 10 } }}>
-
-        {/* Intro notice */}
-        <Box
-          sx={{
-            p: 3,
-            mb: 6,
-            border: '1px solid',
-            borderColor: 'primary.main',
-            borderLeft: '4px solid',
-            bgcolor: (t) => alpha(t.palette.primary.main, 0.05),
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              color: 'primary.dark',
-              mb: 0.5,
-            }}
-          >
-            Please Read Carefully
-          </Typography>
-          <Typography sx={{ color: 'text.secondary', fontSize: '14px', lineHeight: 1.7 }}>
-            These Terms and Conditions apply to all purchases made from Valvenok Limited. 
-            By placing an order, you confirm that you have read, understood, and agree to be 
-            bound by these Terms.
-          </Typography>
-        </Box>
-
-        {/* Sections */}
-        {SECTIONS.map((section, i) => (
-          <Box key={i} sx={{ mb: 5 }}>
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: '"Barlow Condensed", sans-serif',
-                fontWeight: 800,
-                fontSize: '1.2rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                color: 'text.primary',
-                mb: 2,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 2,
-                '&::after': {
-                  content: '""',
-                  flex: 1,
-                  height: '1px',
-                  bgcolor: 'divider',
-                },
-              }}
-            >
-              {section.title}
-            </Typography>
-            {section.content.split('\n\n').map((para, j) => (
-              <Typography
-                key={j}
-                sx={{
-                  color: 'text.secondary',
-                  fontSize: '15px',
-                  lineHeight: 1.8,
-                  mb: 1.5,
-                  whiteSpace: 'pre-line',
-                }}
-              >
-                {para}
-              </Typography>
-            ))}
-          </Box>
-        ))}
-
-        <Divider sx={{ my: 6 }} />
-
-        <Typography
-          sx={{
-            fontFamily: '"Barlow Condensed", sans-serif',
-            fontSize: '12px',
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'text.secondary',
-            textAlign: 'center',
-          }}
-        >
-        {`© ${new Date().getFullYear()} ${COMPANY} · All Rights Reserved · Registered in England & Wales`}
-        </Typography>
-      </Container>
-    </Box>
+    <PolicyPage
+      kicker="Legal"
+      title="Terms & Conditions"
+      effective={EFFECTIVE_DATE}
+      current="/terms"
+      notice={{
+        title: 'Please Read Carefully',
+        text: 'These Terms and Conditions apply to all purchases made from Valvenok Limited. By placing an order, you confirm that you have read, understood, and agree to be bound by these Terms.',
+      }}
+      sections={SECTIONS}
+      footnote={`© ${new Date().getFullYear()} ${COMPANY} · All Rights Reserved · Registered in England & Wales`}
+    />
   );
 }

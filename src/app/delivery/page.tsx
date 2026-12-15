@@ -1,16 +1,21 @@
 'use client';
 
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Grid from '@mui/material/Grid';
-import Divider from '@mui/material/Divider';
-import CheckIcon from '@mui/icons-material/Check';
+// Redesigned 15 Dec 2026 on the shared policy template (Common/PolicyPage):
+// same text as before, with a table of contents and an FAQ with icons.
+
+import { Box } from '@mui/material';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import WarehouseOutlinedIcon from '@mui/icons-material/WarehouseOutlined';
 import PublicOutlinedIcon from '@mui/icons-material/PublicOutlined';
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
-import { alpha } from '@mui/material/styles';
+import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
+import ReportProblemOutlinedIcon from '@mui/icons-material/ReportProblemOutlined';
+import ViewInArOutlinedIcon from '@mui/icons-material/ViewInArOutlined';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import PolicyPage from '@/src/app/Common/PolicyPage/PolicyPage';
+import { T } from '@/src/app/Landing/modern/tokens';
+import { PASTELS } from '@/src/app/Common/LightMotion';
 
 const UK_DELIVERY = [
   { service: 'Standard UK Delivery',    time: '3–5 Working Days', cost: 'From £6.95' },
@@ -73,354 +78,113 @@ const PILLARS = [
   },
 ];
 
+const FAQ_ICONS = [Inventory2OutlinedIcon, StorefrontOutlinedIcon, PublicOutlinedIcon, ReportProblemOutlinedIcon, ViewInArOutlinedIcon];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const card = { p: { xs: 2.25, md: 2.5 }, borderRadius: '18px', bgcolor: '#fff', border: `1px solid ${T.border}` } as const;
+
+function Pillars() {
+  return (
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1.5 }}>
+      {PILLARS.map(({ icon: Icon, title, body }, i) => (
+        <Box key={title} sx={{ ...card, background: `linear-gradient(160deg, ${PASTELS[i % PASTELS.length].tint} 0%, #fff 75%)` }}>
+          <Box sx={{ width: 42, height: 42, borderRadius: '13px', bgcolor: '#fff', color: PASTELS[i % PASTELS.length].ink, display: 'grid', placeItems: 'center' }}><Icon /></Box>
+          <Box component="h3" sx={{ m: 0, mt: 1.5, fontSize: '1.05rem', fontWeight: 800, color: T.ink }}>{title}</Box>
+          <Box component="p" sx={{ m: 0, mt: 0.5, fontSize: '0.94rem', lineHeight: 1.65, color: T.body }}>{body}</Box>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+function DeliveryTable() {
+  return (
+    <Box sx={{ overflowX: 'auto', borderRadius: '18px', border: `1px solid ${T.border}` }}>
+      <Box component="table" sx={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: '0.95rem' }}>
+        <Box component="thead">
+          <Box component="tr" sx={{ bgcolor: T.greenSoft }}>
+            {['Service', 'Timescale', 'Cost'].map((h) => (
+              <Box component="th" key={h} scope="col" sx={{ textAlign: 'left', px: 2, py: 1.4, fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase !important', color: T.greenDark }}>{h}</Box>
+            ))}
+          </Box>
+        </Box>
+        <Box component="tbody">
+          {UK_DELIVERY.map((r, i) => (
+            <Box component="tr" key={r.service} sx={{ bgcolor: i % 2 ? T.surface : '#fff' }}>
+              <Box component="th" scope="row" sx={{ textAlign: 'left', px: 2, py: 1.6, fontWeight: 800, color: T.ink, borderTop: `1px solid ${T.border}` }}>{r.service}</Box>
+              <Box component="td" sx={{ px: 2, py: 1.6, color: T.body, borderTop: `1px solid ${T.border}` }}>{r.time}</Box>
+              <Box component="td" sx={{ px: 2, py: 1.6, color: T.ink, fontWeight: 700, borderTop: `1px solid ${T.border}` }}>{r.cost}</Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+function Included() {
+  return (
+    <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1 }}>
+      {INCLUDED.map((t) => (
+        <Box component="li" key={t} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.25, px: 1.75, py: 1.25, borderRadius: '14px', bgcolor: T.surface, border: `1px solid ${T.border}`, fontSize: '0.98rem', lineHeight: 1.6, color: T.body }}>
+          <Box sx={{ flexShrink: 0, mt: '2px', width: 22, height: 22, borderRadius: '50%', bgcolor: T.green, color: '#fff', display: 'grid', placeItems: 'center' }}><CheckRoundedIcon sx={{ fontSize: 15 }} /></Box>
+          {t}
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+function Faq() {
+  return (
+    <Box sx={{ display: 'grid', gap: 1.25 }}>
+      {FAQS.map((f, i) => {
+        const Icon = FAQ_ICONS[i % FAQ_ICONS.length];
+        return (
+          <Box component="details" key={f.q} open={i === 0}
+            sx={{
+              borderRadius: '16px', bgcolor: '#fff', border: `1px solid ${T.border}`,
+              '& summary': { listStyle: 'none', cursor: 'pointer', px: 2.25, py: 1.75, fontWeight: 700, color: T.ink, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 },
+              '& summary::-webkit-details-marker': { display: 'none' },
+              '& summary::after': { content: '"+"', flexShrink: 0, width: 28, height: 28, borderRadius: '50%', bgcolor: T.greenSoft, color: T.greenDark, fontWeight: 800, display: 'grid', placeItems: 'center', lineHeight: '28px', textAlign: 'center' },
+              '&[open] summary::after': { content: '"–"' },
+            }}>
+            <Box component="summary">
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                <Box sx={{ flexShrink: 0, width: 38, height: 38, borderRadius: '12px', bgcolor: T.greenSoft, color: T.greenDark, display: 'grid', placeItems: 'center' }}><Icon sx={{ fontSize: 20 }} /></Box>
+                <Box component="h3" sx={{ m: 0, font: 'inherit' }}>{f.q}</Box>
+              </Box>
+            </Box>
+            <Box component="p" sx={{ m: 0, pl: { xs: 2.25, sm: '72px' }, pr: 2.25, pb: 2, color: T.body, lineHeight: 1.7 }}>{f.a}</Box>
+          </Box>
+        );
+      })}
+    </Box>
+  );
+}
+
 export default function DeliveryInformationPage() {
   return (
-    <Box sx={{ bgcolor: 'background.default', minHeight: '100vh' }}>
-
-      {/* Page Header */}
-      <Box
-        sx={{
-          bgcolor: 'text.primary',
-          py: { xs: 6, md: 8 },
-          borderBottom: '3px solid',
-          borderColor: 'primary.main',
-        }}
-      >
-        <Container maxWidth="lg">
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              color: 'primary.dark',
-              mb: 1.5,
-            }}
-          >
-            Shipping
-          </Typography>
-          <Typography
-            component="h1"
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontWeight: 900,
-              fontSize: { xs: '2.4rem', md: '3.5rem' },
-              lineHeight: 1.0,
-              textTransform: 'uppercase',
-              color: '#ffffff',
-              mb: 2,
-            }}
-          >
-            Delivery Information
-          </Typography>
-          <Typography
-            sx={{
-              color: (t) => alpha(t.palette.common.white, 0.55),
-              fontSize: '16px',
-              lineHeight: 1.7,
-              maxWidth: 520,
-            }}
-          >
-            Fast, reliable delivery across the UK and worldwide. All orders dispatched
-            from our UK warehouse within 2–3 working days.
-          </Typography>
-        </Container>
-      </Box>
-
-      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
-
-        {/* Pillars */}
-        <Grid container spacing={2.5} sx={{ mb: 10 }}>
-          {PILLARS.map(({ icon: Icon, title, body }, i) => (
-            <Grid size={{ xs: 12, sm: 6, md: 3 }} key={i}>
-              <Box
-                sx={{
-                  p: 3,
-                  height: '100%',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  borderTop: '3px solid',
-                  borderTopColor: 'primary.main',
-                  transition: 'border-color 0.2s',
-                  '&:hover': {
-                    borderColor: (t) => alpha(t.palette.primary.main, 0.4),
-                    borderTopColor: 'primary.main',
-                  },
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 38,
-                    height: 38,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    bgcolor: (t) => alpha(t.palette.primary.main, 0.1),
-                    mb: 2,
-                  }}
-                >
-                  <Icon sx={{ fontSize: 18, color: 'primary.main' }} />
-                </Box>
-                <Typography
-                  sx={{
-                    fontFamily: '"Barlow Condensed", sans-serif',
-                    fontWeight: 800,
-                    fontSize: '0.95rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    color: 'text.primary',
-                    mb: 1,
-                  }}
-                >
-                  {title}
-                </Typography>
-                <Typography sx={{ color: 'text.secondary', fontSize: '14px', lineHeight: 1.7 }}>
-                  {body}
-                </Typography>
-              </Box>
-            </Grid>
-          ))}
-        </Grid>
-
-        <Divider sx={{ mb: 10 }} />
-
-        {/* UK Delivery Table + What's Included */}
-        <Grid container spacing={{ xs: 6, md: 10 }} sx={{ mb: 10 }}>
-          <Grid size={{ xs: 12, md: 7 }}>
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: '"Barlow Condensed", sans-serif',
-                fontWeight: 800,
-                fontSize: '1.1rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                color: 'text.primary',
-                mb: 3,
-              }}
-            >
-              UK Delivery Options
-            </Typography>
-
-            <Box sx={{ border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
-              {/* Header row */}
-              <Box
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 140px 160px',
-                  px: 3,
-                  py: 1.5,
-                  bgcolor: 'text.primary',
-                  gap: 2,
-                }}
-              >
-                {['Service', 'Timescale', 'Cost'].map((h) => (
-                  <Typography
-                    key={h}
-                    sx={{
-                      fontFamily: '"Barlow Condensed", sans-serif',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      color: (t) => alpha(t.palette.common.white, 0.5),
-                    }}
-                  >
-                    {h}
-                  </Typography>
-                ))}
-              </Box>
-
-              {UK_DELIVERY.map((row, i) => (
-                <Box
-                  key={i}
-                  sx={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 140px 160px',
-                    px: 3,
-                    py: 2,
-                    gap: 2,
-                    alignItems: 'center',
-                    bgcolor: i % 2 === 0 ? 'background.default' : (t) => alpha(t.palette.primary.main, 0.03),
-                    borderBottom: i < UK_DELIVERY.length - 1 ? '1px solid' : 'none',
-                    borderColor: 'divider',
-                    transition: 'background 0.15s',
-                    '&:hover': { bgcolor: (t) => alpha(t.palette.primary.main, 0.07) },
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: '"Barlow Condensed", sans-serif',
-                      fontSize: '14px',
-                      fontWeight: 700,
-                      color: 'text.primary',
-                    }}
-                  >
-                    {row.service}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: '"Barlow Condensed", sans-serif',
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {row.time}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: '"Barlow Condensed", sans-serif',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      color: 'text.primary',
-                    }}
-                  >
-                    {row.cost}
-                  </Typography>
-                </Box>
-              ))}
-            </Box>
-          </Grid>
-
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: '"Barlow Condensed", sans-serif',
-                fontWeight: 800,
-                fontSize: '1.1rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                color: 'text.primary',
-                mb: 3,
-              }}
-            >
-              {'What\'s Included'}
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              {INCLUDED.map((item, i) => (
-                <Box key={i} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                  <CheckIcon sx={{ fontSize: 14, color: 'primary.main', mt: '3px', flexShrink: 0 }} />
-                  <Typography sx={{ color: 'text.secondary', fontSize: '15px', lineHeight: 1.7 }}>
-                    {item}
-                  </Typography>
-                </Box>
-              ))}
-            </Box>
-          </Grid>
-        </Grid>
-
-        <Divider sx={{ mb: 10 }} />
-
-        {/* FAQs */}
-        <Box sx={{ mb: 8 }}>
-          <Typography
-            component="h2"
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontWeight: 800,
-              fontSize: '1.1rem',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              color: 'text.primary',
-              mb: 4,
-            }}
-          >
-            Frequently Asked Questions
-          </Typography>
-
-          {FAQS.map((faq, i) => (
-            <Box
-              key={i}
-              sx={{
-                py: 3,
-                borderBottom: '1px solid',
-                borderColor: 'divider',
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: '"Barlow Condensed", sans-serif',
-                  fontWeight: 800,
-                  fontSize: '1rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                  color: 'text.primary',
-                  mb: 1,
-                }}
-              >
-                {faq.q}
-              </Typography>
-              <Typography sx={{ color: 'text.secondary', fontSize: '15px', lineHeight: 1.75 }}>
-                {faq.a}
-              </Typography>
-            </Box>
-          ))}
-        </Box>
-
-        {/* Contact strip */}
-        <Box
-          sx={{
-            p: { xs: 3, md: 4 },
-            bgcolor: 'text.primary',
-            display: 'flex',
-            flexDirection: { xs: 'column', md: 'row' },
-            alignItems: { md: 'center' },
-            justifyContent: 'space-between',
-            gap: 2,
-          }}
-        >
-          <Box>
-            <Typography
-              sx={{
-                fontFamily: '"Barlow Condensed", sans-serif',
-                fontWeight: 800,
-                fontSize: '1.1rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                color: '#ffffff',
-                mb: 0.5,
-              }}
-            >
-              Need a Freight Quote or Have a Delivery Query?
-            </Typography>
-            <Typography
-              sx={{
-                color: (t) => alpha(t.palette.common.white, 0.5),
-                fontSize: '14px',
-              }}
-            >
-              Our team responds within one working day.
-            </Typography>
-          </Box>
-          <Box
-            component="a"
-            href="mailto:sales@valvenok.com"
-            sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              px: 3,
-              py: 1.5,
-              bgcolor: 'primary.main',
-              color: 'text.primary',
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontWeight: 800,
-              fontSize: '14px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              textDecoration: 'none',
-              flexShrink: 0,
-              transition: 'opacity 0.2s',
-              '&:hover': { opacity: 0.85 },
-            }}
-          >
-            Contact Us
-          </Box>
-        </Box>
-
-      </Container>
-    </Box>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <PolicyPage
+        kicker="Shipping"
+        title="Delivery Information"
+        intro="Delivery across the UK and worldwide. Stocked items are dispatched from our UK warehouse within 2–3 working days."
+        current="/delivery"
+        sections={[
+          { title: 'Delivery At A Glance', icon: LocalShippingOutlinedIcon, children: <Pillars /> },
+          { title: 'UK Delivery Options', icon: WarehouseOutlinedIcon, children: <DeliveryTable /> },
+          { title: "What's Included", icon: CheckRoundedIcon, children: <Included /> },
+          { title: 'Frequently Asked Questions', icon: SupportAgentOutlinedIcon, children: <Faq /> },
+        ]}
+        cta={{ title: 'Need a Freight Quote or Have a Delivery Query?', text: 'Our team responds within one working day.', href: 'mailto:sales@valvenok.com', label: 'Contact Us' }}
+      />
+    </>
   );
 }

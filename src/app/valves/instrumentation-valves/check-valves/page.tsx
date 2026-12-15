@@ -1,14 +1,15 @@
-import View from "./View";
-import Prefetched from "@/src/app/Common/ssr/Prefetched";
-import { checkValveQueries } from "@/src/app/Common/ssr/listingQueries";
+// PCV check valve model list: every part number in the server HTML (API data, refreshed hourly).
+import ModelsView from "../_kit/ModelsView";
+import { CHECK_LIST } from "../_kit/config/valves";
+import { getCheckModels } from "../_kit/data/api";
+import { toRow } from "../_kit/types";
 
-// Server-loads the model table so it is in the HTML search engines read
+const BASE = "/valves/instrumentation-valves/check-valves";
+const CATEGORY = "Instrumentation Check Valves";
+
 export const revalidate = 3600;
 
-export default function Page() {
-  return (
-    <Prefetched queries={checkValveQueries}>
-      <View />
-    </Prefetched>
-  );
+export default async function Page() {
+  const models = await getCheckModels();
+  return <ModelsView config={CHECK_LIST} rows={models.map((m) => toRow(m, CHECK_LIST.image))} base={BASE} category={CATEGORY} />;
 }

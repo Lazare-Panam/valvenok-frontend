@@ -1,14 +1,8 @@
-import View from "../all/View";
-import Prefetched from "@/src/app/Common/ssr/Prefetched";
-import { jicQueries } from "@/src/app/Common/ssr/listingQueries";
+import { ListRoute } from "@/src/app/fittings-tubing/_kit/routes";
 
-// Server-loads the model table so it is in the HTML search engines read
+// Filtered view of the one JIC fittings model list: only the "unions-swivel" sub-type. Server-rendered from the API (refreshed hourly); each part number opens its own product page.
 export const revalidate = 3600;
 
 export default function Page() {
-  return (
-    <Prefetched queries={jicQueries(['U', 'UL', 'SU', 'BU', 'BLN'])}>
-      <View defaultFittingTypes={['U', 'UL', 'SU', 'BU', 'BLN']} />
-    </Prefetched>
-  );
+  return <ListRoute fam="jic" group="unions-swivel" />;
 }

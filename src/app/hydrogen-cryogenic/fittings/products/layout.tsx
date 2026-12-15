@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 const TITLE = "Hiflux High Pressure Fittings & Manifold Blocks | Valvenok";
 const DESCRIPTION =
@@ -32,5 +31,6 @@ export default function HifluxFittingsCatalogLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}<RangeCopy path="/hydrogen-cryogenic/fittings/products" /></>;
+  // Range copy is rendered by page.tsx, so it stays off the model pages ([id]).
+  return <>{children}</>;
 }

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/src/app/Common/seo";
+import { IMAGE } from "./image";
 import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 export const metadata: Metadata = pageMetadata({
-  title: "VF-7 Centric Butterfly Valve Models & Sizes | Valvenok",
+  title: "VF-7 Centric Butterfly Valve Models & Sizes",
   description:
-    "Compare VF-7 centric butterfly valve models by size, end type, flange, body, disc and stem material, and add them to a quote.",
+    "Compare VF-730A centric butterfly valve sizes 2\" to 24\" by flange, body, disc and seat, with list prices. Add to the basket or request a quote.",
   path: "/valves/industrial-valves/butterfly-valves/centric-butterfly-valve/products",
+  image: IMAGE,
 });
 
 export default function ValvesIndustrialValvesButterflyValvesCentricButterflyValveProductsLayout({

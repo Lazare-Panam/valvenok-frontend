@@ -1,6 +1,7 @@
 // Ball valve detail data. Kept out of the "use client" page so the server layout
 // can read it for each product's sharing image.
-import type { FeaturedValve } from "../../page";
+import type { FeaturedValve } from "../../featured";
+import type { VProduct } from "../../_pv/types";
 
 export const BALL_VALVES: FeaturedValve[] = [
   {
@@ -160,3 +161,41 @@ export const BALL_VALVE_EXTRAS: Record<string, BallValveExtra> = {
     ],
   },
 };
+
+/* ── New design (15 Dec 2026): one product page per model, from the data above ── */
+
+export const BALL_BASE = "/valves/industrial-valves/ball-valves";
+
+const SUMMARY: Record<string, string> = {
+  "cameron-wkm-370d": "Cameron WKM 370D flanged ball valve for high-integrity isolation, 2\"–16\" (50–400 mm), ASME Class 150–2500, for oil & gas, petrochemical and refining service.",
+  "bettis-rpx": "Bettis RPX actuated stainless steel ball valve with ANSI 150 flanged ends, NPS 1/2–8 (DN 15–200), for automated flow control on process lines.",
+  "two-piece-ball-valve": "Value Valves 2-piece floating ball valve, 1/2\"–12\" (DN15–DN300), ANSI 150/300LB and PN10–PN40, -20°C to +200°C, fire safe to API 607.",
+};
+const BENEFITS: Record<string, string[]> = {
+  "two-piece-ball-valve": [
+    "Bi-directional floating ball in a 2-piece split body",
+    "Blow-out proof stem and ball-to-stem-to-body anti-static path",
+    "ISO 5211 top for direct actuator mounting",
+    "Fire safe to API 607 / ISO 10497",
+    "100% hydraulic leakage tested before release",
+  ],
+};
+const CODE: Record<string, string> = { "cameron-wkm-370d": "WKM 370D", "bettis-rpx": "RPX", "pf-deltaflux": "Deltaflux", "two-piece-ball-valve": "2-Piece" };
+const BADGE: Record<string, string> = { "cameron-wkm-370d": "ASME Class 150–2500", "bettis-rpx": "ANSI 150", "pf-deltaflux": "ANSI Class 150–2500", "two-piece-ball-valve": "ANSI 150/300LB" };
+
+export const BALL_PRODUCTS: VProduct[] = BALL_VALVES.map((v) => ({
+  id: v.id,
+  href: `${BALL_BASE}/${v.id}`,
+  name: v.name,
+  code: CODE[v.id],
+  brand: v.brand,
+  brandLogo: v.brandLogo,
+  image: v.thumbnail,
+  category: "Ball Valves",
+  categoryId: "ball-valves",
+  summary: BALL_VALVE_EXTRAS[v.id]?.intro ?? SUMMARY[v.id] ?? `${v.brand} ${v.name} for isolation on process lines.`,
+  badge: BADGE[v.id],
+  specs: v.specs.map((s) => [s.label, s.value] as [string, string]),
+  benefits: BALL_VALVE_EXTRAS[v.id]?.benefits ?? BENEFITS[v.id],
+  about: BALL_VALVE_EXTRAS[v.id]?.about,
+}));

@@ -1,39 +1,16 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
+import { pageMetadata } from "@/src/app/Common/seo";
 
-const TITLE = "High Pressure Pipe Tees & Crosses, SS316 | Valvenok";
-const DESCRIPTION =
-  "SS316 high pressure tee and cross pipe fittings across pressure ratings and thread sizes for branching instrumentation and process lines. Request a quote.";
-const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/valvenok-new-logo.jpeg";
+const IMAGE = "https://pblol2.blob.core.windows.net/panam-images/products/high-pressure-pipe-fittings/female-tee.png";
+const meta = pageMetadata({
+  title: "High Pressure Pipe Tees & Crosses, SS 316",
+  description: 'Panam SS 316 high pressure female, male and swivel union tees and female crosses, NPT and ISO parallel, 690 to 1,034 bar (10,000 to 15,000 psi).',
+  path: "/high-pressure/pipe-fittings/tees-cross",
+  image: IMAGE,
+});
+export const metadata: Metadata = { ...meta, twitter: { card: "summary_large_image", images: [IMAGE] } };
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/high-pressure/pipe-fittings/tees-cross" },
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    images: [IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [IMAGE],
-  },
-};
-
-export default function PipeTeeCrossLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      {children}
-      <RangeCopy path="/high-pressure/pipe-fittings/tees-cross" />
-    </>
-  );
+export default function PipeTeeCrossLayout({ children }: { children: React.ReactNode }) {
+  // Range copy is rendered by page.tsx, so it stays off the part pages ([id]).
+  return <>{children}</>;
 }

@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "316 stainless steel 37° flared JIC male and female connectors in NPT, BSPT, BSPP, SAE/MS and metric threads. Filter by size and request a quote today.",
   path: "/fittings-tubing/instrumentation-fittings/jic-fittings/connectors",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/jic/flare/male-connector-jic.jpg",
 });
 
 export default function ConnectorsLayout({

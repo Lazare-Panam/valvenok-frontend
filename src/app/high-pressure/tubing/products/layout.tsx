@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/src/app/Common/seo";
+import { metaWithImage } from "@/src/app/high-pressure/fittings/_shared/partNames";
 
-export const metadata: Metadata = pageMetadata({
-  title: "High Pressure Tubing — Product Range",
-  description: "Panam and Hiflux high pressure stainless steel tubing and tube supports, up to 150,000 psi. Choose by OD, wall and rating for hydrogen lines. UK stock.",
+export const metadata: Metadata = metaWithImage({
+  title: "High Pressure Tubing Models, Panam & Hiflux",
+  description: "Seamless high pressure tubing from Panam (12 materials) and Hiflux (STS 316, up to 10,342 bar / 150,000 psi). Filter by OD and wall; each tube has its own page.",
   path: "/high-pressure/tubing/products",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/tubing-2.webp",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

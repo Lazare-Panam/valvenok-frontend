@@ -36,9 +36,16 @@ export default function ProductInfoTabs({ content }: Props) {
       {/* ─── TAB BAR ─────────────────────────────────────────── */}
       <Box
         sx={{
-          display: "flex",
-          gap: 0,
-          alignItems: "flex-end",
+          display: "inline-flex",
+          gap: 0.5,
+          p: 0.5,
+          mb: 2,
+          borderRadius: 999,
+          border: "1px solid",
+          borderColor: "divider",
+          bgcolor: (t) => alpha(t.palette.text.primary, 0.03),
+          maxWidth: "100%",
+          overflowX: "auto",
         }}
       >
         {tabs.map((tab) => {
@@ -48,38 +55,22 @@ export default function ProductInfoTabs({ content }: Props) {
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               sx={{
-                px: { xs: 3, md: 5 },
-                py: 2.5,
+                px: { xs: 2.25, md: 3 },
+                py: 1.1,
                 cursor: "pointer",
-                position: "relative",
-                bgcolor: isActive
-                  ? "background.paper"
-                  : (t) => alpha(t.palette.text.primary, 0.04),
-                border: "1px solid",
-                borderColor: "divider",
-                borderBottom: isActive ? "none" : "1px solid",
-                borderBottomColor: "divider",
-                mb: isActive ? "-1px" : 0,
-                borderTop: isActive ? `4px solid ${ACCENT}` : "1px solid",
-                borderTopColor: isActive ? ACCENT : "divider",
-                marginRight: "-1px",
+                borderRadius: 999,
+                bgcolor: isActive ? "background.paper" : "transparent",
+                boxShadow: isActive ? "0 1px 2px rgba(14,27,18,0.08)" : "none",
                 transition: "background-color 0.15s ease",
-                "&:hover": {
-                  bgcolor: isActive
-                    ? "background.paper"
-                    : (t) => alpha(t.palette.text.primary, 0.06),
-                },
-                zIndex: isActive ? 2 : 1,
+                "&:hover": { bgcolor: isActive ? "background.paper" : (t) => alpha(t.palette.text.primary, 0.05) },
               }}
             >
               <Typography
                 sx={{
                   fontFamily: '"Barlow Condensed", sans-serif',
-                  fontSize: { xs: "16px", md: "18px" },
-                  fontWeight: 900,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: isActive ? "primary.main" : "text.secondary",
+                  fontSize: { xs: "14px", md: "15px" },
+                  fontWeight: 700,
+                  color: isActive ? "text.primary" : "text.secondary",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -95,6 +86,7 @@ export default function ProductInfoTabs({ content }: Props) {
         sx={{
           border: "1px solid",
           borderColor: "divider",
+          borderRadius: "18px",
           p: { xs: 3, md: 4 },
           bgcolor: "background.paper",
           position: "relative",
@@ -116,8 +108,8 @@ function DescriptionPanel({ content }: { content: ProductContent }) {
       <Typography
         sx={{
           fontFamily: '"Barlow Condensed", sans-serif',
-          fontSize: "30px",
-          fontWeight: 600,
+          fontSize: { xs: "22px", md: "26px" },
+          fontWeight: 700,
           lineHeight: 1.6,
           color: "text.primary",
           mb: 3,
@@ -131,7 +123,7 @@ function DescriptionPanel({ content }: { content: ProductContent }) {
         <Typography
           sx={{
             fontFamily: '"Barlow Condensed", sans-serif',
-            fontSize: "23px",
+            fontSize: { xs: "18px", md: "19px" },
             fontWeight: 400,
             lineHeight: 1.7,
             color: "text.primary",
@@ -164,9 +156,8 @@ function DescriptionPanel({ content }: { content: ProductContent }) {
               fontFamily: '"Barlow Condensed", sans-serif',
               fontSize: "18px",
               fontWeight: 700,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "text.secondary",
+              letterSpacing: "0.01em",
+              color: "text.primary",
               mb: 2,
             }}
           >
@@ -220,9 +211,8 @@ function DescriptionPanel({ content }: { content: ProductContent }) {
               fontFamily: '"Barlow Condensed", sans-serif',
               fontSize: "18px",
               fontWeight: 700,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "text.secondary",
+              letterSpacing: "0.01em",
+              color: "text.primary",
               mb: 2,
             }}
           >
@@ -317,8 +307,7 @@ function DeliveryPanel() {
               fontFamily: '"Barlow Condensed", sans-serif',
               fontSize: "18px",
               fontWeight: 800,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
+              letterSpacing: "0.01em",
               color: "text.primary",
               mb: 2,
               textDecoration: "underline",
@@ -357,8 +346,7 @@ function DeliveryPanel() {
               fontFamily: '"Barlow Condensed", sans-serif',
               fontSize: "18px",
               fontWeight: 800,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
+              letterSpacing: "0.01em",
               color: "text.primary",
               mb: 2,
               textDecoration: "underline",
@@ -460,7 +448,7 @@ function DeliveryPanel() {
           >
             {CONTACT_EMAIL}
           </Box>{" "}
-          — we're happy to assist.
+          — we&apos;re happy to assist.
         </Typography>
         <Typography
           sx={{

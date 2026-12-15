@@ -1,10 +1,9 @@
 'use client';
 
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
+// Redesigned 15 Dec 2026 on the shared policy template (Common/PolicyPage):
+// same text as before, with a table of contents.
+
+import PolicyPage from '@/src/app/Common/PolicyPage/PolicyPage';
 
 const COMPANY = 'Valvenok Limited';
 const ADDRESS = 'Ground Floor, St Edburgs Hall, Priory Road, Bicester, OX26 6BL, United Kingdom';
@@ -109,6 +108,7 @@ To exercise any of these rights, please contact us at ${EMAIL}. We will respond 
     content: `We may update this Privacy Policy from time to time. The current version will always be available on our website with the effective date shown. We will notify you of significant changes by email where appropriate.`,
   },
   {
+    address: true,
     title: '13. Contact Us',
     content: `For any privacy-related queries or to exercise your rights, please contact us at:
 
@@ -120,152 +120,17 @@ Email: ${EMAIL}`,
 
 export default function PrivacyPolicy() {
   return (
-    <Box sx={{ bgcolor: 'background.default', minHeight: '100vh' }}>
-
-      {/* Header */}
-      <Box
-        sx={{
-          bgcolor: 'text.primary',
-          py: { xs: 6, md: 8 },
-          borderBottom: '3px solid',
-          borderColor: 'primary.main',
-        }}
-      >
-        <Container maxWidth="lg">
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              color: 'primary.dark',
-              mb: 1.5,
-            }}
-          >
-            Legal
-          </Typography>
-          <Typography
-            component="h1"
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontWeight: 900,
-              fontSize: { xs: '2.4rem', md: '3.5rem' },
-              lineHeight: 1.0,
-              textTransform: 'uppercase',
-              color: '#ffffff',
-              mb: 2,
-            }}
-          >
-            Privacy Policy
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: (t) => alpha(t.palette.common.white, 0.45),
-            }}
-          >
-            {`Effective Date: ${EFFECTIVE_DATE}`}
-          </Typography>
-        </Container>
-      </Box>
-
-      {/* Content */}
-      <Container maxWidth="md" sx={{ py: { xs: 6, md: 10 } }}>
-
-        {/* Intro notice */}
-        <Box
-          sx={{
-            p: 3,
-            mb: 6,
-            border: '1px solid',
-            borderColor: 'primary.main',
-            borderLeft: '4px solid',
-            borderLeftColor: 'primary.main',
-            bgcolor: (t) => alpha(t.palette.primary.main, 0.05),
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: '"Barlow Condensed", sans-serif',
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              color: 'primary.dark',
-              mb: 0.5,
-            }}
-          >
-            Your Privacy Matters
-          </Typography>
-          <Typography sx={{ color: 'text.secondary', fontSize: '14px', lineHeight: 1.7 }}>
-            {`This policy explains what personal data Valvenok Limited collects, why we collect it, and how we use and protect it. We are committed to handling your data responsibly and in compliance with UK GDPR and the Data Protection Act 2018.`}
-          </Typography>
-        </Box>
-
-        {/* Sections */}
-        {SECTIONS.map((section, i) => (
-          <Box key={i} sx={{ mb: 5 }}>
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: '"Barlow Condensed", sans-serif',
-                fontWeight: 800,
-                fontSize: '1.2rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                color: 'text.primary',
-                mb: 2,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 2,
-                '&::after': {
-                  content: '""',
-                  flex: 1,
-                  height: '1px',
-                  bgcolor: 'divider',
-                },
-              }}
-            >
-              {section.title}
-            </Typography>
-            {section.content.split('\n\n').map((para, j) => (
-              <Typography
-                key={j}
-                sx={{
-                  color: 'text.secondary',
-                  fontSize: '15px',
-                  lineHeight: 1.8,
-                  mb: 1.5,
-                  whiteSpace: 'pre-line',
-                }}
-              >
-                {para}
-              </Typography>
-            ))}
-          </Box>
-        ))}
-
-        <Divider sx={{ my: 6 }} />
-
-        <Typography
-          sx={{
-            fontFamily: '"Barlow Condensed", sans-serif',
-            fontSize: '12px',
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'text.secondary',
-            textAlign: 'center',
-          }}
-        >
-          {`© ${new Date().getFullYear()} ${COMPANY} · All Rights Reserved · Registered in England & Wales`}
-        </Typography>
-      </Container>
-    </Box>
+    <PolicyPage
+      kicker="Legal"
+      title="Privacy Policy"
+      effective={EFFECTIVE_DATE}
+      current="/privacy"
+      notice={{
+        title: 'Your Privacy Matters',
+        text: `This policy explains what personal data Valvenok Limited collects, why we collect it, and how we use and protect it. We are committed to handling your data responsibly and in compliance with UK GDPR and the Data Protection Act 2018.`,
+      }}
+      sections={SECTIONS}
+      footnote={`© ${new Date().getFullYear()} ${COMPANY} · All Rights Reserved · Registered in England & Wales`}
+    />
   );
 }

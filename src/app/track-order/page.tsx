@@ -10,6 +10,7 @@ import { fetchDealsByNameApi, fetchDealsByEmailApi, Deal } from '@/src/api/hubsp
 import SearchBar from './SearchBar';
 import DealList from './DealList';
 import EmptyState from './EmptyState';
+import ShopHero from '@/src/app/cart/components/ShopHero';
 
 export default function TrackOrderPage() {
   const [nameInput, setNameInput] = useState('');
@@ -39,23 +40,19 @@ export default function TrackOrderPage() {
   });
 
   return (
-    <Box sx={{ maxWidth: 960, mx: 'auto', px: { xs: 2, md: 4 }, py: 6 }}>
-
-      {/* ── HEADER ── */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 1 }}>
-        <Box sx={{ width: 48, height: 48, bgcolor: 'primary.main', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <LocalShippingIcon sx={{ color: '#fff', fontSize: 26 }} />
+    <ShopHero
+      eyebrow="Order status"
+      title="Track Your Valvenok Order"
+      intro="Search by order reference or email address to view status and line items."
+      maxWidth={960}
+      aside={
+        <Box sx={{ width: 56, height: 56, borderRadius: '16px', bgcolor: 'background.paper', border: '1px solid', borderColor: 'divider', display: { xs: 'none', md: 'flex' }, alignItems: 'center', justifyContent: 'center' }}>
+          <LocalShippingIcon sx={{ color: 'primary.dark', fontSize: 28 }} />
         </Box>
-        <Typography variant="h4" component="h1" sx={{ fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1 }}>
-          Track Your Valvenok Order
-        </Typography>
-      </Box>
-      <Typography variant="body1" sx={{ color: 'text.secondary', mb: 5, ml: '64px' }}>
-        Search by order reference or email address to view status and line items.
-      </Typography>
-
+      }
+    >
       {/* ── BY ORDER REFERENCE ── */}
-      <Typography variant="caption" sx={{ fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1, color: 'text.secondary', display: 'block', mb: 1 }}>
+      <Typography component="h2" sx={{ fontWeight: 700, fontSize: '0.95rem', color: 'text.primary', display: 'block', mb: 1 }}>
         Search by Order Reference
       </Typography>
       <SearchBar
@@ -73,7 +70,7 @@ export default function TrackOrderPage() {
       <Divider sx={{ my: 5 }} />
 
       {/* ── BY EMAIL ── */}
-      <Typography variant="caption" sx={{ fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1, color: 'text.secondary', display: 'block', mb: 1 }}>
+      <Typography component="h2" sx={{ fontWeight: 700, fontSize: '0.95rem', color: 'text.primary', display: 'block', mb: 1 }}>
         Search by Email Address
       </Typography>
       <SearchBar
@@ -88,6 +85,6 @@ export default function TrackOrderPage() {
       {fetchedEmail && !loadingEmail && !errorEmail && dealsByEmail?.length === 0 && <EmptyState term={email} />}
       {dealsByEmail && dealsByEmail.length > 0 && <DealList deals={dealsByEmail} />}
 
-    </Box>
+    </ShopHero>
   );
 }

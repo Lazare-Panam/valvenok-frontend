@@ -1,39 +1,16 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
+import { pageMetadata } from "@/src/app/Common/seo";
 
-const TITLE = "High Pressure Pipe Elbows, SS316 Threaded | Valvenok";
-const DESCRIPTION =
-  "SS316 high pressure pipe elbow fittings across pressure ratings and thread configurations for instrumentation and process lines. Request a quote.";
-const IMAGE =
-  "https://pblol2.blob.core.windows.net/valvenok-images/valvenok-new-logo.jpeg";
+const IMAGE = "https://pblol2.blob.core.windows.net/panam-images/products/high-pressure-pipe-fittings/male-elbow-hp.png";
+const meta = pageMetadata({
+  title: "High Pressure Pipe Elbows, SS 316 Threaded",
+  description: 'Panam SS 316 high pressure male, female, street and swivel elbows, NPT or BSPP, 690 to 1,034 bar (10,000 to 15,000 psi), 1/8" to 1 1/2". Request a quote.',
+  path: "/high-pressure/pipe-fittings/elbows",
+  image: IMAGE,
+});
+export const metadata: Metadata = { ...meta, twitter: { card: "summary_large_image", images: [IMAGE] } };
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/high-pressure/pipe-fittings/elbows" },
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    images: [IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [IMAGE],
-  },
-};
-
-export default function PipeElbowLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      {children}
-      <RangeCopy path="/high-pressure/pipe-fittings/elbows" />
-    </>
-  );
+export default function PipeElbowLayout({ children }: { children: React.ReactNode }) {
+  // Range copy is rendered by page.tsx, so it stays off the part pages ([id]).
+  return <>{children}</>;
 }

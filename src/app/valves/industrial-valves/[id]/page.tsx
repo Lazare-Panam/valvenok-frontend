@@ -19,7 +19,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ContactSupportIcon from "@mui/icons-material/ContactSupport";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
-import { VALVES, DUMMY_RFQ_PRODUCTS } from "../page";
+import { VALVES, DUMMY_RFQ_PRODUCTS } from "../featured";
 import RFQModal from "../../../Common/RFQCard/RFQModal";
 import { ProductForRFQ } from "../../../Common/RFQCard/RequestForQuoteCard";
 

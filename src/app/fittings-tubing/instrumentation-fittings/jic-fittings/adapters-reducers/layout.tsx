@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "316 stainless steel 37° flared JIC adapters, reducers and sleeves in NPT, BSPT, BSPP, SAE/MS and metric threads. Filter by size and request a quote.",
   path: "/fittings-tubing/instrumentation-fittings/jic-fittings/adapters-reducers",
+  image: "https://pblol2.blob.core.windows.net/panam-images/products/jic/flare/reducing-adaptors.jpg",
 });
 
 export default function AdaptersReducersLayout({

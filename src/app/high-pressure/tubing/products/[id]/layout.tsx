@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { pageMetadata } from "@/src/app/Common/seo";
+import { partMetadata } from "@/src/app/high-pressure/fittings/_shared/partNames";
 import { ALL_TUBING_DATA as DATA } from "@/src/app/fittings-tubing/tubing/components/data";
 import ProductJsonLd from "@/src/app/Common/ProductJsonLd";
 
@@ -19,7 +19,7 @@ const describe = (t: (typeof DATA)[number]) =>
     ? { short: `${t.tubingType}, ${t.outerDiameter} Tube`, long: `${t.brand} ${t.tubingType.toLowerCase()} ${t.partNumber} for ${t.outerDiameter} OD tube, ${t.material}.` }
     : {
         short: `${t.material.replace(/ Stainless Steel| Alloy/, "")} Tubing ${t.outerDiameter} × ${t.wallThickness}`,
-        long: `${t.brand} ${t.partNumber} seamless ${t.productType === "High Pressure Tubing" ? "high pressure " : ""}tubing in ${t.material}, ${t.outerDiameter} OD × ${t.wallThickness} wall, working pressure ${t.workingPressurePsi.toLocaleString("en-GB")} psi (${t.workingPressureBar.toLocaleString("en-GB")} bar).`,
+        long: `${t.brand} ${t.partNumber} seamless ${t.productType === "High Pressure Tubing" ? "high pressure " : ""}tubing in ${t.material}, ${t.outerDiameter} OD × ${t.wallThickness} wall, working pressure ${t.workingPressureBar.toLocaleString("en-GB")} bar (${t.workingPressurePsi.toLocaleString("en-GB")} psi).`,
       };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -27,9 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = DATA.find((x) => x.id === id);
   if (!t) return {};
   const d = describe(t);
-  return pageMetadata({
-    title: `${t.partNumber} ${d.short}`,
-    description: `${d.long} Specifications and quote from our UK team.`.slice(0, 160),
+  // Descriptive title: part number, material, size and (for tubes) the working pressure, bar first
+  const bar = t.productType === "Tube Support" ? "" : `, ${t.workingPressureBar.toLocaleString("en-GB")} bar`;
+  return partMetadata({
+    titles: [`${t.partNumber} ${d.short}${bar}`, `${t.partNumber} ${d.short}`],
+    description: `${d.long} Specifications and quote from our UK team.`,
     path: `${BASE}/${t.id}`,
     image: t.imageUrl,
   });
@@ -55,7 +57,7 @@ export default async function TubingProductLayout({ children, params }: { childr
             ? [["Product", t.tubingType], ["For tube OD", t.outerDiameter], ["Material", t.material]]
             : [
                 ["Product", t.productType], ["Material", t.material], ["Outer diameter", t.outerDiameter], ["Wall thickness", t.wallThickness],
-                ["Working pressure", `${t.workingPressurePsi.toLocaleString("en-GB")} psi (${t.workingPressureBar.toLocaleString("en-GB")} bar)`],
+                ["Working pressure", `${t.workingPressureBar.toLocaleString("en-GB")} bar (${t.workingPressurePsi.toLocaleString("en-GB")} psi)`],
               ]
         }
       />

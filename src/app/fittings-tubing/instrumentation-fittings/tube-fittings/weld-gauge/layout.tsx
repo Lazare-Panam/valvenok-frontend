@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description:
       "Stainless steel male pipe weld connectors and elbows, tube socket weld connectors and elbows, and gauge connectors for instrumentation tubing.",
     type: "website",
+    images: ["https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings/male-pipe-weld-connector.jpg"],
   },
 };
 

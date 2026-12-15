@@ -2,6 +2,7 @@
 // The 75-model Youngdo industrial gas table. Every row is in the server HTML: the
 // filters only hide rows after load, and there is no pagination.
 import { useState, useMemo } from 'react'
+import Link from 'next/link'
 import {
   Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
   Collapse, Chip, Typography, Stack, IconButton, Button, FormControlLabel, Switch,
@@ -56,7 +57,7 @@ function IGVRow({ row }: { row: IGValve }) {
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ ...cellSx, fontWeight: 700, color: BRAND.ink }}>{row.model}</TableCell>
+        <TableCell sx={{ ...cellSx, fontWeight: 700, color: BRAND.ink }}><Link href={`/hydrogen-cryogenic/industrial-gas/products/${row.id}`} onClick={e => e.stopPropagation()} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>{row.model}</Link></TableCell>
         <TableCell sx={{ py: 1 }}>
           <Chip label={igType(row)} size="small" sx={{ fontSize: '0.65rem', fontWeight: 700, bgcolor: BRAND.tint, color: BRAND.ink }} />
         </TableCell>

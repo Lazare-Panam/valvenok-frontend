@@ -143,7 +143,7 @@ export default function QuickCheckoutModal({
           variant="contained"
           onClick={handleConfirm}
           disabled={isSubmitting || !isValid}
-          sx={{ borderRadius: 0, fontWeight: 900, textTransform: "uppercase" }}
+          sx={{ borderRadius: 999, fontWeight: 700, boxShadow: "none" }}
         >
           {isSubmitting ? (
             <CircularProgress size={22} color="inherit" />
