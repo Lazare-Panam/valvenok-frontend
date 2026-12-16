@@ -1,12 +1,23 @@
-// SB series needle valve model list: every part number in the HTML, each linked to its own page.
-import ModelsView from "../../_kit/ModelsView";
-import { SB_LIST } from "../../_kit/config/needle";
-import { NEEDLE_MODELS } from "../../_kit/data/needle";
-import { toRow } from "../../_kit/types";
+// Type page (shared TypePage design through KitTypePage). Models table at ./products,
+// a page per part number at ./[id]. Metadata in layout.tsx.
+import KitTypePage, { type KitCopy } from "@/src/app/valves/instrumentation-valves/_kit/KitTypePage";
+import { SB_LIST } from "@/src/app/valves/instrumentation-valves/_kit/config/needle";
+import { NEEDLE_MODELS } from "@/src/app/valves/instrumentation-valves/_kit/data/needle";
 
-const BASE = "/valves/instrumentation-valves/needle-valves/sb";
-const CATEGORY = "Instrumentation Needle Valves";
+const COPY: KitCopy = {
+  kicker: "Instrumentation needle valves", h1: ["SB series", "needle valves"],
+  lead: "Needle valves and block & bleed valves with a square body. The flat faces make it easy to clamp or fix to a panel. 316 stainless steel, 414 bar (6,000 psi), with a hard or soft seat.",
+  specs: [["Pressure", "414 bar (6,000 psi)"], ["Body", "316 stainless steel"], ["Types", "Needle · block & bleed"], ["Seats", "Hard · soft (Delrin)"], ["Sizes", "1/8\" to 1\" · 6 to 25 mm"]],
+  visual: { draw: "needle", title: "How a needle valve works" },
+  seriesKicker: "Types", seriesTitle: "Pick an SB valve by type and seat", seriesLead: "Each one opens the product table filtered to it.",
+  by: ["type", "seat"], tags: "end",
+  name: ([t, s]) => `${t}, ${s.startsWith("Soft") ? "soft seat" : "hard seat"}`,
+  note: ([t, s]) => `${t.startsWith("Block") ? "A second small valve vents the line after it is closed." : "Isolates and controls flow."} ${s.startsWith("Soft") ? "Delrin seat for tight shut-off at lower temperatures." : "Metal seat for general and hotter duty."}`,
+  which: { title: "Which SB valve for which job", rows: [{"job": "Isolate a gauge or set a small flow", "pick": "Needle valve", "to": {"type": "Needle valve"}}, {"job": "Vent trapped pressure before removing a gauge", "pick": "Block & bleed valve", "to": {"type": "Block & bleed"}}, {"job": "Shut off tightly at lower temperatures", "pick": "Soft seat (Delrin)", "to": {"seat": "Soft seat (Delrin)"}}, {"job": "Work with hotter fluids", "pick": "Hard seat", "to": {"seat": "Hard seat"}}, {"job": "Work above 414 bar (6,000 psi)", "pick": "HP series", "to": "/valves/instrumentation-valves/needle-valves/hp"}] },
+  guides: [{"label": "All needle valve series", "href": "/valves/instrumentation-valves/needle-valves"}, {"label": "Instrumentation ball valves", "href": "/valves/instrumentation-valves/ball-valves"}, {"label": "Instrument manifolds", "href": "/dbb-manifolds/manifolds"}],
+  cta: { title: "Know the part number?", text: "Search every SB valve by type, seat, ends and size, or send us the line details and we’ll pick the model." },
+};
 
 export default function Page() {
-  return <ModelsView config={SB_LIST} rows={NEEDLE_MODELS.SB.map((m) => toRow(m, SB_LIST.image))} base={BASE} category={CATEGORY} />;
+  return <KitTypePage config={SB_LIST} models={NEEDLE_MODELS.SB} base="/valves/instrumentation-valves/needle-valves/sb" copy={COPY} />;
 }

@@ -7,7 +7,9 @@ import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined
 import WavesOutlinedIcon from "@mui/icons-material/WavesOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
-import TypeView, { type TypeConfig } from "../_pv/TypeView";
+import type { TypeConfig } from "../_pv/TypeView";
+import ValveTypePage from "../_pv/ValveTypePage";
+import RangeTable from "../_pv/RangeTable";
 import { CHECK_PRODUCTS } from "./[id]/data";
 
 const P = Object.fromEntries(CHECK_PRODUCTS.map((p) => [p.id, p]));
@@ -30,7 +32,7 @@ const CONFIG: TypeConfig = {
     h2: "Stop reverse flow without an operator",
     text: (
       <>
-        A check valve opens with forward flow and closes on its own when the flow stops or reverses, protecting pumps, compressors and lines from backflow. A <strong>swing check</strong> has a hinged disc and a full bore flow path, and suits steady flow in larger lines: the Velan cast steel range covers NPS 2–48 to ASME Class 1500 and API 594. A <strong>dual plate</strong> check valve uses two spring-loaded half plates in a short wafer body, so it is light, closes fast without slamming and opens at a low cracking pressure: the Value Valves CV-125 runs from 1.5&quot; to 48&quot; at ANSI 150LB. For high-pressure, high-temperature service the Anderson Greenwood Fasani bolted bonnet check valve is rated to ASME CL2500. Where the stem must not leak, see our bellows sealed lift check valves.
+        A check valve opens with forward flow and closes on its own when the flow stops or reverses, protecting pumps, compressors and lines from backflow. A <strong>swing check</strong>{" "}has a hinged disc and a full bore flow path, and suits steady flow in larger lines: the Velan cast steel range covers NPS 2–48 to ASME Class 1500 and API 594. A <strong>dual plate</strong>{" "}check valve uses two spring-loaded half plates in a short wafer body, so it is light, closes fast without slamming and opens at a low cracking pressure: the Value Valves CV-125 runs from 1.5&quot; to 48&quot; at ANSI 150LB. For high-pressure, high-temperature service the Anderson Greenwood Fasani bolted bonnet check valve is rated to ASME CL2500. Where the stem must not leak, see our bellows sealed lift check valves.
       </>
     ),
   },
@@ -102,5 +104,13 @@ const CONFIG: TypeConfig = {
 };
 
 export default function CheckValvesView() {
-  return <TypeView c={CONFIG} />;
+  return (
+    <ValveTypePage c={CONFIG} models="/valves/industrial-valves/check-valves/products" total={CONFIG.table!.rows.length} modelsLabel={`Compare all ${CONFIG.table!.rows.length} ranges`}
+      specs={[["Designs", "Swing · Bolted bonnet · Dual plate"], ["Highest class", "ASME CL2500"], ["Sizes", "Up to NPS 48"], ["Standard", "API 594 (Velan)"], ["Operation", "Self-acting"], ["Also", "Bellows sealed lift check"]]} />
+  );
+}
+
+/** The table page at ./products: same rows, one source */
+export function CheckValvesTable() {
+  return <RangeTable table={CONFIG.table!} title="Industrial check valve ranges" back={{ href: "/valves/industrial-valves/check-valves", label: "Check valves overview" }} />;
 }

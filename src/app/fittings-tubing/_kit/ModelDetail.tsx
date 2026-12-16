@@ -52,7 +52,7 @@ export default function ModelDetail({ conf, m, sameKind, related }: ModelDetailP
   const addItem = useCartStore((s) => s.addItem);
   const href = (x: FitModel) => `${conf.productBase}/${x.id}`;
   const group = conf.groups.find((g) => g.slug === m.group);
-  const back = group ?? { href: conf.listHref, label: conf.name };
+  const back = group ? { href: `${group.href}/products`, label: group.label } : { href: conf.listHref, label: conf.name };
   const specs: [string, string][] = [["Part number", m.pn], ...m.specs, ...conf.common.filter(([k]) => !m.specs.some(([s]) => s === k))];
   const facts = m.specs.filter(([k]) => k !== "Catalogue description").slice(0, 4);
   const wa = `https://wa.me/447368137917?text=${encodeURIComponent(`Hello Valvenok, I have a question about ${conf.noun} ${m.pn} (https://www.valvenok.com${href(m)}).`)}`;

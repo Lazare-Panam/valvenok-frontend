@@ -26,7 +26,6 @@ type Tile = { src: string; alt: string };
 const POSTERS: Tile[] = [
   { src: `${SOCIAL}/pietro-fiorentini-partnership.jpg`, alt: "Pietro Fiorentini and Valvenok partnership" },
   { src: `${SOCIAL}/kosaplus-partnership.jpg`, alt: "Valvenok and KOSAPLUS partnership" },
-  { src: `${SOCIAL}/sealflex-cartridge-seals.jpg`, alt: "Valvenok Sealflex cartridge seals" },
   { src: `${SOCIAL}/mars-valve-partnership.jpg`, alt: "Mars Valve Co. and Valvenok partnership" },
   { src: `${SOCIAL}/panam-hp-needle-valve.jpg`, alt: "PANAM HP series needle valve" },
   { src: `${SOCIAL}/value-valves-butterfly-range.jpg`, alt: "Value Valves butterfly range" },
@@ -44,9 +43,7 @@ const LIBRARY: Tile[] = [
   { src: `${BLOB}/valvenok-images/products/filters/DFM_Mega_Flow_Rate_Filter.png`, alt: "High flow filter" },
   { src: `${BLOB}/valvenok-images/compressed-images/blog4.webp`, alt: "Hydrogen instrumentation fittings" },
   { src: `${BLOB}/valvenok-images/products/hiflux/check-valve.png`, alt: "Hiflux check valve" },
-  { src: `${BLOB}/valvenok-images/products/pumps/HQIC.webp`, alt: "Industrial pump" },
   { src: `${BLOB}/valvenok-images/products/valves/butterfly-valves/ptfe_lined_butterfly.png`, alt: "PTFE lined butterfly valve" },
-  { src: `${BLOB}/valvenok-images/products/seals/Seals.jpg`, alt: "Mechanical seals" },
   { src: `${BLOB}/valvenok-images/products/actuators/hydraulic/adf.webp`, alt: "Hydraulic actuator" },
   { src: `${BLOB}/valvenok-images/compressed-images/hp-nv.webp`, alt: "High-pressure needle valve" },
   { src: `${BLOB}/valvenok-images/products/hiflux/relief-valve.png`, alt: "Hiflux relief valve" },

@@ -9,7 +9,7 @@ export const FILTRATION: RangeDef = {
   name: "Hydraulic filters",
   noun: "hydraulic filter",
   overview: "/filters-sight-glass/filtration",
-  list: "/filters-sight-glass/filtration#models",
+  list: "/filters-sight-glass/filtration/products",
   productBase: "/filters-sight-glass/filtration",
   category: "Machinery Filtration",
   categoryId: "machinery-filtration",

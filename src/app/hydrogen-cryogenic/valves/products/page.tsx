@@ -1,10 +1,11 @@
 // Hiflux high pressure valve range: every type on one list (?type= pre-filters it,
 // e.g. Special Valve from the menu). Same design as the needle valve models page.
-// Rows are catalogue lines without part numbers, so there are no product pages
-// (quote only), and the page canonicalises to hiflux.uk.com (layout.tsx).
+// Rows are catalogue lines without part numbers; each has its own page at ./[id] (quote only),
+// safety valves under ../safety-valves/products. The list canonicalises to hiflux.uk.com (layout.tsx).
 import HPValveModelsPage from '@/src/app/high-pressure/valves/_shared/HPValveModelsPage'
 import { type HPNeedleValveDTO } from '@/src/app/high-pressure/valves/needle-valves/hooks/hpNeedleValveData'
 import { HIFLUX_VALVES } from './hifluxValves'
+import { VALVE_LINKS } from './parts'
 
 const DATA: HPNeedleValveDTO[] = HIFLUX_VALVES.map(v => ({
   id: v.id, partNumber: v.name, brand: 'Hiflux', series: v.type,
@@ -19,7 +20,7 @@ export default function Page() {
       data={DATA}
       table={{
         base: '/hydrogen-cryogenic/valves/products', noun: 'High Pressure Valve', category: 'Hiflux High Pressure Valves', categoryId: 'hiflux-hp-valves',
-        labels: { series: 'Type', configurations: 'Pattern' }, detail: false, plainNames: true, hide: ['size', 'configurations'],
+        labels: { series: 'Type', configurations: 'Pattern' }, links: VALVE_LINKS, plainNames: true, hide: ['size', 'configurations'],
       }}
       title="Hiflux high pressure valve models"
       intro="Hiflux high pressure check, needle, ball, air operated, safety and special valves, rated up to 150,000 psi. Filter by type and pressure, then request a quote from our UK team."

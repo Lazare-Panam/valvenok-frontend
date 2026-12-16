@@ -10,6 +10,6 @@ export const CFG: FittingListCfg = {
   categoryId: "hp-pipe-fittings",
   title: "Plug and cap models",
   intro: 'Panam high pressure hex plugs, tube plugs and pipe caps in SS 316, with NPT, ISO parallel or 37° JIC threads. 690 to 1,034 bar (10,000 to 15,000 psi), 1/8" to 2". Request a quote from our UK team.',
-  overview: { href: "/high-pressure/pipe-fittings", label: "Pipe fittings overview" },
+  overview: { href: "/high-pressure/pipe-fittings/end-connections", label: "Back To The Overview" },
   guide: { k: "Choosing a pipe fitting?", t: "High pressure pipe fittings guide", d: "Every Panam pipe fitting type side by side: adapters, elbows, tees, couplings, nipples, plugs and caps.", cta: "Pipe fittings overview", href: "/high-pressure/pipe-fittings" },
 };

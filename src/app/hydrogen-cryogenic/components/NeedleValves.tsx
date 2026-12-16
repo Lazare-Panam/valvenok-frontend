@@ -59,7 +59,7 @@ const FAQ_ICONS = [CompareArrowsOutlinedIcon, TuneOutlinedIcon, CableOutlinedIco
 
 
 /* ── Animated cut-away: turning the handle drives the needle into the seat ── */
-function NeedleCutaway() {
+export function NeedleCutaway() {
   const [ref, on] = useInView<HTMLDivElement>(0.3);
   return (
     <Box ref={ref}>

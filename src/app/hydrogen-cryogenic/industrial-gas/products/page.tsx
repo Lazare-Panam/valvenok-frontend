@@ -32,7 +32,11 @@ const jsonLd = {
   })),
 }
 
-export default function IndustrialGasProductsPage() {
+type Props = { searchParams: Promise<{ type?: string | string[]; ukeu?: string | string[] }> }
+
+// ?type=Acetylene and ?ukeu=1 open the table filtered (links from the type page)
+export default async function IndustrialGasProductsPage({ searchParams }: Props) {
+  const { type, ukeu } = await searchParams
   return (
     <Box sx={{ bgcolor: BRAND.surface, minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -55,7 +59,7 @@ export default function IndustrialGasProductsPage() {
         </PageContainer>
       </Box>
       <PageContainer sx={{ py: 4 }}>
-        <IGTable />
+        <IGTable key={`${type}-${ukeu}`} initialType={typeof type === 'string' ? type : undefined} initialUkEu={ukeu === '1'} />
       </PageContainer>
       <RangeCopy path="/hydrogen-cryogenic/industrial-gas/products" />
     </Box>

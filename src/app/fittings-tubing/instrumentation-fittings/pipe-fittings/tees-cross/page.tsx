@@ -1,8 +1,9 @@
-import { ListRoute } from "@/src/app/fittings-tubing/_kit/routes";
+import { SubTypeRoute } from "@/src/app/fittings-tubing/_kit/routes";
 
-// Filtered view of the one pipe fittings model list: only the "tees-cross" sub-type. Server-rendered from the API (refreshed hourly); each part number opens its own product page.
+// Sub-type page (level 3), refreshed hourly. Copy in _kit/subtypes.ts; models table at ./products;
+// a page per part number at pipe-fittings/products/[id].
 export const revalidate = 3600;
 
 export default function Page() {
-  return <ListRoute fam="pipe" group="tees-cross" />;
+  return <SubTypeRoute fam="pipe" group="tees-cross" />;
 }

@@ -11,7 +11,7 @@ export const SIGHT: RangeDef = {
   name: "Flanged sight glasses",
   noun: "flanged sight glass",
   overview: "/filters-sight-glass/sight-glass",
-  list: "/filters-sight-glass/sight-glass#models",
+  list: "/filters-sight-glass/sight-glass/products",
   productBase: "/filters-sight-glass/sight-glass",
   category: "Sight Glass",
   categoryId: "sight-glass",

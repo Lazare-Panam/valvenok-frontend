@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/src/app/Common/seo";
 import ButterflyHub from "./_bfv/ButterflyHub";
+import { BFV_MODELS } from "./_bfv/allModels";
 
 // Butterfly valves type page (Valves & Manifolds › Industrial valves › Butterfly valves).
-// Families and figures: ./_bfv/families.ts. Old ProcessValvesGrid version retired 15 Dec 2026.
+// Families and figures: ./_bfv/families.ts. Models table: ./products.
 export const metadata: Metadata = pageMetadata({
   title: "Butterfly Valves: Centric & Triple Offset | Valvenok",
   description:
@@ -13,5 +14,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ButterflyValvesIndexPage() {
-  return <ButterflyHub />;
+  return <ButterflyHub total={BFV_MODELS.length} />;
 }

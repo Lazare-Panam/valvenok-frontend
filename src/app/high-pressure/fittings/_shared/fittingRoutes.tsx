@@ -1,6 +1,7 @@
 // Route builders for the fitting-shaped model lists in the hydrogen & high pressure
 // group (HP pipe fittings, seals & glands). Each type folder gets:
-//   page.tsx       -> the shared HP model list (HPValveModelsPage), every row linking to its part page
+//   page.tsx       -> the type page (FittingTypePage)
+//   products/page.tsx -> the shared HP model list (HPValveModelsPage), every row linking to its part page
 //   [id]/page.tsx  -> one part page per part number (PartDetail + Product JSON-LD)
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -74,11 +75,11 @@ export function fittingPartRoute(cfg: FittingListCfg) {
         <PartDetail
           {...fittingProps(r, {
             path,
-            back: { href: cfg.base, label: `All ${cfg.noun.toLowerCase()} models` },
+            back: { href: `${cfg.base}/products`, label: `All ${cfg.noun.toLowerCase()} models` },
             guide: cfg.guide,
             pool: cfg.data,
             hrefOf: (x) => `${cfg.base}/${x.partNumber}`,
-            relatedAll: { href: cfg.base, label: `All ${cfg.data.length} models` },
+            relatedAll: { href: `${cfg.base}/products`, label: `All ${cfg.data.length} models` },
             category: cfg.category,
             categoryId: cfg.categoryId,
           })}

@@ -10,7 +10,7 @@ import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
-import TypePage from "@/src/app/fittings-tubing/_kit/TypePage";
+import FamilyTypePage from "@/src/app/fittings-tubing/_kit/FamilyTypePage";
 
 const B = "https://pblol2.blob.core.windows.net/panam-images/products/tube-fittings";
 const BASE = "/fittings-tubing/instrumentation-fittings/tube-fittings";
@@ -19,7 +19,8 @@ const fmt = (n: number) => n.toLocaleString("en-GB");
 export default function TubeFittingsView({ total, groups }: { total: number; groups: Record<string, number> }) {
   const g = (k: string) => groups[k] ?? 0;
   return (
-    <TypePage
+    <FamilyTypePage
+      total={total}
       hero={{
         kicker: "Instrumentation fittings",
         h1: ["SS316", "tube fittings"],

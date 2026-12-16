@@ -1,4 +1,6 @@
 'use client'
+import { PartLink, ViewDetails } from "@/src/app/_parts/RowLinks"
+import { partSlug } from "@/src/app/_parts/slug"
 import { UI } from '@/src/theme/brand'
 import { useState } from 'react'
 import {
@@ -10,28 +12,12 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
+import { FOOT_PEDAL_IMAGE, FOOT_PEDAL_VALVES, type FootPedalDTO } from './data'
 
 // Site theme (15 Dec 2026): deep action green for buttons, not the bright logo green
 const BRAND_GREEN = UI.action
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
-const IMAGE = 'https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/foot-pedal.webp'
-
-interface FootPedalDTO {
-  partNumber: string
-  description: string
-  wayType: string
-  thread: string
-  feature: string
-}
-
-const FOOT_PEDAL_VALVES: FootPedalDTO[] = [
-  { partNumber: 'TG23J-08',   description: '3/2 Way Foot Pedal Valve BSP 1/4"',                   wayType: '3/2 Way', thread: 'BSP 1/4"', feature: 'Standard'      },
-  { partNumber: 'TG24J-08',   description: '4/2 Way Foot Pedal Valve BSP 1/4"',                   wayType: '4/2 Way', thread: 'BSP 1/4"', feature: 'Standard'      },
-  { partNumber: 'TG25J-08',   description: '5/2 Way Foot Pedal Valve BSP 1/4"',                   wayType: '5/2 Way', thread: 'BSP 1/4"', feature: 'Standard'      },
-  { partNumber: 'TG25J-08L',  description: '5/2 Way Foot Pedal Valve BSP 1/4" with Lock',         wayType: '5/2 Way', thread: 'BSP 1/4"', feature: 'Lock'          },
-  { partNumber: 'TG25J-08G',  description: '5/2 Way Foot Pedal Valve BSP 1/4" with Guard',        wayType: '5/2 Way', thread: 'BSP 1/4"', feature: 'Guard'         },
-  { partNumber: 'TG25J-08LG', description: '5/2 Way Foot Pedal Valve BSP 1/4" with Lock & Guard', wayType: '5/2 Way', thread: 'BSP 1/4"', feature: 'Lock & Guard'  },
-]
+const IMAGE = FOOT_PEDAL_IMAGE
 
 const SERIES_DESCRIPTION = {
   title: 'Foot Pedal Valves',
@@ -92,7 +78,7 @@ function FootPedalRow({ v }: { v: FootPedalDTO }) {
           </IconButton>
         </TableCell>
         <TableCell sx={{ fontFamily: 'monospace', fontWeight: 700, color: "text.primary", fontSize: '0.75rem', py: 1 }}>
-          {v.partNumber}
+          <PartLink href={`/pneumatic/valves/foot-pedal/${partSlug(v.partNumber)}`}>{v.partNumber}</PartLink>
         </TableCell>
         <TableCell sx={{ py: 1, fontSize: '0.82rem', fontFamily: PRIMARY_FONT }}>{v.description}</TableCell>
         <TableCell sx={{ py: 1 }}>
@@ -100,7 +86,8 @@ function FootPedalRow({ v }: { v: FootPedalDTO }) {
             sx={{ fontSize: '0.65rem', fontWeight: 700, borderColor: BRAND_GREEN, color: BRAND_GREEN }} />
         </TableCell>
         <TableCell sx={{ py: 1, fontSize: '0.82rem', fontFamily: PRIMARY_FONT }}>{v.feature}</TableCell>
-        <TableCell sx={{ py: 1 }}>
+        <TableCell sx={{ whiteSpace: "nowrap", py: 1 }}>
+          <ViewDetails href={`/pneumatic/valves/foot-pedal/${partSlug(v.partNumber)}`} label={v.partNumber} />
           <Button size="small" variant="contained" onClick={e => { e.stopPropagation(); openQuote() }}
             sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: UI.actionHover, boxShadow: 'none' } }}>
             Request Quote

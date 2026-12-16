@@ -80,7 +80,6 @@ const DEFAULT_LABELS: Record<string, string> = {
   'hydrogen-cryogenic': 'Hydrogen & High Pressure',
   'dbb-manifolds': 'DBB & Manifolds',
   'fittings-tubing': 'Tubings & Fittings',
-  'pumps-seals': 'Pumps & Seals',
   'filters-sight-glass': 'Filters & Sight Glass',
   'quick-coupling-and-hoses': 'Quick Couplings & Hoses',
   'double-block-and-bleed-valves': 'Double Block & Bleed Valves',
@@ -114,8 +113,8 @@ const humanize = (segment: string) =>
     .replace(/[-_]/g, ' ')
     .split(' ')
     .map((word) =>
-      // Acronyms, and model codes mixing digits and letters (370d -> 370D)
-      ACRONYMS.has(word.toLowerCase()) || /^\d+[a-z]{1,2}$|^[a-z]{1,3}\d+[a-z]?$/i.test(word)
+      // Acronyms, and model codes mixing digits and letters (370d -> 370D, sdnc80x25s -> SDNC80X25S)
+      ACRONYMS.has(word.toLowerCase()) || /^\d+[a-z]{1,2}$|^[a-z]{1,3}\d+[a-z]?$|^[a-z]{2,6}\d[a-z\d]*$/i.test(word)
         ? word.toUpperCase()
         : word.replace(/\b\w/, (c) => c.toUpperCase()),
     )

@@ -4,6 +4,7 @@
 // icon map, text sections, FAQ (icon per question + FAQPage JSON-LD) and the
 // closing call to action. Styling follows the Hydrogen hub (HydrogenHub.tsx).
 
+import { KeepUnits } from "@/src/app/Common/KeepUnits";
 import * as React from "react";
 import Link from "next/link";
 import { Box } from "@mui/material";
@@ -61,7 +62,7 @@ export function DataTable({ head, rows, caption }: { head: string[]; rows: strin
   const cols = head.map((h, i) => ({ key: `c${i}`, label: h }));
   return (
     <Box sx={{ mt: 2.5 }}>
-      <UIDataTable columns={cols} rows={rows.map((r) => Object.fromEntries(r.map((c, i) => [`c${i}`, c])))} minWidth={Math.min(head.length * 150, 720)} />
+      <UIDataTable columns={cols} rows={rows.map((r) => Object.fromEntries(r.map((c, i) => [`c${i}`, <KeepUnits key={i} text={c} />])))} minWidth={Math.min(head.length * 150, 720)} />
       {caption && <Box component="p" sx={{ m: 0, mt: 1, fontSize: "0.82rem", color: UI.muted }}>{caption}</Box>}
     </Box>
   );
@@ -80,14 +81,14 @@ export function Sections({ sections, startGrey = false }: { sections: Section[];
                 <Kicker>{s.kicker}</Kicker>
                 <H2 id={`h2-${s.id}`}>{s.title}</H2>
                 {s.paras?.map((p) => (
-                  <Box key={p.slice(0, 40)} component="p" sx={{ m: 0, mt: 1.5, maxWidth: 820, fontSize: "1rem", lineHeight: 1.7, color: T.body }}>{p}</Box>
+                  <Box key={p.slice(0, 40)} component="p" sx={{ m: 0, mt: 1.5, maxWidth: 820, fontSize: "1rem", lineHeight: 1.7, color: T.body }}><KeepUnits text={p} /></Box>
                 ))}
                 {s.bullets && (
                   <Box component="ul" sx={{ m: 0, mt: 2, pl: 0, listStyle: "none", display: "grid", gap: 1, maxWidth: 820 }}>
                     {s.bullets.map((b) => (
                       <Box component="li" key={b} sx={{ display: "flex", gap: 1.25, color: T.body, lineHeight: 1.6 }}>
                         <Box component="span" sx={{ mt: "9px", flexShrink: 0, width: 7, height: 7, borderRadius: "50%", bgcolor: T.green }} />
-                        <span>{b}</span>
+                        <span><KeepUnits text={b} /></span>
                       </Box>
                     ))}
                   </Box>
@@ -98,7 +99,7 @@ export function Sections({ sections, startGrey = false }: { sections: Section[];
                       <Box key={p.title} sx={{ p: 2.5, borderRadius: `${UI.radius}px`, bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
                         <IconTile name={p.icon} />
                         <Box component="h3" sx={{ m: 0, mt: 1.5, fontSize: "1.02rem", fontWeight: 800, color: T.ink }}>{p.title}</Box>
-                        <Box component="p" sx={{ m: 0, mt: 0.75, fontSize: "0.92rem", lineHeight: 1.6, color: T.body }}>{p.text}</Box>
+                        <Box component="p" sx={{ m: 0, mt: 0.75, fontSize: "0.92rem", lineHeight: 1.6, color: T.body }}><KeepUnits text={p.text} /></Box>
                       </Box>
                     ))}
                   </Box>
@@ -121,7 +122,7 @@ export function Sections({ sections, startGrey = false }: { sections: Section[];
                     {s.aside.rows.map(([k, v]) => (
                       <div key={k}>
                         <Box component="dt" sx={{ fontSize: "0.78rem", fontWeight: 700, color: T.muted }}>{k}</Box>
-                        <Box component="dd" sx={{ m: 0, mt: 0.25, fontSize: "0.95rem", fontWeight: 700, color: T.ink }}>{v}</Box>
+                        <Box component="dd" sx={{ m: 0, mt: 0.25, fontSize: "0.95rem", fontWeight: 700, color: T.ink }}><KeepUnits text={v} /></Box>
                       </div>
                     ))}
                   </Box>

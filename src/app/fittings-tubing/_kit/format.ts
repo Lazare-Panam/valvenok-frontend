@@ -63,9 +63,11 @@ export function withIds<T extends { pn: string; kind: string }>(rows: T[], sig: 
 
 /** Sort key for sizes such as 1/8", 1/4", 1", 1 1/4", 6 mm (inch first, then metric) */
 export function sizeValue(s: string): number {
-  const m = s.match(/^(\d+(?:\.\d+)?)(?:[\s-](\d+)\/(\d+))?|^(\d+)\/(\d+)/);
-  if (!m) return Number.MAX_SAFE_INTEGER;
-  const v = m[4] ? Number(m[4]) / Number(m[5]) : Number(m[1]) + (m[2] ? Number(m[2]) / Number(m[3]) : 0);
+  // fraction first (7/8"), then whole or mixed sizes (1", 1 1/4", 1-1/4", 6 mm)
+  const f = s.match(/^G?\s*(\d+)\/(\d+)/);
+  const m = s.match(/^G?\s*(\d+(?:\.\d+)?)(?:[\s-](\d+)\/(\d+))?/);
+  if (!f && !m) return Number.MAX_SAFE_INTEGER;
+  const v = f ? Number(f[1]) / Number(f[2]) : Number(m![1]) + (m![2] ? Number(m![2]) / Number(m![3]) : 0);
   return /mm/.test(s) ? v / 25.4 + 1000 : v;
 }
 export const bySize = (a: string, b: string) => sizeValue(a) - sizeValue(b) || a.localeCompare(b);

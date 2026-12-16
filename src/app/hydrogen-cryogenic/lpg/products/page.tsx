@@ -1,5 +1,5 @@
 // /hydrogen-cryogenic/lpg/products — the Youngdo LPG model list. The parent page
-// (/hydrogen-cryogenic/lpg) is the selection guide and shows the same table.
+// (/hydrogen-cryogenic/lpg) is the type page.
 import { Box, Typography } from '@mui/material'
 import { PageContainer } from "@/src/components/ui";
 import { BRAND } from '@/src/theme/brand'
@@ -32,7 +32,11 @@ const jsonLd = {
   })),
 }
 
-export default function LPGProductsPage() {
+type Props = { searchParams: Promise<{ type?: string | string[] }> }
+
+// ?type=OPD opens the table filtered (links from the type page)
+export default async function LPGProductsPage({ searchParams }: Props) {
+  const type = (await searchParams).type
   return (
     <Box sx={{ bgcolor: BRAND.surface, minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -48,7 +52,7 @@ export default function LPGProductsPage() {
         </PageContainer>
       </Box>
       <PageContainer sx={{ py: 4 }}>
-        <LPGTable />
+        <LPGTable key={String(type)} initialType={typeof type === 'string' ? type : undefined} />
       </PageContainer>
       <RangeCopy path="/hydrogen-cryogenic/lpg/products" />
     </Box>

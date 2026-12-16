@@ -42,11 +42,13 @@ function PageHeader() {
 function HPFittingsProductsInner() {
   const searchParams = useSearchParams()
   const brandParam = searchParams.get('brand')
-  const [filters, setFilters] = useState<FittingFilters>(
-    brandParam && VALID_BRANDS.includes(brandParam)
-      ? { ...EMPTY_FITTING_FILTERS, brands: [brandParam] }
-      : EMPTY_FITTING_FILTERS,
-  )
+  // ?type=Tee,Cross from the type page and product guides
+  const types = (searchParams.get('type') ?? '').split(',').filter((t) => HP_FITTINGS_DATA.some((r) => r.fittingType === t))
+  const [filters, setFilters] = useState<FittingFilters>({
+    ...EMPTY_FITTING_FILTERS,
+    brands: brandParam && VALID_BRANDS.includes(brandParam) ? [brandParam] : [],
+    fittingTypes: types,
+  })
 
   const models = useMemo(() => applyFilters(HP_FITTINGS_DATA, filters, ''), [filters])
 

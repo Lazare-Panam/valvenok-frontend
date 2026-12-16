@@ -1,14 +1,13 @@
 "use client";
 
-// Flanged sight glasses type page with the model list built in (this route has no
-// /products page). Facts from ./sightGlasses (the catalogue rows and the old page).
+// Flanged sight glasses type page (models table at ./products). Facts from ./sightGlasses (the catalogue rows and the old page).
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import RangeType, { type TypeConfig } from "@/src/app/instrumentation/_range/RangeType";
-import RangeModels from "@/src/app/instrumentation/_range/RangeModels";
+import type { TypeConfig } from "@/src/app/instrumentation/_range/RangeType";
+import RangeTypePage from "@/src/app/instrumentation/_range/RangeTypePage";
 import { SIGHT, SIGHT_GLASSES } from "./sightGlasses";
 import { FLANGED_SIGHT_GLASS_DATA } from "./flangedSightGlassData";
 
@@ -22,7 +21,7 @@ const CONFIG: TypeConfig = {
   facts: [["Ratings", "PN16, PN40"], ["Sizes", "DN15 – DN150"], ["Body", "Cast iron GG25"], ["Glass", "Borosilicate"], ["Seals", "PTFE"], ["Standards", "EN 558 / EN 1092-1/2"]],
   image: "https://pblol2.blob.core.windows.net/valvenok-images/products/sight-glass/sight-glass-no-bg.png",
   imageAlt: "BAG-FL double glass flanged sight glass",
-  primary: { label: "See both ratings", href: `${SIGHT.overview}#models` },
+  primary: { label: "See both ratings", href: SIGHT.list },
 
   intro: {
     kicker: "Overview",
@@ -73,11 +72,8 @@ const CONFIG: TypeConfig = {
   },
 };
 
-export default function SightGlassType() {
+export default function SightGlassType({ children }: { children?: React.ReactNode }) {
   return (
-    <RangeType
-      config={CONFIG}
-      list={<RangeModels def={SIGHT} items={SIGHT_GLASSES} heading={{ level: "h2", title: "Both sight glass ratings", intro: "Open a rating for every DN size with its part number, price and Add to cart." }} />}
-    />
+    <RangeTypePage config={CONFIG} models={SIGHT.list} total={SIGHT_GLASSES.length}>{children}</RangeTypePage>
   );
 }

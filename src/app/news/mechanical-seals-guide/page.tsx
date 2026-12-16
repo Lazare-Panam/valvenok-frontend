@@ -743,8 +743,6 @@ export default function MechanicalSealsPage() {
       <RelatedLinks
         title="Related"
         links={[
-          { label: "Mechanical seals", href: "/pumps-seals/seals" },
-          { label: "Industrial pumps", href: "/pumps-seals/pumps" },
           { label: "Agitator seals guide", href: "/news/seals-blog" },
         ]}
       />

@@ -7,7 +7,8 @@ import AcUnitRoundedIcon from "@mui/icons-material/AcUnitRounded";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
-import RangeType, { type TypeConfig } from "../_range/RangeType";
+import type { TypeConfig } from "../_range/RangeType";
+import RangeTypePage from "../_range/RangeTypePage";
 import { GAS_REG, REGULATORS, PF_LOGO } from "./regulators";
 
 const P = GAS_REG.productBase;
@@ -82,5 +83,5 @@ const CONFIG: TypeConfig = {
 };
 
 export default function GasRegulatorsType() {
-  return <RangeType config={CONFIG} />;
+  return <RangeTypePage config={CONFIG} models={GAS_REG.list} total={REGULATORS.length} />;
 }

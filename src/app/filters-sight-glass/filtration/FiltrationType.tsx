@@ -1,20 +1,19 @@
 "use client";
 
-// Hydraulic filtration type page with the full model list built in (this route has
-// no /products page). Facts from ./filters (the catalogue rows in ./hpFilterData).
+// Hydraulic filtration type page (models table at ./products). Facts from ./filters (the catalogue rows in ./hpFilterData).
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import NotificationsActiveOutlinedIcon from "@mui/icons-material/NotificationsActiveOutlined";
 import SyncAltOutlinedIcon from "@mui/icons-material/SyncAltOutlined";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import RangeType, { type TypeConfig, type TypeCard } from "@/src/app/instrumentation/_range/RangeType";
-import RangeModels from "@/src/app/instrumentation/_range/RangeModels";
+import type { TypeConfig, TypeCard } from "@/src/app/instrumentation/_range/RangeType";
+import RangeTypePage from "@/src/app/instrumentation/_range/RangeTypePage";
 import { FILTRATION, FILTERS } from "./filters";
 import { HP_FILTER_DATA } from "./hpFilterData";
 
 const BASE = FILTRATION.overview;
 const PARTS = HP_FILTER_DATA.length;
-const at = (cat: string) => `${BASE}?cat=${encodeURIComponent(cat)}#models`;
+const at = (cat: string) => `${BASE}/products?cat=${encodeURIComponent(cat)}`;
 const modelsIn = (cat: string) => FILTERS.filter((f) => f.facets.cat === cat);
 
 const CATS: { cat: string; note: string; badge?: string }[] = [
@@ -38,7 +37,7 @@ const CONFIG: TypeConfig = {
   facts: [["Models", `${FILTERS.length}`], ["Part numbers", `${PARTS}`], ["High pressure", "Up to 350 bar (5,076 psi)"], ["Aluminium", "Up to 250 bar (3,626 psi)"], ["Ports", "1/2\" to 2\", flanged to 4\""], ["Prices", "Shown, ex. VAT"]],
   image: "https://pblol2.blob.core.windows.net/valvenok-images/products/filters/DFM_Mega_Flow_Rate_Filter.png",
   imageAlt: "DFM duplex hydraulic filter",
-  primary: { label: `See all ${FILTERS.length} models`, href: `${BASE}#models` },
+  primary: { label: `See all ${FILTERS.length} models`, href: FILTRATION.list },
 
   intro: {
     kicker: "Overview",
@@ -65,7 +64,7 @@ const CONFIG: TypeConfig = {
   cards: {
     kicker: "Range",
     h2: "Six groups of filters",
-    lead: "Each card opens the model list below, filtered to that group.",
+    lead: "Each card opens the model list filtered to that group.",
     items: CARDS,
   },
 
@@ -92,11 +91,8 @@ const CONFIG: TypeConfig = {
   },
 };
 
-export default function FiltrationType() {
+export default function FiltrationType({ children }: { children?: React.ReactNode }) {
   return (
-    <RangeType
-      config={CONFIG}
-      list={<RangeModels def={FILTRATION} items={FILTERS} heading={{ level: "h2", title: `All ${FILTERS.length} filter models`, intro: "Every model with its connection, rating and number of part numbers. Open a model for its part numbers, prices and Add to cart." }} />}
-    />
+    <RangeTypePage config={CONFIG} models={FILTRATION.list} total={FILTERS.length}>{children}</RangeTypePage>
   );
 }

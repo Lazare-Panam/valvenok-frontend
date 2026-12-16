@@ -34,7 +34,7 @@ export const getBallModels = cache(async (): Promise<Model[]> => {
     const href = `${IV}/ball-valves/${encodeURIComponent(r.partNumber)}`;
     const name = `Panam ${s.name.toLowerCase()} ball valve, ${r.connectionSize} ${th === "Tube fitting" ? "tube fitting" : `${th} ${ends.toLowerCase()}`}, ${r.configuration.toLowerCase()}`;
     return {
-      id: r.partNumber, partNumber: r.partNumber, series: `${s.name} ball valve`, href, listHref: `${IV}/ball-valves`, listLabel: "All instrumentation ball valves", name,
+      id: r.partNumber, partNumber: r.partNumber, series: `${s.name} ball valve`, href, listHref: `${IV}/ball-valves/products`, listLabel: "All instrumentation ball valves", name,
       summary: `A ${s.name.toLowerCase()} floating ball valve for ${s.text || "instrument and process lines"}, in 316 stainless steel with a ${r.seatMaterial} seat${p ? `, rated to ${psi}` : "; working pressure confirmed on request"}. Quarter-turn operation with a ${r.handle.toLowerCase()} handle.`,
       image: r.imageUrl, badge: psi, category: "Instrumentation Ball Valves", noun: "ball valve",
       cols: [s.name, r.connectionSize, ends, th, r.configuration, psi],
@@ -62,7 +62,7 @@ export const getCheckModels = cache(async (): Promise<Model[]> => {
     const ends = `${r.inlet === "OD" ? "Tube OD" : r.inlet} × ${(r.outlet ?? r.inlet) === "OD" ? "tube OD" : (r.outlet ?? r.inlet).toLowerCase()}`;
     return {
       id: r.partNumber, partNumber: r.partNumber, series: "PCV check valve", href: `${IV}/check-valves/${encodeURIComponent(r.partNumber)}`,
-      listHref: `${IV}/check-valves`, listLabel: "All PCV check valves",
+      listHref: `${IV}/check-valves/products`, listLabel: "All PCV check valves",
       name: `Panam PCV inline check valve, ${inlet} inlet × ${outlet} outlet`,
       summary: `An inline check valve that lets flow pass one way and closes against reverse flow, in 316 stainless steel, rated to ${psi}. Tell us the cracking pressure you need when you ask for a quote.`,
       image: r.imageUrl ?? "https://pblol2.blob.core.windows.net/panam-images/products/check-valves/c1.png", badge: psi, category: "Instrumentation Check Valves", noun: "check valve",
@@ -100,7 +100,7 @@ export const getReliefModels = cache(async (): Promise<Model[]> => {
     const s = RELIEF_SERIES[r.series] ?? r.series;
     return {
       id: r.partNumber, partNumber: r.partNumber, series: `${r.series} relief valve`, href: `${IV}/relief-valves/${encodeURIComponent(r.partNumber)}`,
-      listHref: `${IV}/relief-valves`, listLabel: "All instrumentation relief valves",
+      listHref: `${IV}/relief-valves/products`, listLabel: "All instrumentation relief valves",
       name: `Panam ${s} relief valve, ${size} ${th === "Tube fitting" ? "tube fitting" : `${th} ${ends.toLowerCase()}`}, spring ${r.spring}`,
       summary: `A spring-loaded relief valve in 316 stainless steel with ${r.sealMaterial} seals. Spring ${r.spring}${sp ? ` (${sp.colour.toLowerCase()}) covers set pressures of ${set}` : ""}; the valve is adjusted to your set point within that range.`,
       image: r.imageUrl ?? "https://pblol2.blob.core.windows.net/panam-images/products/reflief-valves/relief-cover.jpg", badge: set, category: "Instrumentation Relief Valves", noun: "relief valve",

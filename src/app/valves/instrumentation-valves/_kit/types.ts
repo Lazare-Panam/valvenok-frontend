@@ -33,7 +33,7 @@ export type Model = {
 
 /** The few fields a list row needs (keeps the page payload small: the ball valve list has 846 rows).
  *  img only when it differs from the list photo; the URL is the list's base + part number. */
-export type Row = { partNumber: string; cols: string[]; filters: Record<string, string>; img?: string };
+export type Row = { partNumber: string; cols: string[]; filters: Record<string, string>; img?: string; /** Product page, for tables that join several ranges */ href?: string };
 export const toRow = (m: Model, listImage?: string): Row => ({
   partNumber: m.partNumber, cols: m.cols, filters: m.filters, ...(m.image !== listImage ? { img: m.image } : {}),
 });

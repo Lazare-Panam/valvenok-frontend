@@ -1,67 +1,51 @@
-'use client'
-import Link from 'next/link'
-import { Box, Typography, Button, Chip, Divider } from '@mui/material'
-import { PageContainer, SpecTable } from '@/src/components/ui'
-import { UI } from '@/src/theme/brand'
-import Grid from '@mui/material/Grid'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import { HP_NV_DESCRIPTION, HP_NEEDLE_VALVE_DATA } from './hooks/hpNeedleValveData'
-import { GroupSiteLinks, groupSitesIn } from '@/src/app/Common/GroupVisitLinks'
+// Air operated valves: type page (shared TypePage design). Models table at ./products,
+// a page per model at ./products/[id]. Counts, sizes and ratings come from the models data. Metadata in layout.tsx.
+import TypePage from "@/src/app/_type/TypePage";
+import { hpItems, sizeRange, uniq } from "@/src/app/_type/derive";
+import { HP_NEEDLE_VALVE_DATA as D } from "./hooks/hpNeedleValveData";
 
-const HERO_IMG = 'https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/air-operated-valve.png'
-const TOTAL = HP_NEEDLE_VALVE_DATA.length
+const M = "/high-pressure/valves/aov/products";
 
-const TECH_SPECS = [
-  { label: 'Total Models', value: `${TOTAL} — Hiflux` },
-  { label: 'Pressure Range', value: '10,000 – 60,000 psi' },
-  { label: 'Material', value: 'STS 316' },
-  { label: 'Actuation', value: 'Normal Open · Normal Closed' },
-  { label: 'Configurations', value: 'Straight · Angle · 3-Way' },
-  { label: 'Control', value: 'Pneumatic remote operation' },
-]
-
-export default function AovLanding() {
+export default function Page() {
+  const items = hpItems(D, {
+    by: (r) => `${r.series}|${r.pressurePsi}`,
+    name: (k) => `${k.startsWith("Normal Closed") ? "Normally closed" : "Normally open"}, ${Number(k.split("|")[1]).toLocaleString("en-GB")} psi`,
+    href: (k) => `${M}?series=${encodeURIComponent(k.split("|")[0])}&pressure=${k.split("|")[1]}`,
+    note: (k, rs) => `${k.startsWith("Normal Closed") ? "Shut until air is applied." : "Open until air is applied."} For ${sizeRange(rs.map((r) => r.connectionSize))} tube.`,
+    side: () => "Cone & thread",
+    tags: (rs) => uniq(rs.map((r) => r.configuration)),
+  });
   return (
-    <>
-      <Box sx={{ bgcolor: 'background.default', pt: { xs: 6, md: 10 }, pb: { xs: 6, md: 8 } }}>
-        <PageContainer>
-          <Grid container spacing={6} alignItems="center">
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box sx={{ borderRadius: 3, overflow: 'hidden', bgcolor: UI.surface, border: `1px solid ${UI.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', aspectRatio: '4/3' }}>
-                <Box component="img" src={HERO_IMG} alt="High Pressure Air Operated Valves" sx={{ width: '100%', height: '100%', objectFit: 'contain', p: 3 }} />
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="overline" sx={{ color: "primary.dark", fontWeight: 700, letterSpacing: 2, display: 'block' }}>High Pressure · Hiflux</Typography>
-              <Typography variant="h1" sx={{ fontWeight: 800, mt: 1, mb: 2, lineHeight: 1.15, fontSize: { xs: '2rem', md: '2.6rem' } }}>{HP_NV_DESCRIPTION.title}</Typography>
-              <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3, lineHeight: 1.8 }}>{HP_NV_DESCRIPTION.description}</Typography>
-              <GroupSiteLinks variant="inline" sites={groupSitesIn('High Pressure · Hiflux', HP_NV_DESCRIPTION.description)} />
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 4 }}>
-                {HP_NV_DESCRIPTION.specs.map(s => <Chip key={s} label={s} size="small" sx={{ bgcolor: UI.tint, color: UI.action, border: `1px solid ${UI.tintBorder}`, fontWeight: 600, fontSize: '0.7rem' }} />)}
-              </Box>
-              <Button component={Link} href="/high-pressure/valves/aov/products" variant="contained" size="large" endIcon={<ArrowForwardIcon />}
-                sx={{ fontWeight: 700, py: 1.5, px: 4, fontSize: '1rem' }}>
-                View all {TOTAL} products
-              </Button>
-            </Grid>
-          </Grid>
-        </PageContainer>
-      </Box>
-
-      <Divider />
-
-      <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: 'background.default' }}>
-        <PageContainer>
-          <Typography variant="h5" sx={{ fontWeight: 700, mb: 6 }}>Technical Specifications</Typography>
-          <SpecTable caption="Technical specifications" columns={2} rows={TECH_SPECS.map(s => [s.label, s.value] as [string, string])} />
-          <Box sx={{ mt: 6, textAlign: 'center' }}>
-            <Button component={Link} href="/high-pressure/valves/aov/products" variant="outlined" size="large" endIcon={<ArrowForwardIcon />}
-              sx={{ fontWeight: 700, py: 1.4, px: 4 }}>
-              Browse the full product table
-            </Button>
-          </Box>
-        </PageContainer>
-      </Box>
-    </>
-  )
+    <TypePage config={{
+      kicker: "Hydrogen valves", h1: ["Air operated", "valves"],
+      lead: `High pressure valves opened and closed by compressed air instead of a handle, so they can be worked from a panel or a control system. ${D.length} Hiflux models in STS 316, 690 to 4,137 bar (10,000 to 60,000 psi), normally open or normally closed.`,
+      specs: [["Models", String(D.length)], ["Pressure", "690–4,137 bar (10,000–60,000 psi)"], ["Body", "STS 316"], ["Connections", "Cone & thread"], ["Action", "Normally open · normally closed"], ["Patterns", "Straight · angle · 3-way"]],
+      models: M, total: D.length, brands: ["Hiflux"],
+      visual: { draw: "aov", title: "How a normally closed air valve works" },
+      series: { kicker: "Action and pressure", title: "Pick by action, then pressure", lead: "Choose what the valve should do when the air supply fails. Each row opens the product table filtered to it.", items },
+      which: {
+        title: "Normally open or normally closed?", lead: "The spring decides where the valve goes when the air is lost, so start from what is safe for your system.",
+        rows: [
+          { job: "Shut the line if the air supply fails", pick: "Normally closed valve", href: `${M}?series=Normal%20Closed` },
+          { job: "Keep flow or vent if the air supply fails", pick: "Normally open valve", href: `${M}?series=Normal%20Open` },
+          { job: "Turn the line 90° at the valve", pick: "Angle pattern", href: `${M}?pattern=Angle` },
+          { job: "Join or split three lines at one valve", pick: "3-way pattern, 1-on or 2-on pressure", href: `${M}?pattern=${encodeURIComponent("3-Way (2-on)")}` },
+        ],
+      },
+      points: { kicker: "Choosing", title: "Before you order", items: [
+        { icon: "shield", title: "Fail position", text: "Normally closed shuts and normally open opens when the air is removed." },
+        { icon: "speed", title: "Line pressure", text: "Pick the class at or above your highest working pressure, including test pressure." },
+        { icon: "air", title: "Air supply", text: "Tell us the air pressure you have at the valve and we will confirm the model against it." },
+        { icon: "ruler", title: "Tube size", text: "1/8\" to 9/16\" cone & thread, depending on the pressure class." },
+      ] },
+      faq: { title: "Air operated valve questions", items: [
+        { icon: "air", q: "What does an air operated valve do?", a: "Compressed air pushes a piston that moves the valve stem, so the valve opens or closes without anyone at the handle. A spring moves it back when the air is released." },
+        { icon: "shield", q: "Which action do I need?", a: "Decide what should happen if the air fails. If the line must shut, use normally closed. If it must stay open or vent, use normally open." },
+        { icon: "hub", q: "What do 1-on and 2-on mean on the 3-way valves?", a: "They say how many of the three connections are on pressure: one or two. Send us a sketch of the line and we will confirm the pattern." },
+        { icon: "verified", q: "Do you supply certificates?", a: "Yes. Ask for the material or test certificate you need when you request a quote." },
+      ] },
+      guides: [{ label: "Hydrogen valves", href: "/high-pressure/valves" }, { label: "High pressure needle valves", href: "/high-pressure/valves/needle-valves" }, { label: "High pressure tubing", href: "/high-pressure/tubing" }],
+      cta: { title: "Know the part number?", text: `Search all ${D.length} air operated valves by action, size and pattern, or send us your duty and we’ll pick the model.` },
+    }} />
+  );
 }

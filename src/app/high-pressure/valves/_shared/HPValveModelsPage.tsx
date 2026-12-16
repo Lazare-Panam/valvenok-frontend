@@ -84,11 +84,15 @@ function Header({ data, title, intro, overview, seriesParam, bySeries }: HPValve
 }
 
 // Only the table reads ?brand= and ?series= (links from the overview pages)
-function Models({ data, table, initialBrand, initialSeries }: { data: HPNeedleValveDTO[]; table: HPValveTableConfig; initialBrand: string | null; initialSeries: string | null }) {
+function Models({ data, table, initialBrand, initialSeries, initialPsi, initialPattern, initialConn }: { data: HPNeedleValveDTO[]; table: HPValveTableConfig; initialBrand: string | null; initialSeries: string | null; initialPsi: string | null; initialPattern: string | null; initialConn: string | null }) {
   const [filters, setFilters] = useState<HPNeedleValveFilters>(() => ({
     ...EMPTY_HP_FILTERS,
     brands: initialBrand && data.some(v => v.brand === initialBrand) ? [initialBrand] : [],
     series: initialSeries && data.some(v => v.series === initialSeries) ? [initialSeries] : [],
+    // ?pressure=20000 (psi) and ?pattern=Ball Seal, from the type pages
+    pressureRatings: initialPsi ? Array.from(new Set(data.filter(v => String(v.pressurePsi) === initialPsi).map(v => v.pressureRating))) : [],
+    configurations: initialPattern && data.some(v => v.configuration === initialPattern) ? [initialPattern] : [],
+    connectionTypes: initialConn && data.some(v => v.connectionType === initialConn) ? [initialConn] : [],
   }))
   const models = useMemo(() => applyFilters(data, filters, ''), [data, filters])
   const availableCounts = useMemo<AvailableCountsHP>(() => ({
@@ -109,8 +113,8 @@ function Models({ data, table, initialBrand, initialSeries }: { data: HPNeedleVa
 
 function WithParams({ data, table, seriesParam = 'series' }: { data: HPNeedleValveDTO[]; table: HPValveTableConfig; seriesParam?: string }) {
   const sp = useSearchParams()
-  const brand = sp.get('brand'), series = sp.get(seriesParam)
-  return <Models key={`${brand}-${series}`} data={data} table={table} initialBrand={brand} initialSeries={series} />
+  const brand = sp.get('brand'), series = sp.get(seriesParam), psi = sp.get('pressure'), pattern = sp.get('pattern'), conn = sp.get('connection')
+  return <Models key={`${brand}-${series}-${psi}-${pattern}-${conn}`} data={data} table={table} initialBrand={brand} initialSeries={series} initialPsi={psi} initialPattern={pattern} initialConn={conn} />
 }
 
 export default function HPValveModelsPage(props: HPValveModelsProps) {
@@ -122,7 +126,7 @@ export default function HPValveModelsPage(props: HPValveModelsProps) {
         <WithParams data={data} table={table} seriesParam={seriesParam} />
       </Suspense>
       {table.detail !== false && <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 } }}>
-        <PartNumberIndex links={data.map(v => ({ href: `${table.base}/${v.id}`, label: v.partNumber }))} />
+        <PartNumberIndex links={data.map(v => ({ href: table.links?.[v.id] ?? `${table.base}/${v.id}`, label: v.partNumber }))} />
       </Box>}
     </Box>
   )

@@ -78,7 +78,6 @@ const FOOTER_LINKS = [
       { label: "Pietro Fiorentini", href: "/brands/pietro-fiorentini" },
       { label: "Susin I-Tork", href: "/brands/susin" },
       { label: "Value Valves", href: "/brands/value-valves" },
-      // { label: "Walrus Pumps", href: "/brands/walrus-pumps" },
       { label: "Youngdo", href: "/brands/youngdo" },
     ],
   },

@@ -8,7 +8,7 @@ import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined
 import ThreeSixtyOutlinedIcon from "@mui/icons-material/ThreeSixtyOutlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
-import TypePage from "@/src/app/fittings-tubing/_kit/TypePage";
+import FamilyTypePage from "@/src/app/fittings-tubing/_kit/FamilyTypePage";
 
 const BASE = "/fittings-tubing/instrumentation-fittings/jic-fittings";
 const J = "https://pblol2.blob.core.windows.net/panam-images/products/jic/flare";
@@ -17,7 +17,8 @@ const fmt = (n: number) => n.toLocaleString("en-GB");
 export default function JicFittingsView({ total, groups }: { total: number; groups: Record<string, number> }) {
   const g = (k: string) => groups[k] ?? 0;
   return (
-    <TypePage
+    <FamilyTypePage
+      total={total}
       hero={{
         kicker: "Instrumentation fittings",
         h1: ["JIC 37°", "flare fittings"],

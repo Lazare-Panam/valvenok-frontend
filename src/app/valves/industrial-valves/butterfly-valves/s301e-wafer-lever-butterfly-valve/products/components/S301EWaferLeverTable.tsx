@@ -1,4 +1,7 @@
 // components/S301EWaferLeverTable.tsx
+import { UI } from '@/src/theme/brand'
+import { PartLink, ViewDetails } from "@/src/app/_parts/RowLinks"
+import { partSlug } from "@/src/app/_parts/slug"
 import { useState } from 'react';
 import {
   Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
@@ -14,7 +17,7 @@ import { S301EWaferLeverSidebar } from './S301EWaferLeverSidebar';
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal';
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard';
 
-const BRAND_GREEN = '#61D649';
+const BRAND_GREEN = UI.action // site theme (15 Dec 2026)
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif';
 
 function Spec({ label, value }: { label: string; value?: string }) {
@@ -63,16 +66,17 @@ function S301EWaferLeverRow({ row }: { row: S301EWaferLeverDTO }) {
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ fontWeight: 700, fontSize: '0.82rem', py: 1, fontFamily: PRIMARY_FONT }}>{row.articleNo}</TableCell>
+        <TableCell sx={{ fontWeight: 700, fontSize: '0.82rem', py: 1, fontFamily: PRIMARY_FONT }}><PartLink href={`/valves/industrial-valves/butterfly-valves/s301e-wafer-lever-butterfly-valve/products/${partSlug(row.articleNo)}`}>{row.articleNo}</PartLink></TableCell>
         <TableCell sx={{ py: 1, fontSize: '0.82rem', fontFamily: PRIMARY_FONT }}>{row.size} ({row.sizeDN})</TableCell>
         <TableCell sx={{ py: 1 }}>
           <Chip label={row.liner} size="small" variant="outlined" sx={{ fontSize: '0.65rem', fontWeight: 700, ...linerColor }} />
         </TableCell>
         <TableCell sx={{ py: 1, fontSize: '0.82rem', fontFamily: PRIMARY_FONT }}>{row.faceToFace}</TableCell>
         <TableCell sx={{ py: 1, fontSize: '0.82rem', fontFamily: PRIMARY_FONT }}>{row.weightKg} kg</TableCell>
-        <TableCell sx={{ py: 1 }}>
+        <TableCell sx={{ whiteSpace: "nowrap", py: 1 }}>
+          <ViewDetails href={`/valves/industrial-valves/butterfly-valves/s301e-wafer-lever-butterfly-valve/products/${partSlug(row.articleNo)}`} label={row.articleNo} />
           <Button size="small" variant="contained" onClick={e => { e.stopPropagation(); openQuote(); }}
-            sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: '#50c23a', boxShadow: 'none' } }}>
+            sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: UI.actionHover, boxShadow: 'none' } }}>
             Request Quote
           </Button>
         </TableCell>
@@ -102,7 +106,7 @@ function S301EWaferLeverRow({ row }: { row: S301EWaferLeverDTO }) {
                       <Spec label="Pressure"     value="PN6 / PN10 / PN16 / ANSI 150" />
                     </Stack>
                     <Button variant="contained" onClick={openQuote}
-                      sx={{ textTransform: 'capitalize', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_GREEN, color: '#fff', '&:hover': { bgcolor: '#50c23a' }, fontFamily: PRIMARY_FONT }}>
+                      sx={{ textTransform: 'capitalize', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_GREEN, color: '#fff', '&:hover': { bgcolor: UI.actionHover }, fontFamily: PRIMARY_FONT }}>
                       Request Quote
                     </Button>
                   </Box>

@@ -61,7 +61,7 @@ const FAQ_ICONS = [CompareArrowsOutlinedIcon, CallSplitOutlinedIcon, CableOutlin
 
 
 /* ── Animated cut-away: a quarter turn of the handle rotates the ball's bore across the flow ── */
-function BallCutaway() {
+export function BallCutaway() {
   const [ref, on] = useInView<HTMLDivElement>(0.3);
   return (
     <Box ref={ref}>

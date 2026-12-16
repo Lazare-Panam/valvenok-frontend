@@ -26,8 +26,6 @@ const TOPICS = [
   "Ball valves",
   "Gate valves",
   "Hydrogen fittings",
-  "Mechanical seals",
-  "Agitator seals",
   "Submersible pumps",
   "UK stockist",
   "Mars valves",

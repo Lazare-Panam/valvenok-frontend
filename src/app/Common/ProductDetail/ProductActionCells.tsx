@@ -1,7 +1,7 @@
 'use client'
 
 import { TableCell, Button } from '@mui/material'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { UI } from "@/src/theme/brand";
 
 const GREEN = UI.action // site theme (15 Dec 2026), was #61D649
@@ -29,12 +29,11 @@ export default function ProductActionCells({
   secondaryBg?: string
   secondaryHoverBg?: string
 }) {
-  const router = useRouter()
   return (
     <>
       <TableCell sx={{ py: 1 }}>
-        <Button size="small" variant="contained"
-          onClick={e => { e.stopPropagation(); router.push(detailHref) }}
+        <Button component={Link} href={detailHref} size="small" variant="contained"
+          onClick={(e: React.MouseEvent) => e.stopPropagation()}
           sx={{ ...baseBtn, bgcolor: GREEN, color: '#fff', border: `1px solid ${GREEN}`, '&:hover': { bgcolor: '#fff', color: GREEN, borderColor: GREEN, boxShadow: 'none' } }}>
           View Details
         </Button>

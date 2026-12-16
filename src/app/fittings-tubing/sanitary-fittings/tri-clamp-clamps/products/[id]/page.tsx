@@ -6,9 +6,10 @@ import ProductJsonLd from "@/src/app/Common/ProductJsonLd";
 
 type Props = { params: Promise<{ id: string }> };
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return CLAMPS.map((c) => ({ id: c.id }));
+// Rendered on first visit, then cached (16 Dec 2026): building every part ahead pushed the server bundle to
+// Azure's size limit. Listed in /sitemap-products.xml. Unknown part numbers get a real 404 from notFound().
+export function generateStaticParams(): { id: string }[] {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

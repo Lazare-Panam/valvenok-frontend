@@ -25,7 +25,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
         : 'Contact Valvenok | Industrial Distribution Support',
       description: productId
         ? `Enquiry for part ${productId} — SS316 fittings, valves and instrumentation components.`
-        : 'Connect with Valvenok for technical specs, mechanical seal selection, and valve distribution across the UK.',
+        : 'Connect with Valvenok for technical specs, valve selection and valve distribution across the UK.',
       url: productId
         ? `https://www.valvenok.com/contact?product_id=${productId}`
         : 'https://www.valvenok.com/contact',

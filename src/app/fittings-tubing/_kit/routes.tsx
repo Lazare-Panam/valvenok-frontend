@@ -8,12 +8,15 @@ import * as React from "react";
 import { pageMetadata } from "@/src/app/Common/seo";
 import ProductJsonLd from "@/src/app/Common/ProductJsonLd";
 import { FAMILIES, loadFamily, type FamilyKey } from "./data";
-import type { FitModel } from "./types";
+import type { FamilyConf, FitModel } from "./types";
 import ModelsPage from "./ModelsPage";
 import ModelDetail from "./ModelDetail";
 import { listCopy } from "./lists";
 import { bySize } from "./format";
-import { FitHero, Cards, type Card } from "./Blocks";
+import { KIND_NOTE, SUBTYPES } from "./subtypes";
+import TypePage from "@/src/app/_type/TypePage";
+import type { TypeItem } from "@/src/app/_type/types";
+import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 const cut = (s: string, n: number) => {
   if (s.length <= n) return s;
@@ -95,7 +98,7 @@ export async function ListRoute({ fam, group = "", title, intro, children }: { f
   const models = (group ? all.filter((m) => m.group === group) : all).map((m) => ({ ...m, specs: m.specs.slice(0, 4) }));
   const copy = listCopy(`${fam}:${group}`, models.length);
   return (
-    <ModelsPage conf={FAMILIES[fam]} models={models} group={group} counts={counts} title={title ?? copy?.title ?? FAMILIES[fam].name} intro={(intro ?? copy?.intro ?? "").replace("{n}", models.length.toLocaleString("en-GB"))}>
+    <ModelsPage conf={FAMILIES[fam]} models={models} group={group} counts={counts} title={title ?? (copy ? (group ? `All ${copy.title}` : copy.title) : FAMILIES[fam].name)} intro={(intro ?? copy?.intro ?? "").replace("{n}", models.length.toLocaleString("en-GB"))}>
       {children}
     </ModelsPage>
   );
@@ -116,48 +119,92 @@ export async function familyCounts(key: FamilyKey) {
   return { total: models.length, groups };
 }
 
+/** Size range of a set of models, e.g. 1/8" to 1" · 3 to 38 mm */
+function sizeSpan(ms: FitModel[], facets: string[]) {
+  const all = ms.flatMap((m) => facets.map((f) => m.facets[f] ?? "")).filter(Boolean);
+  const inchS = [...new Set(all.map((v) => v.match(/^[\d][\d\s/.-]*"/)?.[0]).filter((v): v is string => !!v))].sort(bySize);
+  const mmS = [...new Set(all.map((v) => v.match(/^([\d.]+) mm/)?.[1]).filter((v): v is string => !!v))].map(Number).sort((a, b) => a - b);
+  const span = (a: (string | number)[], u: string) => (a.length > 1 ? `${a[0]} to ${a[a.length - 1]}${u}` : a.length ? `${a[0]}${u}` : "");
+  return [span(inchS, ""), span(mmS, " mm")].filter(Boolean).join(" · ");
+}
+
+const THREAD_TAGS: [RegExp, string][] = [[/NPT/, "NPT"], [/BSPT/, "BSPT"], [/BSPP|^G\s?\d/, "BSPP"], [/SAE|MS straight/, "SAE/MS"], [/37°/, "37° flare"], [/Metric|^M\d/, "Metric"]];
+
+/** One row per fitting type, opening the models table filtered to it */
+function kindItems(ms: FitModel[], conf: FamilyConf, list: string): TypeItem[] {
+  const sizeFacets = conf.facets.filter((f) => ["Tube OD", "End 1", "Tube", "Inlet", "OD × ID"].includes(f)).slice(0, 1);
+  const kinds = new Map<string, FitModel[]>();
+  for (const m of ms) { const k = m.facets.Type || m.kind; kinds.set(k, [...(kinds.get(k) ?? []), m]); }
+  return [...kinds.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([kind, rows]) => {
+    const values = [...new Set(rows.flatMap((m) => Object.entries(m.facets).filter(([k]) => !["Type", "Length", "Units", "Tube OD", "Tube", "Colour"].includes(k)).map(([, v]) => v)))];
+    const span = sizeSpan(rows, sizeFacets);
+    const sizes = [...new Set(rows.map((m) => m.facets[sizeFacets[0] ?? ""]).filter((v) => v && v !== "–"))].sort(bySize);
+    return {
+      key: kind, name: kind, brand: conf.brand, count: rows.length,
+      note: KIND_NOTE[kind.toLowerCase()] ?? (sizes.length ? `${sizeFacets[0]}: ${sizes.slice(0, 5).join(", ")}${sizes.length > 5 ? " and more" : ""}.` : ""),
+      img: rows.find((m) => m.img)?.img ?? conf.brandLogo,
+      href: `${list}?type=${encodeURIComponent(kind)}`,
+      figure: span || undefined,
+      tags: THREAD_TAGS.filter(([re]) => values.some((v) => re.test(v))).map(([, t]) => t),
+    };
+  });
+}
+
+/**
+ * Level-3 page for one sub-type of a fittings family (tube connectors, pipe elbows, JIC tees...): the shared
+ * TypePage design, one row per fitting type, then the range copy. Models table at ./products.
+ */
+export async function SubTypeRoute({ fam, group }: { fam: FamilyKey; group: string }) {
+  const conf: FamilyConf = FAMILIES[fam];
+  const c = SUBTYPES[`${fam}:${group}`];
+  const g = conf.groups.find((x) => x.slug === group)!;
+  const ms = (await loadFamily(fam)).filter((m) => m.group === group);
+  const list = `${g.href}/products`;
+  const items = kindItems(ms, conf, list);
+  const span = sizeSpan(ms, conf.facets.includes("Tube OD") ? ["Tube OD"] : ["End 1", "End 2"]);
+  return (
+    <TypePage config={{
+      kicker: conf.name, h1: c.h1, lead: c.lead,
+      specs: [["Models", ms.length ? ms.length.toLocaleString("en-GB") : "See the table"], ["Material", group === "die-electric" ? "316 stainless steel fittings" : "316 stainless steel"], ...(span ? [["Sizes", span] as [string, string]] : []), ...c.facts],
+      models: list, total: ms.length, modelsLabel: ms.length ? undefined : "View all models", brands: [conf.brand],
+      visual: { img: items[0]?.img ?? conf.brandLogo, alt: `${conf.brand} ${g.label.toLowerCase()}` },
+      series: { title: "Pick a fitting type", lead: "Each one opens the product table filtered to it.", items },
+      which: { title: "Which one for which job", rows: c.which.map(([job, pick, to]) => ({ job, pick, href: to.startsWith("/") ? to : `${list}?type=${encodeURIComponent(to)}` })) },
+      faq: { title: `Questions about ${g.label}`, items: c.faq.map(([icon, q, a]) => ({ icon, q, a })) },
+      guides: [{ label: `All ${conf.name.toLowerCase()}`, href: conf.typeHref }, ...conf.groups.filter((x) => x.slug !== group).slice(0, 3).map((x) => ({ label: x.label, href: x.href }))],
+      cta: { title: "Know the part number?", text: "Search the table by type, size and thread, or send us a list of what you need and we’ll quote it." },
+    }}>
+      <RangeCopy path={g.href} />
+    </TypePage>
+  );
+}
+
+/** Metadata for a sub-type's models table (./products) */
+export function subTypeListMetadata(fam: FamilyKey, group: string, image?: string): Metadata {
+  const conf: FamilyConf = FAMILIES[fam];
+  const g = conf.groups.find((x) => x.slug === group)!;
+  const t = listCopy(`${fam}:${group}`, 0)?.title ?? g.label;
+  const title = [`All ${t} Models`, `All ${t}`, `All ${g.label}`].find((x) => x.length <= 49) ?? `All ${g.label}`;
+  return pageMetadata({ title, description: cut(`Every ${conf.brand} part number for ${t.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())} in one table. Filter by ${conf.facets.slice(0, 3).join(", ").toLowerCase()}, open a part for its full specification or ask for a quote.`, 160), path: `${g.href}/products`, image: image ?? conf.brandLogo });
+}
+
 /**
  * Level-3 series page for a family with one series (swivel gauge adaptors, A-/E-series push-in
- * fittings, pneumatic tubing), the same path as HP needle valves: type page here → model list at
- * ./products → a page per part at ./products/[id]. Hero with key facts, one card per fitting type
- * (count + photo, opening the model list filtered to that type), then the series sections (children).
+ * fittings, pneumatic tubing): the same TypePage design, one row per fitting type, then the series
+ * sections (about, which, FAQ, guides and quote) as children. Models table at ./products.
  */
 export async function SeriesTypeRoute({ fam, kicker, h1, lead, children }: { fam: FamilyKey; kicker: string; h1: [string, string]; lead: string; children?: React.ReactNode }) {
-  const conf = FAMILIES[fam];
+  const conf: FamilyConf = FAMILIES[fam];
   const all = await loadFamily(fam);
-  const sizeKey = conf.facets.find((f) => f !== "Type" && f !== "Series") ?? "";
-  const kinds = new Map<string, FitModel[]>();
-  for (const m of all) { const k = m.facets.Type || m.kind; kinds.set(k, [...(kinds.get(k) ?? []), m]); }
-  const cards: Card[] = [...kinds.entries()]
-    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
-    .map(([kind, ms]) => {
-      const sizes = [...new Set(ms.map((m) => m.facets[sizeKey]).filter((v) => v && v !== "–"))].sort(bySize);
-      return {
-        title: kind,
-        text: sizes.length ? `${sizeKey}: ${sizes.slice(0, 5).join(", ")}${sizes.length > 5 ? " and more" : ""}.` : `${ms.length} part numbers.`,
-        tag: conf.brand,
-        count: ms.length,
-        img: ms.find((m) => m.img)?.img ?? conf.brandLogo,
-        href: `${conf.listHref}?type=${encodeURIComponent(kind)}`,
-        brands: [conf.brand],
-      };
-    });
-  const img = all.find((m) => m.img)?.img ?? conf.brandLogo;
   return (
-    <>
-      <FitHero
-        kicker={kicker}
-        h1={h1}
-        lead={lead}
-        brands={[conf.brand]}
-        img={img}
-        imgAlt={`${conf.brand} ${conf.name.toLowerCase()}`}
-        facts={[["Models", all.length.toLocaleString("en-GB")], ...conf.common.filter(([k]) => k !== "Brand").slice(0, 5)]}
-        primary={{ label: `View All ${all.length.toLocaleString("en-GB")} Models`, href: conf.listHref }}
-        secondary={{ label: "Request A Quote", href: "/contact" }}
-      />
-      <Cards kicker="Types" title={`Browse ${conf.name.toLowerCase()} by type`} lead="Each type opens the model list filtered to it; every part number has its own page." cards={cards} />
+    <TypePage config={{
+      kicker, h1, lead,
+      specs: [["Models", all.length ? all.length.toLocaleString("en-GB") : "See the table"], ...conf.common.filter(([k]) => k !== "Brand").slice(0, 5)],
+      models: conf.listHref, total: all.length, modelsLabel: all.length ? undefined : "View all models", brands: [conf.brand],
+      visual: { img: all.find((m) => m.img)?.img ?? conf.brandLogo, alt: `${conf.brand} ${conf.name.toLowerCase()}` },
+      series: { title: `Pick ${conf.name.toLowerCase()} by type`, lead: "Each one opens the product table filtered to it.", items: kindItems(all, conf, conf.listHref) },
+    }}>
       {children}
-    </>
+    </TypePage>
   );
 }

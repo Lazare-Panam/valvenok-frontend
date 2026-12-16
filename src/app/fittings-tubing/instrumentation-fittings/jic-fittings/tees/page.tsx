@@ -1,8 +1,9 @@
-import { ListRoute } from "@/src/app/fittings-tubing/_kit/routes";
+import { SubTypeRoute } from "@/src/app/fittings-tubing/_kit/routes";
 
-// Filtered view of the one JIC fittings model list: only the "tees" sub-type. Server-rendered from the API (refreshed hourly); each part number opens its own product page.
+// Sub-type page (level 3), refreshed hourly. Copy in _kit/subtypes.ts; models table at ./products;
+// a page per part number at jic-fittings/products/[id].
 export const revalidate = 3600;
 
 export default function Page() {
-  return <ListRoute fam="jic" group="tees" />;
+  return <SubTypeRoute fam="jic" group="tees" />;
 }

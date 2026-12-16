@@ -429,11 +429,12 @@ export default function ModelList({ def }: { def: ListDef }) {
   return (
     <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
       <Header d={def} />
-      <Suspense fallback={<Box sx={{ minHeight: 480 }} />}>
+      {/* The fallback is the unfiltered list, so the pre-built HTML has the table and its product links */}
+      <Suspense fallback={<List d={def} initial={{}} />}>
         <WithParams d={def} />
       </Suspense>
-      {/* More than one page: link every model. Outside Suspense, because the list
-          above reads the URL and so is browser-only on a pre-built page. */}
+      {/* More than one page: link every model. The list above shows
+          one page at a time. */}
       {def.items.length > 20 && (
         <Box sx={wrap}>
           <PartNumberIndex links={def.items.filter((m) => m.href).map((m) => ({ href: m.href!, label: m.model }))} />

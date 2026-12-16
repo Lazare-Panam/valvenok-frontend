@@ -1,6 +1,7 @@
 "use client";
 
 // Model list for one Panam range (needle series, ball, check, relief, DBB, manifolds).
+// Level 4 of the site path: the type page (KitTypePage) is one level up, product pages are at <base>/<part>.
 // Every row is in the server HTML: filters start empty and only narrow the list in
 // the browser. A ?series=… style link is applied after load (config.params).
 
@@ -14,7 +15,8 @@ import RFQModal from "@/src/app/Common/RFQCard/RFQModal";
 import type { ProductForRFQ } from "@/src/app/Common/RFQCard/RequestForQuoteCard";
 import { GroupSiteLinks, groupSitesIn } from "@/src/app/Common/GroupVisitLinks";
 import { T, textReset } from "@/src/app/Landing/modern/tokens";
-import { wrap, Sections, FaqBlock, CtaBand, mono } from "./ui";
+import { wrap, CtaBand } from "./ui";
+import { KeepUnits } from "@/src/app/Common/KeepUnits";
 import { UI } from "@/src/theme/brand";
 import { DataTable } from "@/src/components/ui";
 import { rowHref, type ListConfig, type Row } from "./types";
@@ -36,24 +38,28 @@ const toRFQ = (r: Row, c: ListConfig, category: string): ProductForRFQ => ({
   variantInfo: { count: 1, sizeRange: r.cols[0] ?? "" },
 });
 
+/** "Instrumentation ball valves" -> "Instrumentation ball valve models" */
+export const listTitle = (c: ListConfig) => `${c.title.replace(/(valve|manifold)s\b/i, "$1")} models`;
+const listWords = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}` : a[0]);
+
 export default function ModelsView({ config: c, rows, base, category }: { config: ListConfig; rows: Row[]; base: string; category: string }) {
   const [filters, setFilters] = useState<Filters>({});
   const [q, setQ] = useState("");
   const [rfq, setRfq] = useState<ProductForRFQ | null>(null);
 
-  // Links such as ?series=HB pre-select a facet (after load, so the HTML keeps every row)
+  // Links such as ?series=HB or ?mounting=Direct mount pre-select a facet; every facet key works
+  // (after load, so the HTML keeps every row)
   useEffect(() => {
-    if (!c.params) return;
     const sp = new URLSearchParams(window.location.search);
     const next: Filters = {};
-    for (const [param, key] of Object.entries(c.params)) {
+    for (const [param, key] of Object.entries({ ...Object.fromEntries(c.facets.map((f) => [f.key, f.key])), ...c.params })) {
       const v = sp.get(param);
       if (v && rows.some((r) => r.filters[key] === v)) next[key] = v;
     }
     if (!Object.keys(next).length) return;
     const id = requestAnimationFrame(() => setFilters(next));
     return () => cancelAnimationFrame(id);
-  }, [c.params, rows]);
+  }, [c, rows]);
 
   const match = (r: Row, skip?: string) =>
     Object.entries(filters).every(([k, v]) => k === skip || !v || r.filters[k] === v) &&
@@ -77,14 +83,16 @@ export default function ModelsView({ config: c, rows, base, category }: { config
       <Box component="section" sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 60%)`, borderBottom: `1px solid ${UI.border}` }}>
         <Box sx={{ ...wrap, py: { xs: 4, md: 5.5 }, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "minmax(0,1fr) 300px" }, gap: { xs: 3, md: 5 }, alignItems: "center" }}>
           <Box>
-            <Box component={Link} href={c.back.href} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
-              <ArrowBackIcon sx={{ fontSize: 17 }} /> {c.back.label}
+            <Box component={Link} href={base} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+              <ArrowBackIcon sx={{ fontSize: 17 }} /> {c.title} overview
             </Box>
-            <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: T.ink }}>{c.title}</Box>
-            <Box component="p" sx={{ m: 0, mt: 1.25, maxWidth: 760, fontSize: "1.02rem", lineHeight: 1.65, color: T.body }}>{c.intro}</Box>
+            <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: T.ink }}>{listTitle(c)}</Box>
+            <Box component="p" sx={{ m: 0, mt: 1.25, maxWidth: 760, fontSize: "1.02rem", lineHeight: 1.65, color: T.body }}>
+              {`${rows.length ? `${rows.length.toLocaleString("en-GB")} Panam` : "All Panam"} part numbers in one table. Filter by ${listWords(c.facets.map((f) => f.title.toLowerCase()))}, then open a part number for its full specification or ask for a quote.`}
+            </Box>
             <Box sx={{ mt: 2, display: "flex", flexWrap: "wrap", gap: 0.75 }}>
               {c.chips.map((t) => (
-                <Box key={t} component="span" sx={{ px: 1.4, py: 0.5, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}`, fontSize: "0.82rem", fontWeight: 700, color: UI.ink }}>{t}</Box>
+                <Box key={t} component="span" sx={{ px: 1.4, py: 0.5, borderRadius: 999, bgcolor: UI.white, border: `1px solid ${UI.border}`, fontSize: "0.82rem", fontWeight: 700, color: UI.ink }}><KeepUnits text={t} /></Box>
               ))}
             </Box>
             <GroupSiteLinks variant="inline" sites={groupSitesIn("Panam")} />
@@ -136,9 +144,9 @@ export default function ModelsView({ config: c, rows, base, category }: { config
               ]}
               rows={shown.map((r) => ({
                 id: r.partNumber,
-                href: rowHref(base, r.partNumber),
-                pn: <Box component="span" sx={{ fontFamily: `${mono} !important` }}>{r.partNumber}</Box>,
-                ...Object.fromEntries(r.cols.map((v, i) => [`c${i}`, v])),
+                href: r.href ?? rowHref(base, r.partNumber),
+                pn: r.partNumber,
+                ...Object.fromEntries(r.cols.map((v, i) => [`c${i}`, <KeepUnits key={i} text={v} />])),
                 quote: (
                   <Box component="button" type="button" onClick={() => setRfq(toRFQ(r, c, category))}
                     sx={{ cursor: "pointer", px: 1.6, py: 0.6, borderRadius: 999, border: 0, bgcolor: UI.action, color: UI.white, fontFamily: "inherit", fontSize: "0.8rem", fontWeight: 700, "&:hover": { bgcolor: UI.actionHover } }}>
@@ -155,8 +163,6 @@ export default function ModelsView({ config: c, rows, base, category }: { config
         </Box>
       </Box>
 
-      {c.sections && <Sections sections={c.sections} />}
-      {c.faq && <FaqBlock title={c.faqTitle ?? "Questions"} items={c.faq} grey={(c.sections?.length ?? 0) % 2 === 1} />}
       <CtaBand title="Not sure which model?" text="Send the pressure, media, connection and size you need and our UK team will confirm the right Panam part number." wa={`Hello Valvenok, I have a question about ${c.title.toLowerCase()}.`} />
       {rfq && <RFQModal open onClose={() => setRfq(null)} product={rfq} />}
     </Box>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 const TITLE = "Hydraulic Filters & Strainers for Machinery | Valvenok";
 const DESCRIPTION =
@@ -30,5 +29,5 @@ export default function MachineryFiltrationLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}<RangeCopy path="/filters-sight-glass/filtration" /></>;
+  return <>{children}</>;
 }

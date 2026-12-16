@@ -8,6 +8,7 @@ import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import { UI } from "@/src/theme/brand";
 import Link from "next/link";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import { KeepUnits } from "@/src/app/Common/KeepUnits";
 import { Section, SectionHeading, type SectionBg } from "./Section";
 
 export type FaqItem = { q: string; a: React.ReactNode; icon?: SvgIconComponent; /** plain-text answer for JSON-LD when `a` isn't a string */ text?: string };
@@ -33,10 +34,10 @@ function Item({ f, open }: { f: FaqItem; open: boolean }) {
           <Box sx={{ flexShrink: 0, width: 36, height: 36, borderRadius: `${UI.radiusSm}px`, bgcolor: UI.tint, color: UI.action, display: "grid", placeItems: "center" }}>
             <Icon sx={{ fontSize: 19 }} />
           </Box>
-          <Box component="h3" sx={{ m: 0, fontSize: "1rem", fontWeight: 700, color: UI.ink, lineHeight: 1.4, textTransform: "capitalize" }}>{f.q}</Box>
+          <Box component="h3" sx={{ m: 0, fontSize: "1rem", fontWeight: 700, color: UI.ink, lineHeight: 1.4, textTransform: "capitalize", "& .nocap": { textTransform: "none" } }}><KeepUnits text={f.q} /></Box>
         </Box>
       </Box>
-      <Box sx={{ m: 0, pl: { xs: 2, sm: "84px" }, pr: { xs: 2, md: 6 }, pb: 2.5, color: UI.muted, lineHeight: 1.7, textTransform: "capitalize", "& .nocap": { textTransform: "none" } }}>{f.a}</Box>
+      <Box sx={{ m: 0, pl: { xs: 2, sm: "84px" }, pr: { xs: 2, md: 6 }, pb: 2.5, color: UI.muted, lineHeight: 1.7, textTransform: "capitalize", "& .nocap": { textTransform: "none" } }}>{typeof f.a === "string" ? <KeepUnits text={f.a} /> : f.a}</Box>
     </Box>
   );
 }

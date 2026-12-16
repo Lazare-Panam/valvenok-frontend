@@ -58,7 +58,7 @@ function make(series: NeedleSeries, r: {
   ];
   return {
     id: r.partNumber, partNumber: r.partNumber, series: s.name, href: `${s.href}/${encodeURIComponent(r.partNumber)}`,
-    listHref: s.href, listLabel: `All ${s.name} needle valves`, name,
+    listHref: `${s.href}/products`, listLabel: `All ${s.name} needle valves`, name,
     summary: `${/^[aeiou]/i.test(s.body) ? "An" : "A"} ${s.body.toLowerCase()} ${noun} in ${material(r.material)}, rated to ${r.psi}${r.psi === ON_REQUEST ? "" : " working pressure"}. Request a quote for price and lead time, or ask our UK team to confirm the right model for your line.`.replace("rated to Confirm on request", "with the working pressure confirmed on request"),
     image: r.image, badge: r.psi, category: CATEGORY, noun,
     cols: [r.size, end, ...(series === "HB" ? [] : [r.thread ? thread(r.thread) : "—"]), r.pattern ?? type, ...(r.seat ? [SEAT[r.seat] ?? r.seat] : []), r.psi],

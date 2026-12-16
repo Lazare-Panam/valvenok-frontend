@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // Removed 16 Dec 2026: repeated the hydrogen, LPG and industrial gas tables
+        source: "/high-pressure/valves/gas-valves",
+        destination: "/hydrogen-cryogenic/gas-valves",
+        permanent: true,
+      },
+      {
         // Placeholder page that was indexed; the real valves hub is /valves
         source: "/categories/valves",
         destination: "/valves",

@@ -7,7 +7,7 @@ import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepart
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
-import TypePage from "@/src/app/fittings-tubing/_kit/TypePage";
+import FamilyTypePage from "@/src/app/fittings-tubing/_kit/FamilyTypePage";
 
 const BASE = "/fittings-tubing/instrumentation-fittings/weld-fittings";
 const W = "https://pblol2.blob.core.windows.net/panam-images/products/weld-fittings";
@@ -16,7 +16,8 @@ const fmt = (n: number) => n.toLocaleString("en-GB");
 export default function WeldFittingsView({ total, groups }: { total: number; groups: Record<string, number> }) {
   const g = (k: string) => groups[k] ?? 0;
   return (
-    <TypePage
+    <FamilyTypePage
+      total={total}
       hero={{
         kicker: "Instrumentation fittings",
         h1: ["SS316", "weld fittings"],

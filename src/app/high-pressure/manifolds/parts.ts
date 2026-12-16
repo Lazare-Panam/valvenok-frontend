@@ -30,10 +30,10 @@ export function manifoldProps(m: HPManifoldDTO): PartDetailProps {
     keyFacts: [["Pressure", barOnly(m.pressurePsi)], ["Size", m.connectionSize], ["Connection", conn(m)], ["Valves", "2"]],
     specs: specs(m), specNote: "Panam 2VM high pressure series",
     material: [`${m.material} body`, `Rated to ${barPsi(m.pressurePsi)}`],
-    back: { href: BASE, label: "All 2-valve manifold models" },
+    back: { href: `${BASE}/products`, label: "All 2-valve manifold models" },
     guide: { k: "Hydrogen & high pressure valves", t: "Compare the valve types", d: "Needle, ball, check, double block & bleed and air-operated valves, Panam and Hiflux.", cta: "Valves overview", href: "/high-pressure/valves" },
     related: HP_MANIFOLD_DATA.filter((x) => x.partNumber !== m.partNumber).slice(0, 4).map((x) => ({ href: `${BASE}/${x.partNumber}`, code: x.partNumber, sub: `${x.connectionSize} ${conn(x)} · ${barOnly(x.pressurePsi)}`, imageUrl: x.imageUrl })),
-    relatedTitle: "More 2-valve manifolds", relatedAll: { href: BASE, label: `All ${HP_MANIFOLD_DATA.length} models` },
+    relatedTitle: "More 2-valve manifolds", relatedAll: { href: `${BASE}/products`, label: `All ${HP_MANIFOLD_DATA.length} models` },
     rfq: { category: "High Pressure 2-Valve Manifolds", categoryId: "hp-manifolds", subCategory: "2-Valve Manifold", size: m.connectionSize },
     path: `${BASE}/${m.partNumber}`,
   };

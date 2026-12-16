@@ -8,12 +8,10 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-// Only the part numbers in the data exist: any other id is a real 404, not a 200 "not found" page.
-export const dynamicParams = false;
-
-// Build every model page ahead of time, so they're served static instead of rendered per request
-export function generateStaticParams() {
-  return HP_NEEDLE_VALVE_DATA.map((v) => ({ id: v.id }));
+// Rendered on first visit, then cached (16 Dec 2026): building every part ahead pushed the server bundle to
+// Azure's size limit. Listed in /sitemap-products.xml. Unknown part numbers get a real 404 from notFound().
+export function generateStaticParams(): { id: string }[] {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

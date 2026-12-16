@@ -1,7 +1,7 @@
 "use client";
 
 // Youngdo brand page (Susin brand-page format). Cards are built from the Youngdo
-// gas valve catalogue (GAS_VALVE_DATA) used by /high-pressure/valves/gas-valves:
+// gas valve catalogue (GAS_VALVE_DATA) (high-pressure/valves/gas-valves/data):
 // hydrogen valves by series, LPG and industrial gas valves by category.
 
 import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
@@ -97,7 +97,7 @@ const config: BrandConfig = {
     { job: "Acetylene, chlorine or ammonia", pick: "Acetylene and chlorine / ammonia valves", href: "/hydrogen-cryogenic/industrial-gas" },
   ],
   guides: [
-    { label: "All Gas & Cylinder Valves (Filter)", href: "/high-pressure/valves/gas-valves" },
+    { label: "Gas & Cylinder Valves", href: "/hydrogen-cryogenic/gas-valves" },
     { label: "Hydrogen & High Pressure Hub", href: "/hydrogen-cryogenic" },
     { label: "Leak-Tight Threads For Hydrogen", href: "/news/instrumentation-fittings-hydrogen-leak-tight-threads" },
   ],
@@ -111,8 +111,8 @@ const config: BrandConfig = {
   cta: {
     title: "Need A Youngdo Cylinder Valve?",
     text: "Send the gas, cylinder neck thread, outlet connection, working pressure and the approval you need, and we will match the Youngdo model and quote it.",
-    allHref: "/high-pressure/valves/gas-valves",
-    allLabel: "Filter all gas valves",
+    allHref: "/hydrogen-cryogenic/gas-valves",
+    allLabel: "See gas valves by type",
   },
   rangeTitle: "Youngdo Valve Ranges",
 };

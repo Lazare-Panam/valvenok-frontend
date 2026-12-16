@@ -1,3 +1,5 @@
+import { PartLink, ViewDetails } from "@/src/app/_parts/RowLinks"
+import { partSlug } from "@/src/app/_parts/slug"
 import { UI } from '@/src/theme/brand'
 import { useState } from 'react'
 import {
@@ -74,7 +76,7 @@ function FGValveRow({ p }: { p: FGValveProduct }) {
           </IconButton>
         </TableCell>
         <TableCell sx={{ fontFamily: 'monospace', fontWeight: 700, color: "text.primary", fontSize: '0.75rem', py: 1 }}>
-          {p.partNumber}
+          <PartLink href={`/pneumatic/valves/fg/${partSlug(p.partNumber)}`}>{p.partNumber}</PartLink>
         </TableCell>
         <TableCell sx={{ py: 1 }}>
           <Chip label={valveTypeLabel} size="small" variant="outlined"
@@ -89,7 +91,8 @@ function FGValveRow({ p }: { p: FGValveProduct }) {
             }} />
         </TableCell>
         <TableCell sx={{ py: 1, fontSize: '0.82rem', fontFamily: PRIMARY_FONT }}>{workingModeLabel}</TableCell>
-        <TableCell sx={{ py: 1 }}>
+        <TableCell sx={{ whiteSpace: "nowrap", py: 1 }}>
+          <ViewDetails href={`/pneumatic/valves/fg/${partSlug(p.partNumber)}`} label={p.partNumber} />
           <Button size="small" variant="contained" onClick={e => { e.stopPropagation(); openQuote() }}
             sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: UI.actionHover, boxShadow: 'none' } }}>
             Request Quote

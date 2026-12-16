@@ -64,6 +64,11 @@ import { H2_CFG, H2_ROWS } from "@/src/app/hydrogen-cryogenic/hydrogen/parts";
 import { LPG_CFG, LPG_ROWS } from "@/src/app/hydrogen-cryogenic/lpg/parts";
 import { IG_CFG, IG_ROWS } from "@/src/app/hydrogen-cryogenic/industrial-gas/parts";
 import { TUBE_CFG, TUBE_ROWS } from "@/src/app/hydrogen-cryogenic/tube/parts";
+import { PNEUMATIC } from "@/src/app/pneumatic/parts";
+import { S301E } from "@/src/app/valves/industrial-valves/butterfly-valves/_s301e/parts";
+import { HP_NEEDLE_VALVE_DATA as HP_NEEDLE } from "@/src/app/high-pressure/valves/needle-valves/hooks/hpNeedleValveData";
+import { ENDS, ENDS_BASE } from "@/src/app/fittings-tubing/sanitary-fittings/ferrules-end-caps/ends";
+import { CLAMPS, CLAMP_BASE } from "@/src/app/fittings-tubing/sanitary-fittings/tri-clamp-clamps/clamps";
 import { FIT_CFG, FIT_ROWS } from "@/src/app/hydrogen-cryogenic/fittings/parts";
 
 export const dynamic = "force-static";
@@ -81,7 +86,10 @@ async function newProductPaths(): Promise<string[]> {
   const fittings = await Promise.all((Object.keys(FAMILIES) as FamilyKey[]).map((k) =>
     safe(async () => (await loadFamily(k)).map((m) => `${FAMILIES[k].productBase}/${m.id}`))));
   const api = await Promise.all([getBallModels, getCheckModels, getReliefModels].map((f) => safe(async () => hrefs(await f()))));
+  // 16 Dec 2026: families that only had a table before
+  const tables = await Promise.all([...PNEUMATIC, ...S301E].map((c) => safe(async () => ids(c.base, await c.load()))));
   return [
+    ...tables.flat(),
     // Instrumentation valves, DBB valves and manifolds (Panam)
     ...Object.values(NEEDLE_MODELS).flatMap(hrefs),
     ...[DBB_FXF_MODELS, DBB_FXP_MODELS, DBB_PXP_MODELS, M2_MODELS, M3_MODELS, M5_MODELS].flatMap(hrefs),
@@ -105,6 +113,9 @@ function productPaths(): string[] {
   const models = [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22].flat().map((i) => i.href).filter((h): h is string => !!h && h.startsWith("/"));
   const all = [
     ...models,
+    ...ids("/high-pressure/valves/needle-valves/products", HP_NEEDLE),
+    ...ids(`${ENDS_BASE}/products`, ENDS),
+    ...ids(`${CLAMP_BASE}/products`, CLAMPS),
     ...ids("/high-pressure/valves/ball-valves/products", BALL),
     ...ids("/high-pressure/valves/check-valves/products", CHECK),
     ...ids("/high-pressure/valves/aov/products", AOV),

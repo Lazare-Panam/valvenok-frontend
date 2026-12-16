@@ -121,21 +121,6 @@ export const HIGH_PRESSURE_COPY: RangeCopyMap = {
     ],
   },
 
-  "/hydrogen-cryogenic/gas-valves": {
-    heading: "About the Youngdo Gas Valve Catalogue",
-    paragraphs: [
-      "A cylinder valve is the shut-off and connection point on top of a gas cylinder. It screws into the cylinder neck through its inlet thread, provides an outlet connection for the regulator or filling equipment, and in many designs carries a pressure relief device. Because inlet and outlet threads differ by gas and by country, the right valve depends on the cylinder, the gas and the market it will be used in.",
-      "This catalogue combines Youngdo hydrogen, LPG and industrial gas valves in one table. Hydrogen cylinder valves run to 70 MPa, with certifications such as KGS, EC79, R134, CSEL, KHK and IECEx depending on model. LPG products include cylinder valves, OPD overfilling prevention devices and piping valves, with KGS, KS, CGA V-1 or UL listed by model. Industrial gas valves cover tapered and unified inlet threads, non-return valves, acetylene, chlorine and ammonia, tube trailers and piping connections, referencing standards such as CGA V-1, BS 341, DIN 477 and ISO 10297.",
-      "Use the gas type, category, series and certification filters to shortlist models, then open each row for threads, working pressure and standards.",
-    ],
-    points: [
-      "Confirm the cylinder inlet thread and the outlet connection standard.",
-      "Check working pressure against the cylinder service pressure.",
-      "Check which certification your market requires; it varies by model.",
-      "Request a quote from Valvenok's UK team.",
-    ],
-  },
-
   "/hydrogen-cryogenic/hydrogen/products": {
     heading: "About Youngdo Hydrogen Cylinder Valves",
     paragraphs: [

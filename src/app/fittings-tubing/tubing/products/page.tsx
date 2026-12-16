@@ -16,6 +16,7 @@ import { textReset } from '@/src/app/Landing/modern/tokens'
 import { UI } from '@/src/theme/brand'
 import { W } from '@/src/app/fittings-tubing/_kit/look'
 import { TUBING_DATA } from '../components/data'
+import { materialsFrom } from '../components/tubeTypes'
 import TubingModelTable, { EMPTY_TUBE_FILTERS, tubeHref, type TubeFilters } from '../components/TubingModelTable'
 
 const LOGOS = [
@@ -59,18 +60,16 @@ function Header() {
   )
 }
 
-// ?material=Copper, ?type=high-pressure|standard, ?unit=metric|imperial and ?brand=Panam|Hiflux open the table already filtered
+// ?material=Copper (or a comma list), ?type=high-pressure|standard, ?unit=metric|imperial and ?brand=Panam|Hiflux open the table already filtered
 function Products({ sp }: { sp: URLSearchParams }) {
   const fromUrl = (): TubeFilters => {
-    const m = sp.get('material')
-    const material = m ? TUBING_DATA.find(t => t.material.toLowerCase().startsWith(m.toLowerCase()))?.material : undefined
     const type = sp.get('type')
     const unit = sp.get('unit')
     const brand = TUBING_DATA.find(t => t.brand.toLowerCase() === (sp.get('brand') ?? '').toLowerCase())?.brand
     return {
       ...EMPTY_TUBE_FILTERS,
       brands: brand ? [brand] : [],
-      materials: material ? [material] : [],
+      materials: materialsFrom(sp.get('material'), TUBING_DATA),
       types: type === 'high-pressure' ? ['High pressure'] : type === 'standard' ? ['Standard'] : [],
       units: unit === 'metric' ? ['Metric'] : unit === 'imperial' ? ['Imperial'] : [],
     }

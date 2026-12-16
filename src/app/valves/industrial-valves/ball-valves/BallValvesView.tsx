@@ -9,7 +9,9 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepartmentOutlined";
 import SettingsInputComponentOutlinedIcon from "@mui/icons-material/SettingsInputComponentOutlined";
 import AltRouteOutlinedIcon from "@mui/icons-material/AltRouteOutlined";
-import TypeView, { type TypeConfig } from "../_pv/TypeView";
+import type { TypeConfig } from "../_pv/TypeView";
+import ValveTypePage from "../_pv/ValveTypePage";
+import RangeTable from "../_pv/RangeTable";
 import { BALL_PRODUCTS } from "./[id]/data";
 
 const P = Object.fromEntries(BALL_PRODUCTS.map((p) => [p.id, p]));
@@ -32,7 +34,7 @@ const CONFIG: TypeConfig = {
     h2: "Quarter-turn isolation and control",
     text: (
       <>
-        A ball valve opens and closes with a quarter turn of a bored ball, so it shuts off tightly and opens to a nearly unrestricted flow path. In small sizes and lower classes the ball <strong>floats</strong> between two seats, as in the Value Valves 2-piece and most MARS series. In large bores and high ASME classes the ball is held top and bottom in a <strong>trunnion mounted</strong> design such as Pietro Fiorentini Deltaflux, which keeps the operating torque manageable. Valvenok supplies Cameron WKM 370D flanged ball valves to ASME Class 2500, Bettis RPX actuated stainless steel ball valves, and 17 MARS series including 3-way L-port and T-port, V-port, sanitary and API 607 fire safe designs. Send the size, class, media and how the valve is operated, and we’ll match a series and quote it.
+        A ball valve opens and closes with a quarter turn of a bored ball, so it shuts off tightly and opens to a nearly unrestricted flow path. In small sizes and lower classes the ball <strong>floats</strong>{" "}between two seats, as in the Value Valves 2-piece and most MARS series. In large bores and high ASME classes the ball is held top and bottom in a <strong>trunnion mounted</strong>{" "}design such as Pietro Fiorentini Deltaflux, which keeps the operating torque manageable. Valvenok supplies Cameron WKM 370D flanged ball valves to ASME Class 2500, Bettis RPX actuated stainless steel ball valves, and 17 MARS series including 3-way L-port and T-port, V-port, sanitary and API 607 fire safe designs. Send the size, class, media and how the valve is operated, and we’ll match a series and quote it.
       </>
     ),
   },
@@ -116,5 +118,14 @@ const CONFIG: TypeConfig = {
 };
 
 export default function BallValvesView() {
-  return <TypeView c={CONFIG} />;
+  return (
+    <ValveTypePage c={CONFIG} models="/valves/industrial-valves/ball-valves/products" total={CONFIG.table!.rows.length} modelsLabel={`Compare all ${CONFIG.table!.rows.length} ranges`}
+      specs={[["Ranges", "5"], ["Highest class", "ANSI / ASME 2500"], ["Sizes", "1/4\" to 48\""], ["Designs", "Floating · Trunnion · Multi-way"], ["Fire safe", "API 607 options"], ["Operation", "Lever · Gear · Actuated"]]}
+      visual={{ draw: "ball", title: "How a ball valve works" }} />
+  );
+}
+
+/** The table page at ./products: same rows, one source */
+export function BallValvesTable() {
+  return <RangeTable table={CONFIG.table!} title="Industrial ball valve ranges" back={{ href: "/valves/industrial-valves/ball-valves", label: "Ball valves overview" }} />;
 }

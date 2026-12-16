@@ -1,7 +1,9 @@
-// Instrumentation valves type page: the Panam families, what each does, FAQ.
-import Overview from "./_kit/Overview";
-import { INSTR_OVERVIEW } from "./_kit/config/valves";
+// Instrumentation valves category page (shared CategoryPage layout). Metadata in layout.tsx.
+import { ROWS as NEEDLE } from "./needle-valves/models";
+import { ROWS as DBB } from "@/src/app/dbb-manifolds/double-block-and-bleed-valves/models";
+import { ROWS as MANIFOLDS } from "@/src/app/dbb-manifolds/manifolds/models";
+import InstrumentationValvesView from "./InstrumentationValvesView";
 
 export default function Page() {
-  return <Overview c={INSTR_OVERVIEW} />;
+  return <InstrumentationValvesView needle={NEEDLE.length} dbb={DBB.length} manifolds={MANIFOLDS.length} />;
 }

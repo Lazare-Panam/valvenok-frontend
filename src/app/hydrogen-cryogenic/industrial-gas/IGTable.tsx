@@ -132,10 +132,10 @@ function ChipFilter({ label, options, value, onChange, count }: {
   )
 }
 
-export default function IGTable() {
-  const [type, setType] = useState<string | null>(null)
+export default function IGTable({ initialType, initialUkEu = false }: { initialType?: string; initialUkEu?: boolean }) {
+  const [type, setType] = useState<string | null>(initialType && TYPES.includes(initialType) ? initialType : null)
   const [family, setFamily] = useState<string | null>(null)
-  const [ukEu, setUkEu] = useState(false)
+  const [ukEu, setUkEu] = useState(initialUkEu)
 
   const rows = useMemo(() => IG_VALVES.filter(v =>
     (!type || igType(v) === type) && (!family || inletFamily(v) === family) && (!ukEu || hasUkEuStandard(v))

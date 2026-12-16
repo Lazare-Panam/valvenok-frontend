@@ -58,14 +58,6 @@ const categories = [
     image: 'https://pblol2.blob.core.windows.net/valvenok-images/products/industrial-valves/industrial-valves.jpg',
     count: 96,
   },
-  {
-    slug: 'pumps-seals',
-    href: '/pumps-seals',
-    name: 'Pumps & Seals',
-    tagline: 'Centrifugal pumps & gaskets',
-    image: 'https://pblol2.blob.core.windows.net/valvenok-images/products/mechanical-seals/CS53CX.png',
-    count: 72,
-  },
 ];
 
 export default function ProductsPage() {
@@ -145,7 +137,7 @@ export default function ProductsPage() {
             Explore the full range
           </Typography>
           <Typography sx={{ color: 'text.secondary', maxWidth: 600 }}>
-            Six core categories covering every stage of your flow-control system.
+            Five core categories covering every stage of your flow-control system.
           </Typography>
         </Stack>
 

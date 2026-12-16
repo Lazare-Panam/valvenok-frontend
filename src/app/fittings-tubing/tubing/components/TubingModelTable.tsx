@@ -21,15 +21,17 @@ import type { TubingDTO } from "./types";
 export const TUBING_DETAIL_BASE = "/high-pressure/tubing/products";
 export const tubeHref = (t: TubingDTO) => `${TUBING_DETAIL_BASE}/${t.id}`;
 
-export type TubeFilters = { types: string[]; materials: string[]; units: string[]; ods: string[]; walls: string[]; brands: string[] };
-export const EMPTY_TUBE_FILTERS: TubeFilters = { types: [], materials: [], units: [], ods: [], walls: [], brands: [] };
+export type TubeFilters = { types: string[]; materials: string[]; units: string[]; ods: string[]; walls: string[]; pressures: string[]; brands: string[] };
+export const EMPTY_TUBE_FILTERS: TubeFilters = { types: [], materials: [], units: [], ods: [], walls: [], pressures: [], brands: [] };
 type Key = keyof TubeFilters;
-const KEYS: Key[] = ["types", "materials", "units", "ods", "walls", "brands"];
+const KEYS: Key[] = ["types", "materials", "units", "ods", "walls", "pressures", "brands"];
 
 const typeShort = (t: TubingDTO) => (t.productType === "High Pressure Tubing" ? "High pressure" : t.productType === "Standard Tubing" ? "Standard" : "Tube support");
+/** Filter value for a rating, e.g. "1,379 bar (20,000 psi)" */
+export const pressureLabel = (t: TubingDTO) => `${t.workingPressureBar.toLocaleString("en-GB")} bar (${t.workingPressurePsi.toLocaleString("en-GB")} psi)`;
 const unitLabel = (u: string) => (u === "metric" ? "Metric" : "Imperial");
 const val = (t: TubingDTO, k: Key) =>
-  k === "types" ? typeShort(t) : k === "materials" ? t.material : k === "units" ? unitLabel(t.unit) : k === "ods" ? t.outerDiameter : k === "walls" ? t.wallThickness : t.brand;
+  k === "types" ? typeShort(t) : k === "materials" ? t.material : k === "units" ? unitLabel(t.unit) : k === "ods" ? t.outerDiameter : k === "walls" ? t.wallThickness : k === "pressures" ? pressureLabel(t) : t.brand;
 const matches = (t: TubingDTO, f: TubeFilters, skip?: Key) => KEYS.every((k) => k === skip || !f[k].length || f[k].includes(val(t, k)));
 const countBy = (list: TubingDTO[], k: Key) => list.reduce<Record<string, number>>((acc, t) => ((acc[val(t, k)] = (acc[val(t, k)] ?? 0) + 1), acc), {});
 const num = (s: string) => {
@@ -90,7 +92,7 @@ const thumb = (t: TubingDTO, box: number) => (
 );
 
 function Sidebar({ data, filters, setFilters, counts, activeCount }: { data: TubingDTO[]; filters: TubeFilters; setFilters: (f: TubeFilters) => void; counts: Record<Key, Record<string, number>>; activeCount: number }) {
-  const [openG, setOpenG] = useState<Record<string, boolean>>({ types: true, materials: true, units: true, ods: false, walls: false, brands: false });
+  const [openG, setOpenG] = useState<Record<string, boolean>>({ types: true, materials: true, units: true, ods: false, walls: false, pressures: false, brands: false });
   const opts = (k: Key) => {
     const list = Array.from(new Set(data.map((t) => val(t, k))));
     if (k === "ods" || k === "walls") {
@@ -98,6 +100,7 @@ function Sidebar({ data, filters, setFilters, counts, activeCount }: { data: Tub
       const isMm = (s: string) => /mm/i.test(s);
       return list.sort((a, b) => Number(isMm(a)) - Number(isMm(b)) || num(a) - num(b));
     }
+    if (k === "pressures") return list.sort((a, b) => parseFloat(a.replace(/,/g, "")) - parseFloat(b.replace(/,/g, "")));
     if (k === "types") return ["Standard", "High pressure", "Tube support"].filter((x) => list.includes(x));
     return list.sort();
   };
@@ -107,6 +110,7 @@ function Sidebar({ data, filters, setFilters, counts, activeCount }: { data: Tub
     { key: "units", title: "Unit system" },
     { key: "ods", title: "Outer diameter" },
     { key: "walls", title: "Wall thickness" },
+    { key: "pressures", title: "Working pressure" },
     { key: "brands", title: "Brand" },
   ];
   const toggle = (key: Key, v: string) => {

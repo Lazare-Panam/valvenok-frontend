@@ -6,9 +6,10 @@ import EndDetail from "./EndDetail";
 
 type Props = { params: Promise<{ id: string }> };
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return ENDS.map((e) => ({ id: e.id }));
+// Rendered on first visit, then cached (16 Dec 2026): building every part ahead pushed the server bundle to
+// Azure's size limit. Listed in /sitemap-products.xml. Unknown part numbers get a real 404 from notFound().
+export function generateStaticParams(): { id: string }[] {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import { getRangeCopy } from "./index";
 import PathGate from "./PathGate";
+import { KeepUnits } from "@/src/app/Common/KeepUnits";
 
 // Server-rendered "about this range" copy shown under listing pages that are
 // otherwise mostly tables, so the page has descriptive text for search engines
@@ -20,7 +21,7 @@ export default function RangeCopy({ path }: { path: string }) {
           mx: "auto",
           px: { xs: 2, md: 4 },
           py: { xs: 5, md: 7 },
-          "& p, & li, & h2": { textTransform: "capitalize" },
+          "& p, & li, & h2": { textTransform: "capitalize" }, "& .nocap": { textTransform: "none" },
         }}
       >
         <Box
@@ -47,7 +48,7 @@ export default function RangeCopy({ path }: { path: string }) {
               key={i}
               sx={{ color: "text.secondary", lineHeight: 1.75, mb: 2 }}
             >
-              {p}
+              <KeepUnits text={p} />
             </Typography>
           ))}
           {copy.points && copy.points.length > 0 && (
@@ -58,7 +59,7 @@ export default function RangeCopy({ path }: { path: string }) {
                   component="li"
                   sx={{ lineHeight: 1.75, mb: 0.75 }}
                 >
-                  {pt}
+                  <KeepUnits text={pt} />
                 </Typography>
               ))}
             </Box>

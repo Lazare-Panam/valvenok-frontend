@@ -16,11 +16,11 @@ export default function TubingSection({ hp, hpPanam, hpHiflux, standard, support
     lead: `${hp} seamless high pressure tubes from Panam and Hiflux, up to 10,342 bar (150,000 psi), with the tooling, nipples and supports that go with them. Every tube has its own page.`,
     sites: [{ name: "Panam Valves", url: "https://www.panamvalve.com/" }, { name: "Hiflux UK", url: "https://www.hiflux.uk.com/" }],
     types: [
-      { title: "High pressure tubing", brands: "Panam · Hiflux", text: `${hpPanam} Panam tubes in 12 materials and ${hpHiflux} Hiflux STS 316 tubes.`, pressure: "Up to 10,342 bar", href: "/high-pressure/tubing/products", img: HP_IMG },
+      { title: "High pressure tubing", brands: "Panam · Hiflux", text: `${hpPanam} Panam tubes in 12 materials and ${hpHiflux} Hiflux STS 316 tubes.`, pressure: "Up to 10,342 bar", href: "/high-pressure/tubing/high-pressure-tubing", img: HP_IMG },
       { title: "Tubing & tooling", brands: "Hiflux", text: "Hiflux tube, nipples, coning and threading tool sets and supports.", pressure: "Up to 6,895 bar", href: "/hydrogen-cryogenic/tube", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/tube.png" },
       { title: "Cone & threaded nipples", brands: "Panam", text: `${nipples} nipples, coned and threaded at both ends, 1/4" to 1" OD.`, pressure: "1,379–4,137 bar", href: "/high-pressure/cone-threaded-nipples", img: "https://pblol2.blob.core.windows.net/panam-images/products/high-pressure/hp-cone.png" },
       { title: "Tube supports", brands: "Hiflux", text: `${supports} supports in STS 316 for one, two or three tube lines.`, pressure: "1/4\" to 9/16\" tube", href: "/high-pressure/tubing/tube-supports", img: "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/tube-support.png" },
-      { title: "Standard tubing", brands: "Panam", text: `${standard} seamless instrument tubes, imperial and metric.`, pressure: "Standard ratings", href: "/fittings-tubing/tubing/products?type=standard", img: "https://pblol2.blob.core.windows.net/panam-images/products/tubing/tubing-1.jpg" },
+      { title: "Standard tubing", brands: "Panam", text: `${standard} seamless instrument tubes, imperial and metric.`, pressure: "Standard ratings", href: "/fittings-tubing/tubing/standard", img: "https://pblol2.blob.core.windows.net/panam-images/products/tubing/tubing-1.jpg" },
     ],
     stats: [
       { value: String(hp), unit: "tubes", label: "High pressure, each with its own page" },
@@ -48,7 +48,7 @@ export default function TubingSection({ hp, hpPanam, hpHiflux, standard, support
         { job: "Cone and thread tube ends on site", pick: "Hiflux coning and threading tool sets", href: "/hydrogen-cryogenic/tube" },
         { job: "Buy short pre-made lengths", pick: "Cone & threaded nipples (Panam) or Hiflux nipples", href: "/high-pressure/cone-threaded-nipples" },
         { job: "Hold tube runs and stop vibration", pick: "Hiflux 1, 2 or 3-line tube supports", href: "/high-pressure/tubing/tube-supports" },
-        { job: "Instrument lines at standard pressure", pick: "Panam standard seamless tubing", href: "/fittings-tubing/tubing/products?type=standard" },
+        { job: "Instrument lines at standard pressure", pick: "Panam standard seamless tubing", href: "/fittings-tubing/tubing/standard" },
       ],
     },
     typesTitle: { kicker: "Tubing products", h2: "Tube, tooling, nipples and supports", lead: "Pick a product to see every size and rating." },

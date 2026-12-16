@@ -237,43 +237,6 @@ const GROUPS: { group: string; links: { label: string; href: string }[] }[] = [
     ],
   },
   {
-    group: "Pumps & Seals",
-    links: [
-      {
-        label: "Electronic Control Pump",
-        href: "/pumps-seals/pumps/electronic-control-pump/variants",
-      },
-      {
-        label: "Automatic Booster Pump",
-        href: "/pumps-seals/pumps/automatic-booster-pump/variants",
-      },
-      {
-        label: "Multistage Centrifugal Pump",
-        href: "/pumps-seals/pumps/multistage-centrifugal-pump/variants",
-      },
-      {
-        label: "Direct Water Pump",
-        href: "/pumps-seals/pumps/direct-water-pump/variants",
-      },
-      {
-        label: "Submersible Pump",
-        href: "/pumps-seals/pumps/submersible-pump/variants",
-      },
-      {
-        label: "Hot Water Pump",
-        href: "/pumps-seals/pumps/hot-water-pump/variants",
-      },
-      {
-        label: "Automatic Flow Controlled Pump",
-        href: "/pumps-seals/pumps/automatic-flow-controlled-pump/variants",
-      },
-      {
-        label: "Immersible Pump",
-        href: "/pumps-seals/pumps/immersible-pump/variants",
-      },
-    ],
-  },
-  {
     group: "Guides & News",
     links: [
       { label: "Butterfly Valve Guide", href: "/news/butterfly-valve-guide" },

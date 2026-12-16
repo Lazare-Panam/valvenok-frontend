@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 const TITLE = "SS316 Pipe Tees & Cross Fittings | Valvenok";
 const DESCRIPTION =
@@ -36,7 +35,6 @@ export default function TeesCrossLayout({
   return (
     <>
       {children}
-      <RangeCopy path="/fittings-tubing/instrumentation-fittings/pipe-fittings/tees-cross" />
     </>
   );
 }

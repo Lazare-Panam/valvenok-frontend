@@ -1,4 +1,6 @@
 'use client'
+import { PartLink, ViewDetails } from "@/src/app/_parts/RowLinks"
+import { partSlug } from "@/src/app/_parts/slug"
 import { useState } from "react"
 import {
   Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
@@ -83,7 +85,7 @@ function SDNCRow({ row }: { row: SDNCCylinderDTO }) {
           </IconButton>
         </TableCell>
         <TableCell sx={{ fontFamily: "monospace", fontWeight: 700, color: theme.palette.primary.main, fontSize: "0.8rem", py: 1 }}>
-          {row.partNumber}
+          <PartLink href={`/pneumatic/cylinders/sdnc/${partSlug(row.partNumber)}`}>{row.partNumber}</PartLink>
         </TableCell>
         <TableCell sx={{ py: 1 }}>{row.boreSize}mm</TableCell>
         <TableCell sx={{ py: 1 }}>{row.stroke}mm</TableCell>
@@ -99,7 +101,8 @@ function SDNCRow({ row }: { row: SDNCCylinderDTO }) {
           />
         </TableCell>
         <TableCell sx={{ py: 1, fontWeight: 700 }}>£{Number(row.price).toFixed(2)}</TableCell>
-        <TableCell sx={{ py: 1 }}>
+        <TableCell sx={{ whiteSpace: "nowrap", py: 1 }}>
+          <ViewDetails href={`/pneumatic/cylinders/sdnc/${partSlug(row.partNumber)}`} label={row.partNumber} />
           <Button size="small" variant="contained" onClick={handleAddToCart} sx={cartBtnSx}>
             Add to Cart
           </Button>

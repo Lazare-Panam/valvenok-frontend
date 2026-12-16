@@ -1,5 +1,5 @@
 'use client'
-// The 20-model Youngdo LPG table. Rendered on /hydrogen-cryogenic/lpg and /lpg/products.
+// The 20-model Youngdo LPG table. Rendered on /hydrogen-cryogenic/lpg/products.
 // All 20 rows are in the server HTML (no pagination), so crawlers see every model.
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
@@ -117,8 +117,8 @@ function LPGRow({ row }: { row: LPGValve }) {
 
 const CATEGORIES = Array.from(new Set(LPG_VALVES.map(v => v.category)))
 
-export default function LPGTable() {
-  const [cat, setCat] = useState<string | null>(null)
+export default function LPGTable({ initialType }: { initialType?: string }) {
+  const [cat, setCat] = useState<string | null>(initialType && CATEGORIES.includes(initialType) ? initialType : null)
   const rows = useMemo(() => (cat ? LPG_VALVES.filter(v => v.category === cat) : LPG_VALVES), [cat])
 
   return (

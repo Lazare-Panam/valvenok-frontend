@@ -77,7 +77,8 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
   };
   const active = Object.values(filters).filter(Boolean).length + (q ? 1 : 0);
   const href = (m: FitModel) => `${conf.productBase}/${m.id}`;
-  const groupLabel = conf.groups.find((g) => g.slug === group)?.label;
+  const here = conf.groups.find((g) => g.slug === group);
+  const groupLabel = here?.label;
 
   return (
     <Box sx={{ ...textReset, bgcolor: UI.surface, minHeight: "100vh", pb: { xs: 6, md: 10 } }}>
@@ -86,8 +87,8 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
         <Box sx={{ ...W, py: { xs: 4, md: 5.5 } }}>
           <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, justifyContent: "space-between", alignItems: { md: "flex-end" }, gap: 3 }}>
             <Box>
-              <Box component={Link} href={conf.typeHref} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
-                <ArrowBackIcon sx={{ fontSize: 17 }} /> {conf.typeLabel} overview
+              <Box component={Link} href={here?.href ?? conf.typeHref} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 1.5, fontSize: "0.88rem", fontWeight: 700, color: UI.action, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+                <ArrowBackIcon sx={{ fontSize: 17 }} /> {here?.label ?? conf.typeLabel} overview
               </Box>
               <Box component="h1" sx={{ m: 0, fontSize: { xs: "2rem", md: "2.7rem" }, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, color: UI.ink }}>{title}</Box>
               <Box component="p" sx={{ m: 0, mt: 1, maxWidth: 720, fontSize: "1rem", lineHeight: 1.6, color: UI.body }}>{intro}</Box>
@@ -97,7 +98,7 @@ export default function ModelsPage({ conf, models, group = "", counts, title, in
 
           {conf.groups.length > 0 && (
             <Box component="nav" aria-label={`${conf.name} types`} sx={{ mt: 3, display: "flex", gap: 0.75, flexWrap: "wrap" }}>
-              {[{ slug: "", label: `All ${conf.name.toLowerCase()}`, href: conf.listHref }, ...conf.groups].map((g) => {
+              {[{ slug: "", label: `All ${conf.name.toLowerCase()}`, href: conf.listHref }, ...conf.groups.map((g) => ({ ...g, href: `${g.href}/products` }))].map((g) => {
                 const on = g.slug === group;
                 const n = counts[g.slug] ?? 0;
                 return (

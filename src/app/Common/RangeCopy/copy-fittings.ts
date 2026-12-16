@@ -13,7 +13,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
       "Confirm both flare sizes, larger end and smaller end, before ordering a reducing adapter.",
       "Use a sleeve with each flared tube end so the nut bears evenly on the flare.",
       "Check the tube wall is suitable for 37° flaring at the size you are reducing to.",
-      "Filter the table by fitting type and size, then request a quote from Valvenok's UK team.",
     ],
   },
 
@@ -41,7 +40,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Male connector for a threaded port; female connector to receive a male-threaded component.",
       "Identify the port thread first (tapered or parallel), then the tube OD for the flare end.",
-      "Filter the table by thread type and size, then request a quote from Valvenok.",
     ],
   },
 
@@ -55,7 +53,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Use the adjustable male elbow where final orientation matters during assembly.",
       "Choose a union elbow for tube-to-tube turns away from any port.",
-      "Filter by fitting type, thread and size, then request a quote from the UK team.",
     ],
   },
 
@@ -69,7 +66,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Cap a male 37° nose; plug a female flare or nut.",
       "Match the dash size exactly so the cone seats correctly.",
-      "Filter by fitting type and size, then request a quote from Valvenok.",
     ],
   },
 
@@ -83,7 +79,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Decide whether the threaded port belongs on the run or the branch.",
       "Use swivel tees where tubes cannot be rotated during assembly.",
-      "Filter by fitting type, thread and size, then request a quote from the UK team.",
     ],
   },
 
@@ -97,7 +92,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Measure panel thickness before choosing a bulkhead union and lock nut.",
       "Pick a swivel union where neither tube can rotate during make-up.",
-      "Filter by fitting type and size, then request a quote from Valvenok's UK team.",
     ],
   },
 
@@ -112,7 +106,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Tapered threads (NPT, BSPT) seal on the thread; parallel threads (BSPP, metric, SAE/MS) need a washer or O-ring.",
       "Check end 1 and end 2 size, thread and gender separately.",
-      "Filter by fitting type, thread and size, then request a quote from the UK team.",
     ],
   },
 
@@ -139,7 +132,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     ],
     points: [
       "Street elbow for a compact port-mounted turn; female or male elbow to suit the mating parts.",
-      "Filter by fitting type, thread and size, then request a quote from Valvenok.",
     ],
   },
 
@@ -153,7 +145,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Check overall length as well as thread size when spacing components.",
       "Use a reducing nipple or coupling to avoid stacking a bushing.",
-      "Filter by fitting type, thread and length, then request a quote from the UK team.",
     ],
   },
 
@@ -167,7 +158,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Sketch which ports need to be male or female before choosing a tee style.",
       "Allow spanner clearance on all three or four ports.",
-      "Filter by fitting type, thread and size, then request a quote from Valvenok.",
     ],
   },
 
@@ -180,7 +170,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     ],
     points: [
       "Fit a union next to any component that will need periodic removal.",
-      "Filter by fitting type, thread and size, then request a quote from the UK team.",
     ],
   },
 
@@ -210,7 +199,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Match tube OD and unit (inch or mm) exactly; metric and imperial ferrules do not interchange.",
       "Order front and back ferrules as a pair for each joint.",
-      "Filter by part type and tube OD, then request a quote from the UK team.",
     ],
   },
 
@@ -224,7 +212,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Select tube OD and unit first, then thread type, size and gender.",
       "Remember the tube stub end needs its own nut and ferrules.",
-      "Filter by fitting type, thread and size, then request a quote from Valvenok.",
     ],
   },
 
@@ -238,7 +225,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Choose by tube OD and unit, then thread type, size and gender.",
       "Use bulkhead versions to pass through a panel with a fixed connection.",
-      "Filter by fitting type, thread and size, then request a quote from the UK team.",
     ],
   },
 
@@ -250,9 +236,7 @@ export const FITTINGS_COPY: RangeCopyMap = {
       "The same page lists thread sealing gaskets for parallel and internal threads, which do not seal on the thread flanks. The PRS, PRP and PRG types suit ISO parallel (G), RP and internal ISO threads, plus their metric parallel and internal equivalents. Sizes run from 1/8\" to 2\" and M8 x 1.0 to M48 x 2.0, with SS316, carbon steel and copper options shown in the specifications.",
     ],
     points: [
-      "Use the Dielectric tab for isolation fittings and the Gasket tab for thread seals.",
       "Match gasket type to the port thread form as well as its size.",
-      "Filter each table, then request a quote from Valvenok's UK team.",
     ],
   },
 
@@ -266,7 +250,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "For a reducing port connector, confirm the tube OD at each end.",
       "Keep imperial and metric sizes separate; they are not interchangeable.",
-      "Filter by type, unit and tube OD, then request a quote from the UK team.",
     ],
   },
 
@@ -280,7 +263,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Confirm the larger and smaller tube OD and the unit of each end.",
       "Choose a bulkhead reducer for panel penetrations and a reducer elbow for tight turns.",
-      "Filter by type, unit and size, then request a quote from Valvenok.",
     ],
   },
 
@@ -294,7 +276,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Check tube OD and unit on every port, especially for reducing types.",
       "Allow for panel thickness when choosing a bulkhead union.",
-      "Filter by fitting type, unit and tube OD, then request a quote from the UK team.",
     ],
   },
 
@@ -308,7 +289,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Pipe butt weld types are sized by pipe size; socket weld types by tube OD.",
       "Gauge connectors are selected by tube OD plus gauge thread size and type.",
-      "Filter by type and size, then request a quote from Valvenok's UK team.",
     ],
   },
 
@@ -322,8 +302,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     ],
     points: [
       "Select by tube OD and unit (inch or mm), then NPT size and gender.",
-      "Use the Imperial and Metric toggle to switch the size list.",
-      "Filter the table, then request a quote from Valvenok's UK team.",
     ],
   },
 
@@ -336,8 +314,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     ],
     points: [
       "Choose male or female by the gender of the mating NPT thread.",
-      "Switch between imperial and metric sizes with the unit toggle.",
-      "Filter by type and size, then request a quote from the UK team.",
     ],
   },
 
@@ -351,7 +327,6 @@ export const FITTINGS_COPY: RangeCopyMap = {
     points: [
       "Decide whether the NPT connection belongs on the run or the branch.",
       "Confirm tube OD and unit, then the NPT thread size.",
-      "Filter by type and size, then request a quote from Valvenok's UK team.",
     ],
   },
 };

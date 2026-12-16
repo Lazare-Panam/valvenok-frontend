@@ -52,7 +52,7 @@ export const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         header: "Process Valves",
-        href: "/valves",
+        href: "/valves/industrial-valves",
         items: [
           {
             label: "Butterfly Valves",
@@ -67,6 +67,7 @@ export const NAV_GROUPS: NavGroup[] = [
               { label: "Anti-Condensation", href: "/valves/industrial-valves/butterfly-valves/anti-condensation-butterfly-valve" },
               { label: "Damper", href: "/valves/industrial-valves/butterfly-valves/damper-butterfly-valve" },
               { label: "Shipbuilding", href: "/valves/industrial-valves/butterfly-valves/ship-building-butterfly-valve" },
+              { label: "View All Models", href: "/valves/industrial-valves/butterfly-valves/products" },
             ],
           },
           {
@@ -78,6 +79,7 @@ export const NAV_GROUPS: NavGroup[] = [
               { brand: "Pietro Fiorentini", label: "Deltaflux Control Ball Valve", href: "/valves/industrial-valves/ball-valves/pf-deltaflux" },
               { brand: "Value Valves", label: "2-Piece Ball Valve", href: "/valves/industrial-valves/ball-valves/two-piece-ball-valve" },
               { brand: "Bettis", label: "Actuated Ball Valves", href: "/valves/industrial-valves/ball-valves/bettis-rpx" },
+              { label: "Compare All Ranges", href: "/valves/industrial-valves/ball-valves/products" },
             ],
           },
           {
@@ -86,6 +88,7 @@ export const NAV_GROUPS: NavGroup[] = [
             children: [
               { brand: "Fisher", label: "Lined Globe Valve", href: "/valves/industrial-valves/globe-valve/fisher-rss-lined" },
               { brand: "Bonney Forge", label: "Globe Valves — Welded Bonnet", href: "/valves/industrial-valves/globe-valve/bonney-forge-welded-bonnet" },
+              { label: "Compare All Ranges", href: "/valves/industrial-valves/globe-valve/products" },
             ],
           },
           {
@@ -95,6 +98,7 @@ export const NAV_GROUPS: NavGroup[] = [
               { brand: "Velan", label: "Cast Steel Swing Check Valves", href: "/valves/industrial-valves/check-valves/velan-swing-check" },
               { brand: "Anderson Greenwood", label: "Bolted Bonnet Check Valves", href: "/valves/industrial-valves/check-valves/ag-fasani-check" },
               { brand: "Value Valves", label: "Dual Plate Check Valve", href: "/valves/industrial-valves/check-valves/dual-plate-check-valve" },
+              { label: "Compare All Ranges", href: "/valves/industrial-valves/check-valves/products" },
             ],
           },
         ],
@@ -123,19 +127,23 @@ export const NAV_GROUPS: NavGroup[] = [
                 label: "SB Series — Square Body",
                 href: "/valves/instrumentation-valves/needle-valves/sb",
               },
+              { label: "View All Models", href: "/valves/instrumentation-valves/needle-valves/products" },
             ],
           },
           {
             label: "Ball Valves",
             href: "/valves/instrumentation-valves/ball-valves",
+            children: [{ label: "View All Models", href: "/valves/instrumentation-valves/ball-valves/products" }],
           },
           {
             label: "Check Valves",
             href: "/valves/instrumentation-valves/check-valves",
+            children: [{ label: "View All Models", href: "/valves/instrumentation-valves/check-valves/products" }],
           },
           {
             label: "Relief Valves",
             href: "/valves/instrumentation-valves/relief-valves",
+            children: [{ label: "View All Models", href: "/valves/instrumentation-valves/relief-valves/products" }],
           },
           {
             label: "Double Block & Bleed Valves",
@@ -153,6 +161,7 @@ export const NAV_GROUPS: NavGroup[] = [
                 label: "Pipe to Pipe",
                 href: "/dbb-manifolds/double-block-and-bleed-valves/pipe-to-pipe",
               },
+              { label: "View All Models", href: "/dbb-manifolds/double-block-and-bleed-valves/products" },
             ],
           },
           {
@@ -171,6 +180,7 @@ export const NAV_GROUPS: NavGroup[] = [
                 label: "5-Valve Manifold",
                 href: "/dbb-manifolds/manifolds/5VM",
               },
+              { label: "View All Models", href: "/dbb-manifolds/manifolds/products" },
             ],
           },
         ],
@@ -181,7 +191,7 @@ export const NAV_GROUPS: NavGroup[] = [
         items: [
           { label: "Globe Valve", href: "/valves/sealed-valves/globe-valves", children: [{ label: "View All Models", href: "/valves/sealed-valves/globe-valves/products" }] },
           { label: "Gate Valve", href: "/valves/sealed-valves/gate-valves", children: [{ label: "View All Models", href: "/valves/sealed-valves/gate-valves/products" }] },
-          { label: "Check Valve", href: "/valves/sealed-valves/check-valves" },
+          { label: "Check Valve", href: "/valves/sealed-valves/check-valves", children: [{ label: "View All Models", href: "/valves/sealed-valves/check-valves/products" }] },
         ],
       },
 
@@ -422,14 +432,32 @@ export const NAV_GROUPS: NavGroup[] = [
               { label: "View All Products", href: "/high-pressure/valves/dbb-valves/products" },
             ],
           },
-          { label: "Safety Valves & Rupture Discs", href: "/hydrogen-cryogenic/valves/safety-valves" },
-          { label: "Special Valves", href: "/hydrogen-cryogenic/valves/products?type=Special%20Valve" },
-          { label: "2-Valve Manifolds", href: "/high-pressure/manifolds" },
+          {
+            label: "Safety Valves & Rupture Discs",
+            href: "/hydrogen-cryogenic/valves/safety-valves",
+            children: [
+              { label: "View All Models", href: "/hydrogen-cryogenic/valves/safety-valves/products" },
+            ],
+          },
+          {
+            label: "Special Valves",
+            href: "/hydrogen-cryogenic/valves/special-valves",
+            children: [
+              { label: "View All Models", href: "/hydrogen-cryogenic/valves/products?type=Special%20Valve" },
+            ],
+          },
+          {
+            label: "2-Valve Manifolds",
+            href: "/high-pressure/manifolds",
+            children: [
+              { label: "View All Models", href: "/high-pressure/manifolds/products" },
+            ],
+          },
         ],
       },
       {
         header: "Hydrogen Fittings",
-        href: "/high-pressure/fittings",
+        href: "/hydrogen-cryogenic/fittings",
         items: [
           
           {
@@ -451,38 +479,86 @@ export const NAV_GROUPS: NavGroup[] = [
               { label: "Hex Couplings", href: "/high-pressure/pipe-fittings/hex-coupling" },
               { label: "Hex Nipples", href: "/high-pressure/pipe-fittings/hex-nipples" },
               { label: "Tees & Crosses", href: "/high-pressure/pipe-fittings/tees-cross" },
+              { label: "View All Models", href: "/high-pressure/pipe-fittings/products" },
             ],
           },
-          { label: "Manifold Blocks", href: "/hydrogen-cryogenic/fittings/products?type=Manifold%20Block" },
-          { label: "Cone & Threaded Nipples", href: "/high-pressure/cone-threaded-nipples" },
-          { label: "Seals & Glands", href: "/high-pressure/seals-glands" },
+          {
+            label: "Manifold Blocks",
+            href: "/hydrogen-cryogenic/fittings/manifold-blocks",
+            children: [
+              { label: "View All Models", href: "/hydrogen-cryogenic/fittings/products?type=Manifold%20Block" },
+            ],
+          },
+          {
+            label: "Cone & Threaded Nipples",
+            href: "/high-pressure/cone-threaded-nipples",
+            children: [
+              { label: "View All Models", href: "/high-pressure/cone-threaded-nipples/products" },
+            ],
+          },
+          {
+            label: "Seals & Glands",
+            href: "/high-pressure/seals-glands",
+            children: [
+              { label: "View All Models", href: "/high-pressure/seals-glands/products" },
+            ],
+          },
         ],
       },
       {
         header: "Hydrogen Tubing",
-        href: "/fittings-tubing/tubing/products?type=high-pressure",
+        href: "/high-pressure/tubing",
         items: [
           {
             label: "High Pressure Tubing",
-            href: "/fittings-tubing/tubing/products?type=high-pressure",
+            href: "/high-pressure/tubing/high-pressure-tubing",
             children: [
-              { brand: "Panam", label: "High Pressure Tubing", href: "/fittings-tubing/tubing/products?type=high-pressure&brand=Panam" },
-              { brand: "Hiflux", label: "High Pressure Tubing", href: "/fittings-tubing/tubing/products?type=high-pressure&brand=Hiflux" },
-              { label: "View All Tubing", href: "/fittings-tubing/tubing" },
+              { brand: "Panam", label: "High Pressure Tubing", href: "/high-pressure/tubing/products?brand=Panam" },
+              { brand: "Hiflux", label: "High Pressure Tubing", href: "/high-pressure/tubing/products?brand=Hiflux" },
+              { label: "View All Models", href: "/high-pressure/tubing/products" },
             ],
           },
-          { label: "Tubing & Tooling", href: "/hydrogen-cryogenic/tube" },
-          { label: "Tube Supports", href: "/high-pressure/tubing/tube-supports" },
+          {
+            label: "Tubing & Tooling",
+            href: "/hydrogen-cryogenic/tube",
+            children: [
+              { label: "View All Models", href: "/hydrogen-cryogenic/tube/products" },
+            ],
+          },
+          {
+            label: "Tube Supports",
+            href: "/high-pressure/tubing/tube-supports",
+            children: [
+              { label: "View All Models", href: "/high-pressure/tubing/tube-supports/products" },
+            ],
+          },
         ],
       },
       {
         header: "Gas & Cryogenic",
-        href: "/high-pressure/valves/gas-valves",
+        href: "/hydrogen-cryogenic/gas-valves",
         items: [
-          { label: "Hydrogen Cylinder Valves", href: "/hydrogen-cryogenic/hydrogen" },
-          { label: "LPG Cylinder Valves", href: "/hydrogen-cryogenic/lpg" },
-          { label: "Industrial Gas Valves", href: "/hydrogen-cryogenic/industrial-gas" },
-          { label: "All Gas & Cylinder Valves", href: "/high-pressure/valves/gas-valves" },
+          {
+            label: "Hydrogen Cylinder Valves",
+            href: "/hydrogen-cryogenic/hydrogen",
+            children: [
+              { label: "View All Models", href: "/hydrogen-cryogenic/hydrogen/products" },
+            ],
+          },
+          {
+            label: "LPG Cylinder Valves",
+            href: "/hydrogen-cryogenic/lpg",
+            children: [
+              { label: "View All Models", href: "/hydrogen-cryogenic/lpg/products" },
+            ],
+          },
+          {
+            label: "Industrial Gas Valves",
+            href: "/hydrogen-cryogenic/industrial-gas",
+            children: [
+              { label: "View All Models", href: "/hydrogen-cryogenic/industrial-gas/products" },
+            ],
+          },
           { label: "Cryogenic Butterfly Valves", href: "/valves/industrial-valves/butterfly-valves/butt-welded-butterfly-valve" },
           { label: "Triple Offset (Cryogenic)", href: "/valves/industrial-valves/butterfly-valves/triple-offset-butterfly-valve" },
           { label: "Anti-Condensation (Cryogenic)", href: "/valves/industrial-valves/butterfly-valves/anti-condensation-butterfly-valve" },
@@ -499,9 +575,10 @@ export const NAV_GROUPS: NavGroup[] = [
         header: "Tubings",
         href: "/fittings-tubing/tubing",
         items: [
-          { label: "Seamless Tubing", href: "/fittings-tubing/tubing" },
+          { label: "Standard Tubing", href: "/fittings-tubing/tubing/standard", children: [{ label: "View All Models", href: "/fittings-tubing/tubing/products" }] },
+          { label: "High Pressure Tubing", href: "/high-pressure/tubing/high-pressure-tubing", children: [{ label: "View All Models", href: "/high-pressure/tubing/products" }] },
           { label: "Tubing & Tooling", href: "/hydrogen-cryogenic/tube" },
-          { label: "Tube Supports", href: "/high-pressure/tubing/tube-supports" },
+          { label: "Tube Supports", href: "/high-pressure/tubing/tube-supports", children: [{ label: "View All Models", href: "/high-pressure/tubing/tube-supports/products" }] },
         ],
       },
       {
@@ -512,6 +589,7 @@ export const NAV_GROUPS: NavGroup[] = [
             label: "Tube Fittings",
             href: "/fittings-tubing/instrumentation-fittings/tube-fittings",
             children: [
+              { label: "View All", href: "/fittings-tubing/instrumentation-fittings/tube-fittings/all" },
               { label: "Connectors & Elbows", href: "/fittings-tubing/instrumentation-fittings/tube-fittings/connectors" },
               { label: "Unions", href: "/fittings-tubing/instrumentation-fittings/tube-fittings/unions" },
               { label: "Reducers", href: "/fittings-tubing/instrumentation-fittings/tube-fittings/reducer" },
@@ -557,7 +635,7 @@ export const NAV_GROUPS: NavGroup[] = [
               { label: "Tees", href: "/fittings-tubing/instrumentation-fittings/weld-fittings/tees" },
             ],
           },
-          { label: "Swivel Gauge Adaptors", href: "/fittings-tubing/instrumentation-fittings/swivel-gauge-adaptors" },
+          { label: "Swivel Gauge Adaptors", href: "/fittings-tubing/instrumentation-fittings/swivel-gauge-adaptors", children: [{ label: "View All Models", href: "/fittings-tubing/instrumentation-fittings/swivel-gauge-adaptors/products" }] },
         ],
       },
       {
@@ -587,15 +665,9 @@ export const NAV_GROUPS: NavGroup[] = [
         header: "Pneumatic Fittings & Tubing",
         href: "/fittings-tubing/pneumatic-fittings",
         items: [
-          {
-            label: "Push-In Fittings",
-            href: "/fittings-tubing/pneumatic-fittings",
-            children: [
-              { brand: "SPAC", label: "A-Series Push-In Fittings", href: "/fittings-tubing/pneumatic-fittings/a-series" },
-              { label: "E-Series Push-In Fittings", href: "/fittings-tubing/pneumatic-fittings/e-series" },
-            ],
-          },
-          { label: "Pneumatic Tubing", href: "/fittings-tubing/pneumatic-tubing" },
+          { label: "A-Series Push-In Fittings", href: "/fittings-tubing/pneumatic-fittings/a-series", children: [{ label: "View All Models", href: "/fittings-tubing/pneumatic-fittings/a-series/products" }] },
+          { label: "E-Series Push-In Fittings", href: "/fittings-tubing/pneumatic-fittings/e-series", children: [{ label: "View All Models", href: "/fittings-tubing/pneumatic-fittings/e-series/products" }] },
+          { label: "Pneumatic Tubing", href: "/fittings-tubing/pneumatic-tubing", children: [{ label: "View All Models", href: "/fittings-tubing/pneumatic-tubing/products" }] },
         ],
       },
     ],
@@ -607,18 +679,19 @@ export const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         header: "Gas Pressure Regulators",
-        href: "/instrumentation/gas-pressure-regulator",
+        href: "/instrumentation/gas-regulators",
         items: [
-          { brand: "Pietro Fiorentini", label: "Gas Pressure Regulators", href: "/instrumentation/gas-pressure-regulator/products" },
+          { brand: "Pietro Fiorentini", label: "Gas Pressure Regulators", href: "/instrumentation/gas-pressure-regulator", children: [{ label: "View All Models", href: "/instrumentation/gas-pressure-regulator/products" }] },
         ],
       },
       {
         header: "Flow Meter",
-        href: "/instrumentation/water-meter",
+        href: "/instrumentation/flow-meters",
         items: [
           {
             label: "Water Meter",
-            href: "/instrumentation/water-meter/products",
+            href: "/instrumentation/water-meter",
+            children: [{ label: "View All Models", href: "/instrumentation/water-meter/products" }],
           },
         ],
       },
@@ -626,8 +699,8 @@ export const NAV_GROUPS: NavGroup[] = [
         header: "Filters",
         href: "/filters-sight-glass",
         items: [
-          { label: "Sight Glass", href: "/filters-sight-glass/sight-glass" },
-          { label: "Filtration", href: "/filters-sight-glass/filtration" },
+          { label: "Sight Glass", href: "/filters-sight-glass/sight-glass", children: [{ label: "View All Models", href: "/filters-sight-glass/sight-glass/products" }] },
+          { label: "Filtration", href: "/filters-sight-glass/filtration", children: [{ label: "View All Models", href: "/filters-sight-glass/filtration/products" }] },
         ],
       },
     ],

@@ -8,7 +8,7 @@ import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import HeightOutlinedIcon from "@mui/icons-material/HeightOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
-import TypePage from "@/src/app/fittings-tubing/_kit/TypePage";
+import FamilyTypePage from "@/src/app/fittings-tubing/_kit/FamilyTypePage";
 
 const BASE = "/fittings-tubing/instrumentation-fittings/pipe-fittings";
 const V = "https://pblol2.blob.core.windows.net/valvenok-images/products/pipe-fittings";
@@ -18,7 +18,8 @@ const fmt = (n: number) => n.toLocaleString("en-GB");
 export default function PipeFittingsView({ total, groups }: { total: number; groups: Record<string, number> }) {
   const g = (k: string) => groups[k] ?? 0;
   return (
-    <TypePage
+    <FamilyTypePage
+      total={total}
       hero={{
         kicker: "Instrumentation fittings",
         h1: ["SS316", "pipe fittings"],

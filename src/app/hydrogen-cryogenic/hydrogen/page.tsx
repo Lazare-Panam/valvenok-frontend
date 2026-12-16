@@ -1,4 +1,4 @@
-// Youngdo hydrogen cylinder valves: section page. Metadata lives in layout.tsx.
+// Youngdo hydrogen cylinder valves: type page. Metadata lives in layout.tsx.
 import HydrogenSection from "./HydrogenSection";
 import { HYDROGEN_VALVES } from "./hydrogenData";
 

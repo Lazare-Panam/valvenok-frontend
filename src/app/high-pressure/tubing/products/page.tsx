@@ -12,8 +12,9 @@ import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded'
 import PartNumberIndex from '@/src/app/Common/PartNumberIndex'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
 import { UI } from '@/src/theme/brand'
+import { materialsFrom } from '@/src/app/fittings-tubing/tubing/components/tubeTypes'
 import { TUBING_DATA } from '@/src/app/fittings-tubing/tubing/components/data'
-import TubingModelTable, { EMPTY_TUBE_FILTERS, tubeHref, type TubeFilters } from '@/src/app/fittings-tubing/tubing/components/TubingModelTable'
+import TubingModelTable, { EMPTY_TUBE_FILTERS, pressureLabel, tubeHref, type TubeFilters } from '@/src/app/fittings-tubing/tubing/components/TubingModelTable'
 
 const HP = TUBING_DATA.filter(t => t.productType === 'High Pressure Tubing')
 const SITES = [{ name: 'Panam Valves', url: 'https://www.panamvalve.com/' }, { name: 'Hiflux UK', url: 'https://www.hiflux.uk.com/' }]
@@ -22,7 +23,7 @@ function Header() {
   return (
     <Box sx={{ background: `linear-gradient(120deg, ${UI.tintStrong} 0%, ${UI.white} 55%, #EEF5FF 100%)`, borderBottom: `1px solid ${T.border}` }}>
       <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 } }}>
-        <Box component={Link} href="/high-pressure/tubing" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
+        <Box component={Link} href="/high-pressure/tubing/high-pressure-tubing" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mb: 1.5, fontSize: '0.88rem', fontWeight: 700, color: T.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
           <ArrowBackIcon sx={{ fontSize: 17 }} /> High pressure tubing overview
         </Box>
         <Box component="h1" sx={{ m: 0, fontSize: { xs: '2rem', md: '2.7rem' }, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: T.ink }}>
@@ -45,10 +46,11 @@ function Header() {
   )
 }
 
-// ?brand=Panam|Hiflux opens the table already filtered
-function Products({ brand }: { brand: string | null }) {
-  const b = HP.find(t => t.brand.toLowerCase() === (brand ?? '').toLowerCase())?.brand
-  const [filters, setFilters] = useState<TubeFilters>({ ...EMPTY_TUBE_FILTERS, brands: b ? [b] : [] })
+// ?brand=Panam|Hiflux, ?material=Monel,Inconel and ?pressure=20000 (psi) open the table already filtered
+function Products({ sp }: { sp: URLSearchParams }) {
+  const b = HP.find(t => t.brand.toLowerCase() === (sp.get('brand') ?? '').toLowerCase())?.brand
+  const at = HP.find(t => String(t.workingPressurePsi) === sp.get('pressure'))
+  const [filters, setFilters] = useState<TubeFilters>({ ...EMPTY_TUBE_FILTERS, brands: b ? [b] : [], materials: materialsFrom(sp.get('material'), HP), pressures: at ? [pressureLabel(at)] : [] })
   return (
     <Box sx={{ maxWidth: 1536, mx: 'auto', px: { xs: 2, md: 4 }, pt: { xs: 3, md: 4 } }}>
       <TubingModelTable data={HP} filters={filters} setFilters={setFilters} />
@@ -57,8 +59,8 @@ function Products({ brand }: { brand: string | null }) {
 }
 
 function WithParams() {
-  const brand = useSearchParams().get('brand')
-  return <Products key={brand ?? ''} brand={brand} />
+  const sp = useSearchParams()
+  return <Products key={sp.toString()} sp={new URLSearchParams(sp.toString())} />
 }
 
 export default function HighPressureTubingModels() {

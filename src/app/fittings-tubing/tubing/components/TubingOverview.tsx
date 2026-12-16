@@ -1,27 +1,24 @@
 "use client";
 
-// Tubings overview (menu: Tubings & Fittings › Tubings), in the same style as the
-// needle and ball valve type pages: split hero with an animated tube cut-away,
-// standard vs high pressure, a material picker, how sizes are read, FAQ and CTA.
-// "View all models" opens the table at /fittings-tubing/tubing/products.
-
+// Tubings (menu: Tubings & Fittings › Tubings): category page in the shared CategoryPage layout.
+// Standard and high pressure tubing, tooling and supports each have their own type page; the table of
+// every tube is at /fittings-tubing/tubing/products. Counts and ratings come from the tube data.
 import * as React from "react";
-import Link from "next/link";
 import { Box } from "@mui/material";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
-import { T, textReset } from "@/src/app/Landing/modern/tokens";
+import SquareFootOutlinedIcon from "@mui/icons-material/SquareFootOutlined";
+import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
+import { T } from "@/src/app/Landing/modern/tokens";
 import { UI } from "@/src/theme/brand";
-import { FaqSection } from "@/src/components/ui";
-import { W as wrap, btn as pillBtn, accentWord as gradientText } from "@/src/app/fittings-tubing/_kit/look";
-import { MotionRoot, Words, Reveal, L, useInView, PASTELS } from "@/src/app/Common/LightMotion";
-import { groupSite } from "@/src/app/Common/group";
-import { Kicker, H2, Lead } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
-import { TUBING_DATA } from "./data";
+import { useInView } from "@/src/app/Common/LightMotion";
+import { BRAND_LOGO } from "@/src/app/hydrogen-cryogenic/components/HydrogenHub";
+import { HIFLUX_TUBE_LINES } from "@/src/app/hydrogen-cryogenic/tube/tubeData";
+import { psiRange } from "@/src/app/_type/derive";
+import CategoryPage, { type Category } from "@/src/app/_category/CategoryPage";
+import { TUBE_SUPPORTS_DATA, TUBING_DATA } from "./data";
 
 const BASE = "/fittings-tubing/tubing/products";
 const TOTAL = TUBING_DATA.length;
@@ -32,26 +29,37 @@ const minPsi = (list: typeof TUBING_DATA) => Math.min(...list.map((t) => t.worki
 const STD = byType("Standard Tubing");
 const HPT = byType("High Pressure Tubing");
 const MATERIALS = Array.from(new Set(TUBING_DATA.map((t) => t.material)));
-const IMG_STD = "https://pblol2.blob.core.windows.net/panam-images/products/tubing/tubing-1.jpg";
-const IMG_HP = "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/tubing-2.webp";
-
-const SPECS = [
-  ["Tubes", fmt(TOTAL)],
-  ["Materials", `${MATERIALS.length}`],
-  ["Construction", "Seamless"],
-  ["Imperial OD", '1/16" to 2"'],
-  ["Metric OD", "3 to 12 mm"],
-  ["Pressure", `Up to ${fmt(maxPsi(TUBING_DATA))} psi`],
-];
-
-// Material families, as the materials are named in the data
-const FAMILIES: { name: string; note: string; tint: string; items: string[] }[] = [
-  { name: "Stainless steel", note: "SS 316 for general instrument lines; 6Mo super austenitic; Hiflux STS 316 for high pressure.", tint: "${PASTELS[1].tint}", items: ["SS 316 Stainless Steel", "6Mo", "STS 316"] },
-  { name: "Duplex & super duplex", note: "UNS S31803 and S32205 duplex; S32550, S32750 and S32760 super duplex.", tint: "${UI.tintStrong}", items: ["Duplex 31803", "Duplex 32205", "Duplex 32550", "Duplex 32750", "Duplex 32760"] },
-  { name: "Nickel alloys", note: "Monel, Inconel 625 and 825, and Hastelloy.", tint: "${PASTELS[3].tint}", items: ["Monel Alloy", "Inconel 625", "Inconel 825", "Hastelloy Alloy"] },
-  { name: "Copper", note: "Copper tubing in the same imperial and metric sizes.", tint: "${PASTELS[2].tint}", items: ["Copper"] },
-];
 const countMat = (m: string) => TUBING_DATA.filter((t) => t.material === m).length;
+const unit = (u: string) => TUBING_DATA.filter((t) => t.unit === u).length;
+const range = (list: typeof TUBING_DATA) => psiRange(list.map((t) => t.workingPressurePsi)) ?? "";
+
+const PANAM = { name: "Panam", logo: BRAND_LOGO.Panam, scale: 1.6 }, HIFLUX = { name: "Hiflux", logo: BRAND_LOGO.Hiflux };
+const CATS: Category[] = [
+  {
+    key: "standard", title: "Standard Tubing", does: "Seamless tube for instrument and process lines",
+    text: `Panam seamless tubing in all ${MATERIALS.length - 1} Panam materials, imperial 1/16" to 2" and metric 3 to 12 mm.`,
+    products: ["SS 316", "Duplex & super duplex", "Nickel alloys", "6Mo", "Copper"], sub: [`${fmt(STD.length)} tubes`, "Panam"], tag: range(STD),
+    img: "https://pblol2.blob.core.windows.net/panam-images/products/tubing/tubing-1.jpg", href: "/fittings-tubing/tubing/standard", brands: [PANAM],
+  },
+  {
+    key: "high", title: "High Pressure Tubing", does: "Thick-walled tube for high pressure lines",
+    text: "Panam high pressure tubing in small sizes, plus Hiflux STS 316 tubing for cone & thread systems.",
+    products: ["Hiflux STS 316", "12 Panam materials"], sub: [`${fmt(HPT.length)} tubes`, "Panam, Hiflux"], tag: range(HPT),
+    img: "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/tubing-2.webp", href: "/high-pressure/tubing/high-pressure-tubing", brands: [PANAM, HIFLUX],
+  },
+  {
+    key: "tooling", title: "Tubing & Tooling", does: "Tube, ready-made nipples and the tools to make the ends",
+    text: "Everything to make up a cone & thread line: Hiflux tube, ready-made nipples, and the tools to cone and thread tube on site.",
+    products: ["High pressure tube", "Coned & threaded nipples", "Coning & threading tools"], sub: [`${HIFLUX_TUBE_LINES.length} product lines`, "Hiflux"], tag: "Tools for 1/4\" to 9/16\" tube",
+    img: HIFLUX_TUBE_LINES.find((l) => l.type === "Tooling Set")?.image ?? HIFLUX_TUBE_LINES[0].image, href: "/hydrogen-cryogenic/tube", brands: [HIFLUX],
+  },
+  {
+    key: "supports", title: "Tube Supports", does: "Clamps that hold the tube to the frame",
+    text: "Clamps that hold high pressure tube to the frame, so its own weight and pump vibration do not work on the joints.",
+    products: ["1 line", "2 lines", "3 lines"], sub: [`${TUBE_SUPPORTS_DATA.length} models`, "Hiflux"], tag: "STS 316",
+    img: TUBE_SUPPORTS_DATA[0].imageUrl, href: "/high-pressure/tubing/tube-supports", brands: [HIFLUX],
+  },
+];
 
 const FAQ = [
   { q: "Which material do I need?", a: "Match the tube to your fittings and your media. SS 316 suits most instrument lines. Duplex, super duplex, 6Mo and the nickel alloys are chosen for more demanding, corrosive media. If you're not sure, send us your media and conditions." },
@@ -84,7 +92,7 @@ function TubeCutaway() {
         <defs>
           <linearGradient id="tbSteel" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#F4F7FA" />
-            <stop offset=".45" stopColor="${UI.white}" />
+            <stop offset=".45" stopColor={UI.white} />
             <stop offset="1" stopColor="#BFCBD7" />
           </linearGradient>
           <radialGradient id="tbRing" cx=".5" cy=".5" r=".5">
@@ -140,200 +148,59 @@ function TubeCutaway() {
   );
 }
 
-function Hero() {
-  const sites = [groupSite("Panam Valves"), groupSite("Hiflux UK")];
-  return (
-    <Box component="section" sx={{ position: "relative", overflow: "hidden", background: `linear-gradient(120deg, ${L.mint} 0%, #FFFFFF 45%, ${PASTELS[1].tint} 100%)`, py: { xs: 5, md: 8 } }}>
-      <Box sx={{ ...wrap, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "1fr 1fr" }, gap: { xs: 4, md: 7 }, alignItems: "center" }}>
-        <Box>
-          <Kicker>Tubings &amp; fittings</Kicker>
-          <Box component="h1" sx={{ m: 0, mb: 2.5, fontSize: { xs: "2.4rem", sm: "3rem", md: "3.8rem" }, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.04, color: UI.ink }}>
-            <Words text="Seamless" />
-            <Words text="tubing" start={200} sx={gradientText} />
-          </Box>
-          <Lead>
-            Seamless instrumentation tubing from Panam and Hiflux in {MATERIALS.length} materials, from SS 316 to duplex, Inconel and Hastelloy. {fmt(TOTAL)} sizes in imperial and metric, standard and high pressure ratings, up to {fmt(maxPsi(TUBING_DATA))} psi.
-          </Lead>
-          <Box component="dl" sx={{ m: 0, mt: 3, display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(3, 1fr)" }, gap: 1, "& > div": { p: 1.5, borderRadius: "14px", bgcolor: "rgba(255,255,255,0.85)", border: `1px solid ${UI.border}` }, "& dt": { fontSize: "0.72rem", fontWeight: 700, color: UI.muted, textTransform: "uppercase", letterSpacing: "0.06em" }, "& dd": { m: 0, mt: 0.25, fontSize: "0.9rem", fontWeight: 700, color: UI.ink } }}>
-            {SPECS.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd className="nocap">{v}</dd>
-              </div>
-            ))}
-          </Box>
-          <Box sx={{ display: { xs: "grid", sm: "flex" }, gridTemplateColumns: "1fr", gap: 1.25, mt: 3.5 }}>
-            <Box component={Link} href={BASE} sx={{ ...pillBtn(true), justifyContent: "center" }}>
-              View all {fmt(TOTAL)} models <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
-            </Box>
-            <Box component={Link} href="/contact" sx={{ ...pillBtn(false), justifyContent: "center" }}>
-              Get a quote
-            </Box>
-          </Box>
-          <Box sx={{ display: "flex", flexWrap: "wrap", columnGap: 2.5, rowGap: 0.75, mt: 2, fontSize: "0.85rem" }}>
-            {sites.map((s) => (
-              <Box key={s.url} component="a" href={s.url} target="_blank" rel="noopener" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: UI.action, fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
-                {s.name} website <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
-              </Box>
-            ))}
-          </Box>
-        </Box>
-        <Reveal from="right">
-          <Box sx={{ p: { xs: 2, md: 3 }, borderRadius: "28px", bgcolor: UI.white, border: `1px solid ${UI.border}`, boxShadow: UI.shadow }}>
-            <Box sx={{ mb: 1, fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: UI.action }}>How tubing is sized</Box>
-            <TubeCutaway />
-          </Box>
-        </Reveal>
-      </Box>
-    </Box>
-  );
-}
-
-function Ratings() {
-  const cards = [
-    { name: "Standard tubing", list: STD, img: IMG_STD, href: `${BASE}?type=standard`, note: `Panam seamless tubing in all ${MATERIALS.length - 1} Panam materials, imperial 1/16" to 2" and metric 3 to 12 mm.`, tint: "${PASTELS[1].tint}" },
-    { name: "High pressure tubing", list: HPT, img: IMG_HP, href: `${BASE}?type=high-pressure`, note: "Panam high pressure tubing in small sizes, plus Hiflux STS 316 tubing for cone & thread systems.", tint: "#FFF1E6" },
-  ];
-  return (
-    <Box component="section" aria-labelledby="h2-rating" sx={{ py: { xs: 7, md: 10 } }}>
-      <Box sx={wrap}>
-        <Box sx={{ mb: 4 }}>
-          <Kicker>Rating</Kicker>
-          <H2 id="h2-rating">Standard or high pressure</H2>
-          <Lead>Two ratings. Each one opens the model table filtered to that rating.</Lead>
-        </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2 }}>
-          {cards.map((c, i) => (
-            <Reveal key={c.name} delay={i * 80}>
-              <Box component={Link} href={c.href} sx={{ display: "grid", gridTemplateColumns: { xs: "96px 1fr", sm: "140px 1fr" }, gap: 2.5, alignItems: "center", p: { xs: 2, md: 2.5 }, borderRadius: "24px", bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, boxShadow: T.shadowHover, transform: "translateY(-2px)" }, "&:hover .arr": { color: UI.action } }}>
-                <Box sx={{ aspectRatio: "1 / 1", borderRadius: "18px", bgcolor: c.tint, display: "grid", placeItems: "center", overflow: "hidden" }}>
-                  <Box component="img" src={c.img} alt={c.name} sx={{ width: "82%", height: "82%", objectFit: "contain", mixBlendMode: "multiply" }} />
-                </Box>
-                <Box sx={{ minWidth: 0 }}>
-                  <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: UI.muted }}>{fmt(c.list.length)} tubes</Box>
-                  <Box sx={{ fontSize: { xs: "1.15rem", md: "1.35rem" }, fontWeight: 800, color: UI.ink, letterSpacing: "-0.01em" }}>{c.name}</Box>
-                  <Box className="nocap" sx={{ mt: 0.25, fontSize: "0.95rem", fontWeight: 800, color: UI.action }}>
-                    {fmt(minPsi(c.list))} to {fmt(maxPsi(c.list))} psi
-                  </Box>
-                  <Box sx={{ mt: 0.5, fontSize: "0.88rem", color: UI.body, lineHeight: 1.5 }}>{c.note}</Box>
-                  <Box className="arr" sx={{ mt: 1, display: "inline-flex", alignItems: "center", gap: 0.5, fontSize: "0.88rem", fontWeight: 700, color: UI.ink, transition: "color .2s" }}>
-                    See {c.name.toLowerCase()} <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
-                  </Box>
-                </Box>
-              </Box>
-            </Reveal>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
-}
-
-function Materials() {
-  return (
-    <Box component="section" id="materials" aria-labelledby="h2-mat" sx={{ py: { xs: 7, md: 10 }, bgcolor: UI.surface, scrollMarginTop: 140 }}>
-      <Box sx={wrap}>
-        <Box sx={{ mb: 4 }}>
-          <Kicker>Materials</Kicker>
-          <H2 id="h2-mat">Pick a material</H2>
-          <Lead>{MATERIALS.length} materials in four families. Tap a material to see every size in it.</Lead>
-        </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2 }}>
-          {FAMILIES.map((f, i) => (
-            <Reveal key={f.name} delay={i * 60}>
-              <Box sx={{ height: "100%", p: { xs: 2.25, md: 3 }, borderRadius: "24px", bgcolor: UI.white, border: `1px solid ${UI.border}` }}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, mb: 0.75 }}>
-                  <Box sx={{ width: 14, height: 14, borderRadius: "5px", bgcolor: f.tint, border: `1px solid ${UI.border}` }} />
-                  <Box component="h3" sx={{ m: 0, fontSize: "1.15rem", fontWeight: 800, color: UI.ink }}>{f.name}</Box>
-                </Box>
-                <Box component="p" sx={{ m: 0, mb: 2, fontSize: "0.9rem", color: UI.body, lineHeight: 1.55 }}>{f.note}</Box>
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
-                  {f.items.filter((m) => countMat(m) > 0).map((m) => (
-                    <Box key={m} component={Link} href={`${BASE}?material=${encodeURIComponent(m)}`} sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, px: 1.5, py: 0.8, borderRadius: 999, bgcolor: f.tint, border: `1px solid ${UI.border}`, textDecoration: "none", fontSize: "0.88rem", fontWeight: 700, color: UI.ink, transition: "all .15s", "&:hover": { borderColor: UI.action, color: UI.action } }}>
-                      {m}
-                      <Box component="span" sx={{ fontSize: "0.72rem", fontWeight: 700, color: UI.muted }}>{countMat(m)}</Box>
-                      <ArrowForwardRoundedIcon sx={{ fontSize: 15 }} />
-                    </Box>
-                  ))}
-                </Box>
-              </Box>
-            </Reveal>
-          ))}
-        </Box>
-      </Box>
-    </Box>
-  );
-}
-
-function Units() {
-  const cards = [
-    { k: "Imperial", v: '1/16" to 2" OD', d: "Walls in inches, e.g. 1/4\" × 0.035\". Use with imperial tube fittings.", href: `${BASE}?unit=imperial`, n: TUBING_DATA.filter((t) => t.unit === "imperial").length },
-    { k: "Metric", v: "3 to 12 mm OD", d: "Walls in millimetres, e.g. 6 × 1 mm. Use with metric tube fittings.", href: `${BASE}?unit=metric`, n: TUBING_DATA.filter((t) => t.unit === "metric").length },
-  ];
-  return (
-    <Box component="section" aria-labelledby="h2-units" sx={{ py: { xs: 7, md: 10 } }}>
-      <Box sx={wrap}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1.4fr" }, gap: { xs: 3, md: 6 }, alignItems: "center" }}>
-          <Box>
-            <Kicker>Sizes</Kicker>
-            <H2 id="h2-units">Imperial or metric</H2>
-            <Lead>Use the same size system as your fittings. A 1/4&quot; tube and a 6 mm tube are close, but they don&apos;t seal in each other&apos;s fittings.</Lead>
-          </Box>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 1.5 }}>
-            {cards.map((c) => (
-              <Box key={c.k} component={Link} href={c.href} sx={{ p: 2.5, borderRadius: "22px", bgcolor: UI.white, border: `1px solid ${UI.border}`, textDecoration: "none", transition: "all .2s", "&:hover": { borderColor: UI.tintBorder, boxShadow: T.shadowHover } }}>
-                <Box sx={{ fontSize: "0.78rem", fontWeight: 700, color: UI.muted }}>{fmt(c.n)} tubes</Box>
-                <Box sx={{ fontSize: "1.25rem", fontWeight: 800, color: UI.ink }}>{c.k}</Box>
-                <Box className="nocap" sx={{ fontSize: "0.95rem", fontWeight: 800, color: UI.action, mb: 0.75 }}>{c.v}</Box>
-                <Box sx={{ fontSize: "0.88rem", color: UI.body, lineHeight: 1.5 }}>{c.d}</Box>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Box>
-    </Box>
-  );
-}
-
-function Faq() {
-  // Site-wide FAQ block: header width, an icon per question, FAQPage JSON-LD
-  return <FaqSection title="Tubing questions" items={FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] }))} />;
-}
-
-function Cta() {
-  return (
-    <Box component="section" aria-labelledby="h2-cta" sx={{ py: { xs: 7, md: 10 } }}>
-      <Box sx={wrap}>
-        <Box sx={{ p: { xs: 3.5, md: 6 }, borderRadius: "28px", background: `linear-gradient(120deg, ${L.mint} 0%, ${PASTELS[1].tint} 55%, ${PASTELS[2].tint} 100%)`, border: `1px solid ${UI.border}`, display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 3 }}>
-          <Box>
-            <Box component="h2" id="h2-cta" sx={{ m: 0, mb: 1, fontSize: { xs: "1.6rem", md: "2.2rem" }, fontWeight: 800, letterSpacing: "-0.03em", color: UI.ink }}>Know the size you need?</Box>
-            <Box component="p" sx={{ m: 0, maxWidth: 620, lineHeight: 1.7, color: UI.body }}>
-              Search all {fmt(TOTAL)} tubes by material, outer diameter and wall, or send us your media and pressure and we’ll pick the tube. Need fittings too? See our <Box component={Link} href="/fittings-tubing/instrumentation-fittings/tube-fittings/connectors" sx={{ color: UI.action, fontWeight: 700 }}>tube fittings</Box>.
-            </Box>
-          </Box>
-          <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", flexShrink: 0 }}>
-            <Box component={Link} href={BASE} sx={pillBtn(true)}>
-              Search models <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
-            </Box>
-            <Box component={Link} href="/contact" sx={pillBtn(false)}>
-              Get a quote
-            </Box>
-          </Box>
-        </Box>
-      </Box>
-    </Box>
-  );
-}
-
 export default function TubingOverview() {
   return (
-    <MotionRoot sx={{ ...textReset, bgcolor: UI.white }}>
-      <Hero />
-      <Ratings />
-      <Materials />
-      <Units />
-      <Faq />
-      <Cta />
-    </MotionRoot>
+    <CategoryPage config={{
+      h1: ["Seamless", "tubing"],
+      lead: `Seamless instrumentation tubing from Panam and Hiflux in ${MATERIALS.length} materials, from SS 316 to duplex, Inconel and Hastelloy. ${fmt(TOTAL)} sizes in imperial and metric, in standard and high pressure ratings, with the tooling and supports to fit it.`,
+      brands: [PANAM, HIFLUX], cats: CATS,
+      stats: [
+        { value: fmt(TOTAL), unit: "tubes", label: "Seamless, standard and high pressure" },
+        { value: String(MATERIALS.length), unit: "materials", label: "SS 316, duplex, 6Mo, nickel alloys and copper" },
+        { value: "1/16″–2″", unit: "OD", label: "Imperial sizes; metric from 3 to 12 mm" },
+        { value: fmt(maxPsi(TUBING_DATA)), unit: "psi", label: "Highest rating, high pressure tubing" },
+      ],
+      finder: {
+        kicker: "Tubing finder", title: "Not sure which tubing?", lead: "Pick what you need to do and we’ll show which tube or tool to look at.", ask: "What do you need to do?", need: "You’ll need",
+        jobs: [
+          { label: "Run an instrument line", parts: "SS 316 tube in the same size system as your fittings, imperial or metric.", picks: ["standard"] },
+          { label: "Carry corrosive media", parts: "Duplex, super duplex, 6Mo or a nickel alloy tube, matched to the media.", picks: ["standard"] },
+          { label: "Run a high pressure line", parts: "High pressure tube in the same pressure class as your cone & thread fittings.", picks: ["high", "tooling"] },
+          { label: "Make tube ends on site", parts: "A coning tool, then a threading tool with the die and guide bushing for the tube size.", picks: ["tooling"] },
+          { label: "Stop a tube run from moving", parts: "A support for the tube size, holding one, two or three lines.", picks: ["supports"] },
+        ],
+      },
+      types: { title: "All the tubing we supply", lead: "Four categories from Panam and Hiflux. Each one opens its own page, with every model in its table." },
+      how: {
+        kicker: "How it is sized", title: "Two numbers set the rating",
+        steps: [["Outer diameter", "is matched to your fittings."], ["Wall thickness", "sets the working pressure: for the same outer diameter, a thicker wall holds more."], ["The size", "is written as OD × wall, for example 1/4\" × 0.035\"."]],
+        drawing: <TubeCutaway />,
+      },
+      quality: {
+        kicker: "Materials & sizes", title: "Pick a material or a size system",
+        lead: `${MATERIALS.length} materials in imperial and metric sizes. Tap one to see every tube in it.`,
+        list: {
+          title: "Before you order",
+          items: [
+            { icon: StraightenOutlinedIcon, title: `Imperial, ${fmt(unit("imperial"))} tubes`, text: "1/16\" to 2\" OD, walls in inches", href: `${BASE}?unit=imperial` },
+            { icon: SquareFootOutlinedIcon, title: `Metric, ${fmt(unit("metric"))} tubes`, text: "3 to 12 mm OD, walls in millimetres", href: `${BASE}?unit=metric` },
+            { icon: CompareArrowsOutlinedIcon, title: "Don’t mix the two", text: "1/4\" and 6 mm are close, but don’t seal in each other’s fittings" },
+            { icon: VerifiedOutlinedIcon, title: "Certificates", text: "ask for the one you need with your quote" },
+          ],
+        },
+        panel: {
+          title: "Material families",
+          figures: [
+            { value: "3", unit: "stainless", label: "SS 316, 6Mo super austenitic and Hiflux STS 316 for high pressure" },
+            { value: "5", unit: "duplex", label: "UNS S31803 and S32205; S32550, S32750 and S32760 super duplex" },
+            { value: "4", unit: "nickel", label: "Monel, Inconel 625 and 825, and Hastelloy" },
+          ],
+          chipsTitle: "Every material", chips: MATERIALS.map((m) => ({ label: m, href: `${BASE}?material=${encodeURIComponent(m)}`, count: countMat(m) })),
+        },
+      },
+      uses: { title: "Goes with this tubing", links: [["Tube fittings", "/fittings-tubing/instrumentation-fittings/tube-fittings"], ["High pressure fittings", "/high-pressure/fittings"], ["Cone & threaded nipples", "/high-pressure/cone-threaded-nipples"], ["Hydrogen tubing", "/high-pressure/tubing"], ["Panam Valves website", "https://www.panamvalve.com/"], ["Hiflux UK website", "https://www.hiflux.uk.com/"]] },
+      faq: { title: "Tubing questions", items: FAQ.map((f, i) => ({ ...f, icon: FAQ_ICONS[i % FAQ_ICONS.length] })) },
+      cta: { title: "Know the size you need?", text: `Search all ${fmt(TOTAL)} tubes by material, outer diameter and wall, or send us your media and pressure and we’ll pick the tube.`, second: { label: "Search models", href: BASE } },
+    }} />
   );
 }

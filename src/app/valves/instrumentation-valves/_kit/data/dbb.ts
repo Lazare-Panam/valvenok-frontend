@@ -34,7 +34,7 @@ function flanged(kind: "fxf" | "fxp", r: Flanged): Model {
   const opts = r.options.length ? r.options.join(", ") : "Standard";
   return {
     id: r.partNumber, partNumber: r.partNumber, series: `DBB ${t.name.toLowerCase()}`, href: `${t.href}/${encodeURIComponent(r.partNumber)}`,
-    listHref: t.href, listLabel: `All ${t.name.toLowerCase()} DBB valves`,
+    listHref: `${t.href}/products`, listLabel: `All ${t.name.toLowerCase()} DBB valves`,
     name: `Panam PDBB double block & bleed valve, ${t.name.toLowerCase()}, ${r.configuration.toLowerCase()}, ${r.inletSize.toLowerCase()} ${pressure} ${r.flangeType}`,
     summary: `${r.constructionType === "Integral" ? "An" : "A"} ${r.constructionType.toLowerCase()} ${r.configuration.toLowerCase()} double block and bleed valve in 316 stainless steel with a ${r.boreSize} bore, ${inlet} inlet and ${r.vent} vent. The final rating depends on the configuration, so it is confirmed on your quote.`,
     image: r.imageUrl ?? t.image, badge: pressure, category: "Double Block & Bleed Valves", noun: "double block & bleed valve",
@@ -59,7 +59,7 @@ export const DBB_PXP_MODELS: Model[] = DBB_PXP_DATA.map((r) => {
   const opts = r.options.length ? r.options.join(", ") : "Standard";
   return {
     id: r.partNumber, partNumber: r.partNumber, series: "DBB pipe to pipe", href: `${t.href}/${encodeURIComponent(r.partNumber)}`,
-    listHref: t.href, listLabel: "All pipe to pipe DBB valves",
+    listHref: `${t.href}/products`, listLabel: "All pipe to pipe DBB valves",
     name: `Panam PDBB double block & bleed valve, pipe to pipe, ${r.configuration.toLowerCase()}, ${inlet}`,
     summary: `A threaded ${r.configuration.toLowerCase()} double block and bleed valve in 316 stainless steel with a ${r.boreSize} bore, ${inlet} inlet, ${sentence(r.outlet)} outlet and ${r.vent} vent. Threaded DBB valves are rated on request, so the working pressure is confirmed on your quote.`,
     image: r.imageUrl ?? t.image, badge: "Threaded ends", category: "Double Block & Bleed Valves", noun: "double block & bleed valve",
@@ -102,7 +102,7 @@ function manifold(kind: keyof typeof MANIFOLD_TYPES, r: AnyManifold): Model {
   const third = kind === "2VM" ? (r.configuration ?? "—") : (r.drainHoleSize ?? "—");
   return {
     id: r.partNumber, partNumber: r.partNumber, series: t.name, href: `${t.href}/${encodeURIComponent(r.partNumber)}`,
-    listHref: t.href, listLabel: `All ${t.name}s`,
+    listHref: `${t.href}/products`, listLabel: `All ${t.name}s`,
     name: `Panam ${t.name}, ${r.connectionSize} ${r.connectionType.toLowerCase()}, ${mount.toLowerCase()}${kind === "2VM" && r.configuration ? `, ${r.configuration}` : ""}`,
     summary: `A ${t.name} in ${mat} for instrument isolation${kind === "2VM" ? " and venting" : kind === "3VM" ? ", equalising and venting on differential pressure transmitters" : ", equalising, venting and calibration on differential pressure transmitters"}, rated to ${psi}. ${mount} mounting with ${r.connectionSize} ${r.connectionType.toLowerCase()} connections.`,
     image: r.imageUrl ?? t.image, badge: psi, category: "Instrument Manifolds", noun: t.name,

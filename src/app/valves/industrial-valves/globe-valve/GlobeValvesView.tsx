@@ -8,7 +8,9 @@ import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
-import TypeView, { type TypeConfig } from "../_pv/TypeView";
+import type { TypeConfig } from "../_pv/TypeView";
+import ValveTypePage from "../_pv/ValveTypePage";
+import RangeTable from "../_pv/RangeTable";
 import { GLOBE_PRODUCTS } from "./[id]/data";
 
 const P = Object.fromEntries(GLOBE_PRODUCTS.map((p) => [p.id, p]));
@@ -31,7 +33,7 @@ const CONFIG: TypeConfig = {
     h2: "Throttle and regulate flow",
     text: (
       <>
-        In a globe valve the disc moves straight onto a seat across the flow, so the opening changes in proportion to the stem travel. That makes the globe valve the usual choice for <strong>throttling and regulating</strong> flow by hand, and for frequent operation, at the cost of a higher pressure drop than a ball or gate valve. The <strong>Fisher RSS</strong> is a lined globe valve for corrosive and aggressive media in NPS 1 to 4, CL 150 and CL 300. The <strong>Bonney Forge welded bonnet</strong> globe valve has no body-bonnet gasket to leak and is rated Class 4500 LTD, up to 776 bar (11,250 psig), in NPS 1/4&quot; to 2&quot;. Where nothing may escape along the stem, choose a bellows sealed globe valve from our sealed valves range.
+        In a globe valve the disc moves straight onto a seat across the flow, so the opening changes in proportion to the stem travel. That makes the globe valve the usual choice for <strong>throttling and regulating</strong>{" "}flow by hand, and for frequent operation, at the cost of a higher pressure drop than a ball or gate valve. The <strong>Fisher RSS</strong>{" "}is a lined globe valve for corrosive and aggressive media in NPS 1 to 4, CL 150 and CL 300. The <strong>Bonney Forge welded bonnet</strong>{" "}globe valve has no body-bonnet gasket to leak and is rated Class 4500 LTD, up to 776 bar (11,250 psig), in NPS 1/4&quot; to 2&quot;. Where nothing may escape along the stem, choose a bellows sealed globe valve from our sealed valves range.
       </>
     ),
   },
@@ -100,5 +102,13 @@ const CONFIG: TypeConfig = {
 };
 
 export default function GlobeValvesView() {
-  return <TypeView c={CONFIG} />;
+  return (
+    <ValveTypePage c={CONFIG} models="/valves/industrial-valves/globe-valve/products" total={CONFIG.table!.rows.length} modelsLabel={`Compare all ${CONFIG.table!.rows.length} ranges`}
+      specs={[["Ranges", "3"], ["Highest class", "Class 4500 LTD"], ["Pressure", "Up to 776 bar (11,250 psi)"], ["Fisher RSS", "NPS 1–4"], ["Welded bonnet", "NPS 1/4\"–2\""], ["Bellows sealed", "11 models"]]} />
+  );
+}
+
+/** The table page at ./products: same rows, one source */
+export function GlobeValvesTable() {
+  return <RangeTable table={CONFIG.table!} title="Industrial globe valve ranges" back={{ href: "/valves/industrial-valves/globe-valve", label: "Globe valves overview" }} />;
 }

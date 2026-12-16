@@ -147,8 +147,6 @@ const SERIES = [
       ["Liquid temp.", "+4 to +40 °C"],
     ] as [string, string][],
     body: "Rust-proof and low cost for clean-water boosting; not the pump for grit or high pressure.",
-    href: "/pumps-seals/pumps/automatic-booster-pump",
-    linkLabel: "View TP8 series",
   },
   {
     kicker: "Corrosion-resistant wetted parts",
@@ -160,8 +158,6 @@ const SERIES = [
       ["Liquid temp.", "+4 to +40 °C"],
     ] as [string, string][],
     body: "Choose TS over HS when the supply carries salt.",
-    href: "/pumps-seals/pumps/multistage-centrifugal-pump",
-    linkLabel: "View HS / TS series",
   },
   {
     kicker: "Stainless steel construction",
@@ -173,8 +169,6 @@ const SERIES = [
       ["Liquid temp.", "0 to +90 °C"],
     ] as [string, string][],
     body: "Machine-tool coolant and wash systems, up to 267 m head.",
-    href: "/pumps-seals/pumps/immersible-pump",
-    linkLabel: "View immersible series",
   },
   {
     kicker: "Seawater variant",
@@ -186,8 +180,6 @@ const SERIES = [
       ["Liquid temp.", "+4 to +35 °C"],
     ] as [string, string][],
     body: "Specify the R code for sea-fish breeding or saltwater drainage.",
-    href: "/pumps-seals/pumps/submersible-pump",
-    linkLabel: "View PW series",
   },
 ];
 
@@ -289,7 +281,7 @@ export default function PumpMaterialsPage() {
       <Lead>
         This guide compares the six materials you will meet on pump casings and
         impellers: what each survives, where each fails, and which{" "}
-        <A href="/pumps-seals/pumps">WALRUS pump series</A> in the Valvenok
+        WALRUS pump series in the Valvenok
         range uses it.
       </Lead>
 
@@ -301,21 +293,15 @@ export default function PumpMaterialsPage() {
           {
             label: "Clean, cold fresh water",
             result: QUICK[0],
-            href: "/pumps-seals/pumps/automatic-booster-pump",
-            linkLabel: "See the TP8 booster series",
           },
           {
             label: "Salt, brackish or chlorinated water",
             result: QUICK[1],
-            href: "/pumps-seals/pumps/submersible-pump",
-            linkLabel: "See the PW submersible (R-coded models)",
           },
           { label: "Sand, grit or shock loads", result: QUICK[2] },
           {
             label: "Coolant, light oil, hot water",
             result: QUICK[3],
-            href: "/pumps-seals/pumps/immersible-pump",
-            linkLabel: "See the immersible series",
           },
         ]}
       />
@@ -382,8 +368,8 @@ export default function PumpMaterialsPage() {
         title="Match the pump to your fluid"
         body="Eight WALRUS pump families, 50/60 Hz, up to 267 m head and 650 L/min. Send us your fluid, temperature and duty point."
         primary={{
-          label: "View the WALRUS pump range",
-          href: "/pumps-seals/pumps",
+          label: "Browse water valves and meters",
+          href: "/applications/water",
         }}
         secondary={{ label: "Discuss your application", href: "/contact" }}
       />
@@ -398,8 +384,6 @@ export default function PumpMaterialsPage() {
             label: "Guide to Sealflex mechanical seals",
             href: "/news/mechanical-seals-guide",
           },
-          { label: "WALRUS pump range", href: "/pumps-seals/pumps" },
-          { label: "Mechanical seals", href: "/pumps-seals/seals" },
         ]}
       />
     </ArticleLayout>

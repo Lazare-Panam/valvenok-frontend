@@ -46,7 +46,7 @@ const COMPARE: Row[] = [
   { key: "aov", type: "Air operated valves", does: "Open or close remotely from an air signal", min: 10000, max: 60000, brands: ["Hiflux"], use: "Automated and emergency shut-off", href: "/high-pressure/valves/aov", icon: <AirOutlinedIcon />, color: "#B7A6F0" },
   { key: "dbb", type: "Double block & bleed", does: "Two isolation points plus a bleed in one body", min: 15000, max: 20000, brands: ["Panam"], use: "Safe instrument isolation", href: "/high-pressure/valves/dbb-valves", icon: <LayersOutlinedIcon />, color: "#8FD47C" },
   { key: "safety", type: "Safety & relief valves", does: "Vent when pressure goes above the set point", min: 1000, max: 60000, brands: ["Hiflux"], use: "Overpressure protection", href: "/hydrogen-cryogenic/valves/safety-valves", icon: <HealthAndSafetyOutlinedIcon />, color: "#F2A0A0" },
-  { key: "special", type: "Special valves", does: "Wellhead gauge, bleed, control, high-temperature", min: 3000, max: 30000, brands: ["Hiflux"], use: "Upstream and wellhead service", href: "/hydrogen-cryogenic/valves/products?type=Special%20Valve", icon: <BuildOutlinedIcon />, color: "#F4C95D" },
+  { key: "special", type: "Special valves", does: "Wellhead gauge, bleed, control, high-temperature", min: 3000, max: 30000, brands: ["Hiflux"], use: "Upstream and wellhead service", href: "/hydrogen-cryogenic/valves/special-valves", icon: <BuildOutlinedIcon />, color: "#F4C95D" },
   { key: "manifold", type: "2-valve manifolds", does: "Isolate and vent a pressure transmitter", min: 15000, max: 20000, brands: ["Panam"], use: "Transmitter hook-ups", href: "/high-pressure/manifolds", icon: <AccountTreeOutlinedIcon />, color: "#7CB9F0" },
 ];
 const ROW = Object.fromEntries(COMPARE.map((r) => [r.key, r]));

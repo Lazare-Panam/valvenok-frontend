@@ -1,3 +1,5 @@
+import { UI } from '@/src/theme/brand'
+import { PartLink, ViewDetails } from "@/src/app/_parts/RowLinks"
 import { useState } from 'react'
 import {
   Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
@@ -8,12 +10,12 @@ import { alpha } from '@mui/material/styles'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import FilterListIcon from '@mui/icons-material/FilterList'
-import { type HRSDAActuatorDTO, type HRSDAFilters, type AvailableCountsHRSDA } from '../hooks/hrsdaData'
+import { productHref, type HRSDAActuatorDTO, type HRSDAFilters, type AvailableCountsHRSDA } from '../hooks/hrsdaData'
 import { HRSDAActuatorSidebar } from './HRSDAActuatorSidebar'
 import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
 
-const BRAND_GREEN = '#61D649'
+const BRAND_GREEN = UI.action // site theme (15 Dec 2026)
 const PRIMARY_FONT = '"Inter", "Roboto", "Helvetica", Arial, sans-serif'
 const SERIES_COLORS: Record<string, string> = { HRSDA: '#61D649', HRSSA: '#2db82d' }
 
@@ -71,7 +73,7 @@ function HRSDARow({ row }: { row: HRSDAActuatorDTO }) {
             {open ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
           </IconButton>
         </TableCell>
-        <TableCell sx={{ fontWeight: 700, fontSize: '0.75rem', py: 1, fontFamily: PRIMARY_FONT, maxWidth: 180 }}>{row.model}</TableCell>
+        <TableCell sx={{ fontWeight: 700, fontSize: '0.75rem', py: 1, fontFamily: PRIMARY_FONT, maxWidth: 180 }}><PartLink href={productHref(row)}>{row.model}</PartLink></TableCell>
         <TableCell sx={{ py: 1 }}>
           <Chip label={row.series} size="small" variant="outlined" sx={{ fontSize: '0.65rem', fontWeight: 700, borderColor: color, color }} />
         </TableCell>
@@ -95,10 +97,11 @@ function HRSDARow({ row }: { row: HRSDAActuatorDTO }) {
           </>
         )}
 
-        <TableCell sx={{ py: 1 }}>
+        <TableCell sx={{ whiteSpace: "nowrap", py: 1 }}>
           <Stack direction="row" spacing={1}>
-            <Button size="small" variant="contained" onClick={e => { e.stopPropagation(); openQuote() }}
-              sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: '#50c23a', boxShadow: 'none' } }}>
+            <ViewDetails href={productHref(row)} label={row.model} />
+          <Button size="small" variant="contained" onClick={e => { e.stopPropagation(); openQuote() }}
+              sx={{ fontSize: '0.7rem', fontWeight: 700, py: 0.5, px: 1.5, borderRadius: '4px', textTransform: 'capitalize', whiteSpace: 'nowrap', bgcolor: BRAND_GREEN, color: '#fff', boxShadow: 'none', '&:hover': { bgcolor: UI.actionHover, boxShadow: 'none' } }}>
               Request Quote
             </Button>
           </Stack>
@@ -154,7 +157,7 @@ function HRSDARow({ row }: { row: HRSDAActuatorDTO }) {
                     )}
                     <Stack direction="row" spacing={2}>
                       <Button variant="contained" onClick={openQuote}
-                        sx={{ textTransform: 'capitalize', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_GREEN, color: '#fff', '&:hover': { bgcolor: '#50c23a' }, fontFamily: PRIMARY_FONT }}>
+                        sx={{ textTransform: 'capitalize', fontWeight: 700, borderRadius: '6px', bgcolor: BRAND_GREEN, color: '#fff', '&:hover': { bgcolor: UI.actionHover }, fontFamily: PRIMARY_FONT }}>
                         Request Quote
                       </Button>
                     </Stack>
@@ -251,7 +254,7 @@ export default function HRSDAActuatorTable({ models, filters, setFilters, availa
             <TableBody>
               {paginated.length === 0
                 ? <TableRow><TableCell colSpan={10} align="center" sx={{ py: 6 }}><Typography variant="body2" color="text.secondary" fontFamily={PRIMARY_FONT}>No actuators found.</Typography></TableCell></TableRow>
-                : paginated.map(row => <HRSDARow key={row.id} row={row} />)
+                : paginated.map(row => <HRSDARow key={productHref(row)} row={row} />)
               }
             </TableBody>
           </Table>

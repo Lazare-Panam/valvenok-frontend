@@ -78,7 +78,6 @@ module.exports = {
     '/sample', '/checkout', '/checkout/*',
     '/products',
     '/categories/valves',
-    '/high-pressure/valves/gas-valves',
     // Section C (Option C): Hiflux model lists canonicalise to hiflux.uk.com
     '/hydrogen-cryogenic/valves/products',
     '/hydrogen-cryogenic/fittings/products',
@@ -91,10 +90,6 @@ module.exports = {
     '/high-pressure/ball-valves/*',
     '/high-pressure/dbb',
     '/high-pressure/dbb/*',
-    '/hydrogen-cryogenic/gas-valves',
-    '/hydrogen-cryogenic/gas-valves/*',
-    // Not linked from anywhere (overlaps /valves); decide at clean-up
-    '/valves/industrial-valves',
   ],
   transform: async (config, path) => {
     const priorities = {

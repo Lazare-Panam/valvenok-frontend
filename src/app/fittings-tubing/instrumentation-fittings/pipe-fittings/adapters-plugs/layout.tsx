@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/src/app/Common/seo";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
 export const metadata: Metadata = pageMetadata({
   title: "SS316 Pipe Adapters, Bushings & Plugs | Valvenok",
@@ -15,5 +14,5 @@ export default function FittingsTubingInstrumentationFittingsPipeFittingsAdapter
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}<RangeCopy path="/fittings-tubing/instrumentation-fittings/pipe-fittings/adapters-plugs" /></>;
+  return <>{children}</>;
 }

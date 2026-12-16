@@ -45,10 +45,10 @@ export function nippleProps(n: HPNippleDTO): PartDetailProps {
     keyFacts: [["Pressure", barOnly(n.pressurePsi)], ["Tube OD", n.tubeOD], ["Length", inch(n.length)], ["Connection", `${cls(n)} cone & thread`]],
     specs: nippleSpecs(n), specNote: "Inch sizes as printed in the Panam catalogue, millimetres in brackets",
     material: [`${n.material} body`, `Rated to ${barPsi(n.pressurePsi)}`],
-    back: { href: BASE, label: "All cone & threaded nipples" },
+    back: { href: `${BASE}/products`, label: "All cone & threaded nipples" },
     guide: { k: "Matching fittings", t: "High pressure fittings", d: "Glands, collars, elbows, tees and adapters for the same cone & thread connections.", cta: "Fittings overview", href: "/high-pressure/fittings" },
     related: same.slice(0, 4).map((x) => ({ href: `${BASE}/${x.partNumber}`, code: x.partNumber, sub: `${x.tubeOD} OD · ${inch(x.length)} long`, imageUrl: x.imageUrl })),
-    relatedTitle: `More ${n.connectionType} nipples`, relatedAll: { href: BASE, label: `All ${HP_NIPPLE_DATA.length} nipples` },
+    relatedTitle: `More ${n.connectionType} nipples`, relatedAll: { href: `${BASE}/products`, label: `All ${HP_NIPPLE_DATA.length} nipples` },
     rfq: { category: "High Pressure Cone & Threaded Nipples", categoryId: "hp-nipples", subCategory: n.connectionType, size: n.tubeOD },
     path: `${BASE}/${n.partNumber}`,
   };

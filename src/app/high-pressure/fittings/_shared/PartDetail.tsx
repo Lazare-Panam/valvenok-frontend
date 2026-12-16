@@ -21,17 +21,23 @@ import RFQModal from '@/src/app/Common/RFQCard/RFQModal'
 import { type ProductForRFQ } from '@/src/app/Common/RFQCard/RequestForQuoteCard'
 import { T, textReset } from '@/src/app/Landing/modern/tokens'
 import { UI } from '@/src/theme/brand'
-import { SpecTable } from '@/src/components/ui'
+import { DataTable, SpecTable } from '@/src/components/ui'
+import { useCartStore, type CartItem } from '@/src/app/cart/hooks/useCartStore'
 
 const LOGO: Record<string, [src: string, h: number]> = {
   Panam: ['https://pblol2.blob.core.windows.net/valvenok-images/brands/panam-logo.png', 32],
   Hiflux: ['https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png', 21],
+  SPAC: ['https://pblol2.blob.core.windows.net/spac-images/spac-logo.webp', 26],
+  Walrus: ['https://pblol2.blob.core.windows.net/valvenok-images/logo/walrus_pumps.webp', 26],
   Youngdo: ['https://pblol2.blob.core.windows.net/valvenok-images/brands/youngdo-logo.png', 26],
 }
-const SITE: Record<string, string> = { Panam: 'https://www.panamvalve.com/', Hiflux: 'https://www.hiflux.uk.com/' }
+const SITE: Record<string, string> = { Panam: 'https://www.panamvalve.com/', Hiflux: 'https://www.hiflux.uk.com/', SPAC: 'https://www.spacpneumatic.co.uk/' }
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace'
 
 export type PartCard = { href: string; code: string; sub: string; imageUrl: string }
+
+/** Versions of one model (voltage, size …): one page per model, one row per version */
+export type PartVariants = { title: string; note?: string; columns: string[]; rows: { cells: string[]; cart?: CartItem }[] }
 
 export type PartDetailProps = {
   partNumber: string
@@ -61,11 +67,14 @@ export type PartDetailProps = {
   path: string
   /** Product line without a part number: plain H1, no copy button */
   codeless?: boolean
+  /** Sold online: price and Add to cart instead of quote only */
+  cart?: CartItem
+  variants?: PartVariants
 }
 
 // Units keep their case under the site-wide capitalise rule
 function Units({ s }: { s: string }) {
-  const parts = s.split(/\b(bar|psi|mm|MPa)\b/)
+  const parts = s.split(/(?<![A-Za-z])(bar|psi|mm|MPa|kW|kg\/cm²|kg|Nm|lb-in|L\/min|m)(?![A-Za-z])/)
   return <>{parts.map((p, i) => (i % 2 ? <span key={i} className="nocap">{p}</span> : <Fragment key={i}>{p}</Fragment>))}</>
 }
 
@@ -77,9 +86,14 @@ const btn = (primary: boolean) => ({
     : { bgcolor: UI.white, color: UI.ink, border: `1px solid ${UI.border}`, '&:hover': { borderColor: UI.action, color: UI.action } }),
 }) as const
 
+const gbp = (n: number) => `£${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
 export default function PartDetail(p: PartDetailProps) {
   const [modalOpen, setModalOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const addItem = useCartStore(s => s.addItem)
+  const [added, setAdded] = useState<string | null>(null)
+  const add = (item: CartItem) => { addItem(item); setAdded(item.id); setTimeout(() => setAdded(null), 1500) }
   const rest = p.name.startsWith(p.partNumber) ? p.name.slice(p.partNumber.length).trim() : p.name
   const wa = `https://wa.me/447368137917?text=${encodeURIComponent(`Hello Valvenok, I have a question about ${p.partNumber} (https://www.valvenok.com${p.path}).`)}`
   const rfq: ProductForRFQ = {
@@ -134,12 +148,14 @@ export default function PartDetail(p: PartDetailProps) {
                 </Box>
               )}
 
-              <Box sx={{ mt: 3, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1.25 }}>
-                <Box component="button" type="button" onClick={() => setModalOpen(true)} sx={btn(true)}>Request a quote <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} /></Box>
+              {p.cart && <Box sx={{ mt: 3, fontSize: '1.7rem', fontWeight: 800, color: T.ink }}>{gbp(p.cart.price)}</Box>}
+              <Box sx={{ mt: p.cart ? 1.5 : 3, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1.25 }}>
+                {p.cart && <Box component="button" type="button" onClick={() => add(p.cart!)} sx={{ ...btn(true), gridColumn: '1 / -1' }}>{added === p.cart.id ? 'Added to cart' : 'Add to cart'}</Box>}
+                <Box component="button" type="button" onClick={() => setModalOpen(true)} sx={btn(!p.cart)}>Request a quote <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} /></Box>
                 <Box component="a" href={wa} target="_blank" rel="noopener" sx={btn(false)}>Ask on WhatsApp</Box>
               </Box>
               <Box sx={{ mt: 1.5, fontSize: '0.85rem', color: T.body }}>
-                Price and lead time confirmed on your quote.
+                {p.cart || p.variants?.rows.some(v => v.cart) ? 'Lead time confirmed when you order.' : 'Price and lead time confirmed on your quote.'}
                 {SITE[p.brand] && <>{' '}<Box component="a" href={SITE[p.brand]} target="_blank" rel="noopener" sx={{ color: T.greenDark, fontWeight: 700 }}>Visit the {p.brand} website</Box></>}
               </Box>
 
@@ -172,6 +188,25 @@ export default function PartDetail(p: PartDetailProps) {
             {p.specNote && <Box component="p" sx={{ m: 0, fontSize: '0.9rem', color: T.body }}><Units s={p.specNote} /></Box>}
           </Box>
           <SpecTable caption={`${p.partNumber} specifications`} rows={p.specs.map(([k, val]) => [<Units key={k} s={k} />, <Units key={`${k}-v`} s={val} />] as [ReactNode, ReactNode])} />
+
+          {p.variants && (
+            <Box sx={{ mt: { xs: 4, md: 5 } }}>
+              <Box component="h2" sx={{ m: 0, mb: p.variants.note ? 0.75 : 2, fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 800, letterSpacing: '-0.025em', color: T.ink }}>{p.variants.title}</Box>
+              {p.variants.note && <Box component="p" sx={{ m: 0, mb: 2, fontSize: '0.95rem', color: T.body }}><Units s={p.variants.note} /></Box>}
+              <DataTable
+                caption={`${p.partNumber}: ${p.variants.title}`}
+                columns={[
+                  ...p.variants.columns.map((label, k) => ({ key: `c${k}`, label, nowrap: true })),
+                  ...(p.variants.rows.some(v => v.cart) ? [{ key: 'price', label: 'Price', nowrap: true }, { key: 'buy', label: '', align: 'right' as const }] : []),
+                ]}
+                rows={p.variants.rows.map((v, n) => ({
+                  id: String(n),
+                  ...Object.fromEntries(v.cells.map((x, k) => [`c${k}`, <Units key={k} s={x} />])),
+                  ...(v.cart ? { price: gbp(v.cart.price), buy: <Box component="button" type="button" onClick={() => add(v.cart!)} sx={{ ...btn(true), px: 2, py: 0.75, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{added === v.cart.id ? 'Added' : 'Add to cart'}</Box> } : {}),
+                }))}
+              />
+            </Box>
+          )}
 
           <Box sx={{ mt: 2.5, display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}>
             {[

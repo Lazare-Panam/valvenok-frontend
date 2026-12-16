@@ -49,9 +49,9 @@ const CATEGORIES = [
     count: "40+",
     subs: [
       { name: "Hydrogen Valves", href: "/high-pressure/valves" },
-      { name: "Hydrogen Fittings", href: "/high-pressure/fittings" },
-      { name: "Hydrogen Tubing", href: "/fittings-tubing/tubing/products?type=high-pressure" },
-      { name: "Gas & Cryogenic", href: "/high-pressure/valves/gas-valves" },
+      { name: "Hydrogen Fittings", href: "/hydrogen-cryogenic/fittings" },
+      { name: "Hydrogen Tubing", href: "/high-pressure/tubing" },
+      { name: "Gas & Cryogenic", href: "/hydrogen-cryogenic/gas-valves" },
     ],
   },
   {

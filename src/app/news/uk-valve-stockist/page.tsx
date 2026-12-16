@@ -75,7 +75,7 @@ const STOCK_CATEGORIES = [
   "Instrumentation fittings and tubing, including SS316",
   "High-pressure valves, fittings and manifolds",
   "Hydrogen and cryogenic components",
-  "Pumps, mechanical seals and pneumatics",
+  "Pneumatic cylinders, valves and air guns",
 ];
 
 const PROCESS_STEPS = [
@@ -231,7 +231,7 @@ export default function UkValveStockistPage() {
 
       <P>
         Valvenok has been based in Bicester, Oxfordshire since 2018, supplying
-        valves, actuators, instrumentation fittings, pumps and seals to
+        valves, actuators, instrumentation fittings and tubing to
         engineers and procurement teams across the country. This guide sets out
         what a UK base actually buys you — on lead time, on documentation, and
         on the simple question of whether you are dealing with a company you can

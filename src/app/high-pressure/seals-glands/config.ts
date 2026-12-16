@@ -10,6 +10,6 @@ export const CFG: FittingListCfg = {
   categoryId: "hp-seals-glands",
   title: "Gland, collar & anti-vibration gland models",
   intro: 'Panam SS 316 glands, collars and anti-vibration glands for cone & thread tube connections: medium pressure at 1,379 bar (20,000 psi) and high pressure at 4,137 bar (60,000 psi), 1/4" to 1". Request a quote from our UK team.',
-  overview: { href: "/high-pressure/fittings", label: "High pressure fittings overview" },
+  overview: { href: "/high-pressure/seals-glands", label: "Back To The Overview" },
   guide: { k: "Matching fittings", t: "High pressure fittings", d: "Elbows, tees, crosses, adapters and nipples for the same cone & thread connections.", cta: "Fittings overview", href: "/high-pressure/fittings" },
 };

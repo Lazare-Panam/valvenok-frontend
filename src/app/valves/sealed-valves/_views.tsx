@@ -12,11 +12,13 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import SwapVertOutlinedIcon from "@mui/icons-material/SwapVertOutlined";
 import CallSplitOutlinedIcon from "@mui/icons-material/CallSplitOutlined";
-import TypeView, { type TypeConfig, type TypeSeries } from "../industrial-valves/_pv/TypeView";
+import CategoryPage, { type Category } from "@/src/app/_category/CategoryPage";
+import { BellowsDrawing } from "@/src/app/_category/drawings";
+import { type TypeConfig, type TypeSeries } from "../industrial-valves/_pv/TypeView";
+import ValveTypePage from "../industrial-valves/_pv/ValveTypePage";
 import type { VProduct } from "../industrial-valves/_pv/types";
 import { SEALED_GLOBE, SEALED_GATE, SEALED_CHECK, SEALED_BASE } from "./_data";
 
-const L = "https://pblol2.blob.core.windows.net/valvenok-images/brands";
 const G = Object.fromEntries(SEALED_GLOBE.map((p) => [p.id, p]));
 const card = (p: VProduct): TypeSeries => ({
   key: p.id, title: p.name, sub: `${p.code} · ${p.facets?.Type ?? p.category.replace("Bellows Sealed ", "")}`, text: p.benefits?.[0] ?? p.summary,
@@ -30,102 +32,73 @@ const COMMON_FAQ = {
   cert: { icon: VerifiedOutlinedIcon, q: "Which sizes, ratings and certificates are available?", a: "Sizes, pressure ratings, body materials and certificates depend on the model, so we confirm them on the quote. Send the line size, rating, media and temperature." },
 };
 
-/* ── Hub: /valves/sealed-valves ── */
-const HUB: TypeConfig = {
-  kicker: "Sealed valves",
-  h1: ["Bellows Sealed", "Valves"],
-  lead: "Bellows sealed globe, gate and check valves with a welded metal bellows and packing backup on the stem, for zero stem leakage on hazardous, toxic and costly media. 14 models to DIN, ANSI and JIS.",
-  heroImg: G["din-plus"].image,
-  heroAlt: "DIN standard bellows sealed globe valve (Plus)",
-  tags: ["#bellows-sealed", "#zero-stem-leakage", "#DIN", "#ANSI", "#JIS", "#fugitive-emissions"],
-  stats: [
-    { value: "3 types", label: "Globe, gate and check valves" },
-    { value: `${SEALED_GLOBE.length + SEALED_GATE.length + SEALED_CHECK.length} models`, label: "Each with its own product page" },
-    { value: "DIN · ANSI · JIS", label: "Standards covered by the range" },
-    { value: "Double seal", label: "Welded bellows plus packing backup" },
-  ],
-  intro: {
-    h2: "A metal barrier around the stem",
-    text: (
-      <>
-        In an ordinary valve the stem passes through packing, and packing can leak as it wears. In a <strong>bellows sealed valve</strong> a thin metal bellows is welded to the stem at one end and to the bonnet at the other, so it stretches and compresses as the valve opens and closes and forms a complete metal barrier between the media and the atmosphere. Packing above the bellows gives a second seal. Valvenok supplies <strong>bellows sealed globe valves</strong> for throttling and regulating (DIN Plus, Extend and Super, ANSI, ANSI high pressure, JIS, Y-type and angle), <strong>bellows sealed gate valves</strong> for on/off isolation (DIN and ANSI) and a <strong>DIN bellows sealed lift check valve</strong>. Choose a bellows seal for steam and thermal oil, toxic or flammable chemicals, vacuum, and any line where stem emissions are costly or not allowed.
-      </>
-    ),
-  },
-  series: {
-    title: "Sealed globe, gate and check valves",
-    lead: "Open a type for its models, or go straight to the model lists.",
-    items: [
-      { key: "globe", title: "Bellows Sealed Globe Valves", sub: `${SEALED_GLOBE.length} models · DIN · ANSI · JIS`, text: "For throttling and regulating flow. Plus, Extend and Super DIN versions, ANSI and ANSI high pressure, JIS, Y-type and angle patterns.", tags: ["Throttling", "Y-type & angle"], img: G["din-plus"].image, href: `${SEALED_BASE}/globe-valves`, brand: "Globe", cta: "View globe valves" },
-      { key: "gate", title: "Bellows Sealed Gate Valves", sub: `${SEALED_GATE.length} models · DIN · ANSI`, text: "For on/off isolation with a full bore. Auto-welded bellows with packing backup.", tags: ["Isolation", "Auto-welded bellows"], img: SEALED_GATE[1].image, href: `${SEALED_BASE}/gate-valves`, brand: "Gate", cta: "View gate valves" },
-      { key: "check", title: "Bellows Sealed Check Valves", sub: `${SEALED_CHECK.length + 1} models · DIN`, text: "Lift check and globe check valves that stop reverse flow, with a bellows sealed stem.", tags: ["Non-return", "DIN"], img: SEALED_CHECK[0].image, href: `${SEALED_BASE}/check-valves`, brand: "Check", cta: "View check valves" },
-    ],
-  },
-  table: {
-    title: "The range at a glance",
-    lead: "Standards and patterns from our model data. Sizes, pressure ratings and body materials are confirmed per model on the quote.",
-    head: ["Type", "Standards", "Patterns / versions", "Duty", "Models"],
-    rows: [
-      [{ text: "Globe valves", href: `${SEALED_BASE}/globe-valves/products` }, "DIN, ANSI, JIS", "Plus, Extend, Super, high pressure, Y-type, angle, globe check, gland packing", "Throttling and regulating", String(SEALED_GLOBE.length)],
-      [{ text: "Gate valves", href: `${SEALED_BASE}/gate-valves/products` }, "DIN, ANSI", "Bellows + packing double seal", "On/off isolation", String(SEALED_GATE.length)],
-      [{ text: "Check valves", href: `${SEALED_BASE}/check-valves/products` }, "DIN", "Lift check (globe check under globe valves)", "Non-return", String(SEALED_CHECK.length)],
-    ],
-    note: "Seal on every bellows model: welded metal bellows with packing backup. The DIN gland packing globe valve has a packed stem and no bellows.",
-  },
-  which: {
-    title: "Which sealed valve for which job",
-    rows: [
-      { need: "Throttle or regulate flow on hazardous media", pick: "Bellows sealed globe valve (DIN, ANSI or JIS)", href: `${SEALED_BASE}/globe-valves` },
-      { need: "High temperature or corrosive media", pick: "DIN Extend: bellows in a protected space, titanium triple seal", href: G["din-extend"].href },
-      { need: "Wear and corrosion on the stem", pick: "DIN Super: double stem in wear and corrosion resistant materials", href: G["din-super"].href },
-      { need: "Viscous or caking media, lower pressure loss", pick: "Y-type bellows sealed globe valve", href: G["y-type"].href },
-      { need: "A valve at a pipe corner", pick: "Angle type bellows sealed globe valve, no separate elbow", href: G["angle-type"].href },
-      { need: "On/off isolation with a full bore", pick: "Bellows sealed gate valve (DIN or ANSI)", href: `${SEALED_BASE}/gate-valves` },
-      { need: "Stop reverse flow with a sealed stem", pick: "DIN bellows sealed lift check valve", href: SEALED_CHECK[0].href },
-    ],
-  },
-  notes: {
-    title: "How to select a bellows sealed valve",
-    lead: "Send these with your enquiry. If you’re unsure of any, send what you have and we’ll help.",
-    items: [
-      { heading: "Valve type", text: "Globe to throttle or regulate, gate for on/off isolation, check to stop reverse flow." },
-      { heading: "Standard and rating", text: "DIN (PN), ANSI (ASME class) or JIS (K rating), to match the line’s flanges and pressure rating." },
-      { heading: "Media and temperature", text: "What flows through the valve and the design temperature decide the body, bellows and seal materials, and whether an Extend or Super version is the better fit." },
-      { heading: "Size and ends", text: "Nominal size and end connections. We confirm the sizes available for each model on the quote." },
-      { heading: "Cycles and operation", text: "How often the valve operates, and whether it is handwheel or actuator operated. Bellows life depends on the number of cycles." },
-      { heading: "Certificates", text: "Material certificates, pressure test reports or other documents your project needs. Certification varies by model and is confirmed on the quote." },
-    ],
-  },
-  brands: {
-    title: "Related process valve brands",
-    items: [
-      { name: "Fisher", logo: `${L}/fisher-logo.jpg`, text: "Lined globe valves for corrosive media", href: "/valves/industrial-valves/globe-valve/fisher-rss-lined" },
-      { name: "Bonney Forge", logo: `${L}/bf-logo.jpg`, text: "Welded bonnet globe valves, Class 4500", href: "/valves/industrial-valves/globe-valve/bonney-forge-welded-bonnet" },
-      { name: "Velan", logo: `${L}/velan-logo.png`, text: "Cast steel swing check valves", href: "/valves/industrial-valves/check-valves/velan-swing-check" },
-    ],
-  },
-  faq: {
-    title: "Bellows sealed valve questions",
-    items: [
+/* ── Category page: /valves/sealed-valves (shared CategoryPage layout) ── */
+const SEALED_CATS: Category[] = [
+  { key: "globe", title: "Globe Valves", does: "Throttles and regulates flow", text: "For throttling and regulating flow. Plus, Extend and Super DIN versions, ANSI and ANSI high pressure, JIS, Y-type and angle patterns.", products: ["Plus, Extend & Super", "High pressure", "Y-type", "Angle"], sub: [`${SEALED_GLOBE.length} models`, "DIN, ANSI, JIS"], tag: "DIN · ANSI · JIS", img: G["din-plus"].image, href: `${SEALED_BASE}/globe-valves` },
+  { key: "gate", title: "Gate Valves", does: "On/off isolation with a full bore", text: "For on/off isolation with a full bore. Auto-welded bellows with packing backup.", products: ["Isolation", "Auto-welded bellows"], sub: [`${SEALED_GATE.length} models`, "DIN, ANSI"], tag: "DIN · ANSI", img: SEALED_GATE[1].image, href: `${SEALED_BASE}/gate-valves` },
+  { key: "check", title: "Check Valves", does: "Stops reverse flow, with a sealed stem", text: "Lift check and globe check valves that stop reverse flow, with a bellows sealed stem.", products: ["Lift check", "Globe check"], sub: [`${SEALED_CHECK.length + 1} models`, "DIN"], tag: "DIN", img: SEALED_CHECK[0].image, href: `${SEALED_BASE}/check-valves` },
+];
+
+function SealedCategory() {
+  return (
+    <CategoryPage config={{
+      kicker: "Valves & Manifolds", h1: ["Bellows sealed", "valves"],
+      lead: "Bellows sealed globe, gate and check valves with a welded metal bellows and packing backup on the stem, for zero stem leakage on hazardous, toxic and costly media. 14 models to DIN, ANSI and JIS.",
+      brands: [], cats: SEALED_CATS,
+      stats: [
+        { value: String(SEALED_GLOBE.length + SEALED_GATE.length + SEALED_CHECK.length), unit: "models", label: "Each with its own product page" },
+        { value: "3", unit: "types", label: "Globe, gate and check valves" },
+        { value: "3", unit: "standards", label: "DIN, ANSI and JIS" },
+        { value: "Double", unit: "seal", label: "Welded bellows plus packing backup" },
+      ],
+      finder: {
+        kicker: "Valve finder", title: "Not sure which sealed valve?", lead: "Pick the job and we’ll show the type and the version to look at.", ask: "What does it need to do?", need: "You’ll need",
+        jobs: [
+          { label: "Throttle hazardous media", parts: "A bellows sealed globe valve, to DIN, ANSI or JIS.", picks: ["globe"] },
+          { label: "High temperature or corrosive media", parts: "The DIN Extend globe valve: bellows in a protected space, titanium triple seal.", picks: ["globe"] },
+          { label: "Viscous or caking media", parts: "The Y-type globe valve, with lower pressure loss.", picks: ["globe"] },
+          { label: "Turn a pipe corner", parts: "The angle type globe valve, with no separate elbow.", picks: ["globe"] },
+          { label: "On/off isolation, full bore", parts: "A bellows sealed gate valve, to DIN or ANSI.", picks: ["gate"] },
+          { label: "Stop reverse flow", parts: "The DIN bellows sealed lift check valve.", picks: ["check"] },
+        ],
+      },
+      types: { title: "Every sealed valve we supply", lead: "Three types. Each one opens its own page, with every model in its table." },
+      how: {
+        title: "A metal barrier around the stem",
+        steps: [["A thin metal bellows", "is welded to the stem at one end and to the bonnet at the other."], ["It stretches and compresses", "as the valve opens and closes, so nothing escapes along the stem."], ["Packing above it", "gives a second seal, and keeps sealing until the valve can be serviced."]],
+        drawing: <BellowsDrawing />,
+      },
+      quality: {
+        kicker: "Selecting", title: "How to select a bellows sealed valve", lead: "Sizes, pressure ratings, body materials and certificates depend on the model, so we confirm them on the quote.",
+        list: {
+          title: "Send these with your enquiry",
+          items: [
+            { icon: PublicOutlinedIcon, title: "Standard and rating", text: "DIN (PN), ANSI (ASME class) or JIS (K rating), to match the line’s flanges" },
+            { icon: WaterDropOutlinedIcon, title: "Media and temperature", text: "they decide the body, bellows and seal materials" },
+            { icon: BuildOutlinedIcon, title: "Cycles and operation", text: "bellows life depends on the number of cycles" },
+            { icon: VerifiedOutlinedIcon, title: "Size, ends and certificates", text: "confirmed for each model on the quote" },
+          ],
+        },
+        panel: {
+          title: "Models by type",
+          figures: [{ value: String(SEALED_GLOBE.length), unit: "globe", label: "Throttling and regulating, DIN, ANSI and JIS" }, { value: String(SEALED_GATE.length), unit: "gate", label: "On/off isolation, DIN and ANSI" }, { value: String(SEALED_CHECK.length), unit: "lift check", label: "Non-return, DIN. The globe check is listed under globe valves" }],
+          chipsTitle: "Go straight to a version",
+          chips: ([["DIN Plus", "din-plus"], ["DIN Extend", "din-extend"], ["DIN Super", "din-super"], ["Y-type", "y-type"], ["Angle type", "angle-type"]] as const).map(([label, id]) => ({ label, href: G[id].href })),
+        },
+      },
+      uses: { title: "Guides and related pages", links: [["Butterfly vs ball vs gate valve", "/news/butterfly-valve-vs-ball-valve-vs-gate-valve"], ["Industrial globe valves", "/valves/industrial-valves/globe-valve"], ["Industrial check valves", "/valves/industrial-valves/check-valves"], ["Process valves", "/valves/industrial-valves"]] },
+      faq: { title: "Bellows sealed valve questions", items: [
       COMMON_FAQ.why,
       COMMON_FAQ.backup,
       { icon: CompareArrowsOutlinedIcon, q: "Bellows seal or gland packing?", a: "Gland packing seals the stem by compression and can leak as it wears, so it needs adjusting. A bellows seal is a welded metal barrier with the packing as a backup. Choose packing for general service and a bellows where stem leakage isn’t acceptable." },
       COMMON_FAQ.std,
       { icon: BuildOutlinedIcon, q: "What are the Plus, Extend and Super versions?", a: "All three are DIN globe valves. Plus has a conical disc and the bellows + packing double seal. Extend protects the bellows from the media and adds a titanium seal element for a triple seal. Super adds a double stem in wear and corrosion resistant materials." },
       COMMON_FAQ.cert,
-    ],
-  },
-  guides: [
-    { label: "Bellows sealed globe valve models", href: `${SEALED_BASE}/globe-valves/products` },
-    { label: "Bellows sealed gate valve models", href: `${SEALED_BASE}/gate-valves/products` },
-    { label: "Industrial globe valves", href: "/valves/industrial-valves/globe-valve" },
-    { label: "Butterfly vs ball vs gate valve", href: "/news/butterfly-valve-vs-ball-valve-vs-gate-valve" },
-  ],
-  cta: {
-    title: "Need a bellows sealed valve?",
-    text: "Send us the valve type, standard, size, rating, media and temperature, and we’ll match a model and quote it with the certificates you need.",
-  },
-};
+      ] },
+      cta: { title: "Need a bellows sealed valve?", text: "Send us the valve type, standard, size, rating, media and temperature, and we’ll match a model and quote it with the certificates you need." },
+    }} />
+  );
+}
 
 /* ── Globe: /valves/sealed-valves/globe-valves ── */
 const GLOBE: TypeConfig = {
@@ -145,7 +118,7 @@ const GLOBE: TypeConfig = {
     h2: "Regulate flow, keep the stem sealed",
     text: (
       <>
-        A globe valve throttles and regulates flow, and a bellows seal keeps that stem leak-free however often it moves. The <strong>DIN Plus</strong> has a conical disc that clears impurities from the seat and the bellows + packing double seal. The <strong>DIN Extend</strong> houses the bellows in a protected space, away from the media’s pressure and temperature, and adds a titanium seal element for a triple seal. The <strong>DIN Super</strong> has a double stem in wear and corrosion resistant materials. ANSI and JIS versions suit ASME and Japanese specifications, the <strong>ANSI high pressure</strong> version has the bellows welded at both ends, the <strong>Y-type</strong> lowers flow resistance for viscous or caking media and the <strong>angle type</strong> replaces an elbow at a pipe corner.
+        A globe valve throttles and regulates flow, and a bellows seal keeps that stem leak-free however often it moves. The <strong>DIN Plus</strong>{" "}has a conical disc that clears impurities from the seat and the bellows + packing double seal. The <strong>DIN Extend</strong>{" "}houses the bellows in a protected space, away from the media’s pressure and temperature, and adds a titanium seal element for a triple seal. The <strong>DIN Super</strong>{" "}has a double stem in wear and corrosion resistant materials. ANSI and JIS versions suit ASME and Japanese specifications, the <strong>ANSI high pressure</strong>{" "}version has the bellows welded at both ends, the <strong>Y-type</strong>{" "}lowers flow resistance for viscous or caking media and the <strong>angle type</strong>{" "}replaces an elbow at a pipe corner.
       </>
     ),
   },
@@ -189,7 +162,7 @@ const GATE: TypeConfig = {
     h2: "Isolation without stem leakage",
     text: (
       <>
-        A gate valve isolates a line with a full bore when open, and is used fully open or fully closed rather than for throttling. In our <strong>bellows sealed gate valves</strong> the lower end of the metal bellows is automatically welded to the stem assembly and the upper end to the connecting plate, forming a complete metal barrier between the fluid and the atmosphere. Packing above the bellows gives a second seal. Choose the <strong>DIN</strong> version for EN / PN pipework and the <strong>ANSI</strong> version for ASME class lines.
+        A gate valve isolates a line with a full bore when open, and is used fully open or fully closed rather than for throttling. In our <strong>bellows sealed gate valves</strong>{" "}the lower end of the metal bellows is automatically welded to the stem assembly and the upper end to the connecting plate, forming a complete metal barrier between the fluid and the atmosphere. Packing above the bellows gives a second seal. Choose the <strong>DIN</strong>{" "}version for EN / PN pipework and the <strong>ANSI</strong>{" "}version for ASME class lines.
       </>
     ),
   },
@@ -229,7 +202,7 @@ const CHECK: TypeConfig = {
     h2: "Stop backflow, keep the stem sealed",
     text: (
       <>
-        A <strong>lift check valve</strong> has a disc that lifts off its seat with forward flow and drops back when the flow stops or reverses. Our <strong>DIN bellows sealed lift check valve</strong> adds a metal bellows that seals the stem between the media and the atmosphere, for process, chemical, pharmaceutical and power plant lines where fugitive emissions must be controlled. The <strong>DIN bellows seal globe check valve</strong> combines a globe valve and a check valve in one body, with a conical disc and coated sand cast body.
+        A <strong>lift check valve</strong>{" "}has a disc that lifts off its seat with forward flow and drops back when the flow stops or reverses. Our <strong>DIN bellows sealed lift check valve</strong>{" "}adds a metal bellows that seals the stem between the media and the atmosphere, for process, chemical, pharmaceutical and power plant lines where fugitive emissions must be controlled. The <strong>DIN bellows seal globe check valve</strong>{" "}combines a globe valve and a check valve in one body, with a conical disc and coated sand cast body.
       </>
     ),
   },
@@ -251,7 +224,7 @@ const CHECK: TypeConfig = {
   cta: { title: "Need a sealed check valve?", text: "Send us the size, rating, media, temperature and orientation and we’ll quote the right model." },
 };
 
-export const SealedHubView = () => <TypeView c={HUB} />;
-export const SealedGlobeView = () => <TypeView c={GLOBE} />;
-export const SealedGateView = () => <TypeView c={GATE} />;
-export const SealedCheckView = () => <TypeView c={CHECK} />;
+export const SealedHubView = () => <SealedCategory />;
+export const SealedGlobeView = () => <ValveTypePage c={GLOBE} models={`${SEALED_BASE}/globe-valves/products`} total={SEALED_GLOBE.length} specs={[["Models", String(SEALED_GLOBE.length)], ["Standards", "DIN · ANSI · JIS"], ["Stem seal", "Welded bellows + packing"], ["Duty", "Throttling & regulating"], ["Patterns", "Straight · Y-type · Angle"], ["Sizes", "Confirmed on quote"]]} />;
+export const SealedGateView = () => <ValveTypePage c={GATE} models={`${SEALED_BASE}/gate-valves/products`} total={SEALED_GATE.length} specs={[["Models", String(SEALED_GATE.length)], ["Standards", "DIN · ANSI"], ["Stem seal", "Welded bellows + packing"], ["Duty", "On/off isolation"], ["Bore", "Full bore"], ["Sizes", "Confirmed on quote"]]} />;
+export const SealedCheckView = () => <ValveTypePage c={CHECK} models={`${SEALED_BASE}/check-valves/products`} total={SEALED_CHECK.length} modelsLabel="View all models" specs={[["Standard", "DIN"], ["Types", "Lift check · Globe check"], ["Stem seal", "Welded bellows"], ["Duty", "Non-return"], ["Operation", "Self-acting"], ["Sizes", "Confirmed on quote"]]} />;

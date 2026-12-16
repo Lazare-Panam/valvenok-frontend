@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/src/app/Common/seo";
-import RangeCopy from "@/src/app/Common/RangeCopy/RangeCopy";
 
-// Primary copy of the Youngdo gas valve table; /high-pressure/valves/gas-valves
-// shows the same table and canonicalises here.
 export const metadata: Metadata = pageMetadata({
-  title: "Youngdo Hydrogen, LPG & Gas Cylinder Valves | Valvenok",
+  title: "Gas Cylinder & Cryogenic Valves | Valvenok",
   description:
-    "Youngdo hydrogen cylinder valves to 70 MPa, LPG cylinder and piping valves, and industrial gas valves. Filter by gas type, category and certification.",
+    "Youngdo cylinder valves for hydrogen, LPG and industrial gases, and Value Valves cryogenic butterfly valves. Pick the gas, then compare every model.",
   path: "/hydrogen-cryogenic/gas-valves",
+  image: "https://pblol2.blob.core.windows.net/valvenok-images/products/cryogenic/HE-700.png",
 });
 
-export default function HydrogenCryogenicGasValvesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}<RangeCopy path="/hydrogen-cryogenic/gas-valves" /></>;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

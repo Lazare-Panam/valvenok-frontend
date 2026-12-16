@@ -7,7 +7,8 @@ import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import SensorsOutlinedIcon from "@mui/icons-material/SensorsOutlined";
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
-import RangeType, { type TypeConfig } from "../_range/RangeType";
+import type { TypeConfig } from "../_range/RangeType";
+import RangeTypePage from "../_range/RangeTypePage";
 import { WATER, METERS } from "./meters";
 
 const P = WATER.productBase;
@@ -83,5 +84,5 @@ const CONFIG: TypeConfig = {
 };
 
 export default function WaterMetersType() {
-  return <RangeType config={CONFIG} />;
+  return <RangeTypePage config={CONFIG} models={WATER.list} total={METERS.length} />;
 }
