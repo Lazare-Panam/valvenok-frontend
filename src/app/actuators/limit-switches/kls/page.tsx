@@ -278,7 +278,7 @@ export default function KLSPage() {
                   variant="outlined"
                   size="large"
                   fullWidth
-                  href="/actuators/limit-switches"
+                  href="/actuators/accessories"
                   sx={{
                     borderRadius: 0,
                     fontWeight: 800,

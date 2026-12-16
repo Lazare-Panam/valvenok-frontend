@@ -13,7 +13,7 @@ export const INSTRUMENTATION_CATS: HubCat[] = [
     tag: "Up to 4,137 bar (60,000 psi)",
     sub: "Cone & thread",
     img: `${B}/valvenok-images/compressed-images/hp-nv.webp`,
-    href: "/high-pressure",
+    href: "/hydrogen-cryogenic",
     tint: MINT,
   },
   {

@@ -39,6 +39,15 @@ const nextConfig: NextConfig = {
         destination: "/categories",
         permanent: true,
       },
+      // Old duplicate pages removed 16 Dec 2026
+      { source: "/high-pressure/needle-valves/products/:id", destination: "/high-pressure/valves/needle-valves/products/:id", permanent: true },
+      { source: "/high-pressure/needle-valves/products", destination: "/high-pressure/valves/needle-valves/products", permanent: true },
+      { source: "/high-pressure/needle-valves", destination: "/high-pressure/valves/needle-valves", permanent: true },
+      { source: "/high-pressure/ball-valves", destination: "/high-pressure/valves/ball-valves", permanent: true },
+      { source: "/high-pressure/dbb", destination: "/high-pressure/valves/dbb-valves", permanent: true },
+      { source: "/high-pressure", destination: "/hydrogen-cryogenic", permanent: true },
+      { source: "/hydrogen-cryogenic/valves", destination: "/high-pressure/valves", permanent: true },
+      { source: "/actuators/limit-switches", destination: "/actuators/accessories", permanent: true },
       {
         // Removed 16 Dec 2026: repeated the hydrogen, LPG and industrial gas tables
         source: "/high-pressure/valves/gas-valves",

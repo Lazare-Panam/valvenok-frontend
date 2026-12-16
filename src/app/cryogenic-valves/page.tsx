@@ -35,7 +35,7 @@ const RELATED = [
   { label: "Instrumentation & needle valves", href: "/instrumentation" },
   { label: "Manifolds & double block and bleed", href: "/dbb-manifolds" },
   { label: "Fittings & tubing", href: "/fittings-tubing" },
-  { label: "High-pressure valves & fittings", href: "/high-pressure" },
+  { label: "High-pressure valves & fittings", href: "/hydrogen-cryogenic" },
   { label: "Hydrogen & cryogenic components", href: "/hydrogen-cryogenic" },
   { label: "Filters & sight glass", href: "/filters-sight-glass" },
   { label: "Quality & compliance", href: "/quality" },

@@ -36,7 +36,7 @@ const RELATED = [
   { label: "Valve actuators & automation", href: "/actuators" },
   { label: "Instrumentation & needle valves", href: "/instrumentation" },
   { label: "Fittings & tubing", href: "/fittings-tubing" },
-  { label: "High-pressure valves & fittings", href: "/high-pressure" },
+  { label: "High-pressure valves & fittings", href: "/hydrogen-cryogenic" },
   { label: "Hydrogen & cryogenic components", href: "/hydrogen-cryogenic" },
   { label: "Quality & compliance", href: "/quality" },
 ];

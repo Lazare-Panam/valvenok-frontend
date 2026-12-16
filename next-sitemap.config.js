@@ -58,7 +58,6 @@ module.exports = {
     "/actuators/electric/ke-series",
     "/actuators/electric/ke-series/*",
     "/actuators/limit-switches/kls",
-    "/actuators/limit-switches", // replaced by /actuators/accessories
     "/brands/kosaplus",
     '/api/*',
     '/_not-found',
@@ -75,21 +74,13 @@ module.exports = {
     '/login',
     '/register',
     '/track-order',
-    '/sample', '/checkout', '/checkout/*',
+    '/checkout', '/checkout/*',
     '/products',
     '/categories/valves',
     // Section C (Option C): Hiflux model lists canonicalise to hiflux.uk.com
     '/hydrogen-cryogenic/valves/products',
     '/hydrogen-cryogenic/fittings/products',
     '/hydrogen-cryogenic/tube/products',
-    // Unused old copies, kept live until the clean-up task (vk-z1) redirects them;
-    // the new pages under /high-pressure/valves/... are the ones in the sitemap
-    '/high-pressure/needle-valves',
-    '/high-pressure/needle-valves/*',
-    '/high-pressure/ball-valves',
-    '/high-pressure/ball-valves/*',
-    '/high-pressure/dbb',
-    '/high-pressure/dbb/*',
   ],
   transform: async (config, path) => {
     const priorities = {
