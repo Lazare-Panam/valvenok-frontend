@@ -65,15 +65,6 @@ export const POSTS = [
     link: "/news/l-port-vs-t-port-3-way-ball-valve",
   },
   {
-    title: "Pump Materials Compared: Cast Iron, Bronze, Stainless Steel and Engineered Plastic",
-    desc: "The fluid decides the material, not the price list. Cast iron, bronze, 304, 316 and 904L stainless and PPS plastic compared for pump casings and impellers.",
-    thumbnail: "https://pblol2.blob.core.windows.net/valvenok-images/blogs/pump-materials-comparison.jpg",
-    author: "Valvenok Team",
-    date: "November 2026",
-    category: "Technical Guide",
-    link: "/news/pump-materials-comparison",
-  },
-  {
     title: "Valve Actuator Sizing Explained: Torque, Safety Factors and Why Actuators Fail to Seat",
     desc: "How to size a pneumatic valve actuator: breakaway, running and seating torque, safety factors, minimum air supply, spring-return checks and common mistakes.",
     thumbnail:
@@ -123,7 +114,6 @@ export const POSTS = [
     category: "Technical Guide",
     link: "/news/butterfly-valve-guide",
   },
-
   {
     title: "Valvenok Announces Partnership with Pietro Fiorentini",
     desc: "Italian innovation, delivered through Valvenok. We are now an Authorized Representative of Pietro Fiorentini — bringing world-class flow control, pressure management, and valve technologies to customers across the UK.",
@@ -156,16 +146,6 @@ export const POSTS = [
     link: "/news/mars-valve-partnership",
   },
   {
-    title: "Industrial Mechanical Seals Guide: Engineering Specs & Selection",
-    desc: "A comprehensive engineer's guide to Valvenok mechanical seals. Learn about material selection, API flush plans, and performance specs for high-pressure industrial systems",
-    thumbnail:
-      "https://pblol2.blob.core.windows.net/valvenok-images/products/seals/Seals.jpg",
-    author: "Sejal Raina",
-    date: "April 4, 2026",
-    category: "Engineering",
-    link: "/news/mechanical-seals-guide",
-  },
-  {
     title: "Ball Valve vs Gate Valve: Key Differences & How to Choose",
     desc: "How ball valves and gate valves work, how they seal, where each is used by industry, and a decision framework for engineers and procurement teams.",
     thumbnail:
@@ -194,17 +174,6 @@ export const POSTS = [
     date: "April 2026",
     category: "Technical Guide",
     link: "/news/instrumentation-fittings-hydrogen-leak-tight-threads",
-  },
-  {
-    title:
-      "Single Agitator Mechanical Seals: Design, Working Principle & Industrial Applications",
-    desc: "A complete engineering guide to one of the workhorses of the process industry — how it is built, how it keeps your reactor leak-free, and where it fits among the seal types you might be considering.",
-    thumbnail:
-      "https://pblol2.blob.core.windows.net/valvenok-images/compressed-images/ben-kupke-ew-p24cvlr0-unsplash.webp",
-    author: "Sejal Raina",
-    date: "May 2026",
-    category: "Engineering",
-    link: "/news/seals-blog",
   },
   {
     title: "Submersible Pump Selection: 5 Questions to Ask Before You Specify",

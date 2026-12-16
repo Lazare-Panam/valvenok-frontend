@@ -1,6 +1,5 @@
 "use client";
 
-import RelatedLinks from "@/src/app/Common/Products_Page/RelatedLinks";
 import React from "react";
 import {
   Box,
@@ -1413,12 +1412,6 @@ export default function SubmersiblePumpsPage() {
           </Box>
         </Box>
       </Container>
-      <RelatedLinks
-        title="Related"
-        links={[
-          { label: "Pump materials compared: cast iron, bronze, stainless and plastic", href: "/news/pump-materials-comparison" },
-        ]}
-      />
     </Box>
   );
 }

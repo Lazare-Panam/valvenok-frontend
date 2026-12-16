@@ -250,7 +250,6 @@ const GROUPS: { group: string; links: { label: string; href: string }[] }[] = [
         href: "/news/valvenok-kosa-plus-partnership",
       },
       { label: "Mars Valve Partnership", href: "/news/mars-valve-partnership" },
-      { label: "Mechanical Seals Guide", href: "/news/mechanical-seals-guide" },
       {
         label: "Ball Valve vs Gate Valve",
         href: "/news/ball-valve-vs-gate-valve",
@@ -260,7 +259,6 @@ const GROUPS: { group: string; links: { label: string; href: string }[] }[] = [
         label: "Hydrogen Leak-Tight Threads",
         href: "/news/instrumentation-fittings-hydrogen-leak-tight-threads",
       },
-      { label: "Seals Blog", href: "/news/seals-blog" },
       {
         label: "Stainless Steel vs Cast Iron",
         href: "/news/stainless-steel-vs-cast-iron",

@@ -5,7 +5,7 @@
 // "On this page" list with the current section highlighted, reading progress,
 // and consistent tables, callouts, figures, FAQ and "Keep reading" cards.
 //
-// Usage (see /news/pump-materials-comparison for a full example):
+// Usage (see /news/valve-actuator-sizing-torque-guide for a full example):
 //   <ArticleLayout meta={{ category, title, dek, author, date, readMinutes, cover, slug }} schema={...}>
 //     <Lead>…</Lead>
 //     <H2>First section</H2>
@@ -144,7 +144,7 @@ export type ArticleMeta = {
   cover?: string;
   coverAlt?: string;
   coverFit?: "cover" | "contain";
-  /** e.g. "/news/pump-materials-comparison", used to leave this post out of "Keep reading" */
+  /** e.g. "/news/valve-actuator-sizing-torque-guide", used to leave this post out of "Keep reading" */
   slug: string;
 };
 

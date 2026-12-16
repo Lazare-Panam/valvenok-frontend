@@ -345,8 +345,7 @@ const ABOUT = [
         <Link href="/news/butterfly-valve-guide">butterfly valve instrumentation and connection packages</Link>, the{" "}
         <Link href="/news/ball-valve-vs-gate-valve">differences between ball valves and gate valves</Link>,{" "}
         <Link href="/news/instrumentation-fittings-hydrogen-leak-tight-threads">leak-tight thread practice for hydrogen instrumentation fittings</Link>,
-        and pumps and <Link href="/news/mechanical-seals-guide">mechanical seals</Link>, including{" "}
-        <Link href="/news/seals-blog">agitator seals</Link> and{" "}
+        and{" "}
         <Link href="/news/stainless-steel-vs-cast-iron">submersible pump selection</Link>.
       </>
     ),
