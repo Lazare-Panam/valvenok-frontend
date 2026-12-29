@@ -128,6 +128,14 @@ export const BRANDS: Brand[] = [
     sortOrder: 15,
   },
   {
+    slug: "vsi",
+    name: "VSI – Valve Systems International",
+    logo: `${V}/brands/vsi.png`,
+    mode: "featured",
+    makes: { valves: { text: "Severe service control valves", href: "/valves/industrial-valves/control-valves" } },
+    sortOrder: 16,
+  },
+  {
     slug: "cameron",
     name: "Cameron",
     logo: `${V}/brands/cameron-logo.png`,

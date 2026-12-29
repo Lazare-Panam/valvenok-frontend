@@ -31,6 +31,24 @@ export const FEATURED_PRODUCTS: FeaturedValve[] = [
     ],
   },
   {
+    id: "vsi-atlas",
+    name: "Atlas Severe Service Control Valves",
+    category: "Control Valves",
+    categoryId: "control-valves",
+    brand: "VSI – Valve Systems International",
+    brandLogo:
+      "https://pblol2.blob.core.windows.net/valvenok-images/brands/vsi.png",
+    logoHeight: 30,
+    thumbnail:
+      "https://pblol2.blob.core.windows.net/valvenok-images/products/valves/Atlas-21.png",
+    href: "/valves/industrial-valves/control-valves",
+    specs: [
+      { label: "Size Range", value: '2"–4" NPS (Atlas 15/21/32)' },
+      { label: "Max Pressure", value: "6,000 psi DP · ANSI CL2500" },
+      { label: "Control Range", value: "700:1 at ±3% · Cv up to 300" },
+    ],
+  },
+  {
     id: "cameron-wkm-370d",
     name: "WKM 370D Series",
     category: "Ball Valves",

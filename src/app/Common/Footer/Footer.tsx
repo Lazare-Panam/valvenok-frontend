@@ -78,6 +78,7 @@ const FOOTER_LINKS = [
       { label: "Pietro Fiorentini", href: "/brands/pietro-fiorentini" },
       { label: "Susin I-Tork", href: "/brands/susin" },
       { label: "Value Valves", href: "/brands/value-valves" },
+      { label: "VSI", href: "/valves/industrial-valves/control-valves" },
       { label: "Youngdo", href: "/brands/youngdo" },
     ],
   },
