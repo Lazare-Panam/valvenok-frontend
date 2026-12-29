@@ -36,7 +36,7 @@ const CONFIG: TypeConfig = {
     h2: "Precise control where the drop is severe",
     text: (
       <>
-        A control valve positions itself from a control signal to hold a flow, pressure or level. In <strong>severe service</strong>{" "}— high pressure drop, flashing, cavitation or erosive media — a standard trim is quickly cut away and gets loud. The VSI Atlas series is engineered for exactly these conditions: a proprietary trim takes the pressure down in controlled stages, so it stays quiet (choked flow under 60&nbsp;dB) and holds its accuracy over a <strong>700:1 control range at ±3%</strong>. The range runs from the <strong>Atlas 15</strong>{" "}(2&quot;, up to 70&nbsp;Cv) through the <strong>Atlas 21</strong>{" "}(3&quot;, up to 130&nbsp;Cv) to the <strong>Atlas 32</strong>{" "}(4&quot;, up to 300&nbsp;Cv), all rated to 5,000&nbsp;psi differential with 2+ year maintenance cycles.
+        A control valve positions itself from a control signal to hold a flow, pressure or level. In <strong>severe service</strong>{" "}— high pressure drop, flashing, cavitation or erosive media — a standard trim is quickly cut away and gets loud. The VSI Atlas series is engineered for exactly these conditions: a proprietary trim takes the pressure down in controlled stages, so it stays quiet (choked flow under 60&nbsp;dB) and holds its accuracy over a <strong>700:1 control range at ±3%</strong>. The range runs from the <strong>Atlas 15</strong>{" "}(2&quot;, up to 70&nbsp;Cv) through the <strong>Atlas 21</strong>{" "}(3&quot;, up to 130&nbsp;Cv) to the <strong>Atlas 32</strong>{" "}(4&quot;, up to 300&nbsp;Cv), all rated to 6,000&nbsp;psi differential (ANSI Class 2500; up to 10,000&nbsp;psi with reduced trim) and 2+ year maintenance cycles. Bodies come in carbon steel, stainless steel, Duplex, Alloy&nbsp;20 or Hastelloy, with Stellite, tungsten carbide or ceramic trim and RF/RTJ flanged or butt-weld ends, for service from 0&nbsp;°F to 450&nbsp;°F and built to NACE&nbsp;MR0175, API&nbsp;6D, API&nbsp;6A and ASME&nbsp;B16.34.
       </>
     ),
   },
@@ -53,9 +53,9 @@ const CONFIG: TypeConfig = {
     title: "Atlas control valves compared",
     head: ["Model", "Brand", "Size", "Cv", "Differential pressure", "Rangeability"],
     rows: [
-      [{ text: "Atlas 15", href: `${H}/vsi-atlas-15` }, "VSI", "2\" NPS", "Up to 70", "0–5,000 psi", "Up to 80:1"],
-      [{ text: "Atlas 21", href: `${H}/vsi-atlas-21` }, "VSI", "3\" NPS", "Up to 130", "0–5,000 psi", "Up to 58:1"],
-      [{ text: "Atlas 32", href: `${H}/vsi-atlas-32` }, "VSI", "4\" NPS", "Up to 300", "0–5,000 psi", "Up to 58:1"],
+      [{ text: "Atlas 15", href: `${H}/vsi-atlas-15` }, "VSI", "2\" NPS", "Up to 70", "0–6,000 psi", "Up to 80:1"],
+      [{ text: "Atlas 21", href: `${H}/vsi-atlas-21` }, "VSI", "3\" NPS", "Up to 130", "0–6,000 psi", "Up to 58:1"],
+      [{ text: "Atlas 32", href: `${H}/vsi-atlas-32` }, "VSI", "4\" NPS", "Up to 300", "0–6,000 psi", "Up to 58:1"],
     ],
   },
   which: {
@@ -70,7 +70,7 @@ const CONFIG: TypeConfig = {
     title: "What to send with your enquiry",
     items: [
       { heading: "Size and ends", text: "Line size (NPS or DN) and the end connections. Atlas bodies cover 2\", 3\" and 4\" NPS." },
-      { heading: "Pressure and differential", text: "Inlet pressure and the differential (ΔP) across the valve, which drives the trim and the noise. Atlas valves are rated to 5,000 psi DP." },
+      { heading: "Pressure and differential", text: "Inlet pressure and the differential (ΔP) across the valve, which drives the trim and the noise. Atlas valves are rated to 6,000 psi DP (ANSI Class 2500)." },
       { heading: "Flow and media", text: "Required Cv or flow range, and the media including any flashing, cavitation, solids or erosive duty." },
       { heading: "Control signal and actuation", text: "The control signal (e.g. 4–20 mA) and the actuator and positioner, with the air supply and fail position." },
     ],
@@ -105,7 +105,7 @@ const CONFIG: TypeConfig = {
 export default function ControlValvesView() {
   return (
     <ValveTypePage c={CONFIG} models="/valves/industrial-valves/control-valves/products" total={CONFIG.table!.rows.length} modelsLabel={`Compare all ${CONFIG.table!.rows.length} models`}
-      specs={[["Models", "Atlas 15 · 21 · 32"], ["Highest Cv", "Up to 300"], ["Sizes", "2\"–4\" NPS"], ["Differential", "Up to 5,000 psi"], ["Rangeability", "Up to 80:1"], ["Operation", "Actuated / control signal"]]} />
+      specs={[["Models", "Atlas 15 · 21 · 32"], ["Highest Cv", "Up to 300"], ["Sizes", "2\"–4\" NPS"], ["Max ΔP", "6,000 psi · CL2500"], ["Rangeability", "Up to 80:1"], ["Operation", "Actuated / control signal"]]} />
   );
 }
 
