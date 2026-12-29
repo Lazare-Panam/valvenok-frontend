@@ -1,7 +1,7 @@
 "use client";
 
 // Process (industrial) valves, /valves/industrial-valves: category page in the shared CategoryPage layout.
-// Figures from our own type and product pages. UTAM gate valves and VSI control valves are parked (hidden).
+// Figures from our own type and product pages. UTAM gate valves are parked (hidden); VSI control valves are live.
 import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
@@ -18,12 +18,14 @@ const IV = "/valves/industrial-valves";
 const logo = (name: string, path: string, scale?: number) => ({ name, logo: `${B}/valvenok-images/${path}`, scale });
 const PF = logo("Pietro Fiorentini", "products/industrial-valves/logo.svg", 1.3), CAMERON = logo("Cameron", "brands/cameron-logo.png"), VV = logo("Value Valves", "products/valves/butterfly-valves/logo.svg", 1.5), BETTIS = logo("Bettis", "brands/bettis-logo.png");
 const MARS = logo("Mars Valves", "brands/mars.png", 1.5), FISHER = logo("Fisher", "brands/fisher-logo.jpg", 1.4), BF = logo("Bonney Forge", "brands/bf-logo.jpg", 1.4), VELAN = logo("Velan", "brands/velan-logo.png", 1.7), AG = logo("Anderson Greenwood", "brands/anderson-greewood-logo.jpg", 1.9);
+const VSI = logo("VSI – Valve Systems International", "brands/vsi.png");
 
 const CATS: Category[] = [
   { key: "butterfly", title: "Butterfly Valves", does: "Light and short, for large line sizes", text: "Centric, double eccentric and triple offset butterfly valves, plus lined, cryogenic, AWWA, damper and shipbuilding designs.", products: ["Centric", "Double eccentric", "Triple offset", "PTFE lined", "Cryogenic"], sub: ["12 families", "DN40–DN2600"], tag: "DN40–DN2600", img: `${B}/valvenok-images/compressed-images/butterfly-valve.webp`, href: `${IV}/butterfly-valves`, brands: [VV, MARS, PF] },
   { key: "ball", title: "Ball Valves", does: "Tight quarter-turn isolation", text: "Floating and trunnion mounted ball valves: Pietro Fiorentini Deltaflux, Cameron WKM 370D, Value Valves 2-piece and Bettis RPX actuated.", products: ["Trunnion mounted", "Floating", "Actuated"], sub: ["5 ranges", "class 150–2500"], tag: "ASME class 150–2500", img: `${B}/valvenok-images/products/valves/ball-valves/deltaflux.jpg`, href: `${IV}/ball-valves`, brands: [PF, CAMERON, VV, BETTIS] },
   { key: "globe", title: "Globe Valves", does: "Throttles or regulates flow by hand", text: "Fisher RSS lined globe valves for corrosive media and Bonney Forge welded bonnet globe valves to Class 4500 LTD.", products: ["Lined", "Welded bonnet"], sub: ["2 ranges", "to class 4500"], tag: "Up to class 4500", img: `${B}/valvenok-images/products/featured/globe-valve.png`, href: `${IV}/globe-valve`, brands: [FISHER, BF] },
   { key: "check", title: "Check Valves", does: "Stops reverse flow", text: "Velan cast steel swing check, Anderson Greenwood bolted bonnet and Value Valves CV-125 dual plate check valves.", products: ["Swing check", "Bolted bonnet", "Dual plate"], sub: ["3 ranges", "class 150–2500"], tag: "ASME class 150–2500", img: `${B}/valvenok-images/products/featured/API-594-cast-steel-swing-check.png`, href: `${IV}/check-valves`, brands: [VELAN, AG, VV] },
+  { key: "control", title: "Control Valves", does: "Positions from a control signal", text: "VSI Atlas severe service control valves for high pressure drop, with low noise and wide rangeability, in 2\", 3\" and 4\" bodies.", products: ["Atlas 15", "Atlas 21", "Atlas 32"], sub: ["3 models", "Cv up to 300"], tag: "Cv up to 300", img: `${B}/valvenok-images/products/valves/Atlas-21.png`, href: `${IV}/control-valves`, brands: [VSI] },
   { key: "mars", title: "MARS Ball Valves", does: "Small-bore stainless, 3-way and sanitary ball valves", text: "17 MARS series: 1-, 2- and 3-piece, 3/4/5-way, sanitary, wafer and API 607 fire safe flanged ball valves in CF8M, CF3M and WCB.", products: ["1, 2 & 3-piece", "Multi-way", "Sanitary", "Fire safe"], sub: ["17 series", "1/4\"–12\""], tag: "1/4\"–12\"", img: `${B}/mars-valves/ball-valves/series90D.jpg`, href: "/valves/mars-valves", brands: [MARS] },
   { key: "sealed", title: "Bellows Sealed Valves", does: "No leakage along the stem", text: "Bellows sealed globe, gate and check valves with a welded bellows and packing backup for zero stem leakage.", products: ["Globe", "Gate", "Check"], sub: ["14 models", "DIN, ANSI, JIS"], tag: "Zero stem leakage", img: `${B}/valvenok-images/products/sealed-valves/din-standard-bellows-sealed-globe-valve-plus.jpg`, href: "/valves/sealed-valves", brands: [] },
 ];
@@ -47,6 +49,7 @@ export default function ProcessHub() {
           { label: "Large line, low weight", parts: "A butterfly valve: centric, double eccentric or triple offset.", picks: ["butterfly"] },
           { label: "Throttle or regulate by hand", parts: "A globe valve, lined or welded bonnet.", picks: ["globe"] },
           { label: "Stop reverse flow", parts: "A swing, bolted bonnet or dual plate check valve.", picks: ["check"] },
+          { label: "Control flow from a signal, severe service", parts: "A VSI Atlas severe service control valve, for high pressure drop with low noise.", picks: ["control"] },
           { label: "Small-bore, 3-way or sanitary", parts: "A MARS ball valve, 17 series from 1/4\".", picks: ["mars"] },
           { label: "Hazardous media, no stem leakage", parts: "A bellows sealed globe, gate or check valve.", picks: ["sealed"] },
         ],

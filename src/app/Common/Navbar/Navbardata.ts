@@ -101,6 +101,15 @@ export const NAV_GROUPS: NavGroup[] = [
               { label: "Compare All Ranges", href: "/valves/industrial-valves/check-valves/products" },
             ],
           },
+          {
+            label: "Control Valves",
+            href: "/valves/industrial-valves/control-valves",
+            children: [
+              { brand: "VSI", label: "Atlas 15 Severe Service Control Valve", href: "/valves/industrial-valves/control-valves/vsi-atlas-15" },
+              { brand: "VSI", label: "Atlas 21 Severe Service Control Valve", href: "/valves/industrial-valves/control-valves/vsi-atlas-21" },
+              { brand: "VSI", label: "Atlas 32 Severe Service Control Valve", href: "/valves/industrial-valves/control-valves/vsi-atlas-32" },
+            ],
+          },
         ],
       },
       {
