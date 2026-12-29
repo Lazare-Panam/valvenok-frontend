@@ -28,6 +28,14 @@ const BRANDS = [
     accent: BRAND.deep,
   },
   {
+    name: "VSI",
+    logo: "https://pblol2.blob.core.windows.net/valvenok-images/brands/vsi.png",
+    desc: "Atlas severe service control valves for high pressure drop, cavitation and erosive media.",
+    href: "/valves/industrial-valves/control-valves",
+    external: false,
+    accent: BRAND.deep,
+  },
+  {
     name: "Value Valves",
     logo: "https://pblol2.blob.core.windows.net/valvenok-images/products/valves/butterfly-valves/logo.svg",
     desc: "Butterfly valves and flow control solutions for industrial piping systems.",
@@ -76,7 +84,7 @@ export default function FeaturedBrands() {
             </PillButton>
           }
         />
-        <Box sx={swipeRow({ sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)", lg: "repeat(6, 1fr)" })}>
+        <Box sx={swipeRow({ sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)", lg: "repeat(7, 1fr)" })}>
           {BRANDS.map((b) => (
             <Box
               key={b.name}
